@@ -1,0 +1,45 @@
+### left3041h3_drive  DRIVER+ENGINE CONTENT-HASH bc97bc10bafe8dca  (sha256[:16] over left3041h3_drive.py + dp2_engine.py)
+### ENGINE CONTENT-HASH 16fda0e3093b5fc5  (dp2_engine.py alone; it imports no project-local module; expected 16fda0e3093b5fc5)
+### OLD values/verdicts: read by this driver from the committed records named on each row (strings copied).
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum in this file (rule 5).
+### GRADE: every NEW number is [certified] under dp2_engine.py's (A1)-(A4) and the validity of the constraint set
+###        and Lemma LEN (dp2_REPORT.md sec 1); a certified row is a certified value of the DP's bound.
+==============================================================================
+TESTED INEQUALITY, IN WORDS, EVERY ROW: the certified DP optimum Z*_lo MINUS its certified slop IS GREATER
+THAN OR EQUAL TO T(d) (T at its upper float); CLEARS iff the rounded-down margin is >= 0.
+  gate: planted z-slop=-1000000000 must read FAILS -> FAILS
+  gate: planted z-slop=+1000000000 must read CLEARS -> CLEARS
+  gate: planted z-slop=+3.432456879 must read FAILS -> FAILS
+  gate: planted z-slop=+3.432456886 must read CLEARS -> CLEARS
+  gate: planted z-slop=+3.432456882 must read FAILS -> FAILS
+  gate: planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  gate: planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  ORIENTATION GATE: FIRES (pass)
+  cap-measure rulers at d = 18 (two kinds): |betainc - sin^n recursion @dps200| max 1.254e-34; |betainc - quadrature| max 2.296e-41
+  T(18) upper float = 3.4324568820964059;  gh_lo = 0.36136712390670778
+WINDOWS at d = 18: record window [19, 25]; m1 = 24; FWmax = 23; m*_d = 26; FLAT in-scope [24, 25]; POINTED in-scope [24, 25]
+HELD AT EVERY ROW (rule 19): L_min = 2.00; gamma = 2*gh_lo; lever a OFF (dp2_engine has none); FW OFF; ceil_mode 'up';
+  cap table n = 200001 at dps 40; nx = 1200; nU = 2400; hole t(2) = (2/sqrt3 - 1)/2.
+VARIED: block (LVOFF: cap sqrt2, c = 1, b ON | CD1: committed c, b OFF, both caps | CD2R: cap none, c = 1, b ON), m.
+COLUMNS: block d m cap obtuse b | inF inP (in-scope flat / pointed) | NEW (own slop, exact first-band gap)  NEWoldform
+  (the slop with dU at band 0, the OLD form: the like-for-like column) | OLD value | NEWoldform - OLD | NEW / OLD verdict |
+  z slop slopOF seg(method) TV b0 gap0 dU q1om j0 jstart | old source
+==============================================================================
+ROW LVOFF 18  19 sqrt2 true      ON  | inF=0 inP=0 | NEW 0.962295588  NEWoldform 0.962295588 | OLD 0.962296  | -4.121e-07 | FAILS / FAILS | z=3.504386260639 slop=2.013481e-01 slopOF=2.013481e-01 seg=0.000000118774(closed-form) TV=1006.301437 b0=3.326040 gap0=1.0946e-03 dU=1.3095e-03 q1om=0.00e+00 j0=54 jstart=54 | gradelift_leveraoff.txt:349
+ROW LVOFF 18  20 sqrt2 true      ON  | inF=0 inP=0 | NEW 0.969731153  NEWoldform 0.969731153 | OLD 0.969731  | +1.525e-07 | FAILS / FAILS | z=3.537306872661 slop=2.087465e-01 slopOF=2.087465e-01 seg=0.000000125026(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1677e-03 dU=1.3095e-03 q1om=0.00e+00 j0=55 jstart=55 | gradelift_leveraoff.txt:350
+ROW LVOFF 18  21 sqrt2 true      ON  | inF=0 inP=0 | NEW 0.977318078  NEWoldform 0.977318078 | OLD 0.977318  | +7.752e-08 | FAILS / FAILS | z=3.570612641058 slop=2.160105e-01 slopOF=2.160105e-01 seg=0.000000131277(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1778e-03 dU=1.3095e-03 q1om=0.00e+00 j0=56 jstart=56 | gradelift_leveraoff.txt:351
+ROW LVOFF 18  22 sqrt2 true      ON  | inF=0 inP=0 | NEW 0.985056011  NEWoldform 0.985056011 | OLD 0.985056  | +1.076e-08 | FAILS / FAILS | z=3.604307201079 slop=2.231449e-01 slopOF=2.231449e-01 seg=0.000000137528(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1307e-03 dU=1.3095e-03 q1om=0.00e+00 j0=57 jstart=57 | gradelift_leveraoff.txt:352
+ROW LVOFF 18  23 sqrt2 true      ON  | inF=0 inP=0 | NEW 0.992942969  NEWoldform 0.992942968 | OLD 0.992943  | -3.189e-08 | FAILS / FAILS | z=3.638394208522 slop=2.301603e-01 slopOF=2.301603e-01 seg=0.000000143780(closed-form) TV=1006.301437 b0=3.326040 gap0=1.0313e-03 dU=1.3095e-03 q1om=0.00e+00 j0=58 jstart=58 | gradelift_leveraoff.txt:353
+ROW LVOFF 18  24 sqrt2 true      ON  | inF=1 inP=1 | NEW 1.000978965  NEWoldform 1.000978964 | OLD 1.000979  | -3.617e-08 | CLEARS / CLEARS | z=3.672877338825 slop=2.370602e-01 slopOF=2.370602e-01 seg=0.000000150031(closed-form) TV=1006.301437 b0=3.326040 gap0=8.8385e-04 dU=1.3095e-03 q1om=0.00e+00 j0=59 jstart=59 | gradelift_leveraoff.txt:354
+ROW LVOFF 18  25 sqrt2 true      ON  | inF=1 inP=1 | NEW 1.009162880  NEWoldform 1.009162879 | OLD 1.009163  | -1.208e-07 | CLEARS / CLEARS | z=3.707760286871 slop=2.438522e-01 slopOF=2.438522e-01 seg=0.000000156282(closed-form) TV=1006.301437 b0=3.326040 gap0=6.9220e-04 dU=1.3095e-03 q1om=0.00e+00 j0=60 jstart=60 | gradelift_leveraoff.txt:355
+ROW CD2R  18  19 none  true      ON  | inF=0 inP=0 | NEW 0.962295588  NEWoldform 0.962295588 | OLD NA        | NA | FAILS / FAILS | z=3.504386260639 slop=2.013481e-01 slopOF=2.013481e-01 seg=0.000000118774(closed-form) TV=1006.301437 b0=3.326040 gap0=1.0946e-03 dU=1.3095e-03 q1om=0.00e+00 j0=54 jstart=54 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  20 none  true      ON  | inF=0 inP=0 | NEW 0.969731153  NEWoldform 0.969731153 | OLD NA        | NA | FAILS / FAILS | z=3.537306872661 slop=2.087465e-01 slopOF=2.087465e-01 seg=0.000000125026(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1677e-03 dU=1.3095e-03 q1om=0.00e+00 j0=55 jstart=55 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  21 none  true      ON  | inF=0 inP=0 | NEW 0.977318078  NEWoldform 0.977318078 | OLD NA        | NA | FAILS / FAILS | z=3.570612641058 slop=2.160105e-01 slopOF=2.160105e-01 seg=0.000000131277(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1778e-03 dU=1.3095e-03 q1om=0.00e+00 j0=56 jstart=56 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  22 none  true      ON  | inF=0 inP=0 | NEW 0.985056011  NEWoldform 0.985056011 | OLD NA        | NA | FAILS / FAILS | z=3.604307201079 slop=2.231449e-01 slopOF=2.231449e-01 seg=0.000000137528(closed-form) TV=1006.301437 b0=3.326040 gap0=1.1307e-03 dU=1.3095e-03 q1om=0.00e+00 j0=57 jstart=57 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  23 none  true      ON  | inF=0 inP=0 | NEW 0.992942969  NEWoldform 0.992942968 | OLD NA        | NA | FAILS / FAILS | z=3.638394208522 slop=2.301603e-01 slopOF=2.301603e-01 seg=0.000000143780(closed-form) TV=1006.301437 b0=3.326040 gap0=1.0313e-03 dU=1.3095e-03 q1om=0.00e+00 j0=58 jstart=58 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  24 none  true      ON  | inF=1 inP=1 | NEW 1.000978965  NEWoldform 1.000978964 | OLD NA        | NA | CLEARS / CLEARS | z=3.672877338825 slop=2.370602e-01 slopOF=2.370602e-01 seg=0.000000150031(closed-form) TV=1006.301437 b0=3.326040 gap0=8.8385e-04 dU=1.3095e-03 q1om=0.00e+00 j0=59 jstart=59 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+ROW CD2R  18  25 none  true      ON  | inF=1 inP=1 | NEW 1.009162880  NEWoldform 1.009162879 | OLD NA        | NA | CLEARS / CLEARS | z=3.707760286871 slop=2.438522e-01 slopOF=2.438522e-01 seg=0.000000156282(closed-form) TV=1006.301437 b0=3.326040 gap0=6.9220e-04 dU=1.3095e-03 q1om=0.00e+00 j0=60 jstart=60 | certdp2_residue_d18.txt:10 (residue [19..23], m1 24; OLD lever a ON, NEW lever a OFF)
+==============================================================================
+SHARD SUMMARY d = 18: 14 rows run (blocks and arities: left3041h3_drive.jobs_for(18)).
+DONE -- left3041h3_drive terminal marker, d = 18.

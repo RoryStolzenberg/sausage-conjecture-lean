@@ -1,0 +1,125 @@
+### certdp2_certdp  CONTENT-HASH 368f8901b799170a  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  A COPY of certdp1_certdp.py (CONTENT-HASH 60160c224ab5b2ff, READ-ONLY, neither imported nor edited) extended with the two-species Lagrange kernel of twospec1_dp.py (CONTENT-HASH a40a9c62a6fcdfb1, READ-ONLY) and with STRAT38 sec 4.4's three slop levers, ALL DEFAULT OFF.  prover1_g2prime.py is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: sweepA
+==============================================================================
+
+PART A -- THE CERTIFIED (m, k, L0) TABLE AT d = 6
+==============================================================================
+  TESTED INEQUALITY, IN WORDS, EVERY ROW: the two-species bound -- the certified DP optimum Z*_lo MINUS the certified slop MINUS the budget charge lam*S_max -- is GREATER THAN OR EQUAL TO T(6) = 2.0371833.  k* is the LARGEST k at which that holds; every k <= k* CLEARS and every k > k* is RESIDUAL.
+  SCOPE, IN THE SAME BREATH AS THE VERDICT: d = 6; gamma fixed at the STRUCTURAL CORNER arccos(3/4) = 41.4096 deg, which is ONE-SIDED (grind741 sec 1.1: the DP run at gamma is a valid lower bound for every cell separated by at least gamma); hole t(2) = 0.0773503 for k >= 1 and t(L0) for k = 0 (twospec1's own convention); arities as listed; L0 as listed; grid nx = 1200, nU = 2400; obtuse branch = 'true'; budget = the UNION BOUND k*sigma_cap(arctan(L0/2)) with NO matching deficit; lam over the 21-point grid.  Rows are [certified] under (A1)-(A4).
+  k* = -  means not even k = 0 clears;  k* = ALL means every k <= m clears.
+
+  FAR CAP none   k*(m, L0)
+   m       2.50
+    7          0
+    8          0
+    9          0
+   10          1
+   11          1
+   12          1
+   13          1
+   14          1
+   15          1
+  155        ALL
+  156        ALL
+  157        ALL
+  158        ALL
+  159        ALL
+  160         14
+  161         14
+  162         14
+  163         14
+  164         14
+  165         14
+  166         14
+  167         14
+  168         14
+  169         14
+  170         14
+  171         14
+  172         14
+  173         14
+  174         14
+  175         14
+  176         13
+  177         14
+  178         14
+  179         14
+  180         14
+  181         14
+  182         14
+  183         13
+  184         13
+  185         13
+  186         13
+  187         13
+  188         13
+  189         13
+  190         13
+  191         13
+  192         13
+  193         13
+  194         13
+  195         13
+  196         13
+  197         13
+  198         13
+
+  FAR CAP sqrt2   k*(m, L0)
+   m       2.50
+    7          0
+    8          0
+    9          0
+   10          0
+   11          1
+   12          1
+   13          1
+   14          1
+   15          1
+  155        ALL
+  156        ALL
+  157        ALL
+  158        ALL
+  159        ALL
+  160         14
+  161         14
+  162         14
+  163         14
+  164         14
+  165         14
+  166         14
+  167         14
+  168         14
+  169         14
+  170         14
+  171         14
+  172         14
+  173         14
+  174         14
+  175         14
+  176         13
+  177         13
+  178         13
+  179         13
+  180         13
+  181         14
+  182         14
+  183         13
+  184         13
+  185         13
+  186         13
+  187         13
+  188         13
+  189         13
+  190         13
+  191         13
+  192         13
+  193         13
+  194         13
+  195         13
+  196         13
+  197         13
+  198         13
+
+  RULE 20, IN ITS OWN WORDS: this is a statement about the (m, k, L0) settings SWEPT, not about what exists between them and not about the residual cells being inhabited.

@@ -1,0 +1,24 @@
+# generator chain/gen5_census.py CONTENT-HASH cb8bd3f7ea34c546 (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 4000000 (choice only), sigmas 3.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.0015; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m6_c1-1-4  gamma 41.4096 deg  m 6  committed 1.001073
+  A = EMPTY on J600_s1 (n = 232): value 0.931959 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 2, 2, 2): 0.966793 T (2 cheap targets)
+  screen |A| = 5 types (0, 2, 2, 2, 2): 0.956200 T (2 cheap targets)
+  screen |A| = 5 types (1, 2, 2, 2, 2): 0.954909 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 2, 2, 2, 2): 0.970529 T (4 cheap targets)
+  top subsets by the screen: (0, 1, 2, 2, 2, 2) 0.97053, (0, 1, 2, 2, 2) 0.96679
+  |A| = 6 types (0, 1, 2, 2, 2, 2): menu 7 targets -> value 0.973318 T (-0.026682) instrument {"L0": "11/5", "rungs": [160], "mu": ["9/10"], "tau": [1]}; solo: pointed0 0.94413, pointed1 0.94432, pointed2 0.94430, general@32 0.97273, general@40 0.97303, general@48 0.97327, general@58 0.97298
+  |A| = 5 types (0, 1, 2, 2, 2): menu 6 targets -> value 0.967933 T (-0.032067) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: tight 0.96766, general@32 0.96793, general@40 0.96743, general@48 0.96754, general@58 0.96769, regular 0.94927
+  BEST subset |A| = 6 types (0, 1, 2, 2, 2, 2) at 0.973318 T on the search grid
+  ladder J600_s1                    n =  232 cells 1.39e+05 value 0.973402 T margin -0.026598
+  ladder J1200_s1                   n =  463 cells 5.56e+05 value 0.985096 T margin -0.014904
+  ladder J2400_s1                   n =  925 cells 2.22e+06 value 0.991169 T margin -0.008831
+  ladder J4800_s2                   n =  925 cells 4.44e+06 value 0.993577 T margin -0.006423
+  ladder J4800_s2_15-60s1           n = 1449 cells 6.96e+06 value 0.994133 T margin -0.005867
+  ladder J9600_s4                   n =  925 cells 8.88e+06 value 0.994832 T margin -0.005168
+  ladder J9600_s4_15-60s1           n = 2497 cells 2.40e+07 value 0.995430 T margin -0.004570
+  ladder J38400_s16                 n =  925 cells 3.55e+07 value 0.995462 T margin -0.004538
+  ladder J38400_s16_15-60s4         n = 2497 cells 9.59e+07 value 0.996200 T margin -0.003800
+  RESULT W_m6_c1-1-4: NOT CLEARED with the union menu at the ladder grids (best float margin -0.026682 T)

@@ -1,0 +1,19 @@
+# The commit of the certificate data repository this repository builds against, and the sha256 of
+# each committed manifest (certs-manifests/) listing that commit's files. scripts/fetch_certs.sh reads it.
+url https://github.com/RoryStolzenberg/sausage-conjecture-certs.git
+commit 33ead0dd984948e5ef3b138a8ae3a57642214709
+manifest 8bec850d01778e8cfeb08b2b1a9f81ef9b8aa4ba2f0a514786a85d3cf7039351 certs-manifests/cert-gen-census-CERTS-rows.sha256
+manifest 2e795bf621bbe75f2b14563978145a31ce1338b3f2a630855fea69394d095a1b certs-manifests/cert-gen-mid-CERTS-rows.sha256
+manifest 747117345f0dab35a124dd7bc50d3be0463df49ee2fe0ec0469de24801132e58 certs-manifests/cert-gen-simplex-CERTS-rows.sha256
+manifest 7763532b2d0d7c9a3e058b78f61e88014badb2a361860c622e4e9287d74cb7d8 certs-manifests/cert-gen-small-CERTS-rows.sha256
+manifest 60c3449f46fda3e657f9f9c78c14628deb2647c5e2600782a96fdeb2029bd647 certs-manifests/cert-gen-k4-CERTS-rows.sha256
+manifest 43904fc0c747794d9468e3ba94a386c10dd8c81bdd2a9fded870cdbcb7e21c24 certs-manifests/cert-gen-k4-CERTS-units.sha256
+manifest 8b5a099cba1b33a6778e1a683f7c949a94fd8da56c46bced54a590219c90ff42 certs-manifests/cert-gen-trk2-CERTS-mod.sha256
+manifest 1365860a282475814bd3afb6b6176808ca631446abe1b989fa6b4f25506bbdb0 certs-manifests/cert-gen-p55-CERTS-rows.sha256
+manifest 8977f456f0ed7a24923b58b57db002469f679ebd8109139630d4e68fab369e22 certs-manifests/cert-gen-p55-CERTS-units.sha256
+manifest 27068dae0ec93207b80aca37dc41406e2205d128ae2e9b4a8f928a4b5a311961 certs-manifests/cert-gen-census-CERTS-sidecars.sha256
+manifest e200bfd67fadaff5ab1e246e34af087648338061e394cc77211151663905bf86 certs-manifests/cert-gen-trk-CERTS-run.sha256
+manifest f86b87dceae83f3da588da79f57843a07a1f4afbab1f5a3fd8a46bf56cc6f66b certs-manifests/cert-gen-fwc-CERTS-rows.sha256
+manifest f9c09972a65c258ad9cfb38f3bb344e6a83d8695d57b43ec7f3f25afd372536a certs-manifests/cert-gen-phi-CERTS-rows.sha256
+manifest 6dee49fb29c944f793bbf8b86a2170667ff162bbc092b23198d26b3d5494a055 certs-manifests/cert-gen-p55-CERTS-table.sha256
+manifest 1ada1cbf0ab67a71d57d598fe64ec95bdb14bb9d7e21ad9c1af8605d208128fb certs-manifests/cert-gen-census-CERTS-v2-sidecars.sha256

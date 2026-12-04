@@ -1,0 +1,39 @@
+### apply1_b6dp.py  CONTENT-HASH 26b2dfad8f979164  (sha256[:16] of this file plus apply1_lib.py, crown1_lib.py, crown1_rank.py, crown1_b6dp.py, extremal2_lib.py, extremal1_lib.py, extremal1_g5cert.py, extremal1_floor.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/apply1_b6dp.py.  LANE APPLY1, agent apply1.
+### RULE-7 DUPLICATE of crown1_b6dp.py at (5,6)@41.4096 deg census (1, 1, 4), floor source 'json:apply1_sigma_d5_m6_g41p4096_c114.json:hoeff_lo'.
+### No wall-clock or environment datum in this file (rule 5); runtimes go to the log.
+
+GATE G-ORIENT (rule 19).  TESTED INEQUALITY, IN WORDS: the certified DP optimum minus its
+  certified slop, with the pointwise floor in force, is GREATER THAN OR EQUAL TO T(d);
+  'CLOSES' means that inequality HOLDS.  T(5) = 1.875000000.
+  verdict(0.500000 T) -> DOES NOT CLOSE                                    PASS
+  verdict(1.500000 T) -> CLOSES                                            PASS
+  verdict(1.000000 T) -> CLOSES                                            PASS
+  verdict(1.000000 T) -> DOES NOT CLOSE                                    PASS
+  floor=1.0 everywhere -> 1.671565 T, must CLEAR                           PASS
+  floor=0.0 everywhere -> 0.928605 T, must NOT clear                       PASS
+  the floor MOVES the DP: 1.0 minus 0.0 = +0.742960 T, must be > 0         PASS
+  G-ORIENT: PASS (7 checks, every one printed above; a check absent here did not run)
+
+FLOOR SOURCE: per-decade 'hoeff_lo' from apply1_sigma_d5_m6_g41p4096_c114.json (grade: measured (Hoeffding lower band at 1-1e-12, PRNG assumption; a ruler per the 2026-08-17 handoff, NOT [certified]))
+  parsed 10 samples at x = 25, 30, 35, 40, 45, 50, 55, 60, 70, 80 deg; REFUSED and contributing NOTHING: none (rule 11).
+
+  x(deg) | committed F_c | step/grid | floor used | cost vs crown1's float B6 step (rule 13)
+    25.0 |      0.037166 |  0.034837 |   0.037166 | -0.000035
+    30.0 |      0.063357 |  0.060463 |   0.063357 | +0.000048
+    35.0 |      0.086187 |  0.093707 |   0.093707 | +0.000427
+    40.0 |      0.107546 |  0.133850 |   0.133850 | +0.000032
+    45.0 |      0.142181 |  0.181123 |   0.181123 | +0.000016
+    50.0 |      0.176425 |  0.234991 |   0.234991 | -0.000017
+    55.0 |      0.221322 |  0.294309 |   0.294309 | +0.000226
+    60.0 |      0.272730 |  0.359719 |   0.359719 | +0.000661
+    70.0 |      0.379474 |  0.495987 |   0.495987 | -0.000501
+    80.0 |      0.510047 |  0.632728 |   0.632728 | -0.000071
+    89.0 |      0.623151 |  0.632728 |   0.632728 | -0.000071
+
+HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.20), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays), Rmax=2 in every cover call; the floor is max(committed F_c, the step/grid floor) made non-decreasing and flattened beyond 90 deg.  Cell d=5 m=6 gamma=41.4096 census=(1,1,4).  VARIED: nU in [2400, 38400]; the floor source 'json:apply1_sigma_d5_m6_g41p4096_c114.json:hoeff_lo'.
+TESTED INEQUALITY, IN WORDS: the certified DP optimum minus its certified slop, with the pointwise floor max(committed F_c, the step floor), is GREATER THAN OR EQUAL TO T(5) = 1.875000000; 'CLOSES' means it HOLDS.
+  nU=  2400  floor-alone 0.974120 T | COVER 0.993150 T -> DOES NOT CLOSE (-0.006850 T) by 'ladder L0=2.20 budget k=2 R=2'  [327s]
+  nU= 38400  floor-alone 0.978444 T | COVER 0.997409 T -> DOES NOT CLOSE (-0.002591 T) by 'ladder L0=2.20 budget k=2 R=2'  [731s]
+
+DONE -- apply1_b6dp terminal marker.

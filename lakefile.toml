@@ -1,0 +1,115 @@
+name = "SausageLean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["SausageLean"]
+
+# These options are part of every module's build trace: changing them makes the prebuilt
+# artifacts out of date.
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+# The hand-written library: the aggregator `SausageLean` (whose closure is the whole proof) and
+# the modules of SausageLean/Csikos/, which the aggregator does not import.
+[[lean_lib]]
+name = "SausageLean"
+globs = ["SausageLean", "SausageLean.Csikos.+"]
+
+# The statement files. Statement.Standalone states the four theorems from Mathlib alone, with
+# `sorry` proofs; Statement.Identity proves its definitions and statements equal to the
+# formalization's; Statement.Solution proves the standalone statements. Statement/Check.lean is a
+# script run with `lake env lean --run`, not a module of this library.
+[[lean_lib]]
+name = "Statement"
+roots = []
+globs = ["Statement.Standalone", "Statement.Identity", "Statement.Solution"]
+
+# Generated certificate libraries. None is a default target; the aggregator's closure builds the
+# modules it needs. All the trees are under certs/, fetched from the certificate data repository
+# by scripts/fetch_certs.sh.
+
+# d = 5 cover: the run modules ...
+[[lean_lib]]
+name = "TrkRun"
+srcDir = "certs/lean/cert-gen-trk/run"
+roots = []
+globs = ["s0.+", "s1.+", "s2.+", "s3.+", "s4.+", "s5.+", "s6.+", "s7.+"]
+
+# ... and their assembly (glue, cover parts, cover.Top).
+[[lean_lib]]
+name = "TrkPass"
+srcDir = "certs/lean/cert-gen-trk2/mod"
+roots = []
+globs = ["glue.+", "cover.+"]
+
+# DP-row certificates for d <= 7.
+[[lean_lib]]
+name = "DPRows"
+srcDir = "certs/lean/cert-gen-small/rows"
+roots = []
+globs = ["DPFam.+", "DPRow.+"]
+
+# Regular-simplex cap-union certificates.
+[[lean_lib]]
+name = "SimplexRows"
+srcDir = "certs/lean/cert-gen-simplex/rows"
+roots = []
+globs = ["SimplexData.+", "SimplexChk.+", "SimplexRow.+"]
+
+# DP-row certificates for 8 <= d <= 41.
+[[lean_lib]]
+name = "MidRows"
+srcDir = "certs/lean/cert-gen-mid/rows"
+roots = []
+globs = ["MidFW.+", "MidFam.+", "MidRow.+"]
+
+# Piece tables for 42 <= d <= 99.
+[[lean_lib]]
+name = "FWCertRows"
+srcDir = "certs/lean/cert-gen-fwc/rows"
+roots = []
+globs = ["FWCert.+"]
+
+# The d = 5 census.
+[[lean_lib]]
+name = "Gen5Rows"
+srcDir = "certs/lean/cert-gen-census/rows"
+roots = []
+globs = ["Gen5Fam.+", "Gen5Data.+", "Gen5Thm.+", "Gen5Leaf.+", "Gen5Sem.+", "Gen5Flr.+", "Gen5Lens.+",
+  "Gen5Disp.+"]
+
+# Per-dimension certificates, d = 8..129.
+[[lean_lib]]
+name = "PhiRows"
+srcDir = "certs/lean/cert-gen-phi/rows"
+roots = []
+globs = ["PhiLow.+", "PhiHigh.+"]
+
+# The k = 4 box trees, d = 5, 6, 7.
+[[lean_lib]]
+name = "K4Rows"
+srcDir = "certs/lean/cert-gen-k4/rows"
+roots = []
+globs = ["K4Grid", "K4Top", "K4Cert.+", "K4Sem.+"]
+
+# The (5,5) rate table.
+[[lean_lib]]
+name = "P55Tab"
+srcDir = "certs/lean/cert-gen-p55/table/out"
+roots = []
+globs = ["P55Tab.+"]
+
+# The (5,5) box tree.
+[[lean_lib]]
+name = "P55Rows"
+srcDir = "certs/lean/cert-gen-p55/rows"
+roots = []
+globs = ["P55Rows.+"]

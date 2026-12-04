@@ -1,0 +1,100 @@
+### pc30h2_dp2ruler  CONTENT-HASH 99c6d167c3946140  (sha256[:16] over pc30h2_dp2ruler.py + dp2_engine.py)
+### dp2_engine CONTENT-HASH 16fda0e3093b5fc5  (imported READ-ONLY)
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum here (rule 5).
+### shard compared: chain/pc30h2_G23_d36_L2.00.txt  generator hash 6b04c80c0bbcceb2  terminal marker PRESENT  (68 L=2.00 nU=2400 records)
+
+ORIENTATION GATE (dp2_engine's own, at this d; rule 19).  TESTED INEQUALITY, IN WORDS:
+Z*_lo MINUS slop IS GREATER THAN OR EQUAL TO T(d) at its upper float; BIG and NaN must be REFUSED.
+  planted z-slop=-1000000000 must read FAILS -> FAILS
+  planted z-slop=+1000000000 must read CLEARS -> CLEARS
+  planted z-slop=+4.820663951 must read FAILS -> FAILS
+  planted z-slop=+4.820663961 must read CLEARS -> CLEARS
+  planted z-slop=+4.820663956 must read FAILS -> FAILS
+  planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  gate: FIRES (pass)
+
+d = 36; T(d) = 4.8206640.  CELLS: L_min = 2.00, nU = 2400, nx = 1200, hole NONE, FW ON (nsub 64),
+lever b ON, lever a OFF, obtuse c = 1, gamma/2 = dp2 GH_LO (<= arccos(3/4)/2), ceil 'up'.
+COLUMNS: m cap | shard nC1 (mcfloor1e) | dp2 oldform | diff | dp2 exact-gap ratio | dp2 verdict | shard verdict | fwconf floormax
+    3 none  | L216 1.073851 | 1.073850986 | -1.37e-08 | 1.073850986 | CLEARS | CLEARS | 0 37
+    4 none  | L218 1.248384 | 1.248383640 | -3.60e-07 | 1.248383640 | CLEARS | CLEARS | 0 42
+    5 none  | L220 1.393137 | 1.393137365 | +3.65e-07 | 1.393137365 | CLEARS | CLEARS | 0 45
+    6 none  | L222 1.524480 | 1.524479659 | -3.41e-07 | 1.524479659 | CLEARS | CLEARS | 0 48
+    7 none  | L224 1.650135 | 1.650135049 | +4.86e-08 | 1.650135049 | CLEARS | CLEARS | 0 51
+    8 none  | L226 1.755402 | 1.755402088 | +8.83e-08 | 1.755402088 | CLEARS | CLEARS | 0 53
+    9 none  | L228 1.856813 | 1.856813089 | +8.94e-08 | 1.856813089 | CLEARS | CLEARS | 0 55
+   10 none  | L230 1.953526 | 1.953723693 | +1.98e-04 **DIFF>tol | 1.953723693 | CLEARS | CLEARS | 0 57
+   11 none  | L232 2.028663 | 2.028662577 | -4.23e-07 | 2.028662577 | CLEARS | CLEARS | 0 58
+   12 none  | L234 2.096871 | 2.096870716 | -2.84e-07 | 2.096870716 | CLEARS | CLEARS | 0 59
+   13 none  | L236 2.191872 | 2.191871926 | -7.43e-08 | 2.191871926 | CLEARS | CLEARS | 0 61
+   14 none  | L238 2.259080 | 2.259080323 | +3.23e-07 | 2.259080323 | CLEARS | CLEARS | 0 62
+   15 none  | L240 2.323809 | 2.323808873 | -1.27e-07 | 2.323808873 | CLEARS | CLEARS | 0 63
+   16 none  | L242 2.385361 | 2.385360866 | -1.34e-07 | 2.385360866 | CLEARS | CLEARS | 0 64
+   17 none  | L244 2.403500 | 2.403500094 | +9.40e-08 | 2.403500094 | CLEARS | CLEARS | 0 64
+   18 none  | L246 2.464899 | 2.464899025 | +2.46e-08 | 2.464899025 | CLEARS | CLEARS | 0 65
+   19 none  | L248 2.526483 | 2.526482842 | -1.58e-07 | 2.526482842 | CLEARS | CLEARS | 0 66
+   20 none  | L250 2.588979 | 2.588979206 | +2.06e-07 | 2.588979206 | CLEARS | CLEARS | 0 67
+   21 none  | L252 2.649351 | 2.649919563 | +5.69e-04 **DIFF>tol | 2.649919563 | CLEARS | CLEARS | 0 68
+   22 none  | L254 2.657458 | 2.657458193 | +1.93e-07 | 2.657458193 | CLEARS | CLEARS | 0 68
+   23 none  | L256 2.722080 | 2.722801532 | +7.22e-04 **DIFF>tol | 2.722801532 | CLEARS | CLEARS | 0 69
+   24 none  | L258 2.721436 | 2.721436345 | +3.45e-07 | 2.721436345 | CLEARS | CLEARS | 0 69
+   25 none  | L260 2.792069 | 2.792068919 | -8.07e-08 | 2.792068919 | CLEARS | CLEARS | 0 70
+   26 none  | L262 2.856951 | 2.856951142 | +1.42e-07 | 2.856951142 | CLEARS | CLEARS | 0 71
+   27 none  | L264 2.857695 | 2.857694678 | -3.22e-07 | 2.857694678 | CLEARS | CLEARS | 0 71
+   28 none  | L266 2.930594 | 2.930594057 | +5.65e-08 | 2.930594057 | CLEARS | CLEARS | 0 72
+   29 none  | L268 2.925869 | 2.925868669 | -3.31e-07 | 2.925868669 | CLEARS | CLEARS | 0 72
+   30 none  | L270 3.003420 | 3.003420029 | +2.91e-08 | 3.003420029 | CLEARS | CLEARS | 0 73
+   31 none  | L272 2.996596 | 2.996595878 | -1.22e-07 | 2.996595878 | CLEARS | CLEARS | 0 73
+   32 none  | L274 2.989914 | 2.989914107 | +1.07e-07 | 2.989914107 | CLEARS | CLEARS | 0 73
+   33 none  | L276 3.069882 | 3.069881597 | -4.03e-07 | 3.069881597 | CLEARS | CLEARS | 0 74
+   34 none  | L278 3.063305 | 3.063305091 | +9.13e-08 | 3.063305091 | CLEARS | CLEARS | 0 74
+   35 none  | L280 3.145741 | 3.145741411 | +4.11e-07 | 3.145741411 | CLEARS | CLEARS | 0 75
+   36 none  | L282 3.139279 | 3.139279005 | +5.31e-09 | 3.139279005 | CLEARS | CLEARS | 0 75
+    3 sqrt2 | L287 1.073851 | 1.073850986 | -1.37e-08 | 1.073850986 | CLEARS | CLEARS | 0 37
+    4 sqrt2 | L289 1.248384 | 1.248383640 | -3.60e-07 | 1.248383640 | CLEARS | CLEARS | 0 42
+    5 sqrt2 | L291 1.393137 | 1.393137365 | +3.65e-07 | 1.393137365 | CLEARS | CLEARS | 0 45
+    6 sqrt2 | L293 1.524480 | 1.524479659 | -3.41e-07 | 1.524479659 | CLEARS | CLEARS | 0 48
+    7 sqrt2 | L295 1.650135 | 1.650135049 | +4.86e-08 | 1.650135049 | CLEARS | CLEARS | 0 51
+    8 sqrt2 | L297 1.755402 | 1.755402088 | +8.83e-08 | 1.755402088 | CLEARS | CLEARS | 0 53
+    9 sqrt2 | L299 1.856813 | 1.856813089 | +8.94e-08 | 1.856813089 | CLEARS | CLEARS | 0 55
+   10 sqrt2 | L301 1.953526 | 1.953723693 | +1.98e-04 **DIFF>tol | 1.953723693 | CLEARS | CLEARS | 0 57
+   11 sqrt2 | L303 2.028663 | 2.028662577 | -4.23e-07 | 2.028662577 | CLEARS | CLEARS | 0 58
+   12 sqrt2 | L305 2.096871 | 2.096870716 | -2.84e-07 | 2.096870716 | CLEARS | CLEARS | 0 59
+   13 sqrt2 | L307 2.191872 | 2.191871926 | -7.43e-08 | 2.191871926 | CLEARS | CLEARS | 0 61
+   14 sqrt2 | L309 2.259080 | 2.259080323 | +3.23e-07 | 2.259080323 | CLEARS | CLEARS | 0 62
+   15 sqrt2 | L311 2.323809 | 2.323808873 | -1.27e-07 | 2.323808873 | CLEARS | CLEARS | 0 63
+   16 sqrt2 | L313 2.385361 | 2.385360866 | -1.34e-07 | 2.385360866 | CLEARS | CLEARS | 0 64
+   17 sqrt2 | L315 2.403500 | 2.403500094 | +9.40e-08 | 2.403500094 | CLEARS | CLEARS | 0 64
+   18 sqrt2 | L317 2.464899 | 2.464899025 | +2.46e-08 | 2.464899025 | CLEARS | CLEARS | 0 65
+   19 sqrt2 | L319 2.526483 | 2.526482842 | -1.58e-07 | 2.526482842 | CLEARS | CLEARS | 0 66
+   20 sqrt2 | L321 2.588979 | 2.588979206 | +2.06e-07 | 2.588979206 | CLEARS | CLEARS | 0 67
+   21 sqrt2 | L323 2.649351 | 2.649919563 | +5.69e-04 **DIFF>tol | 2.649919563 | CLEARS | CLEARS | 0 68
+   22 sqrt2 | L325 2.657458 | 2.657458193 | +1.93e-07 | 2.657458193 | CLEARS | CLEARS | 0 68
+   23 sqrt2 | L327 2.722080 | 2.722801532 | +7.22e-04 **DIFF>tol | 2.722801532 | CLEARS | CLEARS | 0 69
+   24 sqrt2 | L329 2.721436 | 2.721436345 | +3.45e-07 | 2.721436345 | CLEARS | CLEARS | 0 69
+   25 sqrt2 | L331 2.792069 | 2.792068919 | -8.07e-08 | 2.792068919 | CLEARS | CLEARS | 0 70
+   26 sqrt2 | L333 2.856951 | 2.856951142 | +1.42e-07 | 2.856951142 | CLEARS | CLEARS | 0 71
+   27 sqrt2 | L335 2.857695 | 2.857694678 | -3.22e-07 | 2.857694678 | CLEARS | CLEARS | 0 71
+   28 sqrt2 | L337 2.930594 | 2.930594057 | +5.65e-08 | 2.930594057 | CLEARS | CLEARS | 0 72
+   29 sqrt2 | L339 2.925869 | 2.925868669 | -3.31e-07 | 2.925868669 | CLEARS | CLEARS | 0 72
+   30 sqrt2 | L341 3.003420 | 3.003420029 | +2.91e-08 | 3.003420029 | CLEARS | CLEARS | 0 73
+   31 sqrt2 | L343 2.996596 | 2.996595878 | -1.22e-07 | 2.996595878 | CLEARS | CLEARS | 0 73
+   32 sqrt2 | L345 2.989914 | 2.989914107 | +1.07e-07 | 2.989914107 | CLEARS | CLEARS | 0 73
+   33 sqrt2 | L347 3.069882 | 3.069881597 | -4.03e-07 | 3.069881597 | CLEARS | CLEARS | 0 74
+   34 sqrt2 | L349 3.063305 | 3.063305091 | +9.13e-08 | 3.063305091 | CLEARS | CLEARS | 0 74
+   35 sqrt2 | L351 3.145741 | 3.145741411 | +4.11e-07 | 3.145741411 | CLEARS | CLEARS | 0 75
+   36 sqrt2 | L353 3.139279 | 3.139279005 | +5.31e-09 | 3.139279005 | CLEARS | CLEARS | 0 75
+
+PLANTS (rule 23): dp2 plant binf_scale = 0.99 (band infima scaled DOWN by 1%); amount MOVED in units of T(d):
+  m =   3 cap none : base 1.073850986 -> planted 1.063112476  MOVED -1.074e-02 
+  m =   3 cap sqrt2: base 1.073850986 -> planted 1.063112476  MOVED -1.074e-02 
+  m =  36 cap none : base 3.139279005 -> planted 3.107886215  MOVED -3.139e-02 
+  m =  36 cap sqrt2: base 3.139279005 -> planted 3.107886215  MOVED -3.139e-02 
+
+RULER SUMMARY d = 36: 68 cells; tolerance 2.05e-05 (record rounding 5e-7 + 2e-5); value disagreements/absent 6; verdict mismatches 0.
+  worst dp2 exact-gap ratio, cap none: 1.073850986 at m = 3
+  worst dp2 exact-gap ratio, cap sqrt2: 1.073850986 at m = 3
+SCOPE (rule 19): d = 36 ALONE; m in [3, 36] every integer; L_min = 2.00 ALONE; hole NONE ALONE; FW ON ALONE;
+  lever b ON; nx 1200, nU 2400 HELD; both caps.  Says nothing about other L_min, holes or the FW-OFF columns.
+DONE -- pc30h2_dp2ruler terminal marker.

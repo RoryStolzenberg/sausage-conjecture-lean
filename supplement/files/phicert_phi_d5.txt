@@ -1,0 +1,104 @@
+# phicert_phi.py  CONTENT-HASH 3e4f141d3135870b  (sha256[:16] of this file; no project-local import; mpmath 1.3.0 iv)
+# Object: Phi_d(R) = (2^{d/2} - T(d)) C_d(R - 45) - int_45^90 d csc^d t cot t C_d(R - t) dt (polkproof sec 2.3), T(d) = 2 kappa_{d-1}/kappa_d.
+# Every bracket [a, b] below is a rigorous enclosure (mpmath iv, directed rounding); decimals printed are rounded for display only, the gates compare the intervals.
+## d = 5 -- band D5H (d5.h1-sliver).  HELD: T = 15/8 exact; hole end R_h = 85.5637 deg; arity floor m = 59 (cell d5.h1-sliver, marker text 'D5H is therefore m in [59, 211]'); gamma = arccos(3/4); quadrature N = 14, K = 16; iv.prec = 113 bits; box budget 4000, min box width 1e-7 deg; breakpoint 90 deg
+  T(5) = [1.875, 1.875]  (exact rational 15/8 x pi^0);  2^(5/2) - T = [+3.781854249492, +3.781854249492];  Z_5 = int_0^pi sin^3 = [+1.333333333333, +1.333333333333] (= 4/3)
+  [PASS] RULER T(5) vs levyread 1.875000
+
+### constants
+  gamma = arccos(3/4) in [+41.409622109271, +41.409622109271] deg  (= [+0.722734247813416, +0.722734247813416] rad; bisection with interval cos)
+  C_5(gamma/2) in [+3.061128319086e-03, +3.061128319086e-03]   (levyread 0.0030611; polkproof 0.0030600...)
+  [PASS] RULER C_5(gamma/2) vs levyread 0.0030611
+  59 C_5(gamma/2) in [+1.806065708261e-01, +1.806065708261e-01];  C_5^-1(59 C_5(gamma/2)) in [+62.751506877, +62.751506877] deg (levyread 62.752)
+  R_max(59) = 180 + gamma/2 - C_5^-1(59 C_5(gamma/2)) in [+137.953304178, +137.953304178] deg
+  certification right end: R_max(59) rounded UP to 1e-4 deg = 137.9534 deg (no further slack taken)
+  t(2) = (2/sqrt3 - 1)/2 in [+0.077350269189626, +0.077350269189626];  cos(85.5637 deg) in [+0.077350699963714, +0.077350699963714]
+  [PASS] arccos t(2) >= 85.5637 deg  [cos(85.5637 deg) >= t(2), cos decreasing on [0, 180]]
+    margin: cos(85.5637 deg) - t(2) >= 4.308e-07
+  C_5(R_h - 45) in [+0.039844338286, +0.039844338286]  (not load-bearing; levyread 0.03984)
+  [PASS] RULER C_5(R_h - 45) vs levyread 0.03984
+  (ESC-Q) flat-corner cap in closed form M_flat(5) in [+86.620581, +86.620581]  (lencert1 sec 8: 86)
+  [PASS] RULER floor M_flat(5) = lencert1's 86
+
+### rulers (rule 7): w-form vs rim form (different expression, same engine), vs levyread's float record (different evaluator)
+  R =        46: w-form [+0.0000000641084, +0.0000000641084]  rim [+0.0000000641084, +0.0000000641084]  levyread   0.000000064  ok
+  R =        50: w-form [+0.0000361554451, +0.0000361554451]  rim [+0.0000361554451, +0.0000361554451]  levyread   0.000036155  ok
+  R =        60: w-form [+0.0022719331496, +0.0022719331496]  rim [+0.0022719331496, +0.0022719331496]  levyread   0.002271933  ok
+  R =   85.5637: w-form [+0.0598161926573, +0.0598161926573]  rim [+0.0598161926573, +0.0598161926573]  levyread   0.059816193  ok
+  R =        88: w-form [+0.0699506822163, +0.0699506822163]  rim [+0.0699506822163, +0.0699506822163]  levyread   0.069950682  ok
+  R =        90: w-form [+0.0786407592030, +0.0786407592030]  rim [+0.0786407592030, +0.0786407592030]  levyread   0.078640759  ok
+  R =       100: w-form [+0.1235377571896, +0.1235377571896]  rim [+0.1235377571896, +0.1235377571896]  levyread   0.123537757  ok
+  R =     118.7: w-form [+0.1719526953284, +0.1719526953284]  rim [+0.1719526953284, +0.1719526953284]  levyread   0.171952695  ok
+  R =       130: w-form [+0.1450556367284, +0.1450556367284]  rim [+0.1450556367284, +0.1450556367284]  levyread   0.145055637  ok
+  R =   137.953: w-form [+0.0916839858899, +0.0916839858899]  rim [+0.0916839858899, +0.0916839858899]  levyread   0.091683986  ok
+  R =       146: w-form [+0.0086920470148, +0.0086920470148]  rim [+0.0086920470148, +0.0086920470148]  levyread   0.008692047  ok
+  R =  146.7167: w-form [-0.0000005975738, -0.0000005975738]  rim [-0.0000005975738, -0.0000005975738]  levyread  -0.000000598  ok
+  R =       150: w-form [-0.0422557347135, -0.0422557347135]  rim [-0.0422557347135, -0.0422557347135]  levyread  -0.042255735  ok
+  R =       180: w-form [-0.5161407592030, -0.5161407592030]  rim [-0.5161407592030, -0.5161407592030]  levyread  -0.516140759  ok
+  [PASS] RULER mpmath-30 values (levyread, R as the double nearest the decimal): Phi_5(85.5637) = 0.0598161926573135 vs [+0.05981619265731346, +0.05981619265731346]; Phi_5(137.953) = 0.0916839858898739 vs [+0.09168398588987392, +0.09168398588987392]
+
+### plants (rule 23)
+  T' = 1.1T at R = 85.5637: moved [-0.007470813429, -0.007470813429], required -0.1 T C_5(R - 45) = [-0.007470813429, -0.007470813429]  FIRED (meets)
+  T' = 1.1T at R = 120: moved [-0.058166271245, -0.058166271245], required -0.1 T C_5(R - 45) = [-0.058166271245, -0.058166271245]  FIRED (meets)
+  T' = 1.1T at R = 170: moved [-0.165563833048, -0.165563833048], required -0.1 T C_5(R - 45) = [-0.165563833048, -0.165563833048]  FIRED (meets)
+  [PASS] R = 180: Phi_5(180) in [-0.516140759203, -0.516140759203] vs one-point closed form 1/Z - T(1/2 - C(45)) + (1 - T)/2 in [-0.516140759203, -0.516140759203] (polkproof/levyread -0.516141)
+  R = 45: Phi_5(45) = [+0.000000000000, +0.000000000000] -- NON-DISCRIMINATING in this engine (empty t-range and C(0) = 0 by construction), reported, not counted
+  [PASS] R = 45.001: hand floor (2^(d/2) - T - d 2^(d/2) eps) C(eps) = [+6.578984e-20, +6.578984e-20] <= Phi_5 [+6.579671e-20, +6.579671e-20] <= (2^(d/2) - T) C(eps) = [+6.579843e-20, +6.579843e-20] (moved by 1e-3 deg from the degenerate end)
+
+### orientation gates (rule 19): each FALSE claim must be caught with the sign the verdict uses
+  [PASS] FALSE bound 'Phi_5 >= 0.0599 on the interval': Phi_5(85.5637) <= 0.0598161927 < 0.0599 -> VIOLATION certified (verdict compares Phi_5(R_h).a >= bound)
+  [PASS] FALSE claim 'Phi_5 > Phi_5(R_h) on [80, 86]' (VALUE mode): prover returns NOT CERTIFIED (min box width reached); Phi_5(80) <= 0.039208 < Phi_5(R_h)
+  [PASS] FALSE claim 'Phi_5 >= Phi_5(125) on [125, 135]' (Phi_5 DEcreases past 118.5): SLOPE test must refuse -> prover returns NOT CERTIFIED (min box width reached)
+
+### THE BAND: Phi_5 on [85.5637, R_max(59)]
+  D5H: CERTIFIED  Phi_5(R) >= Phi_5(85.5637) for every R in [85.5637, 137.9534] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_5 is GREATER THAN the upper end of the enclosure of Phi_5(85.5637); on each SLOPE box the lower bound of Phi_5' is GREATER THAN 0
+    Phi_5(85.5637) in [+0.0598161926573, +0.0598161926573]  ->  certified lower bound on the interval: 0.0598161926573 (binding point R = 85.5637 deg, the left end)
+    boxes: 32 accepted (7 SLOPE, 25 VALUE), 62 tested; smallest VALUE-box lower bound +0.060923 on [136.4549, 137.2041]; slope chain reaches 107.9825 deg; quadrature N = 14 pieces x order K = 16
+      [  85.5637000,   90.0000000] S  lower +2.999780788e-02
+      [  90.0000000,   92.9970875] S  lower +9.873328767e-02
+      [  92.9970875,   95.9941750] S  lower +9.285974935e-02
+      [  95.9941750,   98.9912625] S  lower +8.183738627e-02
+      [  98.9912625,  101.9883500] S  lower +6.534985307e-02
+      [ 101.9883500,  104.9854375] S  lower +4.322456306e-02
+      [ 104.9854375,  107.9825250] S  lower +1.543851028e-02
+      [ 107.9825250,  109.4810688] V  lower +1.049520902e-01
+      [ 109.4810688,  110.9796125] V  lower +1.068118376e-01
+      [ 110.9796125,  112.4781562] V  lower +1.081445752e-01
+      [ 112.4781562,  113.9767000] V  lower +1.089073767e-01
+      [ 113.9767000,  115.4752438] V  lower +1.090589159e-01
+      [ 115.4752438,  116.9737875] V  lower +1.085597463e-01
+      [ 116.9737875,  118.4723312] V  lower +1.073725701e-01
+      [ 118.4723312,  119.9708750] V  lower +1.054624952e-01
+      [ 119.9708750,  121.4694188] V  lower +1.027972790e-01
+      [ 121.4694188,  122.9679625] V  lower +9.934755656e-02
+      [ 122.9679625,  124.4665062] V  lower +9.508705294e-02
+      [ 124.4665062,  125.9650500] V  lower +8.999277717e-02
+      [ 125.9650500,  127.4635938] V  lower +8.404519742e-02
+      [ 127.4635938,  128.9621375] V  lower +7.722839601e-02
+      [ 128.9621375,  130.4606812] V  lower +6.953020329e-02
+      [ 130.4606812,  131.9592250] V  lower +6.094230950e-02
+      [ 131.9592250,  132.7084969] V  lower +9.320735032e-02
+      [ 132.7084969,  133.4577688] V  lower +8.843146681e-02
+      [ 133.4577688,  134.2070406] V  lower +8.341303490e-02
+      [ 134.2070406,  134.9563125] V  lower +7.815232169e-02
+      [ 134.9563125,  135.7055844] V  lower +7.264987144e-02
+      [ 135.7055844,  136.4548563] V  lower +6.690650609e-02
+      [ 136.4548563,  137.2041281] V  lower +6.092332524e-02
+      [ 137.2041281,  137.5787641] V  lower +7.635379164e-02
+      [ 137.5787641,  137.9534000] V  lower +7.319930342e-02
+  [PASS] VERDICT Phi_5(R) >= 0.0598 for every R in [85.5637, 137.9534] deg: Phi_5(85.5637).a = 0.0598161926573 >= 0.0598 (tested inequality in words: the LOWER end of the enclosure of the minimum is GREATER THAN OR EQUAL TO 0.0598)
+
+### no-hole classes (levyread sec 5 item 3): corner hand bound + interval arithmetic
+  eps_5 = (2^(5/2) - T)/(5 2^(5/2)) in [+7.660946444, +7.660946444] deg: Phi_5(45 + eps) >= (2^(5/2) - T - 5 2^(5/2) eps) C_5(eps) > 0 for 0 < eps < eps_5 (hand bound, sec 3 of the CERT)
+  m = 60: R_max(60) in [+137.621972846, +137.621972846] deg -> right end 137.6220; interval [48.8304, 137.6220] (left end = 45 + eps_5/2 rounded down)
+    CERTIFIED Phi_5(R) > 0 on [48.8304, 137.6220]: 34 VALUE boxes (66 tested); smallest lower bound +8.695e-06 on [48.8304, 50.1170]
+    tested inequality in words: on each box the decomposition lower bound of Phi_5 is GREATER THAN 0
+    Phi_5(R_max(60) rounded up) in [+0.094488722, +0.094488722]
+  m = 36: R_max(36) in [+146.665762522, +146.665762522] deg -> right end 146.6658; interval [48.8304, 146.6658] (left end = 45 + eps_5/2 rounded down)
+    CERTIFIED Phi_5(R) > 0 on [48.8304, 146.6658]: 66 VALUE boxes (130 tested); smallest lower bound +8.695e-06 on [48.8304, 50.1170]
+    tested inequality in words: on each box the decomposition lower bound of Phi_5 is GREATER THAN 0
+    Phi_5(R_max(36) rounded up) in [+0.000623271, +0.000623271]
+
+# GATE FAILURES: 0 
+# END

@@ -1,0 +1,18 @@
+### cover5a_floor.py  CONTENT-HASH fa055d2eded6e500  (sha256[:16] of this file plus species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/cover5a_floor.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY, neither edited nor copied.  LANE COVER5A, agent cover5a.  No wall-clock or environment datum in this file (rule 5).
+### TESTED INEQUALITY, IN WORDS, on every ceiling line: the certified DP optimum Z*_lo MINUS its certified slop (MINUS the ladder's budget charge, on cover lines), computed with the pointwise floor max(committed floor, member's own G + 3 s.e.), is >= T(d).  A ceiling BELOW T(d) means no sound floor can close the census on that instrument, because the member is in the class.
+
+COVER MODE d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400  T=1.8750000
+  HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.2), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays); member MC n=4000000, floor from member = G +/- 3 s.e.; VARIED per row: d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400
+  member 'crown': ADMITTED (worst pair excess 1.11e-16)
+  committed floor alone: 0.933781 T
+  committed FULL COVER (lambda = 0): 0.980622 T by 'ladder L0=2.20 budget k=1 R=1'  [309s]
+  lambda = 0.25 on full: floor-alone 0.936378 T, FULL COVER 0.984472 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [284s]
+  lambda = 0.25 on [25,40): floor-alone 0.936378 T, FULL COVER 0.984472 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [301s]
+  lambda = 0.50 on full: floor-alone 0.939852 T, FULL COVER 0.989639 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [259s]
+  lambda = 0.50 on [25,40): floor-alone 0.939852 T, FULL COVER 0.989639 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [277s]
+  lambda = 0.75 on full: floor-alone 0.962184 T, FULL COVER 1.020407 T by 'ladder L0=2.20 budget k=1 R=1' -> CLOSES  [251s]
+  lambda = 0.75 on [25,40): floor-alone 0.949479 T, FULL COVER 1.004053 T by 'ladder L0=2.20 budget k=1 R=1' -> CLOSES  [280s]
+  lambda = 1.00 on full: floor-alone 0.990058 T, FULL COVER 1.060082 T by 'ladder L0=2.20 budget k=1 R=1' -> CLOSES  [356s]
+  lambda = 1.00 on [25,40): floor-alone 0.963728 T, FULL COVER 1.025657 T by 'ladder L0=2.20 budget k=1 R=1' -> CLOSES  [322s]
+DONE -- cover5a_floor terminal marker.

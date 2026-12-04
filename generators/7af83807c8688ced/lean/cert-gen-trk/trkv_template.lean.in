@@ -1,0 +1,266 @@
+namespace Sausage.Cert.Trk.LP
+
+open Sausage.Cert.Trk
+
+/-! ### (D) the unrolled quadratic form -/
+
+/-- `dotN (coefN b) M` with the `4`-vertex, `10`-entry case written out (the same left-nested
+sum), and `dotN (coefN b) M` itself on every other shape. -/
+def dotU (b M : List Nat) : Nat :=
+  match b, M with
+  | [b0, b1, b2, b3], [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9] =>
+    0 + b0 * b0 * m0 + b1 * b1 * m1 + b2 * b2 * m2 + b3 * b3 * m3 + 2 * b0 * b1 * m4
+      + 2 * b0 * b2 * m5 + 2 * b0 * b3 * m6 + 2 * b1 * b2 * m7 + 2 * b1 * b3 * m8 + 2 * b2 * b3 * m9
+  | b, M => dotN (coefN b) M
+
+theorem dotU_eq (b M : List Nat) : dotU b M = dotN (coefN b) M := by
+  unfold dotU; split <;> rfl
+
+/-! ### (S) the Newton start without `Nat.log2` -/
+
+/-- `sqrtStart n = 2 ^ (log2 n / 2 + 1)` read off a comparison ladder on `[2^94, 2^100)`. -/
+def sqrtStartF (n : Nat) : Nat :=
+  if n < 2 ^ 94 then sqrtStart n
+  else if n < 2 ^ 96 then 2 ^ 48
+  else if n < 2 ^ 98 then 2 ^ 49
+  else if n < 2 ^ 100 then 2 ^ 50
+  else sqrtStart n
+
+theorem sqrtStartF_eq (n : Nat) : sqrtStartF n = sqrtStart n := by
+  unfold sqrtStartF
+  have hne : ∀ k, ¬ n < 2 ^ k → n ≠ 0 := fun k h h0 => h (h0 ▸ Nat.two_pow_pos k)
+  have key : ∀ k, ¬ n < 2 ^ (2 * k) → n < 2 ^ (2 * k + 2) → sqrtStart n = 2 ^ (k + 1) := by
+    intro k h1 h2
+    have hn := hne _ h1
+    have a := (Nat.le_log2 hn).2 (Nat.not_lt.1 h1)
+    have b := (Nat.log2_lt hn).2 h2
+    unfold sqrtStart
+    have : n.log2 / 2 = k := by omega
+    rw [this]
+  split
+  · rfl
+  · rename_i h1; split
+    · rename_i h2; exact (key 47 h1 h2).symm
+    · rename_i h2; split
+      · rename_i h3; exact (key 48 h2 h3).symm
+      · rename_i h3; split
+        · rename_i h4; exact (key 49 h3 h4).symm
+        · rfl
+
+def sqrtLoF (n : Nat) : Nat :=
+  let r := sqrtIter n 64 (sqrtStartF n)
+  if r * r ≤ n then r else 0
+
+def sqrtHiF (n : Nat) : Nat :=
+  let r := sqrtIter n 64 (sqrtStartF n) + 1
+  if n ≤ r * r then r else n
+
+theorem sqrtLoF_eq : sqrtLoF = sqrtLo := by
+  funext n; simp only [sqrtLoF, sqrtLo, sqrtStartF_eq]
+
+theorem sqrtHiF_eq : sqrtHiF = sqrtHi := by
+  funext n; simp only [sqrtHiF, sqrtHi, sqrtStartF_eq]
+
+def sqrtNNF (p : Nat) (I : DI) : DI :=
+  ⟨(sqrtLoF ((imax I.lo 0).toNat * 2 ^ p) : Nat), (sqrtHiF ((imax I.hi 0).toNat * 2 ^ p) : Nat)⟩
+
+theorem sqrtNNF_eq : sqrtNNF = DI.sqrtNN := by
+  funext p I; simp only [sqrtNNF, DI.sqrtNN, sqrtLoF_eq, sqrtHiF_eq]
+
+/-- `hFun` with `sqrtNNF`. -/
+def hFunV (p : Nat) (c : HC) (q : DI) : DI :=
+  let qq := DI.minI q c.one
+  let w := DI.add c.l2 qq
+  let sw := sqrtNNF p w
+  let i1 := DI.divPos p c.one sw
+  let i3 := DI.divPos p i1 w
+  let br := DI.add (DI.sub c.c1 i1) (DI.mul p c.c2 i3)
+  let N := DI.sub (DI.divNat (DI.mul p qq qq) 4) (DI.mul p c.T br)
+  DI.divPos p N (DI.mul p q q)
+
+theorem hFunV_eq : hFunV = hFun := by
+  funext p c q; simp only [hFunV, hFun, sqrtNNF_eq]
+
+/-- `cellBound`'s arithmetic after its eight table lookups: the four vertex vectors `b0..b3` and
+their `(q.lo, q.hi)` values `q0..q3` are arguments (the text from `let vmn` on is `cellBound`'s,
+verbatim; `cellBound_core` checks that). -/
+def cellCore (p n : Nat) (c : HC) (Mlo Mhi : List Nat) (corrLo corrHi : Nat)
+    (b0 b1 b2 b3 : List Nat) (q0 q1 q2 q3 : Nat × Nat) : Option (Int × Int) :=
+  let vmn := Nat.min (Nat.min q0.1 q1.1) (Nat.min q2.1 q3.1)
+  let wmx := Nat.max (Nat.max q0.2 q1.2) (Nat.max q2.2 q3.2)
+  let bsum := vadd (vadd b0 b1) (vadd b2 b3)
+  let bmn := vmin (vmin b0 b1) (vmin b2 b3)
+  let bmx := vmax (vmax b0 b1) (vmax b2 b3)
+  let sl := dotN (coefN bsum) Mlo
+  let sh := dotN (coefN bsum) Mhi
+  let hl := dotN (coefN bmn) Mlo
+  let hh := dotN (coefN bmx) Mhi
+  let n2 : Nat := n * n
+  -- `q ≥ 0` always (`M ≥ 0`, `β ≥ 0`), so the truncated `vmn − corrLo` is a valid lower bound
+  let qaB := Nat.max (vmn - corrLo) hl
+  let qbB := Nat.min (wmx + corrHi) hh
+  let EaB := Nat.max ((q0.1 + q1.1 + q2.1 + q3.1 + sl) / 20) qaB
+  let EbB := Nat.min ((q0.2 + q1.2 + q2.2 + q3.2 + sh + 19) / 20) qbB
+  let qa : Int := qaB / n2
+  let qb : Int := (qbB + n2 - 1) / n2
+  let Ea : Int := EaB / n2
+  let Eb : Int := (EbB + n2 - 1) / n2
+  if ile qa 0 then none else
+  let one := c.one.lo
+  let cval :=
+    if ile qb one then
+      let ha := hFun p c (thin qa)
+      let hb := hFun p c (thin qb)
+      let den := isub qb qa
+      if !ile den 0 then
+        let lam := DI.divPos p (DI.sub ⟨Ea, Eb⟩ (thin qa)) (thin den)
+        let lam := ⟨imax 0 lam.lo, imin one lam.hi⟩
+        (DI.add ha (DI.mul p lam (DI.sub hb ha))).lo
+      else imin ha.lo hb.lo
+    else if ile one qa then
+      (hFun p c (thin Eb)).lo
+    else
+      imin (hFun p c (thin qa)).lo (hFun p c (thin qb)).lo
+  some (cval, qa)
+
+/-- `cellCore` with `dotU` for `dotN ∘ coefN` and `hFunV` for `hFun` (`cellCoreX_eq`). -/
+def cellCoreX (p n : Nat) (c : HC) (Mlo Mhi : List Nat) (corrLo corrHi : Nat)
+    (b0 b1 b2 b3 : List Nat) (q0 q1 q2 q3 : Nat × Nat) : Option (Int × Int) :=
+  let vmn := Nat.min (Nat.min q0.1 q1.1) (Nat.min q2.1 q3.1)
+  let wmx := Nat.max (Nat.max q0.2 q1.2) (Nat.max q2.2 q3.2)
+  let bsum := vadd (vadd b0 b1) (vadd b2 b3)
+  let bmn := vmin (vmin b0 b1) (vmin b2 b3)
+  let bmx := vmax (vmax b0 b1) (vmax b2 b3)
+  let sl := dotU bsum Mlo
+  let sh := dotU bsum Mhi
+  let hl := dotU bmn Mlo
+  let hh := dotU bmx Mhi
+  let n2 : Nat := n * n
+  -- `q ≥ 0` always (`M ≥ 0`, `β ≥ 0`), so the truncated `vmn − corrLo` is a valid lower bound
+  let qaB := Nat.max (vmn - corrLo) hl
+  let qbB := Nat.min (wmx + corrHi) hh
+  let EaB := Nat.max ((q0.1 + q1.1 + q2.1 + q3.1 + sl) / 20) qaB
+  let EbB := Nat.min ((q0.2 + q1.2 + q2.2 + q3.2 + sh + 19) / 20) qbB
+  let qa : Int := qaB / n2
+  let qb : Int := (qbB + n2 - 1) / n2
+  let Ea : Int := EaB / n2
+  let Eb : Int := (EbB + n2 - 1) / n2
+  if ile qa 0 then none else
+  let one := c.one.lo
+  let cval :=
+    if ile qb one then
+      let ha := hFunV p c (thin qa)
+      let hb := hFunV p c (thin qb)
+      let den := isub qb qa
+      if !ile den 0 then
+        let lam := DI.divPos p (DI.sub ⟨Ea, Eb⟩ (thin qa)) (thin den)
+        let lam := ⟨imax 0 lam.lo, imin one lam.hi⟩
+        (DI.add ha (DI.mul p lam (DI.sub hb ha))).lo
+      else imin ha.lo hb.lo
+    else if ile one qa then
+      (hFunV p c (thin Eb)).lo
+    else
+      imin (hFunV p c (thin qa)).lo (hFunV p c (thin qb)).lo
+  some (cval, qa)
+
+theorem cellBound_core (p n : Nat) (c : HC) (verts : List (List Nat)) (Mlo Mhi : List Nat)
+    (qv : List (Nat × Nat)) (corrLo corrHi i0 i1 i2 i3 : Nat) :
+    cellBound p n c verts Mlo Mhi qv corrLo corrHi [i0, i1, i2, i3] =
+      cellCore p n c Mlo Mhi corrLo corrHi (verts.getD i0 []) (verts.getD i1 []) (verts.getD i2 [])
+        (verts.getD i3 []) (qv.getD i0 (0, 0)) (qv.getD i1 (0, 0)) (qv.getD i2 (0, 0))
+        (qv.getD i3 (0, 0)) := rfl
+
+theorem cellCoreX_eq : cellCoreX = cellCore := by
+  funext p n c Mlo Mhi corrLo corrHi b0 b1 b2 b3 q0 q1 q2 q3
+  simp only [cellCoreX, cellCore, dotU_eq, hFunV_eq]
+
+/-! ### (V) cells as vertex vectors -/
+
+/-- One cell given by its four vertex vectors. Any other shape is refused (`none`). -/
+def cellBoundV (p n : Nat) (c : HC) (Mlo Mhi : List Nat) (corrLo corrHi : Nat)
+    (cell : List (List Nat)) : Option (Int × Int) :=
+  match cell with
+  | [b0, b1, b2, b3] =>
+    cellCoreX p n c Mlo Mhi corrLo corrHi b0 b1 b2 b3 (dotU b0 Mlo, dotU b0 Mhi)
+      (dotU b1 Mlo, dotU b1 Mhi) (dotU b2 Mlo, dotU b2 Mhi) (dotU b3 Mlo, dotU b3 Mhi)
+  | _ => none
+
+/-- `chunkSum` over cells given as vertex vectors (`setup` is called with no vertex table: its
+`qv` is unused here). -/
+def chunkSumV (p n : Nat) (chunk : List (List (List Nat))) (b : Box) (boxRoute : Bool) (T : DI) :
+    Option (Int × Int) :=
+  (setup p [] b boxRoute T).bind fun S =>
+  chunk.foldl (fun (o : Option (Int × Int)) cell => o.bind fun s =>
+      (cellBoundV p n S.c S.Mlo S.Mhi S.corrLo S.corrHi cell).map fun r =>
+        (s.1 + r.1, imin s.2 r.2)) (some (0, tcap p * 100))
+
+/-- `chunkCheck` over cells given as vertex vectors. -/
+def chunkCheckV (p n : Nat) (chunk : List (List (List Nat))) (b : Box) (boxRoute : Bool) (T : DI)
+    (Sb Qb : Int) : Bool :=
+  match chunkSumV p n chunk b boxRoute T with
+  | some (S, Q) => ile Sb S && ile Qb Q
+  | none => false
+
+/-! ### The bridge `chunkCheckV = chunkCheck` -/
+
+theorem getD_map_lt {α β : Type} (f : α → β) (l : List α) (i : Nat) (d : α) (e : β)
+    (h : i < l.length) : (l.map f).getD i e = f (l.getD i d) := by
+  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]
+
+theorem setup_eq (p : Nat) (verts : List (List Nat)) (b : Box) (boxRoute : Bool) (T : DI) :
+    setup p verts b boxRoute T = (setup p [] b boxRoute T).map fun S =>
+      { S with qv := verts.map fun bv => (dotN (coefN bv) S.Mlo, dotN (coefN bv) S.Mhi) } := by
+  unfold setup
+  dsimp only
+  cases radii p b (DI.mul p b.l b.l) <;> rfl
+
+/-- The shape a chunk must have for the bridge: four in-range vertex indices per cell. -/
+def chunkShape (verts : List (List Nat)) (chunk : List (List Nat)) : Bool :=
+  chunk.all fun c => c.length == 4 && c.all (· < verts.length)
+
+theorem cellBoundV_eq (p n : Nat) (c : HC) (verts : List (List Nat)) (Mlo Mhi : List Nat)
+    (corrLo corrHi : Nat) (cell : List Nat)
+    (hc : (cell.length == 4 && cell.all (· < verts.length)) = true) :
+    cellBoundV p n c Mlo Mhi corrLo corrHi (cell.map (verts.getD · [])) =
+      cellBound p n c verts Mlo Mhi (verts.map fun bv => (dotN (coefN bv) Mlo, dotN (coefN bv) Mhi))
+        corrLo corrHi cell := by
+  match cell, hc with
+  | [i0, i1, i2, i3], hc =>
+    simp only [List.length_cons, List.length_nil, List.all_cons, List.all_nil, Bool.and_true,
+      Bool.and_eq_true, decide_eq_true_eq] at hc
+    obtain ⟨_, h0, h1, h2, h3⟩ := hc
+    rw [cellBound_core, getD_map_lt _ _ _ [] _ h0, getD_map_lt _ _ _ [] _ h1,
+      getD_map_lt _ _ _ [] _ h2, getD_map_lt _ _ _ [] _ h3]
+    show cellCoreX p n c Mlo Mhi corrLo corrHi _ _ _ _ _ _ _ _ = _
+    rw [cellCoreX_eq]
+    simp only [dotU_eq]
+
+theorem chunkSumV_eq (p n : Nat) (verts chunk : List (List Nat)) (b : Box) (boxRoute : Bool)
+    (T : DI) (hc : chunkShape verts chunk = true) :
+    chunkSumV p n (chunk.map fun cell => cell.map (verts.getD · [])) b boxRoute T =
+      chunkSum p n verts chunk b boxRoute T := by
+  unfold chunkSumV chunkSum
+  rw [setup_eq p verts]
+  cases setup p [] b boxRoute T with
+  | none => rfl
+  | some S =>
+    simp only [Option.map_some, Option.bind_some]
+    generalize (some (0, tcap p * 100) : Option (Int × Int)) = init
+    induction chunk generalizing init with
+    | nil => rfl
+    | cons c cs ih =>
+      simp only [chunkShape, List.all_cons, Bool.and_eq_true] at hc
+      simp only [List.map_cons, List.foldl_cons]
+      rw [cellBoundV_eq p n S.c verts S.Mlo S.Mhi S.corrLo S.corrHi c (by simp only [Bool.and_eq_true]; exact hc.1)]
+      exact ih hc.2 _
+
+theorem chunkCheckV_eq (p n : Nat) (verts chunk : List (List Nat)) (b : Box) (boxRoute : Bool)
+    (T : DI) (Sb Qb : Int) (hc : chunkShape verts chunk = true) :
+    chunkCheckV p n (chunk.map fun cell => cell.map (verts.getD · [])) b boxRoute T Sb Qb =
+      chunkCheck p n verts chunk b boxRoute T Sb Qb := by
+  unfold chunkCheckV chunkCheck
+  rw [chunkSumV_eq p n verts chunk b boxRoute T hc]
+  cases chunkSum p n verts chunk b boxRoute T with
+  | none => rfl
+  | some x => obtain ⟨S, Q⟩ := x; rfl
+

@@ -1,0 +1,16 @@
+### apply1_sigma_node.py  CONTENT-HASH 0ffdc8f6808bdbac  (sha256[:16] of this file plus apply1_lib.py, crown1_lib.py, crown1_rank.py, crown1_b6dp.py, extremal2_lib.py, extremal1_lib.py, extremal1_g5cert.py, extremal1_floor.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/apply1_sigma_node.py.  LANE APPLY1, agent apply1.
+### every instrument at the SAME radius (the DP node's), census (2, 0, 4)
+### No wall-clock or environment datum in this file (rule 5); runtimes go to the log.
+HELD: MC n=1e8 per radius (fresh seeds), GL N=256/2N, enclosure N=256, targets = the snapped targets of apply1_sigma_d5_m6_g41p4096_c204.json; VARIED: decade.
+  x_d | x_node  | MC@node (1e8) [measured] | s.e. | GL@node N/2N [float] | encl@node LO/HI [certified] width | sigma.json MC@node (1e9) | pair@node [certified] | MC@decade (1e8) | GL@decade 2N | crown1 float@decade
+    25 |  25.036 | 0.035234 | 1.8e-05 | 0.035217 / 0.035217 (z=0.9) | 0.033561 / 0.036931 w 3.37e-03 ok | 0.035222 | 0.035154 | 0.035073 | 0.035055 (z=1.0) | 0.035014
+    40 |  40.050 | 0.132849 | 3.4e-05 | 0.132829 / 0.132826 (z=0.7) | 0.129077 / 0.136638 w 7.56e-03 ok | 0.132818 | 0.105554 | 0.132410 | 0.132387 (z=0.7) | 0.132527
+    45 |  45.030 | 0.182712 | 3.9e-05 | 0.182760 / 0.182764 (z=1.3) | 0.178255 / 0.187327 w 9.07e-03 ok | 0.182759 | 0.134887 | 0.182401 | 0.182454 (z=1.4) | 0.182758
+    50 |  50.011 | 0.236936 | 4.3e-05 | 0.236923 / 0.236921 (z=0.3) | 0.231917 / 0.241967 w 1.01e-02 ok | 0.236923 | 0.172043 | 0.236809 | 0.236796 (z=0.3) | 0.236818
+    55 |  55.064 | 0.297673 | 4.6e-05 | 0.297684 / 0.297682 (z=0.2) | 0.292192 / 0.303202 w 1.10e-02 ok | 0.297687 | 0.215790 | 0.296873 | 0.296884 (z=0.2) | 0.296849
+    60 |  60.044 | 0.362108 | 4.8e-05 | 0.362109 / 0.362110 (z=0.0) | 0.356202 / 0.368041 w 1.18e-02 ok | 0.362094 | 0.265284 | 0.361520 | 0.361521 (z=0.0) | 0.361770
+    70 |  70.005 | 0.498555 | 5.0e-05 | 0.498599 / 0.498602 (z=0.9) | 0.492531 / 0.504664 w 1.21e-02 ok | 0.498593 | 0.386243 | 0.498481 | 0.498526 (z=0.9) | 0.498852
+    80 |  80.039 | 0.635290 | 4.8e-05 | 0.635342 / 0.635350 (z=1.2) | 0.629608 / 0.641045 w 1.14e-02 ok | 0.635377 | 0.526658 | 0.634782 | 0.634839 (z=1.2) | 0.635245
+CONTAINMENT (enclosure LO <= GL <= HI at the node radius on every target): PASS
+DONE -- apply1_sigma_node terminal marker.

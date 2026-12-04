@@ -1,0 +1,23 @@
+# chain/gamfl_mbreplay.py CONTENT-HASH ada1c62b485a38c2 (this file; the engines are hashed per cell below)  HELD: L_min=2.00 k=9 NB=16 NS=1024 NPSI=16000 NR=1201 theta_tol=0.002 filter=on lift=on cellroot=on exact=on empty=on lipmode=both theta_tree=full
+# tested, in words: 'every box a manifest build cleared has margin >= 0 in the comparison that cleared it'; the minima are what Lemma LF / gamflp Lemma B(vi) need to exceed 1.3e-9 (first criterion), 0 + 1.3e-9 (credit-free) and 2.5e-10 (U-prime, theta units)
+# d7m4: engine pointfix2_pltree from scratch/gamfl/mb_48323852 CONTENT-HASH a074f5833c61ccd6 = a074f5833c61ccd6; capgamma=54.0; T_hi=np.float64(2.187500000000875); theta_A=np.float64(0.1608452631579488); manifest pointfix2_manifest_d7m4_L200_k9.txt: MATCH
+d7m4	credit-free  val-(T-1)	leaves=32	min=6.309872e-03 = 2.8845e-03 T	at depth 6	neg=0
+d7m4	U-prime  theta_lo-theta_A	leaves=0
+d7m4	pointed  val-(1-theta_lo)(T-1)	leaves=1	min=6.737103e-03 = 3.0798e-03 T	at depth 9	neg=0
+d7m4	emptied per depth: [0, 0, 0, 0, 0, 0, 0, 0, 2, 0]	depth-9 live=19
+# d6m4: engine pointfix2_pltree from scratch/gamfl/mb_48323852 CONTENT-HASH a074f5833c61ccd6 = a074f5833c61ccd6; capgamma=58.0; T_hi=np.float64(2.0371832715770752); theta_A=np.float64(0.19293057410173825); manifest pointfix2_manifest_d6m4_L200_k9.txt: MATCH
+d6m4	credit-free  val-(T-1)	leaves=33	min=2.457152e-03 = 1.2062e-03 T	at depth 8	neg=0
+d6m4	U-prime  theta_lo-theta_A	leaves=0
+d6m4	pointed  val-(1-theta_lo)(T-1)	leaves=0
+d6m4	emptied per depth: [0, 0, 0, 0, 0, 0, 0, 0, 5, 3]	depth-9 live=33
+# d5m4: engine pointfix3_pltree from scratch/gamfl/mb_7eb1a3504 CONTENT-HASH e38d5205c249f619 = e38d5205c249f619; capgamma=None; T_hi=np.float64(1.87500000000075); theta_A=np.float64(0.23001428571439084); manifest pointfix3_manifest_d5m4_L200_k9.txt: MATCH
+d5m4	credit-free  val-(T-1)	leaves=34	min=3.095476e-02 = 1.6509e-02 T	at depth 9	neg=0
+d5m4	U-prime  theta_lo-theta_A	leaves=0
+d5m4	pointed  val-(1-theta_lo)(T-1)	leaves=0
+d5m4	emptied per depth: [0, 0, 0, 0, 0, 0, 1, 1, 6, 18]	depth-9 live=65
+# d5m5: engine pointfix2_pltree from scratch/gamfl/mb_48323852 CONTENT-HASH a074f5833c61ccd6 = a074f5833c61ccd6; capgamma=59.0; T_hi=np.float64(1.87500000000075); theta_A=np.float64(0.1877678571429429); manifest pointfix2_manifest_d5m5_L200_k9.txt: MATCH
+d5m5	credit-free  val-(T-1)	leaves=14	min=7.553756e-02 = 4.0287e-02 T	at depth 7	neg=0
+d5m5	U-prime  theta_lo-theta_A	leaves=0
+d5m5	pointed  val-(1-theta_lo)(T-1)	leaves=0
+d5m5	emptied per depth: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]	depth-9 live=53
+# DONE

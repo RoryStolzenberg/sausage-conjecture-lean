@@ -1,0 +1,41 @@
+### draft3_drive (copy of mcleanh3_drive, G23 k in [24, d], d in [24, 29])  DRIVER+ENGINE CONTENT-HASH 73afd86a140ec1ad  (sha256[:16] over draft3_drive.py + dp2_engine.py)
+### ENGINE CONTENT-HASH 16fda0e3093b5fc5  (dp2_engine.py alone; it imports no project-local module; expected 16fda0e3093b5fc5)
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum in this file (rule 5).  Family G23, d = 27.
+### GRADE: every NEW number is [certified] under dp2_engine.py's (A1)-(A4) and the validity of the constraint
+###        set and Lemma LEN (dp2_REPORT.md sec 1).  OLD numbers are strings copied from the record named on
+###        each row.  A certified row is a certified value of the DP's bound.
+==============================================================================
+GAMMA GATE (tested in words: 2*gh is LESS THAN OR EQUAL TO arccos(3/4), exactly, at 40 digits):
+  gh passed      = 0.3613669309669219  (= math.radians(41.4096)/2)  2*gh - arccos(3/4) = -3.8588e-7 -> ADMITTED
+  PLANT: old gh  = 0.36136712390670783  (= math.acos(0.75)/2)      2*gh - arccos(3/4) = 5.32959e-17 -> REFUSED (must be REFUSED)
+  dp2 gh_lo      = 0.3613671239067078  (f_down(arccos(3/4)/2), used by dp2_rows_d* and left3041h3_rows_d*): ADMITTED
+  GAMMA GATE: FIRES (pass)
+TESTED INEQUALITY, IN WORDS, EVERY ROW: the certified DP optimum Z*_lo MINUS its certified slop IS GREATER
+THAN OR EQUAL TO T(d) (T at its upper float); CLEARS iff the rounded-down margin is >= 0.
+  gate: planted z-slop=-1000000000 must read FAILS -> FAILS
+  gate: planted z-slop=+1000000000 must read CLEARS -> CLEARS
+  gate: planted z-slop=+4.184487458 must read FAILS -> FAILS
+  gate: planted z-slop=+4.184487466 must read CLEARS -> CLEARS
+  gate: planted z-slop=+4.184487462 must read FAILS -> FAILS
+  gate: planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  gate: planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  ORIENTATION GATE: FIRES (pass)
+  cap-measure rulers at d = 27 (two kinds; the build ABORTS above 1e-30 and on a table node outside its bracket vs the dps-200 recursion at 16 nodes): |betainc - sin^n recursion @dps200| max 1.559e-34; |betainc - quadrature| max 1.148e-41  -> PASSED
+  T(27) upper float = 4.1844874620437631
+HELD AT EVERY ROW (rule 19; also printed in [...] on every row): obtuse c = 1 ('true'); lever a OFF (dp2_engine
+  has none); ceil_mode 'up'; cap table n = 200001 at dps 40; FW nsub = 64; gh = gamma_dec/2 (above).
+VARIED in this shard: m, far cap.
+COLUMNS: label d m L cap | NEW (Z-slop)/T at gamma_dec [exact first-band gap]  eps=NEW-1  margin/T | NEWoldform [slop with dU at band 0] | OLD (copied) | NEW-OLD  NEWoldform-OLD | gshift = NEW(gamma_dec) - NEW(gh_lo) | NEW verdict / OLD verdict | z slop seg gap0 dU q1om j0 jstart floormax fwconf | old source [held]
+==============================================================================
+ROW G23   27  24 2.00 none  | NEW 2.166591116 eps=+1.166591 margin/T=+1.167e+00 | NEWoldform 2.166591116 | OLD 2.166591  | +1.157e-07 +1.157e-07 | gshift NA | CLEARS / CLEARS | z=9.600216606515 slop=5.341432e-01 seg=0.000000000019(closed-form) gap0=8.6581e-04 dU=1.3095e-03 q1om=0.00e+00 j0=37 jstart=37 floormax=83 fwconf=0 | chain/gapfill18_G23_d27.txt:239 zT=2.294240 sT=0.127649 FWb=83 cf=0 | [d=27 m=24 L=2.00 cap=none hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  24 2.00 sqrt2 | NEW 2.166591116 eps=+1.166591 margin/T=+1.167e+00 | NEWoldform 2.166591116 | OLD 2.166591  | +1.157e-07 +1.157e-07 | gshift NA | CLEARS / CLEARS | z=9.600216606515 slop=5.341432e-01 seg=0.000000000019(closed-form) gap0=8.6581e-04 dU=1.3095e-03 q1om=0.00e+00 j0=37 jstart=37 floormax=83 fwconf=0 | chain/gapfill18_G23_d27.txt:292 zT=2.294240 sT=0.127649 FWb=83 cf=0 | [d=27 m=24 L=2.00 cap=sqrt2 hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  25 2.00 none  | NEW 2.203581311 eps=+1.203581 margin/T=+1.204e+00 | NEWoldform 2.203581311 | OLD 2.203581  | +3.107e-07 +3.107e-07 | gshift NA | CLEARS / CLEARS | z=9.772757719658 slop=5.518994e-01 seg=0.000000000020(closed-form) gap0=2.3603e-04 dU=1.3095e-03 q1om=0.00e+00 j0=38 jstart=38 floormax=84 fwconf=0 | chain/gapfill18_G23_d27.txt:241 zT=2.335473 sT=0.131892 FWb=84 cf=0 | [d=27 m=25 L=2.00 cap=none hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  25 2.00 sqrt2 | NEW 2.203581311 eps=+1.203581 margin/T=+1.204e+00 | NEWoldform 2.203581311 | OLD 2.203581  | +3.107e-07 +3.107e-07 | gshift NA | CLEARS / CLEARS | z=9.772757719658 slop=5.518994e-01 seg=0.000000000020(closed-form) gap0=2.3603e-04 dU=1.3095e-03 q1om=0.00e+00 j0=38 jstart=38 floormax=84 fwconf=0 | chain/gapfill18_G23_d27.txt:294 zT=2.335473 sT=0.131892 FWb=84 cf=0 | [d=27 m=25 L=2.00 cap=sqrt2 hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  26 2.00 none  | NEW 2.199328586 eps=+1.199329 margin/T=+1.199e+00 | NEWoldform 2.199328586 | OLD 2.199330  | -1.414e-06 -1.414e-06 | gshift NA | CLEARS / CLEARS | z=9.772554156029 slop=5.694913e-01 seg=0.000000000021(closed-form) gap0=8.9031e-04 dU=1.3095e-03 q1om=0.00e+00 j0=38 jstart=38 floormax=84 fwconf=0 | chain/gapfill18_G23_d27.txt:243 zT=2.335426 sT=0.136096 FWb=84 cf=0 | [d=27 m=26 L=2.00 cap=none hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  26 2.00 sqrt2 | NEW 2.199328586 eps=+1.199329 margin/T=+1.199e+00 | NEWoldform 2.199328586 | OLD 2.199330  | -1.414e-06 -1.414e-06 | gshift NA | CLEARS / CLEARS | z=9.772554156029 slop=5.694913e-01 seg=0.000000000021(closed-form) gap0=8.9031e-04 dU=1.3095e-03 q1om=0.00e+00 j0=38 jstart=38 floormax=84 fwconf=0 | chain/gapfill18_G23_d27.txt:296 zT=2.335426 sT=0.136096 FWb=84 cf=0 | [d=27 m=26 L=2.00 cap=sqrt2 hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  27 2.00 none  | NEW 2.237176803 eps=+1.237177 margin/T=+1.237e+00 | NEWoldform 2.237176803 | OLD 2.237177  | -1.973e-07 -1.973e-07 | gshift NA | CLEARS / CLEARS | z=9.948380953787 slop=5.869427e-01 seg=0.000000000022(closed-form) gap0=2.1143e-04 dU=1.3095e-03 q1om=0.00e+00 j0=39 jstart=39 floormax=85 fwconf=0 | chain/gapfill18_G23_d27.txt:245 zT=2.377443 sT=0.140266 FWb=85 cf=0 | [d=27 m=27 L=2.00 cap=none hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+ROW G23   27  27 2.00 sqrt2 | NEW 2.237176803 eps=+1.237177 margin/T=+1.237e+00 | NEWoldform 2.237176803 | OLD 2.237177  | -1.973e-07 -1.973e-07 | gshift NA | CLEARS / CLEARS | z=9.948380953787 slop=5.869427e-01 seg=0.000000000022(closed-form) gap0=2.1143e-04 dU=1.3095e-03 q1om=0.00e+00 j0=39 jstart=39 floormax=85 fwconf=0 | chain/gapfill18_G23_d27.txt:298 zT=2.377443 sT=0.140266 FWb=85 cf=0 | [d=27 m=27 L=2.00 cap=sqrt2 hole=none obtuse=true gh=0.36136693096692191 nx=1200 nU=2400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+==============================================================================
+SHARD SUMMARY G23_d27: 8 rows run (the fixed list draft3_drive.jobs('G23', 27)); 0 not CLEARS; 0 flagged (margin <= 0 or verdict change); 0 without an OLD row.
+DONE -- draft3_drive terminal marker, G23_d27.

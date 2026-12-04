@@ -1,0 +1,149 @@
+# generator chain/mcleanh4_rows.py   CONTENT-HASH 23acebf393e50608   (sha256[:16] over mcleanh4_rows.py + mcfloor1e_dp_v2.py; engine mcfloor1e_dp_v2 own CONTENT-HASH b0175870a6a79ade; floors read as DATA: subm1_qmfloor.npz, subm1_nxfloor.npz, r1prove1_floor.npz, subcert1_qdfloor.npz [gf / SUB-d], mcleanh4_floor_gdec.npz [gdec], whose generator line is in chain/mcleanh4_floors.txt)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). Report: chain/mcleanh4_REPORT.md.
+# No wall-clock or environment datum in this file (rule 5).
+# gamma: gf = 0.72273424781341566 (radians(degrees(GAMMA_STRUCT)), the originals'), gdec = 0.72273386193384381 (radians(41.4096)); SUB-d rows use 41.4096 * (pi/180) = 0.72273386193384381 (== gdec).
+# HELD per family (rule 19): SUBM/NXR: obtuse 'true', hole NONE, lever a OFF, lever b ON, FW ON nsub 64, mode cert, floor Glo_{Q_m} (rho_0 = 3/4); nx/nU = 1200/2400 (SUBM), 4800/19200 (NXR).  R1: Kernel(d, 2.00, 'none'->truthy, 'committed'), hole NONE, a OFF, b ON, FW ON nsub 64, nx 1200, nU 2400, floor Glo_{Q_3}+sigma_lo on x <= 55 deg.  M5: (5,5), L 2.00, hole NONE, a OFF, b ON, FW ON, nx 1200, nU 2400, floor Glo_{Q_4}+sigma_lo on x <= 46 deg.  SUBD: hole t(2), obtuse 'true', a OFF, b OFF, FW ON nsub 64, nx 1200, nU 2400, floor subcert1_qdfloor.npz.
+
+== GATE P1 (orientation, rule 19), on the EXACT comparison every verdict uses ==
+   tested inequality, IN WORDS: '(Z*_lo - slop_cert)/T(d) is GREATER THAN OR EQUAL TO 1' -> CLEARS.
+   planted 1 - 1e-12 -> FAILS (want FAILS); planted 1 + 1e-12 -> CLEARS (want CLEARS)
+   BIG guard: planted z = 1e300 -> REFUSED-INFEASIBLE (want REFUSED-INFEASIBLE); planted z = NaN -> REFUSED-NONFINITE (want REFUSED-NONFINITE)
+   -> PASS
+
+== WORK: 223 DP rows ==
+== REPLICA (object identity of the first-band quantities): 223 / 223 rows reproduce dp()'s U0, j0, dU, b0, slop_glob, slop_cert bit-for-bit; 0 rows guarded (BIG / non-finite) ==
+
+== THE ROWS.  value = (Z*_lo - slop_cert)/T(d); orig = the original record's printed value (file:line); 'gf - orig' at the printed digits; 'gdec - gf' unrounded ==
+   fam   d  m    L   cap obt       | gf            gdec          orig          | gf-orig     gdec-gf     | verdict | orig file:line; jstart gf/gdec; fw_conflict
+   NXR   6  5 2.00  none true      | 1.000416834   1.000416821   1.000417      | +0.0e+00    -1.26e-08   | CLEARS  | chain/subm1_nxrung.txt:14; 874/874; 0/0
+   NXR   6  5 2.00 sqrt2 true      | 1.000416834   1.000416821   1.000417      | +0.0e+00    -1.26e-08   | CLEARS  | chain/subm1_nxrung.txt:15; 874/874; 0/0
+   SUBM  6  6 2.00  none true      | 1.021194481   1.021194477   1.021194      | +0.0e+00    -3.40e-09   | CLEARS  | chain/subm1_dprows.txt:108; 124/124; 0/0
+   SUBM  6  6 2.00 sqrt2 true      | 1.021194481   1.021194477   1.021194      | +0.0e+00    -3.40e-09   | CLEARS  | chain/subm1_dprows.txt:110; 124/124; 0/0
+   SUBM  6  6 2.04  none true      | 1.051570428   1.051570424   1.051570      | +0.0e+00    -3.40e-09   | CLEARS  | chain/subm1_dprows.txt:112; 124/124; 0/0
+   SUBM  6  6 2.04 sqrt2 true      | 1.050922325   1.050922318   1.050922      | +0.0e+00    -7.14e-09   | CLEARS  | chain/subm1_dprows.txt:114; 124/124; 0/0
+   SUBM  6  6 2.10  none true      | 1.098169204   1.098169191   1.098169      | +0.0e+00    -1.28e-08   | CLEARS  | chain/subm1_dprows.txt:116; 124/124; 0/0
+   SUBM  6  6 2.10 sqrt2 true      | 1.092263219   1.092263212   1.092263      | +0.0e+00    -6.54e-09   | CLEARS  | chain/subm1_dprows.txt:118; 124/124; 0/0
+   SUBM  7  5 2.00  none true      | 1.027821986   1.027821990   1.027822      | +0.0e+00    +4.32e-09   | CLEARS  | chain/subm1_dprows.txt:135; 88/88; 0/0
+   SUBM  7  5 2.00 sqrt2 true      | 1.027821986   1.027821990   1.027822      | +0.0e+00    +4.32e-09   | CLEARS  | chain/subm1_dprows.txt:137; 88/88; 0/0
+   SUBM  7  5 2.04  none true      | 1.057475316   1.057475323   1.057475      | +0.0e+00    +6.82e-09   | CLEARS  | chain/subm1_dprows.txt:139; 88/88; 0/0
+   SUBM  7  5 2.04 sqrt2 true      | 1.056664407   1.056664410   1.056664      | +0.0e+00    +2.52e-09   | CLEARS  | chain/subm1_dprows.txt:141; 88/88; 0/0
+   SUBM  7  5 2.10  none true      | 1.102833249   1.102833244   1.102833      | +0.0e+00    -4.59e-09   | CLEARS  | chain/subm1_dprows.txt:143; 88/88; 0/0
+   SUBM  7  5 2.10 sqrt2 true      | 1.095603475   1.095603478   1.095603      | +0.0e+00    +2.93e-09   | CLEARS  | chain/subm1_dprows.txt:145; 88/88; 0/0
+   SUBM  7  6 2.00  none true      | 1.063920850   1.063920854   1.063921      | +0.0e+00    +3.72e-09   | CLEARS  | chain/subm1_dprows.txt:147; 100/100; 0/0
+   SUBM  7  6 2.00 sqrt2 true      | 1.063920850   1.063920854   1.063921      | +0.0e+00    +3.72e-09   | CLEARS  | chain/subm1_dprows.txt:149; 100/100; 0/0
+   SUBM  7  6 2.04  none true      | 1.096586702   1.096586706   1.096587      | +0.0e+00    +4.40e-09   | CLEARS  | chain/subm1_dprows.txt:151; 100/100; 0/0
+   SUBM  7  6 2.04 sqrt2 true      | 1.095725332   1.095725332   1.095725      | +0.0e+00    -4.99e-10   | CLEARS  | chain/subm1_dprows.txt:153; 100/100; 0/0
+   SUBM  7  6 2.10  none true      | 1.146667707   1.146667701   1.146668      | +0.0e+00    -6.84e-09   | CLEARS  | chain/subm1_dprows.txt:155; 100/100; 0/0
+   SUBM  7  6 2.10 sqrt2 true      | 1.138897288   1.138897289   1.138897      | +0.0e+00    +1.59e-09   | CLEARS  | chain/subm1_dprows.txt:157; 100/100; 0/0
+   SUBM  7  7 2.00  none true      | 1.094131516   1.094131521   1.094132      | +0.0e+00    +4.80e-09   | CLEARS  | chain/subm1_dprows.txt:159; 110/110; 0/0
+   SUBM  7  7 2.00 sqrt2 true      | 1.094131516   1.094131521   1.094132      | +0.0e+00    +4.80e-09   | CLEARS  | chain/subm1_dprows.txt:161; 110/110; 0/0
+   SUBM  7  7 2.04  none true      | 1.129415391   1.129415396   1.129415      | +0.0e+00    +5.50e-09   | CLEARS  | chain/subm1_dprows.txt:163; 110/110; 0/0
+   SUBM  7  7 2.04 sqrt2 true      | 1.128518297   1.128518298   1.128518      | +0.0e+00    +4.77e-11   | CLEARS  | chain/subm1_dprows.txt:165; 110/110; 0/0
+   SUBM  7  7 2.10  none true      | 1.183661630   1.183661623   1.183662      | +0.0e+00    -7.08e-09   | CLEARS  | chain/subm1_dprows.txt:167; 110/110; 0/0
+   SUBM  7  7 2.10 sqrt2 true      | 1.175437591   1.175437593   1.175438      | +0.0e+00    +2.18e-09   | CLEARS  | chain/subm1_dprows.txt:169; 110/110; 0/0
+   SUBM  8  4 2.00  none true      | 1.006497411   1.006497420   1.006497      | +0.0e+00    +9.23e-09   | CLEARS  | chain/subm1_dprows.txt:174; 62/62; 0/0
+   SUBM  8  4 2.00 sqrt2 true      | 1.006497411   1.006497420   1.006497      | +0.0e+00    +9.23e-09   | CLEARS  | chain/subm1_dprows.txt:176; 62/62; 0/0
+   SUBM  8  4 2.04  none true      | 1.033823383   1.033823393   1.033823      | +0.0e+00    +1.07e-08   | CLEARS  | chain/subm1_dprows.txt:178; 62/62; 0/0
+   SUBM  8  4 2.04 sqrt2 true      | 1.032882265   1.032882271   1.032882      | +0.0e+00    +6.29e-09   | CLEARS  | chain/subm1_dprows.txt:180; 62/62; 0/0
+   SUBM  8  4 2.10  none true      | 1.075439803   1.075439805   1.075440      | +0.0e+00    +1.92e-09   | CLEARS  | chain/subm1_dprows.txt:182; 62/62; 0/0
+   SUBM  8  4 2.10 sqrt2 true      | 1.067401473   1.067401483   1.067401      | +0.0e+00    +1.00e-08   | CLEARS  | chain/subm1_dprows.txt:184; 62/62; 0/0
+   SUBM  8  5 2.00  none true      | 1.060518305   1.060518316   1.060518      | +0.0e+00    +1.17e-08   | CLEARS  | chain/subm1_dprows.txt:186; 74/74; 0/0
+   SUBM  8  5 2.00 sqrt2 true      | 1.060518305   1.060518316   1.060518      | +0.0e+00    +1.17e-08   | CLEARS  | chain/subm1_dprows.txt:188; 74/74; 0/0
+   SUBM  8  5 2.04  none true      | 1.091794811   1.091794824   1.091795      | +0.0e+00    +1.31e-08   | CLEARS  | chain/subm1_dprows.txt:190; 74/74; 0/0
+   SUBM  8  5 2.04 sqrt2 true      | 1.090766642   1.090766650   1.090767      | +0.0e+00    +7.82e-09   | CLEARS  | chain/subm1_dprows.txt:192; 74/74; 0/0
+   SUBM  8  5 2.10  none true      | 1.139616986   1.139616988   1.139617      | +0.0e+00    +2.03e-09   | CLEARS  | chain/subm1_dprows.txt:194; 74/74; 0/0
+   SUBM  8  5 2.10 sqrt2 true      | 1.130649101   1.130649112   1.130649      | +0.0e+00    +1.15e-08   | CLEARS  | chain/subm1_dprows.txt:196; 74/74; 0/0
+   SUBM  8  6 2.00  none true      | 1.105074176   1.105074190   1.105074      | +0.0e+00    +1.35e-08   | CLEARS  | chain/subm1_dprows.txt:198; 84/84; 0/0
+   SUBM  8  6 2.00 sqrt2 true      | 1.105074176   1.105074190   1.105074      | +0.0e+00    +1.35e-08   | CLEARS  | chain/subm1_dprows.txt:200; 84/84; 0/0
+   SUBM  8  6 2.04  none true      | 1.139796308   1.139796323   1.139796      | +0.0e+00    +1.50e-08   | CLEARS  | chain/subm1_dprows.txt:202; 84/84; 0/0
+   SUBM  8  6 2.04 sqrt2 true      | 1.138701199   1.138701208   1.138701      | +0.0e+00    +8.99e-09   | CLEARS  | chain/subm1_dprows.txt:204; 84/84; 0/0
+   SUBM  8  6 2.10  none true      | 1.193074714   1.193074716   1.193075      | +0.0e+00    +2.22e-09   | CLEARS  | chain/subm1_dprows.txt:206; 84/84; 0/0
+   SUBM  8  6 2.10 sqrt2 true      | 1.183339319   1.183339332   1.183339      | +0.0e+00    +1.30e-08   | CLEARS  | chain/subm1_dprows.txt:208; 84/84; 0/0
+   SUBM  9  4 2.00  none true      | 1.028542377   1.028542392   1.028542      | +0.0e+00    +1.48e-08   | CLEARS  | chain/subm1_dprows.txt:213; 54/54; 0/0
+   SUBM  9  4 2.00 sqrt2 true      | 1.028542377   1.028542392   1.028542      | +0.0e+00    +1.48e-08   | CLEARS  | chain/subm1_dprows.txt:215; 54/54; 0/0
+   SUBM  9  4 2.04  none true      | 1.056898610   1.056898627   1.056899      | +0.0e+00    +1.69e-08   | CLEARS  | chain/subm1_dprows.txt:217; 54/54; 0/0
+   SUBM  9  4 2.04 sqrt2 true      | 1.055764761   1.055764773   1.055765      | +0.0e+00    +1.18e-08   | CLEARS  | chain/subm1_dprows.txt:219; 54/54; 0/0
+   SUBM  9  4 2.10  none true      | 1.100148084   1.100148091   1.100148      | +0.0e+00    +7.19e-09   | CLEARS  | chain/subm1_dprows.txt:221; 54/54; 0/0
+   SUBM  9  4 2.10 sqrt2 true      | 1.090588703   1.090588717   1.090589      | +0.0e+00    +1.37e-08   | CLEARS  | chain/subm1_dprows.txt:223; 54/54; 0/0
+   SUBM  9  5 2.00  none true      | 1.091680058   1.091680076   1.091680      | +0.0e+00    +1.81e-08   | CLEARS  | chain/subm1_dprows.txt:225; 64/64; 0/0
+   SUBM  9  5 2.00 sqrt2 true      | 1.091680058   1.091680076   1.091680      | +0.0e+00    +1.81e-08   | CLEARS  | chain/subm1_dprows.txt:227; 64/64; 0/0
+   SUBM  9  5 2.04  none true      | 1.124408503   1.124408523   1.124409      | +0.0e+00    +2.03e-08   | CLEARS  | chain/subm1_dprows.txt:229; 64/64; 0/0
+   SUBM  9  5 2.04 sqrt2 true      | 1.123155522   1.123155537   1.123156      | +0.0e+00    +1.42e-08   | CLEARS  | chain/subm1_dprows.txt:231; 64/64; 0/0
+   SUBM  9  5 2.10  none true      | 1.174505935   1.174505943   1.174506      | +0.0e+00    +8.22e-09   | CLEARS  | chain/subm1_dprows.txt:233; 64/64; 0/0
+   SUBM  9  5 2.10 sqrt2 true      | 1.163704672   1.163704688   1.163705      | +0.0e+00    +1.62e-08   | CLEARS  | chain/subm1_dprows.txt:235; 64/64; 0/0
+   SUBM  9  6 2.00  none true      | 1.144485286   1.144485307   1.144485      | +0.0e+00    +2.12e-08   | CLEARS  | chain/subm1_dprows.txt:237; 72/72; 0/0
+   SUBM  9  6 2.00 sqrt2 true      | 1.144485286   1.144485307   1.144485      | +0.0e+00    +2.12e-08   | CLEARS  | chain/subm1_dprows.txt:239; 72/72; 0/0
+   SUBM  9  6 2.04  none true      | 1.181101677   1.181101700   1.181102      | +0.0e+00    +2.34e-08   | CLEARS  | chain/subm1_dprows.txt:241; 72/72; 0/0
+   SUBM  9  6 2.04 sqrt2 true      | 1.179747174   1.179747190   1.179747      | +0.0e+00    +1.62e-08   | CLEARS  | chain/subm1_dprows.txt:243; 72/72; 0/0
+   SUBM  9  6 2.10  none true      | 1.237218730   1.237218738   1.237219      | +0.0e+00    +8.64e-09   | CLEARS  | chain/subm1_dprows.txt:245; 72/72; 0/0
+   SUBM  9  6 2.10 sqrt2 true      | 1.225391310   1.225391332   1.225391      | +0.0e+00    +2.18e-08   | CLEARS  | chain/subm1_dprows.txt:247; 72/72; 0/0
+   SUBM 10  4 2.00  none true      | 1.049511201   1.049511220   1.049511      | +0.0e+00    +1.91e-08   | CLEARS  | chain/subm1_dprows.txt:252; 47/47; 0/0
+   SUBM 10  4 2.00 sqrt2 true      | 1.049511201   1.049511220   1.049511      | +0.0e+00    +1.91e-08   | CLEARS  | chain/subm1_dprows.txt:254; 47/47; 0/0
+   SUBM 10  4 2.04  none true      | 1.078784982   1.078785004   1.078785      | +0.0e+00    +2.16e-08   | CLEARS  | chain/subm1_dprows.txt:256; 47/47; 0/0
+   SUBM 10  4 2.04 sqrt2 true      | 1.077443929   1.077443945   1.077444      | +0.0e+00    +1.59e-08   | CLEARS  | chain/subm1_dprows.txt:258; 47/47; 0/0
+   SUBM 10  4 2.10  none true      | 1.123368179   1.123368190   1.123368      | +0.0e+00    +1.09e-08   | CLEARS  | chain/subm1_dprows.txt:260; 47/47; 0/0
+   SUBM 10  4 2.10 sqrt2 true      | 1.112286673   1.112286695   1.112287      | +0.0e+00    +2.23e-08   | CLEARS  | chain/subm1_dprows.txt:262; 47/47; 0/0
+   SUBM 10  5 2.00  none true      | 1.121338268   1.121338293   1.121338      | +0.0e+00    +2.48e-08   | CLEARS  | chain/subm1_dprows.txt:264; 56/56; 0/0
+   SUBM 10  5 2.00 sqrt2 true      | 1.121338268   1.121338293   1.121338      | +0.0e+00    +2.48e-08   | CLEARS  | chain/subm1_dprows.txt:266; 56/56; 0/0
+   SUBM 10  5 2.04  none true      | 1.155380839   1.155380866   1.155381      | +0.0e+00    +2.76e-08   | CLEARS  | chain/subm1_dprows.txt:268; 56/56; 0/0
+   SUBM 10  5 2.04 sqrt2 true      | 1.153890296   1.153890316   1.153890      | +0.0e+00    +2.06e-08   | CLEARS  | chain/subm1_dprows.txt:270; 56/56; 0/0
+   SUBM 10  5 2.10  none true      | 1.207489636   1.207489650   1.207490      | +0.0e+00    +1.41e-08   | CLEARS  | chain/subm1_dprows.txt:272; 56/56; 0/0
+   SUBM 10  5 2.10 sqrt2 true      | 1.194809729   1.194809752   1.194810      | +0.0e+00    +2.34e-08   | CLEARS  | chain/subm1_dprows.txt:274; 56/56; 0/0
+   SUBM 11  4 2.00  none true      | 1.069269797   1.069269823   1.069270      | +0.0e+00    +2.67e-08   | CLEARS  | chain/subm1_dprows.txt:279; 42/42; 0/0
+   SUBM 11  4 2.00 sqrt2 true      | 1.069269797   1.069269823   1.069270      | +0.0e+00    +2.67e-08   | CLEARS  | chain/subm1_dprows.txt:281; 42/42; 0/0
+   SUBM 11  4 2.04  none true      | 1.099357282   1.099357312   1.099357      | +0.0e+00    +3.00e-08   | CLEARS  | chain/subm1_dprows.txt:283; 42/42; 0/0
+   SUBM 11  4 2.04 sqrt2 true      | 1.097816792   1.097816816   1.097817      | +0.0e+00    +2.36e-08   | CLEARS  | chain/subm1_dprows.txt:285; 42/42; 0/0
+   SUBM 11  4 2.10  none true      | 1.145234509   1.145234523   1.145235      | +0.0e+00    +1.40e-08   | CLEARS  | chain/subm1_dprows.txt:287; 42/42; 0/0
+   SUBM 11  4 2.10 sqrt2 true      | 1.132555432   1.132555459   1.132555      | +0.0e+00    +2.72e-08   | CLEARS  | chain/subm1_dprows.txt:289; 42/42; 0/0
+   SUBM 12  4 2.00  none true      | 1.087918506   1.087918537   1.087919      | +0.0e+00    +3.08e-08   | CLEARS  | chain/subm1_dprows.txt:294; 38/38; 0/0
+   SUBM 12  4 2.00 sqrt2 true      | 1.087918506   1.087918537   1.087919      | +0.0e+00    +3.08e-08   | CLEARS  | chain/subm1_dprows.txt:296; 38/38; 0/0
+   SUBM 12  4 2.04  none true      | 1.118727702   1.118727737   1.118728      | +0.0e+00    +3.46e-08   | CLEARS  | chain/subm1_dprows.txt:298; 38/38; 0/0
+   SUBM 12  4 2.04 sqrt2 true      | 1.116971142   1.116971169   1.116971      | +0.0e+00    +2.75e-08   | CLEARS  | chain/subm1_dprows.txt:300; 38/38; 0/0
+   SUBM 12  4 2.10  none true      | 1.165689469   1.165689491   1.165689      | +0.0e+00    +2.23e-08   | CLEARS  | chain/subm1_dprows.txt:302; 38/38; 0/0
+   SUBM 12  4 2.10 sqrt2 true      | 1.151488652   1.151488683   1.151489      | +0.0e+00    +3.16e-08   | CLEARS  | chain/subm1_dprows.txt:304; 38/38; 0/0
+   SUBM 13  4 2.00  none true      | 1.105649849   1.105649884   1.105650      | +0.0e+00    +3.53e-08   | CLEARS  | chain/subm1_dprows.txt:309; 35/35; 0/0
+   SUBM 13  4 2.00 sqrt2 true      | 1.105649849   1.105649884   1.105650      | +0.0e+00    +3.53e-08   | CLEARS  | chain/subm1_dprows.txt:311; 35/35; 0/0
+   SUBM 13  4 2.04  none true      | 1.137106814   1.137106853   1.137107      | +0.0e+00    +3.97e-08   | CLEARS  | chain/subm1_dprows.txt:313; 35/35; 0/0
+   SUBM 13  4 2.04 sqrt2 true      | 1.135130356   1.135130388   1.135130      | +0.0e+00    +3.20e-08   | CLEARS  | chain/subm1_dprows.txt:315; 35/35; 0/0
+   SUBM 13  4 2.10  none true      | 1.185004419   1.185004445   1.185004      | +0.0e+00    +2.64e-08   | CLEARS  | chain/subm1_dprows.txt:317; 35/35; 0/0
+   SUBM 13  4 2.10 sqrt2 true      | 1.169308598   1.169308635   1.169309      | +0.0e+00    +3.67e-08   | CLEARS  | chain/subm1_dprows.txt:319; 35/35; 0/0
+   R1    5  4 2.00 'none' committed | 1.039935491   1.039935469   1.039935      | +0.0e+00    -2.19e-08   | CLEARS  | chain/r1prove1_consume.txt:10; 118/118; 0/0
+   R1    6  4 2.00 'none' committed | 1.066530212   1.066530207   1.066530      | +0.0e+00    -4.78e-09   | CLEARS  | chain/r1prove1_consume.txt:12; 91/91; 0/0
+   R1    7  4 2.00 'none' committed | 1.088341906   1.088341913   1.088342      | +0.0e+00    +7.48e-09   | CLEARS  | chain/r1prove1_consume.txt:14; 74/74; 0/0
+   M5    5  5 2.00  none committed | 1.001132790   1.001132757   1.001133      | +0.0e+00    -3.30e-08   | CLEARS  | chain/m5free_capcol.txt:10; 142/142; 0/0
+   M5    5  5 2.00  none true      | 1.003572114   1.003572081   1.003572      | +0.0e+00    -3.30e-08   | CLEARS  | chain/m5free_capcol.txt:10; 142/142; 0/0
+   M5    5  5 2.00 sqrt2 committed | 1.001132790   1.001132757   1.001133      | +0.0e+00    -3.30e-08   | CLEARS  | chain/m5free_capcol.txt:11; 142/142; 0/0
+   M5    5  5 2.00 sqrt2 true      | 1.003572114   1.003572081   1.003572      | +0.0e+00    -3.30e-08   | CLEARS  | chain/m5free_capcol.txt:11; 142/142; 0/0
+   SUBD  6  7 2.00  none true      | None          1.016443944   1.016443944   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:7; -/137; -/0
+   SUBD  6  7 2.00 sqrt2 true      | None          1.016443944   1.016443944   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:7; -/137; -/0
+   SUBD  6  8 2.00  none true      | None          1.015362313   1.015362313   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:13; -/149; -/0
+   SUBD  6  8 2.00 sqrt2 true      | None          1.015362313   1.015362313   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:13; -/149; -/0
+   SUBD  7  8 2.00  none true      | None          1.087608519   1.087608519   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:19; -/119; -/0
+   SUBD  7  8 2.00 sqrt2 true      | None          1.087608519   1.087608519   | +0.0e+00    -           | CLEARS  | chain/gradelift_corner.txt:19; -/119; -/0
+   worst |reproduction - original| at the original's printed digits = 0.0e+00 (gf rows; SUB-d rows compared at gdec, their original gamma)
+
+== RULE 10 ABLATION (gdec, floor withheld, L 2.00, cap none): the floor's worth ==
+   SUBM (6,6): no floor 0.944325384, with floor 1.021194477, worth +0.076869 T
+   SUBM (7,5): no floor 0.939723393, with floor 1.027821990, worth +0.088099 T
+   SUBM (7,6): no floor 0.961746861, with floor 1.063920854, worth +0.102174 T
+   SUBM (7,7): no floor 0.982311700, with floor 1.094131521, worth +0.111820 T
+   SUBM (8,4): no floor 0.923755964, with floor 1.006497420, worth +0.082741 T
+   SUBM (8,5): no floor 0.954498823, with floor 1.060518316, worth +0.106019 T
+   SUBM (8,6): no floor 0.981279686, with floor 1.105074190, worth +0.123795 T
+   SUBM (9,4): no floor 0.939046196, with floor 1.028542392, worth +0.089496 T
+   SUBM (9,5): no floor 0.971683720, with floor 1.091680076, worth +0.119996 T
+   SUBM (9,6): no floor 0.999258183, with floor 1.144485307, worth +0.145227 T
+   SUBM (10,4): no floor 0.953010474, with floor 1.049511220, worth +0.096501 T
+   SUBM (10,5): no floor 0.989146069, with floor 1.121338293, worth +0.132192 T
+   SUBM (11,4): no floor 0.966266877, with floor 1.069269823, worth +0.103003 T
+   SUBM (12,4): no floor 0.979874274, with floor 1.087918537, worth +0.108044 T
+   SUBM (13,4): no floor 0.995249024, with floor 1.105649884, worth +0.110401 T
+   R1   (5,4): no floor 0.890220365, with floor 1.039935469, worth +0.149715 T
+   R1   (6,4): no floor 0.897954232, with floor 1.066530207, worth +0.168576 T
+   R1   (7,4): no floor 0.906895872, with floor 1.088341913, worth +0.181446 T
+   M5   (5,5): no floor 0.909935922, with floor 1.001132757, worth +0.091197 T
+
+   machine record: chain/mcleanh4_rows.json (every field, every row; input to mcleanh4_price.py)
+RULERS THAT RAN: P1 orientation + BIG guard plant; REPLICA (223 rows); reproduction vs the original records (every gf row and every SUB-d row with an original line); RULE-10 ablation.
+SCOPE: 223 rows = the families above x {gf, gdec} (SUB-d at gdec only) + ablations; nothing else.
+# TERMINAL RECORD: done

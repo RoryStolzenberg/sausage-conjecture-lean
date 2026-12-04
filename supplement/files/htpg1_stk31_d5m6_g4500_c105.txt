@@ -1,0 +1,46 @@
+### htpg1_drive.py  CONTENT-HASH 5bb43720a59d0e88  (sha256[:16] of this driver plus htpg1_ht.py plus species1_dp_v3.py -- rule 15's provenance clause; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/htpg1_drive.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY and NEITHER EDITED NOR COPIED.
+### TABLES: chain/htpg1_ht.py (CONTENT-HASH 8bdb6aaf2d5a4eba), certified Theorem HT and Lemma PG.
+### LANE HTPG, agent htpg1.  No wall-clock or environment datum in this file (rule 5); runtimes are in the log, not here.
+
+### CELL d = 5, m = 6, gamma = 45.0000 deg, census (1, 0, 5), nU = 38400
+
+==============================================================================
+THE THREE-POINT nU TREND  (gamma = 45.0000, census (1, 0, 5))
+==============================================================================
+  HELD at every nU: the coverage floor alone, NO ladder, far cap NONE, nx = 1200, lever b ON, everything else as the battery above. Only nU varies.
+  nU =   2400 -> 0.946113 T   (2 s)
+  nU =   9600 -> 0.949451 T   (2 s)
+  nU =  38400 -> 0.950340 T   (5 s)
+  Successive gains: 2400->9600: +0.003338, 9600->38400: +0.000889
+  Gain RATIO across the two steps: 0.2663.  Under a 1/nU model with a 4x then 4x refinement the ratio would be 0.2500; under 1/sqrt(nU) it would be 0.5000.  The measured ratio is the CURVATURE soakbank24 sec 3 said its two points could not supply.
+  Geometric extrapolation of the REMAINING refinement at that ratio: +0.000323 T.  Owed at nU = 38400: +0.049660 T.
+
+==============================================================================
+WHERE THE FLOOR BINDS, AND WHAT THE CORNER IS OWED  (gamma = 45.0000, census (1, 0, 5), nU = 38400)
+==============================================================================
+  base (the coverage floor alone, no ladder): 0.950340 T
+  A uniform bump B is ADDED to the coverage floor on the window shown and the array re-made non-decreasing; the verdict's move is read.  This is a DIAGNOSTIC, not a bound: the bumped floor is not certified and no verdict uses it.
+  bump +0.002 on [ 21,  25) deg -> 0.950320 T   move -0.000020
+  bump +0.002 on [ 25,  30) deg -> 0.954024 T   move +0.003684
+  bump +0.002 on [ 30,  35) deg -> 0.954685 T   move +0.004346
+  bump +0.002 on [ 35,  40) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 40,  45) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 45,  50) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 50,  60) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 60,  75) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 75,  90) deg -> 0.950340 T   move +0.000000
+  bump +0.002 on [ 90, 180) deg -> 0.950340 T   move +0.000000
+  BISECTION: the SMALLEST uniform bump on [25, 35) deg that closes this census on the floor alone is B* = 0.02542 (bracketed [0.02542, 0.02542]) -- that is the target any successor coverage instrument must beat, in units of the measure G.
+
+==============================================================================
+THE CEILING OF THE COVERAGE ROUTE  (gamma = 45.0000, census (1, 0, 5), nU = 38400)
+==============================================================================
+  the certified species floor alone: 0.950340 T
+  trial 0: census-admissible code, min separation 45.93 deg, its own G at 35 deg = 0.13209 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.344937 T
+  trial 1: census-admissible code, min separation 45.16 deg, its own G at 35 deg = 0.12617 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.262306 T
+  trial 2: census-admissible code, min separation 54.03 deg, its own G at 35 deg = 0.13659 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.408469 T
+  trial 3: census-admissible code, min separation 45.17 deg, its own G at 35 deg = 0.13495 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.387942 T
+  trial 4: census-admissible code, min separation 53.03 deg, its own G at 35 deg = 0.13662 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.388559 T
+  trial 5: census-admissible code, min separation 51.62 deg, its own G at 35 deg = 0.13528 (the certified floor there is 0.09031) -> DP with that code's own coverage as the floor: 1.312724 T
+  CEILING (the smallest over the codes BUILT -- rule 20: a fact about what was built, not the class minimum): 1.262306 T.  The certified floor is at 0.950340 T, so the coverage route still holds +0.311967 T of room at this census, and the corner's deficit is what must fit inside it.

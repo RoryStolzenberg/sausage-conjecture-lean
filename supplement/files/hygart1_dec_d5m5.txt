@@ -1,0 +1,118 @@
+### REPUBLISH (rule 15, docket 205) -- this file SUPERSEDES chain/pointfix2_dec_d5m5.txt
+### and differs from it in ONE LINE: the GENERATOR+ENGINE CONTENT-HASH, which was
+###   81e6d76e611826f6 (recomputes from nothing in the repository)
+### and is 7e57f585b1602f34 (chain/pointfix2_gdrive.py's own content_hash() today).
+### Everything below this block is that driver's stdout VERBATIM; the body is
+### BYTE-IDENTICAL to the superseded table.  Re-emitted by chain/hygart1_decrepub.py
+### (lane hygart1); verification chain/hygart1_DECREPUB.txt.  NOT a re-derivation:
+### provdiff1 (docket 205) showed 682 of 682 @DEC rows reproduce and no gamma_1 moves.
+### chain/pointfix2_gdrive.py -- LANE POINTFIX2 piece (A), wave stk26_PG.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### GENERATOR: chain/pointfix2_gdrive.py
+### GENERATOR+ENGINE CONTENT-HASH (rule 15, sha256[:16] over this driver plus
+###   its only project-local import chain/mcfloor1e_dp_v2.py): 7e57f585b1602f34
+### ENGINE chain/mcfloor1e_dp_v2.py is imported READ-ONLY (rule 2) and this
+###   driver builds NO bound: every number is that engine's own certified
+###   Z*_lo and slop_cert.
+### No wall-clock or environment datum appears in this file (rule 5).
+### WHAT: the DECISION column (hole NONE, FW clause ON, lever b ON, nU = 2400) over the gamma grid
+###
+### THE HELD SETTINGS, stated because they are held (rule 19's held-parameter
+### clause -- a setting held constant across a whole family is invisible in
+### every column of that family, and no ruler inside the family can see it):
+###   nx = 1200   fw_nsub = 64   mode = 'cert'   lever_a = False   obtuse = 'true' (the exact c = 1)
+###   the arity is EXACT (fwread1 sec 4.3: a row at arity m bounds a cell
+###   only if that cell has EXACTLY m claimants)
+### THE VARIED SETTINGS: gamma (the point of this driver), L_min, far cap,
+###   hole (t(L) and NONE), the FW clause, nU, and lever b (ON with its
+###   OFF ablation printed as column `gb`).
+###
+SCOPE OF THIS RUN, in the same breath as its verdicts (rule 19's scope clause)
+------------------------------------------------------------------------------
+  gamma grid : 60, 59, ..., 42 degrees and then 41.4096 = arccos(3/4),
+               the ARITHMETIC FLOOR of the class (two claimants at 2*sqrt(2)
+               cannot separate by less).  20 values.
+  L_min      : [2.0, 2.04, 2.1]
+  far caps   : both readings (0 = uncapped, 1 = capped)
+  nU         : [2400, 4800]   nx = 1200 at every row
+  hole       : t(L) and NONE.  Hole NONE is `dp(t=None)` and is Lemma U's
+               literal hypothesis (hole 0).  `t = 0.0` is a THIRD object
+               and is passed NOWHERE in this lane (rule 11).
+  obtuse     : the EXACT value c = 1.  Lemma U needs c <= T(d); the
+               committed c = 2^(d/2) FAILS the transfer and is never used.
+  THE VERDICT COLUMN is n1: hole NONE, FW clause ON, lever b ON, nU = 2400.
+  gamma_1(d, m, L) := the SMALLEST gamma of this grid at which the verdict
+               column CLEARS, with every larger gamma of the grid also
+               clearing.  It is a fact about THIS GRID and THIS COLUMN.
+
+
+ORIENTATION GATE (rule 19), run before any decision row.
+------------------------------------------------------------------------------
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS
+its certified slop, divided by T(d), IS GREATER THAN OR EQUAL TO 1.
+  planted FALSE bound -1e9 must report FAILS  -> got FAILS
+  planted TRUE  bound +1e9 must report CLEARS -> got CLEARS
+  planted FALSE bound  1 - 1e-9 must report FAILS  -> got FAILS
+  planted TRUE  bound  1 + 1e-9 must report CLEARS -> got CLEARS
+  gate: FIRES (pass)
+
+  THE TESTED INEQUALITY, IN WORDS: (Z*_lo - slop_cert)/T(d) >= 1.
+    d   m      L  cap   gamma_1  margin@g1  margin@floor                            reading
+@DEC	5	5	2.00	0	60.0000	1.011914	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.00	0	59.0000	1.005148	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.00	0	58.0000	0.998232	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.00    0   59.0000   1.005148 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+@DEC	5	5	2.00	1	60.0000	1.011914	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.00	1	59.0000	1.005148	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.00	1	58.0000	0.998232	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.00    1   59.0000   1.005148 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+@DEC	5	5	2.04	0	60.0000	1.044388	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	59.0000	1.036858	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	58.0000	1.029170	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	57.0000	1.021722	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	56.0000	1.014500	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	55.0000	1.007493	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	54.0000	1.002083	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	0	53.0000	0.995383	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.04    0   54.0000   1.002083 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+@DEC	5	5	2.04	1	60.0000	1.043844	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	59.0000	1.036322	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	58.0000	1.028643	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	57.0000	1.021208	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	56.0000	1.013999	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	55.0000	1.006993	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	54.0000	1.001597	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.04	1	53.0000	0.994900	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.04    1   54.0000   1.001597 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+@DEC	5	5	2.10	0	60.0000	1.094726	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	59.0000	1.085967	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	58.0000	1.077038	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	57.0000	1.068397	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	56.0000	1.060025	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	55.0000	1.051905	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	54.0000	1.045664	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	53.0000	1.037906	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	52.0000	1.031602	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	51.0000	1.024178	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	50.0000	1.018120	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	49.0000	1.010983	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	48.0000	1.005124	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	0	47.0000	0.999346	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.10    0   48.0000   1.005124 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+@DEC	5	5	2.10	1	60.0000	1.090061	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	59.0000	1.081360	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	58.0000	1.072491	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	57.0000	1.063913	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	56.0000	1.055607	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	55.0000	1.047547	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	54.0000	1.041352	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	53.0000	1.033668	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	52.0000	1.027407	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	51.0000	1.020056	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	50.0000	1.014050	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	49.0000	1.006970	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	48.0000	1.001167	CLEARS	1200	2400	64	cert	0	1	true	NONE	FWon
+@DEC	5	5	2.10	1	47.0000	0.995446	FAILS	1200	2400	64	cert	0	1	true	NONE	FWon
+    5   5   2.10    1   48.0000   1.001167 (not reached)   wedge [gamma_1, 60) covered; below it owed (B)
+
+# TERMINAL RECORD -- pointfix2_gdrive completed normally.

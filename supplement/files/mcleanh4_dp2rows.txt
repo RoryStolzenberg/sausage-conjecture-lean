@@ -1,0 +1,41 @@
+# generator chain/mcleanh4_dp2rows.py   CONTENT-HASH 7067f4afdcdd27c0   (sha256[:16] over mcleanh4_dp2rows.py + mcleanh4_dp2floor.py); dp2 copy's own content_hash() = 2f0bacdf14db4496; floors: chain/mcleanh4_floor_gdec.npz, subcert1_qdfloor.npz
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). Report: chain/mcleanh4_REPORT.md.
+# No wall-clock or environment datum in this file (rule 5).  HELD: see docstring; gamma_dec = 0.72273386193384381, SUB-d gamma = 0.72273386193384381; ceil_mode 'up' (the old lineage's convention); tab n 200001.
+   gate: planted z-slop=-1000000000 must read FAILS -> FAILS
+   gate: planted z-slop=+1000000000 must read CLEARS -> CLEARS
+   gate: planted z-slop=+2.03718327 must read FAILS -> FAILS
+   gate: planted z-slop=+2.037183274 must read CLEARS -> CLEARS
+   gate: planted z-slop=+2.037183272 must read FAILS -> FAILS
+   gate: planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+   gate: planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+   dp2 orientation gate: FIRES (pass)
+
+   fam   d  m obt       | dp2 ratio    dp2 oldform  | old engine   old corr.    | dp2-old    dp2-corr   | dp2 q1om  verdict / j0 jstart gap0/dU fwconf
+   NXR   6  5 true      | 1.000417993  1.000417097  | 1.000416821  1.000416821  | +1.172e-06 +1.172e-06 | 0.00e+00  CLEARS / 874 874 0.838774 0
+   SUBM  6  6 true      | 1.021225580  1.021194808  | 1.021194477  1.021194477  | +3.110e-05 +3.110e-05 | 0.00e+00  CLEARS / 124 124 0.398446 0
+   SUBM  7  5 true      | 1.027829773  1.027822098  | 1.027821990  1.027821990  | +7.782e-06 +7.782e-06 | 0.00e+00  CLEARS / 88 88 0.581513 0
+   SUBM  7  6 true      | 1.063933322  1.063920982  | 1.063920854  1.063920854  | +1.247e-05 +1.247e-05 | 0.00e+00  CLEARS / 100 100 0.419166 0
+   SUBM  7  7 true      | 1.094137439  1.094131671  | 1.094131521  1.094131521  | +5.918e-06 +5.918e-06 | 0.00e+00  CLEARS / 110 110 0.760181 0
+   SUBM  8  4 true      | 1.006497874  1.006497453  | 1.006497420  1.006497420  | +4.543e-07 +4.543e-07 | 0.00e+00  CLEARS / 62 62 0.931235 0
+   SUBM  8  5 true      | 1.060522501  1.060518358  | 1.060518316  1.060518316  | +4.185e-06 +4.185e-06 | 0.00e+00  CLEARS / 74 74 0.438533 0
+   SUBM  8  6 true      | 1.105081462  1.105074239  | 1.105074190  1.105074190  | +7.273e-06 +7.273e-06 | 0.00e+00  CLEARS / 84 84 0.159539 0
+   SUBM  9  4 true      | 1.028543881  1.028542405  | 1.028542392  1.028542392  | +1.489e-06 +1.489e-06 | 0.00e+00  CLEARS / 54 54 0.389180 0
+   SUBM  9  5 true      | 1.091682488  1.091680092  | 1.091680076  1.091680076  | +2.412e-06 +2.412e-06 | 0.00e+00  CLEARS / 64 64 0.180795 0
+   SUBM  9  6 true      | 1.144487317  1.144485326  | 1.144485307  1.144485307  | +2.010e-06 +2.010e-06 | 0.00e+00  CLEARS / 72 72 0.417720 0
+   SUBM 10  4 true      | 1.049511332  1.049511225  | 1.049511220  1.049511220  | +1.120e-07 +1.120e-07 | 0.00e+00  CLEARS / 47 47 0.886604 0
+   SUBM 10  5 true      | 1.121338984  1.121338299  | 1.121338293  1.121338293  | +6.910e-07 +6.910e-07 | 0.00e+00  CLEARS / 56 56 0.403207 0
+   SUBM 11  4 true      | 1.069269909  1.069269825  | 1.069269823  1.069269823  | +8.562e-08 +8.562e-08 | 0.00e+00  CLEARS / 42 42 0.771625 0
+   SUBM 12  4 true      | 1.087918588  1.087918537  | 1.087918537  1.087918537  | +5.128e-08 +5.128e-08 | 0.00e+00  CLEARS / 38 38 0.643222 0
+   SUBM 13  4 true      | 1.105649926  1.105649884  | 1.105649884  1.105649884  | +4.170e-08 +4.170e-08 | 0.00e+00  CLEARS / 35 35 0.241230 0
+   R1    5  4 committed | 1.039955733  1.039936030  | 1.039935469  1.039935469  | +2.026e-05 +2.026e-05 | 0.00e+00  CLEARS / 118 118 0.776835 0
+   R1    6  4 committed | 1.066541655  1.066530428  | 1.066530207  1.066530207  | +1.145e-05 +1.145e-05 | 0.00e+00  CLEARS / 91 91 0.700280 0
+   R1    7  4 committed | 1.088347399  1.088341999  | 1.088341913  1.088341913  | +5.486e-06 +5.486e-06 | 0.00e+00  CLEARS / 74 74 0.647307 0
+   M5    5  5 committed | 1.001176760  1.001133457  | 1.001132757  1.001132757  | +4.400e-05 +4.400e-05 | 0.00e+00  CLEARS / 142 142 0.581547 0
+   M5    5  5 true      | 1.003616084  1.003572781  | 1.003572081  1.003572081  | +4.400e-05 +4.400e-05 | 0.00e+00  CLEARS / 142 142 0.581547 0
+   SUBD  6  7 true      | 1.016718026  1.016444331  | 1.016443944  1.016443944  | +2.741e-04 +2.741e-04 | 0.00e+00  CLEARS / 137 137 0.663967 0
+   SUBD  6  8 true      | 1.015726536  1.015362755  | 1.015362313  1.015362313  | +3.642e-04 +3.642e-04 | 0.00e+00  CLEARS / 149 149 0.553362 0
+   SUBD  7  8 true      | 1.087631930  1.087608691  | 1.087608519  1.087608519  | +2.341e-05 +2.341e-05 | 0.00e+00  CLEARS / 119 119 0.974052 0
+
+   max |dp2 - old engine| over the 24 rows = 3.642e-04 T (threshold-free; dp2_REPORT sec 5.1's measured agreement grade is 2e-5)
+SCOPE: 24 rows at gamma_dec, listed above; nothing else.
+# TERMINAL RECORD: done

@@ -1,0 +1,55 @@
+# generator chain/mcfloor1e_drive.py   CONTENT-HASH 7a0a584c19b16328   (sha256[:16] over mcfloor1e_drive.py + mcfloor1e_dp_v2.py)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+# ENGINE-HASH (mcfloor1e_dp_v2.py alone) b0175870a6a79ade; parent onedp1_dp.py 429fcd5ad68e19ac.
+# LANE MULTI-CAP FLOOR, CERTIFIED BUILD: the (m, gamma, L0, k) small-arity frontier with the certified Theorem-FW pointwise coverage floor ON.  part = 1, d = [7], nx = 1200, nU = 2400, nsub = 64, obtuse c = 1.
+# T(7) = 2.1875000
+# No wall-clock or environment datum in this file (rule 5).
+  ORIENTATION GATE: THE TESTED INEQUALITY IN WORDS is 'the certified bound is GREATER THAN OR EQUAL TO T(d) = 2.1875000'.  A planted -1e9 must report FAILS (got FAILS); a planted +1e9 must report CLEARS (got CLEARS) -> FIRES (pass)
+
+== PART 1: the gamma* frontier, 3120 certified DP rows through rung_row (R = 1, mu = 0, alpha = 1, k = 0) ==
+  RULER P1R: the same 72 cells (L_min in {2.00, 2.30}, gamma in {41.41, 54} deg, uncapped, hole t(L), clause OFF and ON) re-run through the ONE-SPECIES entry point mcfloor1e_dp_v2.row, whose kernel takes L_min directly: worst |rung_row - row| = 5.107e-15, tolerance 1e-12 -> PASS.  (Not bit-identical by construction: rung_bound rounds DOWN twice around a zero charge where row does not, which is 4-5 ulp.)  This is the gate that refuses a table whose L_min columns are all equal because the multiplier collapsed the rung kernel to the L = 2 species.
+  floor-above-ceiling conflicts across all rows: 0 (a certified floor and a certified ceiling contradicting each other; must be 0)
+
+== FRONTIER gamma*_MC(m, L_min), d = 7, hole t(L_min)  (H1) -- clause OFF / FW ON, each cell 'unc/cap'; '-' = no swept gamma clears ==
+    m |                      L=2.00 |                      L=2.04 |                      L=2.10 |                      L=2.20 |                      L=2.30
+    8 |  56.87/56.87  42.00/42.00 |  52.00/52.00  41.41/41.41 |  47.00/47.00  41.41/41.41 |  41.41/42.00  41.41/41.41 |  41.41/41.41  41.41/41.41
+    9 |  54.00/54.00  41.41/41.41 |  50.00/50.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   10 |  50.00/50.00  41.41/41.41 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   11 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   12 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   13 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   14 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   15 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   16 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+        (each cell: OFF unc/cap   then   FW unc/cap)
+
+== FRONTIER gamma*_MC(m, L_min), d = 7, hole 0  (W1) -- clause OFF / FW ON, each cell 'unc/cap'; '-' = no swept gamma clears ==
+    m |                      L=2.00 |                      L=2.04 |                      L=2.10 |                      L=2.20 |                      L=2.30
+    8 |  56.87/56.87  42.00/42.00 |  52.00/52.00  41.41/41.41 |  47.00/47.00  41.41/41.41 |  41.41/42.00  41.41/41.41 |  41.41/41.41  41.41/41.41
+    9 |  54.00/54.00  41.41/41.41 |  50.00/50.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   10 |  50.00/50.00  41.41/41.41 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   11 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   12 |  48.00/48.00  41.41/41.41 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   13 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   14 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   15 |  45.00/45.00  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+   16 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41 |  41.41/41.41  41.41/41.41
+        (each cell: OFF unc/cap   then   FW unc/cap)
+
+== VALUES (Z*_lo - slop_cert)/T(7) at L_min = 2.00 UNCAPPED, hole t(2): clause OFF -> FW ON, per gamma ==
+    m |           41.41 |           45.00 |           48.00 |           50.00 |           52.00 |           54.00 |           56.87 |           60.00
+    8 |  0.9093->0.9949 |  0.9317->1.0290 |  0.9505->1.0600 |  0.9640->1.0813 |  0.9776->1.1032 |  0.9913->1.1281 |  1.0112->1.1663 |  1.0355->1.2132
+    9 |  0.9259->1.0124 |  0.9486->1.0488 |  0.9696->1.0799 |  0.9832->1.1034 |  0.9989->1.1274 |  1.0128->1.1523 |  1.0350->1.1927 |  1.0616->1.2442
+   10 |  0.9390->1.0281 |  0.9656->1.0667 |  0.9869->1.1000 |  1.0026->1.1234 |  1.0185->1.1497 |  1.0344->1.1745 |  1.0588->1.2169 |  1.0859->1.2706
+   11 |  0.9522->1.0419 |  0.9791->1.0827 |  1.0025->1.1181 |  1.0202->1.1415 |  1.0362->1.1678 |  1.0543->1.1969 |  1.0789->1.2417 |  1.1100->1.2946
+   12 |  0.9655->1.0558 |  0.9945->1.0966 |  1.0181->1.1342 |  1.0360->1.1598 |  1.0541->1.1859 |  1.0723->1.2172 |  1.0990->1.2616 |  1.1305->1.3192
+   13 |  0.9770->1.0677 |  1.0062->1.1107 |  1.0338->1.1481 |  1.0518->1.1758 |  1.0700->1.2041 |  1.0884->1.2354 |  1.1173->1.2818 |  1.1508->1.3387
+   14 |  0.9885->1.0796 |  1.0199->1.1247 |  1.0476->1.1622 |  1.0657->1.1920 |  1.0860->1.2201 |  1.1045->1.2513 |  1.1354->1.2995 |  1.1693->1.3610
+   15 |  0.9982->1.0896 |  1.0317->1.1367 |  1.0596->1.1763 |  1.0797->1.2060 |  1.1000->1.2362 |  1.1206->1.2671 |  1.1517->1.3174 |  1.1875->1.3781
+   16 |  1.0080->1.1016 |  1.0435->1.1487 |  1.0715->1.1904 |  1.0918->1.2179 |  1.1141->1.2501 |  1.1347->1.2830 |  1.1678->1.3328 |  1.2056->1.3951
+
+== THE 1-DEGREE COLUMN, d = 7, L_min = 2.00 UNCAPPED, hole t(2), clause FW ON -- where inside the grid step the frontier actually sits ==
+  m =  8: 41.41:0.9949  42.00:1.0009  43.00:1.0108  44.00:1.0209  45.00:1.0290  46.00:1.0393  47.00:1.0495  48.00:1.0600  49.00:1.0706  50.00:1.0813  52.00:1.1032  54.00:1.1281  56.87:1.1663  60.00:1.2132
+
+== RULE 20, IN ITS OWN WORDS ==
+  Every frontier value above is a statement about the gamma GRID SWEPT and the settings listed -- gamma*_MC is the smallest SWEPT gamma that clears, so the true frontier lies in the half-open interval below it, and a cell reported at the arithmetic floor 41.41 deg means only that no swept gamma above it fails.  Nothing here is a statement about codes: the DP's adversary is not a code, and an EMPTY residue is a statement about what the instrument closes, not about what exists.

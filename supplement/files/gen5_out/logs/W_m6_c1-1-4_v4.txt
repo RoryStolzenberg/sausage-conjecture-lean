@@ -1,0 +1,32 @@
+# generator chain/gen5_census.py CONTENT-HASH 494fdbca1bc8d72f (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 4000000 (choice only), sigmas 3.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.003; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000,512000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m6_c1-1-4  gamma 41.4096 deg  m 6  committed 1.001073
+  A = EMPTY on J600_s1 (n = 232): value 0.931959 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 2, 2, 2): 0.966793 T (2 cheap targets)
+  screen |A| = 5 types (0, 2, 2, 2, 2): 0.956200 T (2 cheap targets)
+  screen |A| = 5 types (1, 2, 2, 2, 2): 0.954909 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 2, 2, 2, 2): 0.970529 T (4 cheap targets)
+  top subsets by the screen: (0, 1, 2, 2, 2, 2) 0.97053, (0, 1, 2, 2, 2) 0.96679
+  |A| = 6 types (0, 1, 2, 2, 2, 2): menu 7 targets -> value 0.973318 T (-0.026682) instrument {"L0": "11/5", "rungs": [160], "mu": ["9/10"], "tau": [1]}; solo: pointed0 0.94413, pointed1 0.94432, pointed2 0.94430, general@32 0.97273, general@40 0.97303, general@48 0.97327, general@58 0.97298
+  |A| = 5 types (0, 1, 2, 2, 2): menu 6 targets -> value 0.967933 T (-0.032067) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: tight 0.96766, general@32 0.96793, general@40 0.96743, general@48 0.96754, general@58 0.96769, regular 0.94927
+  subsets carried through the ladder: (0, 1, 2, 2, 2, 2) 0.97332, (0, 1, 2, 2, 2) 0.96793
+  ladder J38400_s16                 n =  925 cells 3.55e+07 |A| = 6 (0, 1, 2, 2, 2, 2) value 0.995514 T margin -0.004486
+  ladder J38400_s16                 n =  925 cells 3.55e+07 |A| = 5 (0, 1, 2, 2, 2) value 0.991061 T margin -0.008939
+  ladder J38400_s16_15-60s4         n = 2497 cells 9.59e+07 |A| = 6 (0, 1, 2, 2, 2, 2) value 0.996477 T margin -0.003523
+  ladder J38400_s16_15-60s4         n = 2497 cells 9.59e+07 |A| = 5 (0, 1, 2, 2, 2) value 0.991695 T margin -0.008305
+  INTENSIFY on J38400_s16_15-60s4: per-node SLSQP targets at 40 nodes (every 38-th of the 1493-node window below 62 deg)
+    node  32.52 deg: polished floor 0.07597 (menu best 0.07579)
+    node  33.23 deg: polished floor 0.08041 (menu best 0.08053)
+    node  33.94 deg: polished floor 0.08526 (menu best 0.08544)
+    node  34.65 deg: polished floor 0.09066 (menu best 0.09057)
+    node  35.37 deg: polished floor 0.09546 (menu best 0.09574)
+    node  36.08 deg: polished floor 0.10087 (menu best 0.10111)
+    node  36.79 deg: polished floor 0.10635 (menu best 0.10664)
+    node  37.50 deg: polished floor 0.11213 (menu best 0.11225)
+    node  38.22 deg: polished floor 0.11791 (menu best 0.11805)
+    node  38.93 deg: polished floor 0.12403 (menu best 0.12406)
+    node  39.64 deg: polished floor 0.12973 (menu best 0.13015)
+    node  40.35 deg: polished floor 0.13584 (menu best 0.13637)
+    node  41.07 deg: polished floor 0.14271 (menu best 0.14270)

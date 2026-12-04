@@ -1,0 +1,465 @@
+# chain/cplbox_chain_check.py CONTENT-HASH 1dac4e0e2298a37f
+# SCOPE: every file named below under chain/ -- the root record, the 8 rounds x 8 shard records, the 9 level frontiers and every shard exit frontier of cplbox_d5m5_L200_k9-0_slop
+PASS row 0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb == 4d0a41f1d9c554fb
+PASS row 0: from the committed manifest subtree 9:0/53, NOT_DECIDED reason=maxdepth at depth 18 (16563 boxes), a work-budget stop
+PASS row 0's exit frontier d19: engine 4d0a41f1d9c554fb, depth 19, header boxes 7113 == rows 7113
+PASS row 0 ruler: 26 LEVEL lines identical to the live slop reference through depth 18, 0 differ (cplbox_row0_match.txt)
+PASS round 1: level frontier cplbox_d5m5_L200_k9-0_slop_r0_frontier_d19.txt depth 19: header boxes 7113 == rows 7113, engine 4d0a41f1d9c554fb
+PASS   r1s0: terminal record present
+PASS   r1s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s0: resumed at depth 19 shard 0:8 with 890 boxes
+PASS   r1s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s0: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s0: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5214 boxes
+PASS   r1s0: exit frontier d24: header boxes 895 == rows 895, engine 4d0a41f1d9c554fb, sha256 eac72d69915cd1c4
+PASS   r1s1: terminal record present
+PASS   r1s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s1: resumed at depth 19 shard 1:8 with 889 boxes
+PASS   r1s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s1: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s1: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5344 boxes
+PASS   r1s1: exit frontier d24: header boxes 901 == rows 901, engine 4d0a41f1d9c554fb, sha256 95e091a28cc95497
+PASS   r1s2: terminal record present
+PASS   r1s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s2: resumed at depth 19 shard 2:8 with 889 boxes
+PASS   r1s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s2: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s2: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5291 boxes
+PASS   r1s2: exit frontier d24: header boxes 886 == rows 886, engine 4d0a41f1d9c554fb, sha256 ac875fb7dac79059
+PASS   r1s3: terminal record present
+PASS   r1s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s3: resumed at depth 19 shard 3:8 with 889 boxes
+PASS   r1s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s3: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s3: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5246 boxes
+PASS   r1s3: exit frontier d24: header boxes 908 == rows 908, engine 4d0a41f1d9c554fb, sha256 222c10adef28753c
+PASS   r1s4: terminal record present
+PASS   r1s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s4: resumed at depth 19 shard 4:8 with 889 boxes
+PASS   r1s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s4: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s4: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 4938 boxes
+PASS   r1s4: exit frontier d24: header boxes 807 == rows 807, engine 4d0a41f1d9c554fb, sha256 bf73c0802532ea45
+PASS   r1s5: terminal record present
+PASS   r1s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s5: resumed at depth 19 shard 5:8 with 889 boxes
+PASS   r1s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s5: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s5: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 4982 boxes
+PASS   r1s5: exit frontier d24: header boxes 747 == rows 747, engine 4d0a41f1d9c554fb, sha256 e9ab26c48a6ba11c
+PASS   r1s6: terminal record present
+PASS   r1s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s6: resumed at depth 19 shard 6:8 with 889 boxes
+PASS   r1s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s6: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s6: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5127 boxes
+PASS   r1s6: exit frontier d24: header boxes 856 == rows 856, engine 4d0a41f1d9c554fb, sha256 33bb75a1fb2a50b1
+PASS   r1s7: terminal record present
+PASS   r1s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r1s7: resumed at depth 19 shard 7:8 with 889 boxes
+PASS   r1s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r1s7: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r1s7: NOT_DECIDED reason=maxdepth at depth 23 (work budget: maxdepth 23), 5364 boxes
+PASS   r1s7: exit frontier d24: header boxes 911 == rows 911, engine 4d0a41f1d9c554fb, sha256 6525f1fb2844d830
+PASS round 1: resumed shard boxes sum 7113 == level boxes 7113 (the shards partition the level)
+PASS round 1: next level frontier d24 = concatenation of 8 exit frontiers in shard order (6911 boxes), sha256 29a97aec03fb8444
+PASS round 2: level frontier cplbox_d5m5_L200_k9-0_slop_level_d24.txt depth 24: header boxes 6911 == rows 6911, engine 4d0a41f1d9c554fb
+PASS   r2s0: terminal record present
+PASS   r2s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s0: resumed at depth 24 shard 0:8 with 864 boxes
+PASS   r2s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s0: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s0: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5097 boxes
+PASS   r2s0: exit frontier d29: header boxes 2108 == rows 2108, engine 4d0a41f1d9c554fb, sha256 ca9113623ee91874
+PASS   r2s1: terminal record present
+PASS   r2s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s1: resumed at depth 24 shard 1:8 with 864 boxes
+PASS   r2s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s1: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s1: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5602 boxes
+PASS   r2s1: exit frontier d29: header boxes 2387 == rows 2387, engine 4d0a41f1d9c554fb, sha256 99563f5e725e93e5
+PASS   r2s2: terminal record present
+PASS   r2s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s2: resumed at depth 24 shard 2:8 with 864 boxes
+PASS   r2s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s2: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s2: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5155 boxes
+PASS   r2s2: exit frontier d29: header boxes 2260 == rows 2260, engine 4d0a41f1d9c554fb, sha256 c49a3dfe88a178e4
+PASS   r2s3: terminal record present
+PASS   r2s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s3: resumed at depth 24 shard 3:8 with 864 boxes
+PASS   r2s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s3: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s3: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5196 boxes
+PASS   r2s3: exit frontier d29: header boxes 2003 == rows 2003, engine 4d0a41f1d9c554fb, sha256 f3e506d6a231aedc
+PASS   r2s4: terminal record present
+PASS   r2s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s4: resumed at depth 24 shard 4:8 with 864 boxes
+PASS   r2s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s4: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s4: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5179 boxes
+PASS   r2s4: exit frontier d29: header boxes 2130 == rows 2130, engine 4d0a41f1d9c554fb, sha256 fc9f05f67798f9ba
+PASS   r2s5: terminal record present
+PASS   r2s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s5: resumed at depth 24 shard 5:8 with 864 boxes
+PASS   r2s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s5: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s5: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5259 boxes
+PASS   r2s5: exit frontier d29: header boxes 2147 == rows 2147, engine 4d0a41f1d9c554fb, sha256 a47429ac365ee33d
+PASS   r2s6: terminal record present
+PASS   r2s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s6: resumed at depth 24 shard 6:8 with 864 boxes
+PASS   r2s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s6: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s6: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 5125 boxes
+PASS   r2s6: exit frontier d29: header boxes 2146 == rows 2146, engine 4d0a41f1d9c554fb, sha256 716c0e2d412bae73
+PASS   r2s7: terminal record present
+PASS   r2s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r2s7: resumed at depth 24 shard 7:8 with 863 boxes
+PASS   r2s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r2s7: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r2s7: NOT_DECIDED reason=maxdepth at depth 28 (work budget: maxdepth 28), 4977 boxes
+PASS   r2s7: exit frontier d29: header boxes 1787 == rows 1787, engine 4d0a41f1d9c554fb, sha256 af60ca32739bc28a
+PASS round 2: resumed shard boxes sum 6911 == level boxes 6911 (the shards partition the level)
+PASS round 2: next level frontier d29 = concatenation of 8 exit frontiers in shard order (16968 boxes), sha256 b922979bf128fec1
+PASS round 3: level frontier cplbox_d5m5_L200_k9-0_slop_level_d29.txt depth 29: header boxes 16968 == rows 16968, engine 4d0a41f1d9c554fb
+PASS   r3s0: terminal record present
+PASS   r3s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s0: resumed at depth 29 shard 0:8 with 2121 boxes
+PASS   r3s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s0: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s0: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21192 boxes
+PASS   r3s0: exit frontier d34: header boxes 4053 == rows 4053, engine 4d0a41f1d9c554fb, sha256 57362cad130b1524
+PASS   r3s1: terminal record present
+PASS   r3s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s1: resumed at depth 29 shard 1:8 with 2121 boxes
+PASS   r3s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s1: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s1: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21443 boxes
+PASS   r3s1: exit frontier d34: header boxes 4313 == rows 4313, engine 4d0a41f1d9c554fb, sha256 6cab0896bb129ed2
+PASS   r3s2: terminal record present
+PASS   r3s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s2: resumed at depth 29 shard 2:8 with 2121 boxes
+PASS   r3s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s2: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s2: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21442 boxes
+PASS   r3s2: exit frontier d34: header boxes 4214 == rows 4214, engine 4d0a41f1d9c554fb, sha256 27713e968ad1389c
+PASS   r3s3: terminal record present
+PASS   r3s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s3: resumed at depth 29 shard 3:8 with 2121 boxes
+PASS   r3s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s3: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s3: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21287 boxes
+PASS   r3s3: exit frontier d34: header boxes 4226 == rows 4226, engine 4d0a41f1d9c554fb, sha256 93466ac3d878f9ba
+PASS   r3s4: terminal record present
+PASS   r3s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s4: resumed at depth 29 shard 4:8 with 2121 boxes
+PASS   r3s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s4: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s4: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21548 boxes
+PASS   r3s4: exit frontier d34: header boxes 4236 == rows 4236, engine 4d0a41f1d9c554fb, sha256 e0b11ffc94d4b623
+PASS   r3s5: terminal record present
+PASS   r3s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s5: resumed at depth 29 shard 5:8 with 2121 boxes
+PASS   r3s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s5: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s5: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21458 boxes
+PASS   r3s5: exit frontier d34: header boxes 4541 == rows 4541, engine 4d0a41f1d9c554fb, sha256 f8f78505c7cc860d
+PASS   r3s6: terminal record present
+PASS   r3s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s6: resumed at depth 29 shard 6:8 with 2121 boxes
+PASS   r3s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s6: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s6: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21742 boxes
+PASS   r3s6: exit frontier d34: header boxes 4227 == rows 4227, engine 4d0a41f1d9c554fb, sha256 feb37aebb625f8a8
+PASS   r3s7: terminal record present
+PASS   r3s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r3s7: resumed at depth 29 shard 7:8 with 2121 boxes
+PASS   r3s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r3s7: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r3s7: NOT_DECIDED reason=maxdepth at depth 33 (work budget: maxdepth 33), 21722 boxes
+PASS   r3s7: exit frontier d34: header boxes 4206 == rows 4206, engine 4d0a41f1d9c554fb, sha256 4d5c0a84234e5843
+PASS round 3: resumed shard boxes sum 16968 == level boxes 16968 (the shards partition the level)
+PASS round 3: next level frontier d34 = concatenation of 8 exit frontiers in shard order (34016 boxes), sha256 daffe1bf6e1f501a
+PASS round 4: level frontier cplbox_d5m5_L200_k9-0_slop_level_d34.txt depth 34: header boxes 34016 == rows 34016, engine 4d0a41f1d9c554fb
+PASS   r4s0: terminal record present
+PASS   r4s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s0: resumed at depth 34 shard 0:8 with 4252 boxes
+PASS   r4s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s0: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s0: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 12427 boxes
+PASS   r4s0: exit frontier d39: header boxes 1106 == rows 1106, engine 4d0a41f1d9c554fb, sha256 186e60c9f3a4efc8
+PASS   r4s1: terminal record present
+PASS   r4s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s1: resumed at depth 34 shard 1:8 with 4252 boxes
+PASS   r4s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s1: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s1: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 17009 boxes
+PASS   r4s1: exit frontier d39: header boxes 1877 == rows 1877, engine 4d0a41f1d9c554fb, sha256 3268b322863eb416
+PASS   r4s2: terminal record present
+PASS   r4s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s2: resumed at depth 34 shard 2:8 with 4252 boxes
+PASS   r4s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s2: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s2: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 12409 boxes
+PASS   r4s2: exit frontier d39: header boxes 1154 == rows 1154, engine 4d0a41f1d9c554fb, sha256 a93effe591ef162f
+PASS   r4s3: terminal record present
+PASS   r4s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s3: resumed at depth 34 shard 3:8 with 4252 boxes
+PASS   r4s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s3: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s3: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 17513 boxes
+PASS   r4s3: exit frontier d39: header boxes 2272 == rows 2272, engine 4d0a41f1d9c554fb, sha256 065bf5016b11e29d
+PASS   r4s4: terminal record present
+PASS   r4s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s4: resumed at depth 34 shard 4:8 with 4252 boxes
+PASS   r4s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s4: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s4: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 12254 boxes
+PASS   r4s4: exit frontier d39: header boxes 1145 == rows 1145, engine 4d0a41f1d9c554fb, sha256 05fee0966bda77d4
+PASS   r4s5: terminal record present
+PASS   r4s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s5: resumed at depth 34 shard 5:8 with 4252 boxes
+PASS   r4s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s5: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s5: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 17518 boxes
+PASS   r4s5: exit frontier d39: header boxes 2228 == rows 2228, engine 4d0a41f1d9c554fb, sha256 eb73073f66a0998e
+PASS   r4s6: terminal record present
+PASS   r4s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s6: resumed at depth 34 shard 6:8 with 4252 boxes
+PASS   r4s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s6: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s6: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 12865 boxes
+PASS   r4s6: exit frontier d39: header boxes 1265 == rows 1265, engine 4d0a41f1d9c554fb, sha256 96850be217fc7f8d
+PASS   r4s7: terminal record present
+PASS   r4s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r4s7: resumed at depth 34 shard 7:8 with 4252 boxes
+PASS   r4s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r4s7: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r4s7: NOT_DECIDED reason=maxdepth at depth 38 (work budget: maxdepth 38), 17179 boxes
+PASS   r4s7: exit frontier d39: header boxes 2108 == rows 2108, engine 4d0a41f1d9c554fb, sha256 a09f9ea67149cc77
+PASS round 4: resumed shard boxes sum 34016 == level boxes 34016 (the shards partition the level)
+PASS round 4: next level frontier d39 = concatenation of 8 exit frontiers in shard order (13155 boxes), sha256 22ffea5d4205af8e
+PASS round 5: level frontier cplbox_d5m5_L200_k9-0_slop_level_d39.txt depth 39: header boxes 13155 == rows 13155, engine 4d0a41f1d9c554fb
+PASS   r5s0: terminal record present
+PASS   r5s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s0: resumed at depth 39 shard 0:8 with 1645 boxes
+PASS   r5s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s0: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s0: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4737 boxes
+PASS   r5s0: exit frontier d44: header boxes 222 == rows 222, engine 4d0a41f1d9c554fb, sha256 b251325d531d91e0
+PASS   r5s1: terminal record present
+PASS   r5s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s1: resumed at depth 39 shard 1:8 with 1645 boxes
+PASS   r5s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s1: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s1: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4968 boxes
+PASS   r5s1: exit frontier d44: header boxes 258 == rows 258, engine 4d0a41f1d9c554fb, sha256 0fecd355b685bdca
+PASS   r5s2: terminal record present
+PASS   r5s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s2: resumed at depth 39 shard 2:8 with 1645 boxes
+PASS   r5s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s2: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s2: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 5066 boxes
+PASS   r5s2: exit frontier d44: header boxes 284 == rows 284, engine 4d0a41f1d9c554fb, sha256 c0809023f49340fe
+PASS   r5s3: terminal record present
+PASS   r5s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s3: resumed at depth 39 shard 3:8 with 1644 boxes
+PASS   r5s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s3: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s3: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4894 boxes
+PASS   r5s3: exit frontier d44: header boxes 249 == rows 249, engine 4d0a41f1d9c554fb, sha256 a701580712a12bcf
+PASS   r5s4: terminal record present
+PASS   r5s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s4: resumed at depth 39 shard 4:8 with 1644 boxes
+PASS   r5s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s4: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s4: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4936 boxes
+PASS   r5s4: exit frontier d44: header boxes 284 == rows 284, engine 4d0a41f1d9c554fb, sha256 ee20b3255cda0d7f
+PASS   r5s5: terminal record present
+PASS   r5s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s5: resumed at depth 39 shard 5:8 with 1644 boxes
+PASS   r5s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s5: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s5: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4946 boxes
+PASS   r5s5: exit frontier d44: header boxes 310 == rows 310, engine 4d0a41f1d9c554fb, sha256 8268d751a0f9d708
+PASS   r5s6: terminal record present
+PASS   r5s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s6: resumed at depth 39 shard 6:8 with 1644 boxes
+PASS   r5s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s6: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s6: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 4888 boxes
+PASS   r5s6: exit frontier d44: header boxes 226 == rows 226, engine 4d0a41f1d9c554fb, sha256 251fa9a4ee8932c7
+PASS   r5s7: terminal record present
+PASS   r5s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r5s7: resumed at depth 39 shard 7:8 with 1644 boxes
+PASS   r5s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r5s7: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r5s7: NOT_DECIDED reason=maxdepth at depth 43 (work budget: maxdepth 43), 5053 boxes
+PASS   r5s7: exit frontier d44: header boxes 334 == rows 334, engine 4d0a41f1d9c554fb, sha256 d729c0aa2fc2a830
+PASS round 5: resumed shard boxes sum 13155 == level boxes 13155 (the shards partition the level)
+PASS round 5: next level frontier d44 = concatenation of 8 exit frontiers in shard order (2167 boxes), sha256 807dad6445c9cc8f
+PASS round 6: level frontier cplbox_d5m5_L200_k9-0_slop_level_d44.txt depth 44: header boxes 2167 == rows 2167, engine 4d0a41f1d9c554fb
+PASS   r6s0: terminal record present
+PASS   r6s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s0: resumed at depth 44 shard 0:8 with 271 boxes
+PASS   r6s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s0: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s0: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 495 boxes
+PASS   r6s0: exit frontier d49: header boxes 14 == rows 14, engine 4d0a41f1d9c554fb, sha256 68ce6d17d132d322
+PASS   r6s1: terminal record present
+PASS   r6s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s1: resumed at depth 44 shard 1:8 with 271 boxes
+PASS   r6s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s1: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s1: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 383 boxes
+PASS   r6s1: exit frontier d49: header boxes 8 == rows 8, engine 4d0a41f1d9c554fb, sha256 e153baf8fde2c89f
+PASS   r6s2: terminal record present
+PASS   r6s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s2: resumed at depth 44 shard 2:8 with 271 boxes
+PASS   r6s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s2: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s2: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 508 boxes
+PASS   r6s2: exit frontier d49: header boxes 18 == rows 18, engine 4d0a41f1d9c554fb, sha256 473acbf279daab88
+PASS   r6s3: terminal record present
+PASS   r6s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s3: resumed at depth 44 shard 3:8 with 271 boxes
+PASS   r6s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s3: DIAG lines 4, sampled centre points FAILING: 0
+  r6s3: CERTIFIED (live) at depth 48, 373 boxes
+PASS   r6s4: terminal record present
+PASS   r6s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s4: resumed at depth 44 shard 4:8 with 271 boxes
+PASS   r6s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s4: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s4: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 494 boxes
+PASS   r6s4: exit frontier d49: header boxes 8 == rows 8, engine 4d0a41f1d9c554fb, sha256 6b077516d10568ae
+PASS   r6s5: terminal record present
+PASS   r6s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s5: resumed at depth 44 shard 5:8 with 271 boxes
+PASS   r6s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s5: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s5: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 393 boxes
+PASS   r6s5: exit frontier d49: header boxes 10 == rows 10, engine 4d0a41f1d9c554fb, sha256 2a94c12145b2a7b2
+PASS   r6s6: terminal record present
+PASS   r6s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s6: resumed at depth 44 shard 6:8 with 271 boxes
+PASS   r6s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s6: DIAG lines 5, sampled centre points FAILING: 0
+PASS   r6s6: NOT_DECIDED reason=maxdepth at depth 48 (work budget: maxdepth 48), 459 boxes
+PASS   r6s6: exit frontier d49: header boxes 14 == rows 14, engine 4d0a41f1d9c554fb, sha256 26e646506e29e86d
+PASS   r6s7: terminal record present
+PASS   r6s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r6s7: resumed at depth 44 shard 7:8 with 270 boxes
+PASS   r6s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r6s7: DIAG lines 4, sampled centre points FAILING: 0
+  r6s7: CERTIFIED (live) at depth 48, 364 boxes
+PASS round 6: resumed shard boxes sum 2167 == level boxes 2167 (the shards partition the level)
+PASS round 6: next level frontier d49 = concatenation of 6 exit frontiers in shard order (72 boxes), sha256 5baa73a5ed5ca8f0
+PASS round 7: level frontier cplbox_d5m5_L200_k9-0_slop_level_d49.txt depth 49: header boxes 72 == rows 72, engine 4d0a41f1d9c554fb
+PASS   r7s0: terminal record present
+PASS   r7s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s0: resumed at depth 49 shard 0:8 with 9 boxes
+PASS   r7s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s0: DIAG lines 2, sampled centre points FAILING: 0
+  r7s0: CERTIFIED (live) at depth 49, 9 boxes
+PASS   r7s1: terminal record present
+PASS   r7s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s1: resumed at depth 49 shard 1:8 with 9 boxes
+PASS   r7s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s1: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r7s1: NOT_DECIDED reason=maxdepth at depth 53 (work budget: maxdepth 53), 46 boxes
+PASS   r7s1: exit frontier d54: header boxes 2 == rows 2, engine 4d0a41f1d9c554fb, sha256 97c6599fb12d7574
+PASS   r7s2: terminal record present
+PASS   r7s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s2: resumed at depth 49 shard 2:8 with 9 boxes
+PASS   r7s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s2: DIAG lines 2, sampled centre points FAILING: 0
+  r7s2: CERTIFIED (live) at depth 49, 9 boxes
+PASS   r7s3: terminal record present
+PASS   r7s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s3: resumed at depth 49 shard 3:8 with 9 boxes
+PASS   r7s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s3: DIAG lines 3, sampled centre points FAILING: 0
+  r7s3: CERTIFIED (live) at depth 52, 33 boxes
+PASS   r7s4: terminal record present
+PASS   r7s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s4: resumed at depth 49 shard 4:8 with 9 boxes
+PASS   r7s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s4: DIAG lines 2, sampled centre points FAILING: 0
+  r7s4: CERTIFIED (live) at depth 49, 9 boxes
+PASS   r7s5: terminal record present
+PASS   r7s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s5: resumed at depth 49 shard 5:8 with 9 boxes
+PASS   r7s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s5: DIAG lines 4, sampled centre points FAILING: 0
+  r7s5: CERTIFIED (live) at depth 53, 37 boxes
+PASS   r7s6: terminal record present
+PASS   r7s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s6: resumed at depth 49 shard 6:8 with 9 boxes
+PASS   r7s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s6: DIAG lines 2, sampled centre points FAILING: 0
+  r7s6: CERTIFIED (live) at depth 49, 9 boxes
+PASS   r7s7: terminal record present
+PASS   r7s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r7s7: resumed at depth 49 shard 7:8 with 9 boxes
+PASS   r7s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r7s7: DIAG lines 4, sampled centre points FAILING: 0
+PASS   r7s7: NOT_DECIDED reason=maxdepth at depth 53 (work budget: maxdepth 53), 43 boxes
+PASS   r7s7: exit frontier d54: header boxes 4 == rows 4, engine 4d0a41f1d9c554fb, sha256 3696ac17956a135c
+PASS round 7: resumed shard boxes sum 72 == level boxes 72 (the shards partition the level)
+PASS round 7: next level frontier d54 = concatenation of 2 exit frontiers in shard order (6 boxes), sha256 63e97ddda7363994
+PASS round 8: level frontier cplbox_d5m5_L200_k9-0_slop_level_d54.txt depth 54: header boxes 6 == rows 6, engine 4d0a41f1d9c554fb
+PASS   r8s0: terminal record present
+PASS   r8s0: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s0: resumed at depth 54 shard 0:8 with 1 boxes
+PASS   r8s0: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s0: DIAG lines 2, sampled centre points FAILING: 0
+  r8s0: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s1: terminal record present
+PASS   r8s1: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s1: resumed at depth 54 shard 1:8 with 1 boxes
+PASS   r8s1: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s1: DIAG lines 2, sampled centre points FAILING: 0
+  r8s1: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s2: terminal record present
+PASS   r8s2: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s2: resumed at depth 54 shard 2:8 with 1 boxes
+PASS   r8s2: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s2: DIAG lines 2, sampled centre points FAILING: 0
+  r8s2: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s3: terminal record present
+PASS   r8s3: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s3: resumed at depth 54 shard 3:8 with 1 boxes
+PASS   r8s3: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s3: DIAG lines 2, sampled centre points FAILING: 0
+  r8s3: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s4: terminal record present
+PASS   r8s4: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s4: resumed at depth 54 shard 4:8 with 1 boxes
+PASS   r8s4: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s4: DIAG lines 2, sampled centre points FAILING: 0
+  r8s4: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s5: terminal record present
+PASS   r8s5: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s5: resumed at depth 54 shard 5:8 with 1 boxes
+PASS   r8s5: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s5: DIAG lines 2, sampled centre points FAILING: 0
+  r8s5: CERTIFIED (live) at depth 54, 1 boxes
+PASS   r8s6: terminal record present
+PASS   r8s6: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s6: resumed at depth 54 shard 6:8 with 0 boxes
+PASS   r8s6: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s6: DIAG lines 2, sampled centre points FAILING: 0
+  r8s6: CERTIFIED (live) at depth 54, 0 boxes
+PASS   r8s7: terminal record present
+PASS   r8s7: header 4d0a41f1d9c554fb == terminal 4d0a41f1d9c554fb
+PASS   r8s7: resumed at depth 54 shard 7:8 with 0 boxes
+PASS   r8s7: rulers ran (R-ORIENT, s3cert's seven, cplbox's five all PASS)
+PASS   r8s7: DIAG lines 2, sampled centre points FAILING: 0
+  r8s7: CERTIFIED (live) at depth 54, 0 boxes
+PASS round 8: resumed shard boxes sum 6 == level boxes 6 (the shards partition the level)
+PASS round 8: all 8 shards CERTIFIED -> the chain is closed
+# TOTAL: boxes evaluated over row 0 + 8 rounds x 8 shards = 433825; wall seconds summed over records = 161197 (44.8 h, serial-equivalent; each shard ran with --procs 1)
+# CHAIN: depths 19 -> 24 -> 29 -> 34 -> 39 -> 44 -> 49 -> 54 -> (round 8, every shard CERTIFIED by depth 58); every link checked above
+# VERDICT of this check: ALL PASS

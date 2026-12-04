@@ -1,0 +1,30 @@
+### certdp2_certdp  CONTENT-HASH 368f8901b799170a  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  A COPY of certdp1_certdp.py (CONTENT-HASH 60160c224ab5b2ff, READ-ONLY, neither imported nor edited) extended with the two-species Lagrange kernel of twospec1_dp.py (CONTENT-HASH a40a9c62a6fcdfb1, READ-ONLY) and with STRAT38 sec 4.4's three slop levers, ALL DEFAULT OFF.  prover1_g2prime.py is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: wall
+==============================================================================
+
+PART B -- THE SLOP WALL UNDER THE CERTIFIED ENGINE
+==============================================================================
+  TESTED INEQUALITY, IN WORDS: the certified lower bound Z*_lo MINUS THE CERTIFIED SLOP at this cell is GREATER THAN OR EQUAL TO T(d).  Separately reported (rule 13): the slop ITSELF, beside the quantity it is subtracted from, as slop/T(d) and slop/Z*.  The CROSSING is the first d at which the enclosed slop EXCEEDS Z* at every swept arity.
+  SCOPE, IN THE SAME BREATH AS THE VERDICT: gamma = arccos(3/4) at the structural corner (one-sided); hole t(L_min); grid nx = 1200, nU = 2400; obtuse branch = 'true'; levers a = False, b = False; arities = EVERY INTEGER in [d+1, 60] then a 1.30-geometric ladder to M(d), M(d) recomputed here and RULED against lencert1 sec 8 (gate G7).  BETWEEN LADDER POINTS NOTHING IS CERTIFIED: lencert1 sec 8's single-crossing assumption above m = 60 is inherited UNVERIFIED.
+
+  m1     = smallest swept arity that clears ('-' = none does)
+  m@best = the swept arity maximising (Z*-slop)/T(d)
+  a row that does not clear is NOT a claim that the cell is inhabited or that the obligation fails there -- it is the absence of a certificate
+
+   d   L_min    cap      M(d)     m1  m@best          Z*   slop_cert     Z-slop      /T(d)     slop/T     slop/Z* slop_prover
+  28   2.000  False 876176554 1282327 17677961       237.7       86.35      151.4    35.5333      20.27      0.3632       86.34
+  28   2.000   True 876176554 1282327 17677961       237.7       86.35      151.4    35.5333      20.27      0.3632       86.34
+  28   2.300  False 876176554 17677961 535421419        2819       694.4       2124   498.6281        163      0.2464       693.5
+  28   2.300   True 876176554 583672 876176554        1444       88.13       1355   318.2005      20.69     0.06105       87.27
+  28   2.700  False 876176554 243705698 876176554   1.993e+04   1.061e+04       9324  2188.7797       2491      0.5323   1.053e+04
+  28   2.700   True 876176554 583672 876176554        1509       88.13       1421   333.6302      20.69     0.05839       44.08
+
+  THE CROSSING, per (L_min, far cap): the first swept d at which the certified slop EXCEEDS Z* at the best arity, and the first at which NO swept arity clears T(d).
+    L_min = 2.00, cap = none : slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range
+    L_min = 2.00, cap = sqrt2: slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range
+    L_min = 2.30, cap = none : slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range
+    L_min = 2.30, cap = sqrt2: slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range
+    L_min = 2.70, cap = none : slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range
+    L_min = 2.70, cap = sqrt2: slop > Z* first at d = never in the swept range; nothing clears T(d) first at d = never in the swept range

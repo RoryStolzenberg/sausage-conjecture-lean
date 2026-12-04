@@ -1,0 +1,16 @@
+### htpg1_drive.py  CONTENT-HASH 20a839933f9f05be  (sha256[:16] of this driver plus htpg1_ht.py plus species1_dp_v3.py -- rule 15's provenance clause; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/htpg1_drive.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY and NEITHER EDITED NOR COPIED.
+### TABLES: chain/htpg1_ht.py (CONTENT-HASH 8bdb6aaf2d5a4eba), certified Theorem HT and Lemma PG.
+### LANE HTPG, agent htpg1.  No wall-clock or environment datum in this file (rule 5); runtimes are in the log, not here.
+
+
+==============================================================================
+THE THREE-POINT nU TREND  (gamma = 41.4096, census (1, 1, 5))
+==============================================================================
+  HELD at every nU: species1 sec 3.1's FULL three-instrument cover with the R <= 2 search set (58 triples), which is soakbank24 sec 3's own instrument, far cap NONE, nx = 1200, lever b ON, everything else as the battery above. Only nU varies.
+  nU =   2400 -> 0.991290 T   [best over the three-instrument cover: ladder L0=2.20, budget on k=2, R=2]   (259 s)
+  nU =   9600 -> 0.995358 T   [best over the three-instrument cover: ladder L0=2.20, budget on k=2, R=2]   (375 s)
+  nU =  38400 -> 0.996586 T   [best over the three-instrument cover: ladder L0=2.20, budget on k=2, R=2]   (878 s)
+  Successive gains: 2400->9600: +0.004068, 9600->38400: +0.001228
+  Gain RATIO across the two steps: 0.3019.  Under a 1/nU model with a 4x then 4x refinement the ratio would be 0.2500; under 1/sqrt(nU) it would be 0.5000.  The measured ratio is the CURVATURE soakbank24 sec 3 said its two points could not supply.
+  Geometric extrapolation of the REMAINING refinement at that ratio: +0.000531 T.  Owed at nU = 38400: +0.003414 T.

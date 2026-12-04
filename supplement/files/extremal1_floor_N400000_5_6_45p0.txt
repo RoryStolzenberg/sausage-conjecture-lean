@@ -1,0 +1,48 @@
+### extremal1_floor.py  CONTENT-HASH 462de2af7dd63e71  (sha256[:16] of this file plus extremal1_lib.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/extremal1_floor.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992) through chain/cover5a_floor.py (read-only).  LANE EXTREMAL, agent extremal1.  No wall-clock or environment datum in this file (rule 5).
+### STEP 3: the certified sub-code decomposition floor (Lemma C + certified simplex unions + Bonferroni leftovers), its admission against every member, and the DP with it.
+### also imports chain/extremal1_g5cert.py (hash folded in: 3122d44aba9e669f)
+
+==============================================================================================================
+CELL d=5 m=6 gamma=45.0000 census=(1, 0, 5)   T(5) = 1.8750000
+  HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.2), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays); member MC n=8000000, floor from member = G +/- 3 s.e.; VARIED per row: d=5 m=6 gamma=45.0000 census=(1, 0, 5) nU=2400
+  LEMMA C hypotheses: target Gram FF (tight 5-simplex) smallest eigenvalue 0.292893 (= 1 - cFF, > 0: PSD, rank 5); target Gram TF (T at cTF from 4 far, far pairwise cFF) smallest eigenvalue 0.292893 (> 0: PSD, rank 5); both realisable in R^5.
+  tables built: U_FF levels [(5, 4, 0.7071067811865476), (4, 3, 0.4142135623730951), (3, 2, 0.2928932188134525), (2, 1, 0.2265409196609864)]; U_{d-1} levels [(4, 4, 0.7071067811865476), (3, 3, 0.4142135623730951), (2, 2, 0.2928932188134525), (1, 1, 0.2265409196609864)]; T-part inner table levels [(4, 3, 0.41421356237309503), (3, 2, 0.2928932188134525), (2, 1, 0.2265409196609864)] (rho_w = 0.414213562); N = 400000  [1670 s]
+  PIECES at the report x (every certified piece as [lo, hi] or as its one-sided value; floor entries use lo of unions, hi of lenses):
+     x      F_c      U_FF[lo,hi]            left_FF   F_FF    | U_{d-1}[lo,hi]         Tpart[lo,hi]           left_TF   F_TF    | F_new   
+   25.03  0.03780  [0.031604,0.031617] 0.00619  0.03780 | [0.025370,0.025381] [0.006235,0.006236] 0.00619  0.03780 | 0.03780
+   30.02  0.06567  [0.057256,0.057272] 0.00899  0.06625 | [0.047138,0.047151] [0.010119,0.010120] 0.00899  0.06625 | 0.06625
+   35.02  0.09031  [0.089886,0.089906] 0.00701  0.09690 | [0.075908,0.075925] [0.013978,0.013981] 0.00701  0.09690 | 0.09690
+   40.01  0.10953  [0.129903,0.129928] 0.00000  0.12990 | [0.112071,0.112092] [0.017833,0.017836] 0.00000  0.12990 | 0.12990
+   45.00  0.14522  [0.177158,0.177190] 0.00000  0.17716 | [0.155625,0.155650] [0.021535,0.021539] 0.00000  0.17716 | 0.17716
+   50.06  0.18111  [0.231930,0.231969] 0.00000  0.23193 | [0.206971,0.207001] [0.024961,0.024966] 0.00000  0.23193 | 0.23193
+   55.05  0.22396  [0.291809,0.291858] 0.00000  0.29181 | [0.263959,0.263995] [0.027853,0.027861] 0.00000  0.29181 | 0.29181
+   60.05  0.27606  [0.356318,0.356377] 0.00000  0.35632 | [0.326202,0.326245] [0.030118,0.030129] 0.00000  0.35632 | 0.35632
+   70.03  0.38354  [0.493346,0.493433] 0.00000  0.49335 | [0.460990,0.461049] [0.032362,0.032379] 0.00000  0.49335 | 0.49335
+   80.02  0.51278  [0.630054,0.630174] 0.00000  0.63005 | [0.598776,0.598853] [0.031287,0.031312] 0.00000  0.63006 | 0.63006
+   89.02  0.62580  [0.742329,0.742483] 0.00000  0.74233 | [0.714630,0.714725] [0.027714,0.027746] 0.00000  0.74234 | 0.74234
+  ENCLOSURE WIDTHS (rule 13, the certification's own cost): max over the grid of hi - lo: U_FF 1.6e-04, U_{d-1} 9.7e-05, Tpart 3.2e-05; lens excess (printed by lens_hi) max 0.0e+00 / 0.0e+00.
+  ADMISSION OF THE FLOOR (rule 11 / rule 7): a certified floor may not exceed any member's coverage.  Tested inequality, in words, at EVERY DP node x <= 90 deg for each member E (fresh sampler n=8000000): F_new <= G_E(mc) + 3 s.e. (the member's upper confidence bound; exceeding it REFUSES the floor).  Nodes where F_new lies inside (G - 3se, G + 3se] are counted separately as 'within noise' -- at small x the floor is EXACT (6 sigma minus disjoint lenses at every member) and the comparison is uninformative there by construction, which is said rather than hidden.  The 1.02 F_new PLANT must be REFUSED (exceed G + 3se at some node).
+     cluster+T antipodal            min over nodes of (G + 3se - F_new) = +0.000106 at x = 22.64 deg -> PASS; nodes within noise: 40 (x in [22.5, 25.2]); G - F_new at 30/35/40/45/60 = 0.00387 0.01611 0.03784 0.05815 0.15685; plant excess over G + 3se +4.7e-04 (caught)
+     cluster+T at TF floor from F0  min over nodes of (G + 3se - F_new) = +0.000179 at x = 22.50 deg -> PASS; nodes within noise: 32 (x in [22.5, 24.7]); G - F_new at 30/35/40/45/60 = 0.00313 0.01287 0.02953 0.04072 0.07789; plant excess over G + 3se +3.4e-04 (caught)
+     crown                          min over nodes of (G + 3se - F_new) = +0.000262 at x = 22.78 deg -> PASS; nodes within noise: 56 (x in [22.5, 26.4]); G - F_new at 30/35/40/45/60 = 0.00129 0.00708 0.01784 0.02154 0.03005; plant excess over G + 3se +4.6e-04 (caught)
+     crown-b                        min over nodes of (G + 3se - F_new) = +0.000133 at x = 22.57 deg -> PASS; nodes within noise: 38 (x in [22.5, 25.1]); G - F_new at 30/35/40/45/60 = 0.00313 0.01284 0.02947 0.04057 0.07791; plant excess over G + 3se +4.2e-04 (caught)
+     T-4                            min over nodes of (G + 3se - F_new) = +0.000045 at x = 23.13 deg -> PASS; nodes within noise: 71 (x in [22.5, 27.4]); G - F_new at 30/35/40/45/60 = 0.00120 0.00703 0.01776 0.02149 0.03008; plant excess over G + 3se +6.2e-04 (caught)
+     spread crown                   min over nodes of (G + 3se - F_new) = +0.000107 at x = 22.71 deg -> PASS; nodes within noise: 30 (x in [22.5, 24.5]); G - F_new at 30/35/40/45/60 = 0.00719 0.02557 0.05346 0.07527 0.12798; plant excess over G + 3se +4.7e-04 (caught)
+     family13 s=0.25                min over nodes of (G + 3se - F_new) = +0.000063 at x = 22.78 deg -> PASS; nodes within noise: 62 (x in [22.5, 26.8]); G - F_new at 30/35/40/45/60 = 0.00166 0.00844 0.02045 0.02533 0.03774; plant excess over G + 3se +5.9e-04 (caught)
+     family13 s=0.50                min over nodes of (G + 3se - F_new) = +0.000131 at x = 22.50 deg -> PASS; nodes within noise: 49 (x in [22.5, 25.9]); G - F_new at 30/35/40/45/60 = 0.00174 0.00841 0.02037 0.02510 0.03665; plant excess over G + 3se +4.6e-04 (caught)
+     family13 s=0.75                min over nodes of (G + 3se - F_new) = +0.000097 at x = 23.20 deg -> PASS; nodes within noise: 56 (x in [22.5, 26.4]); G - F_new at 30/35/40/45/60 = 0.00165 0.00789 0.01937 0.02367 0.03392; plant excess over G + 3se +5.4e-04 (caught)
+     random 0 (repaired)            min over nodes of (G + 3se - F_new) = +0.000246 at x = 22.71 deg -> PASS; nodes within noise: 19 (x in [22.5, 23.8]); G - F_new at 30/35/40/45/60 = 0.01048 0.03768 0.08524 0.14178 0.32017; plant excess over G + 3se +2.8e-04 (caught)
+     random 1 (repaired)            min over nodes of (G + 3se - F_new) = +0.000144 at x = 22.50 deg -> PASS; nodes within noise: 25 (x in [22.5, 24.2]); G - F_new at 30/35/40/45/60 = 0.01068 0.03799 0.08413 0.13632 0.30819; plant excess over G + 3se +4.0e-04 (caught)
+     random 2 (repaired)            min over nodes of (G + 3se - F_new) = +0.000232 at x = 22.50 deg -> PASS; nodes within noise: 18 (x in [22.5, 23.7]); G - F_new at 30/35/40/45/60 = 0.01059 0.03762 0.08392 0.13814 0.31988; plant excess over G + 3se +2.9e-04 (caught)
+  ADMISSION VERDICT: worst excess of F_new over any member's G + 3se = -4.50e-05 -> PASS; plant caught: YES (PASS).
+  --- nU = 2400
+     committed floor-alone: 0.946113 T
+     F_new = max(F_c, F_FF, F_TF)     floor-alone 0.974531 T (+0.028418 vs committed) -
+     ablation: F_c + F_FF only        floor-alone 0.974527 T (+0.028414 vs committed) -
+     ablation: F_c + F_TF only        floor-alone 0.974531 T (+0.028418 vs committed) -
+     committed                        FULL COVER (R<=2) 0.998972 T -> DOES NOT CLOSE by 'ladder L0=2.20 budget k=1 R=1' [276s]
+     F_new = max(F_c, F_FF, F_TF)     FULL COVER (R<=2) 1.036193 T -> CLOSES by 'ladder L0=2.20 budget k=1 R=1' [315s]
+     ablation: F_c + F_FF only        FULL COVER (R<=2) 1.036189 T -> CLOSES by 'ladder L0=2.20 budget k=1 R=1' [291s]
+     ablation: F_c + F_TF only        FULL COVER (R<=2) 1.036193 T -> CLOSES by 'ladder L0=2.20 budget k=1 R=1' [287s]
+DONE -- extremal1_floor terminal marker.

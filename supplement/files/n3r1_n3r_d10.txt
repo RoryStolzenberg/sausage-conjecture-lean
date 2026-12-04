@@ -1,0 +1,106 @@
+n3r1_n3r.txt -- generator chain/n3r1_n3r.py  CONTENT-HASH a63103375c32629e
+  (sha256[:16] over the generator PLUS every project-local module it imports:
+   n3r1_n3r.py, n3corner1_n3.py -- the latter READ-ONLY, [float] diagnostics only)
+ENGINE: the m = 3 POINTED-CORNER RESIDUE of the covering gap -- ledger row 2.3.3-01
+  item (b'), the part n3corner1's LEMMA N3-BONF cannot reach because it DROPS the
+  triple term R.  This engine certifies a LOWER bound on K*R and composes it with
+  the identity G3 = psi(g12) + psi(g13) + psi(g23) - 1 + K*R.
+TESTED INEQUALITY, IN WORDS: the union-route margin
+  G3 = K E[h(A)^d ; A > 0] - 2 (1 - theta3),  A(u) = max over the THREE claimants,
+  is GREATER THAN OR EQUAL TO ZERO at every pointed 3-point direction set whose
+  pairwise angles all lie at or above 41.4096 deg -- at EVERY polar-cone measure
+  theta3, i.e. on the whole geometric range theta3 in [0, 0.327460].
+  The certified sufficient condition, panel triple by panel triple, is
+    STAGE 1  psi_lo(g12)+psi_lo(g13)+psi_lo(g23) - 1 + K*theta3_lo >= 0
+             (LEMMA N3R-DUAL: R >= theta3, closed form, no quadrature), or failing that
+    STAGE 2  psi_lo(g12)+psi_lo(g13)+psi_lo(g23) - 1 + K*R_lo(box) >= 0
+             (LEMMA N3R-COND: the 2-D conditional form, enclosed from BELOW).
+  G3 >= 0 <=> E[h^d | A > 0] >= T(d) (Prop 1.2's form); a certified region closes
+  (E-theta') at every m = 3 vertex cell in it, every norms >= 2 (Lemma Phi-true).
+THE FAR CAP DOES NOT ENTER: min(sec x, csc x) <= sqrt2 pointwise, so at L_min = 2 the
+  uncapped kernel IS the sqrt2-capped kernel; ONE run covers both readings.
+SCOPE: gamma panels of 2.000 deg on [41.4096, 180] deg (gamma is an INTERVAL in every
+  evaluation); 2000 a-panels per gamma panel for psi; R_lo on 800 x 800 (a,s) panels with
+  a 40000-node mpmath Phibar table; realizability of the spherical triangle is NOT imposed
+  in STAGE 1 (a RELAXATION -- the swept region is strictly larger than the geometry
+  admits) and IS used in STAGE 2 (cos delta_j clamped to [-1,1]; a stage-2 box with no
+  realizable member is VACUOUS and is named); d in [10].
+ARITHMETIC (certdp1_CERTDP.md sec 1.3): (A1) IEEE-754 binary64 with np.nextafter;
+  (A2) the kernel branch point 1/sqrt2 is a GRID NODE; (A3) no libm transcendental
+  reaches a certified number -- every sin/cos/tan/gamma/betainc goes through mpmath;
+  (A4) the grids are DEFINITIONS of the discrete programme.  psi is mpmath iv (dps 30);
+  R_lo is mpmath-tabulated with per-operation directed rounding toward -inf.
+
+==============================================================================
+d = 10    T(d) in [2.58689939248, 2.58689939248]
+==============================================================================
+  R1 Ecap identity: closed form T(d)/2 = 1.293449696 must lie in the quadrature enclosure [1.29107943, 1.295825969] -> PASS
+  R2 gamma=  60.0: this engine G2 in [0.24583330, 0.24859735]  committed [0.24382087, 0.25062592] -> OVERLAP
+  R2 gamma= 120.0: this engine G2 in [0.19081176, 0.19168911]  committed [0.18746910, 0.19504231] -> OVERLAP
+  R2 gamma= 170.0: this engine G2 in [0.03370324, 0.03434506]  committed [0.03020174, 0.03785739] -> OVERLAP
+     R2 sources (file|sha256[:16]): small2_pair_corner_d10.txt|c329ab4b729be07b; soakstock12_corner_sub60_d9-11.txt|1a1e3333f0ccb976
+  R3 END identities: J(180) in [0.000e+00, 8.231e-04] must contain 0; psi(180) in [0.49936360, 0.50000000] must contain 1/2; psi(0) in [-0.00367897, 0.00366040] must contain 0 -> PASS
+  STAGE 2 boxes: 0 panel triples fail STAGE 1 and are sent to LEMMA N3R-COND; 0 of them contain NO realizable triple (VACUOUS, named below, R_lo = 0 used)
+  N0a psi table vs n3corner1_n3_d10.txt|e2dad348c4078e68 at 8 shared panels: the two enclosures must OVERLAP (threshold-free) -> OVERLAP; worst endpoint difference 4.914e-09.  This is a RE-IMPLEMENTATION of the same enclosure scheme, not an independent route -- the independent route is ruler R2 (small2's committed G2 through a different decomposition).
+  N0b THE EQUALITY CASE and the REDUCTION'S COST (rule 13): K*R_lo beside n3corner1's independently computed K*R at its eight priced configurations.
+      (g12,g13,g23) deg          theta3    K*R (n3corner1, S^2 quad)    K*R_lo (certified)      cost K*R - K*R_lo
+      (180.0, 90.0, 90.0)       0.00000            0.000000              0.000000             +0.000000
+      (108.0, 108.0, 108.0)     0.05000            0.040050              0.039435             +0.000615
+      (120.0, 120.0, 120.0)     0.00000            0.000000              0.000000             +0.000000
+      (60.0, 132.0, 132.0)      0.05000            0.039740              0.039104             +0.000636
+      (41.4096, 150.0, 150.0)   0.02582            0.020150              0.019645             +0.000505
+      (90.0, 90.0, 90.0)        0.12500            0.108120              0.107122             +0.000998
+      (60.0, 60.0, 60.0)        0.25000            0.269950              0.267769             +0.002181
+      (41.4096, 41.4096, 41.4096)   0.32746            0.434350              0.430840             +0.003510
+      At theta3 = 0 the cost is EXACTLY 0 -- N3R-DUAL's and N3R-COND's shared equality case; the cost above is measured AWAY from it, out to theta3 = 0.32746, worst 0.003510
+  N4 LEMMA N3R-COND's 2-D conditional form, run through THIS engine's code path,
+     against n3corner1's INDEPENDENT S^2-in-the-span quadrature (a different
+     conditioning) and against its float conditional form (rule 7, kind-different):
+     (g12,g13,g23) deg        K*R_lo (cert)   K*R S^2 quad   K*R cond [float]   rel |quad-cond|
+     (41.4096, 41.4096, 41.4096)   0.430840       0.434348       0.434348        1.93e-06 
+     (41.4096, 41.4096, 60.0000)   0.364270       0.367305       0.367300        1.41e-05 
+     (45.0000, 50.0000, 55.0000)   0.346975       0.349843       0.349833        2.79e-05 
+     (60.0000, 60.0000, 60.0000)   0.267769       0.269948       0.269960        4.31e-05 
+     (50.0000, 70.0000, 90.0000)   0.199317       0.200993       0.200989        2.07e-05 
+     (41.4096, 90.0000, 120.0000)   0.127668       0.128940       0.128915        1.88e-04 
+     (90.0000, 90.0000, 90.0000)   0.107122       0.108119       0.108125        5.41e-05 
+     (108.0000, 108.0000, 108.0000)   0.039435       0.040054       0.040056        3.37e-05 
+     (60.0000, 132.0000, 132.0000)   0.039104       0.039742       0.039739        7.62e-05 
+     (41.4096, 150.0000, 150.0000)   0.019645       0.020148       0.020150        6.72e-05 
+  N2 Monte Carlo of the DEFINING object R = E[h(min_j a_j)^d ; min_j a_j > 0]
+     -- u uniform on S^{d-1}, a_j = <u, eta_j>, 400000 directions -- at 50 random
+     REALIZABLE triples of the RESIDUE (every pairwise angle >= 41.4096 deg, theta3 >
+     REACH(10) = 0.296).  The certified K*R_lo must NOT exceed the MC value:
+     z = (R_MC - R_lo)/sigma over 50 triples: min -0.56, median +1.70, max +4.45; R_lo/R_MC in [0.9827, 1.0022]
+     DETECTION FLOOR (rule 19: what this probe COULD have caught): 5 sigma is 1.854% to 1.996% of R, median 1.934%; a PLANT that inflates R_lo by 2% is caught at 3 of the 50 triples.
+     the 2%% plant fires, so this probe CAN fail; it did not fail on the real R_lo at any triple.
+  SWEEP SCOPE: 59640 ordered panel triples in scope on gamma in [41.4096, 180.0000] deg (70 panels); NO constraint on theta3 -- the whole geometric range theta3 in [0, 0.327460]; STAGE 1 (R >= theta3, closed form) certified 59640, STAGE 2 (R >= R_lo, LEMMA N3R-COND) evaluated 0
+  SWEEP STAGE 1 worst: +0.15205907 at [41.410,43.410]+[41.410,43.410]+[41.410,43.410]
+  SWEEP VERDICT: CERTIFIED -- every in-scope triple has psi_lo(g12)+psi_lo(g13)+psi_lo(g23) - 1 + K*R_lo >= 0, i.e. G3 >= 0, at EVERY theta3; WORST CERTIFIED SLACK over both stages +0.15205907, at [41.410,43.410]+[41.410,43.410]+[41.410,43.410], carried by STAGE 1
+  N1 ORIENTATION ON R_lo: the 10 clustered-corner triples routed to STAGE 2 certify with R_lo (CERTIFIED) and MUST NOT certify with the sign of R_lo flipped (NOT CERTIFIED) -> FIRED
+  N3 KERNEL LADDER: h -> s*h recomputed through the REAL psi routine on all 70 panels and through R_lo (R scales exactly as s^d), driving the SAME verdict printer:
+     s = 1.01: psi moved by up to 0.060434 -> verdict still CERTIFIED
+     s = 1.02: psi moved by up to 0.126500 -> verdict CAUGHT (NOT CERTIFIED)
+     smallest kernel scale CAUGHT: 1.02 (a scale <= 1.10 must be caught); the SAFE direction s = 0.98 must still CERTIFY: CERTIFIED -> FIRED
+  PLANTS (each drives the SAME verdict printer a real run uses):
+     psi - 1e9 on one panel -> NOT CERTIFIED                                  -> FIRED
+     psi + 1e9 on every panel -> CERTIFIED (the OTHER orientation)            -> FIRED
+     absent psi (None) is a FAIL, not a comparison                            -> FIRED
+     a sweep with NO in-scope triple REFUSES a verdict                        -> FIRED
+     absent R_lo (no value for a stage-2 box) is a FAIL, not a skip           -> FIRED
+     ORIENTATION GATE: false bounds -3e-6 (stage 1) and -1e-6 (stage 2) must FAIL -> FIRED
+     ORIENTATION GATE: a true bound +1e-6 must PASS (both signs exercised)    -> FIRED
+  GATES: R1=PASS  R2=PASS  R3=PASS  N0=PASS  N4=PASS  N2=PASS  SWEEP=PASS  N1=PASS  N3=PASS  PLANTS=PASS
+  VERDICT d=10: the m = 3 pointed corner RESIDUE (theta3 above REACH(10) = 0.296, out to the geometric maximum 0.327460), every pairwise angle >= 41.4096 deg, every norms >= 2, hole 0, capped and uncapped, is CERTIFIED
+  psi panel table (gamma_lo, gamma_hi, psi_lo, psi_hi) every 10th panel:
+    [ 41.410,  43.410]  psi in [0.30177795, 0.32961161]
+    [ 61.410,  63.410]  psi in [0.41347537, 0.43602182]
+    [ 81.410,  83.410]  psi in [0.48141659, 0.49849833]
+    [101.410, 103.410]  psi in [0.51079384, 0.52453379]
+    [121.410, 123.410]  psi in [0.51868886, 0.53069195]
+    [141.410, 143.410]  psi in [0.51511997, 0.52618736]
+    [161.410, 163.410]  psi in [0.50547793, 0.51608493]
+    [179.410, 180.000]  psi in [0.49839789, 0.50164000]
+  END OF SHARD d=10
+==============================================================================
+TERMINAL MARKER: n3r1_n3r shard complete for d in [10]; ALL GATES AND SWEEPS PASS

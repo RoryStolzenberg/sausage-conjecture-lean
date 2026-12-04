@@ -1,0 +1,31 @@
+# regen_env.lock -- lane regenad (2026-10-15). STATUS: LIVE (the pinned generator environment of lean/tools/regen_check.py).
+# The environment the generated Lean trees were emitted in and are regenerated in (lean/plans/trust.md practice 4;
+# lean/plans/endpass.md sec 1.5 item 5b). Third-party imports of the generator closure (an AST walk of the generator
+# files, local imports followed): numpy, scipy, mpmath, and numba through
+# chain/trkcert_cert.py (in the content hash of cert-gen-trk/trk_grid.py), nothing else; gmpy2 is ABSENT, so mpmath runs on its
+# pure-Python backend, and an install of gmpy2 changes that backend. python-flint is installed but imported by no
+# emitter. A content hash covers each generator, not this environment: fwcgen.py places points with float64 scipy,
+# so an upgrade could change emitted bytes while every hash stays the same.
+# `regen_check.py run` compares every line with the live values (the python3 the families run, lean-toolchain,
+# lake-manifest.json) and REFUSES on any difference unless --allow-env-drift is given, which every verdict line
+# then prints. Format: <key> <value>, one per line.
+python 3.13.9
+numpy 2.4.2
+scipy 1.17.1
+mpmath 1.3.0
+gmpy2 absent
+flint 0.9.0
+numba 0.64.0
+mpmath-backend python
+machine x86_64
+libc glibc-2.35
+lean-toolchain leanprover/lean4:v4.35.0-rc3
+lake:mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+lake:plausible fb13df72ecefd8ddbf9291021d7f33a8673eb57b
+lake:LeanSearchClient 29ff470276c725ae01505d55b17148c18fc7dfd3
+lake:importGraph 7e81a29bda33a6b257bd37557a6aa6aebe175d96
+lake:proofwidgets c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1
+lake:aesop a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea
+lake:Qq 37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9
+lake:batteries 3b7c8101932390d60e92a3f3d917901d5b5a773b
+lake:Cli 843844fa601dd56767b1eb22b7ada5b64d5e567a

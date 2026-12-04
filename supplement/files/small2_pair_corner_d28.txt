@@ -1,0 +1,35 @@
+small2_pair_corner.txt -- generator chain/small2_pair_corner.py  CONTENT-HASH 496e3c8ea0424c9f  (sha256[:16] over the generator; no project-local import)
+ENGINE: the m = 2 pointed corner (hole 0, norms 2) near the antipodal limit, by the exact 1-D identity in interval arithmetic (mpmath iv, dps 30).
+TESTED INEQUALITY, IN WORDS: the union-route margin G(gamma) = K E[h(A)^d ; A>0] - 2(1-theta) is GREATER THAN OR EQUAL TO ZERO for every gamma in the panel;
+  a panel is CERTIFIED when the interval lower bound of G over the whole gamma-panel is > 0, or (END panel only) when the interval upper bound of dG/dgamma is < 0 and G(pi) = 0 exactly.
+  G >= 0 <=> E[h^d | A > 0] >= T(d)  (Prop 1.2's form); a certified panel closes (E-theta') at every m = 2 vertex cell whose directions are at that angle, every norms >= 2 (Lemma Phi-true), by margin_true >= G.
+SCOPE: gamma from 60.0deg to 180deg in panels of 2.0deg (gamma is an INTERVAL in every evaluation), END panel of 5.0deg; a-integral on 4000 panels; d in [28].
+
+==============================================================================
+d = 28    T(d) in [4.25986546452, 4.25986546452]
+==============================================================================
+  R1 END identity: G(pi) enclosure [-0.011707197, 0.011458215] must contain 0 -> PASS;  E[h^d]/T at pi in [0.9941464017, 1.005729107] (must contain 1)
+  R2 gamma= 60.0: identity G in [0.39683931, 0.4189899]  MC G = +0.377015 +- 0.068047 (z = -0.45)  theta: identity 0.333333 MC 0.33371
+  R2 gamma=120.0: identity G in [0.23556702, 0.25862631]  MC G = +0.226356 +- 0.060505 (z = -0.34)  theta: identity 0.166667 MC 0.16578
+  R2 gamma=170.0: identity G in [0.030944759, 0.054107754]  MC G = -0.039494 +- 0.049234 (z = -1.67)  theta: identity 0.0277778 MC 0.02767
+  R3 PLANTS at gamma=120: G - 1e9 -> NOT CERTIFIED (required NOT CERTIFIED); G + 1e9 -> CERTIFIED (required CERTIFIED); kernel cap 1.0 plant (E := 1 - theta): G = -1.27542 (must be < 0) 
+  END panel [175.0, 180]: dG/dgamma enclosure over the WHOLE panel (b-variable) [-0.243854, -0.243175] -> CERTIFIED (G decreasing to its exact zero at 180);  G at the panel's left end [0.00971548, 0.0328803]
+  R4 END slope closed form (K - 2)/(2 pi) per radian = -0.243587 = -0.00425139 per degree; the END-panel enclosure of dG/dgamma must contain it -> PASS
+  SWEEP: 58 panels CERTIFIED, 0 NOT, on gamma in [60.0, 175.0]; worst certified-side lower bound 0.00840859 at panel starting 174.0deg   [307s]
+  panel table (gamma_lo, gamma_hi, G_lo, G_hi):
+    [  60.0,   62.0]  G in [0.3857282, 0.4291328]  ok
+    [  70.0,   72.0]  G in [0.3753708, 0.4167321]  ok
+    [  80.0,   82.0]  G in [0.3550371, 0.3950505]  ok
+    [  90.0,   92.0]  G in [0.3280681, 0.3671598]  ok
+    [ 100.0,  102.0]  G in [0.2965097, 0.334949]  ok
+    [ 110.0,  112.0]  G in [0.2616763, 0.2996424]  ok
+    [ 120.0,  122.0]  G in [0.2244559, 0.2620739]  ok
+    [ 130.0,  132.0]  G in [0.1854766, 0.2228374]  ok
+    [ 140.0,  142.0]  G in [0.1452014, 0.1823737]  ok
+    [ 150.0,  152.0]  G in [0.1039862, 0.1410243]  ok
+    [ 160.0,  162.0]  G in [0.06211663, 0.09906569]  ok
+    [ 170.0,  172.0]  G in [0.01983365, 0.05673262]  ok
+    [ 172.0,  174.0]  G in [0.01134653, 0.0482398]  ok
+    [ 174.0,  175.0]  G in [0.008408586, 0.03843584]  ok
+  VERDICT d=28: the m = 2 pointed corner G(gamma) >= 0 on gamma in [60.0deg, 180deg] is CERTIFIED (theta0 = (pi-gamma)/(2pi) in [0, 0.3333]).
+

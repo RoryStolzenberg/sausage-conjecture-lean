@@ -1,0 +1,50 @@
+### dp2_drive  DRIVER+ENGINE CONTENT-HASH 4136758325a17aa5  (sha256[:16] over dp2_drive.py + dp2_engine.py)
+### ENGINE CONTENT-HASH 16fda0e3093b5fc5  (dp2_engine.py alone; it imports no project-local module)
+### OLD values: chain/dp2h1_rows.tsv (helper dp2h1, generator 550116d952590a3c), strings copied from the committed records.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum in this file (rule 5).
+### GRADE: every 'new' number is [certified] under dp2_engine.py's (A1)-(A4) and the validity of the
+###        constraint set (EX)/(UB)/(LV)/(HL)/(FW) and Lemma LEN, which dp2_REPORT.md reads; a [certified]
+###        row is a certified value of the DP's bound, not by itself a discharge of an obligation.
+==============================================================================
+TESTED INEQUALITY, IN WORDS, EVERY ROW: the certified DP optimum Z*_lo MINUS its certified slop IS GREATER
+THAN OR EQUAL TO T(d) (T taken at its upper float); CLEARS iff the rounded-down margin is >= 0.
+  gate: planted z-slop=-1000000000 must read FAILS -> FAILS
+  gate: planted z-slop=+1000000000 must read CLEARS -> CLEARS
+  gate: planted z-slop=+3.78516548 must read FAILS -> FAILS
+  gate: planted z-slop=+3.785165488 must read CLEARS -> CLEARS
+  gate: planted z-slop=+3.785165484 must read FAILS -> FAILS
+  gate: planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  gate: planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  ORIENTATION GATE: FIRES (pass)
+  cap-measure rulers at d = 22 (rule 7, two kinds): |betainc - sin^n recursion @dps200| max 1.398e-34; |betainc - quadrature| max 1.148e-41  (threshold 1e-30, else the build aborts)
+  T(22) upper float = 3.7851654840160869;  gh_lo = 0.36136712390670778 (float64 <= arccos(3/4)/2; the old lineage's gh = 0.36136712390670783)
+HELD AT EVERY ROW (rule 19): L_min = 2.00; gamma = 2*gh_lo; lever a OFF (not implemented: no load-bearing row uses it);
+  ceil_mode 'up' (the old lineage's ceiling rounding, so values are comparable); cap table n = 200001 at dps 40;
+  FW nsub = 64 where FW is ON; obtuse c = 1 except block CERTDP1 (committed 2^(d/2), a ruler on certdp1's own terms).
+VARIED: block, m, far cap, hole (t(2) / none), lever b, FW, (nx, nU) at NX3.
+COLUMNS: block d m cap hole b FW nx nU | NEW (Z-slop)/T [this engine: exact first-band gap]  NEWoldform [the same z with the
+  slop in the OLD first-band form, dU at band 0 -- the like-for-like column]  OLD value  (NEWoldform - OLD) | NEW verdict / OLD verdict |
+  z slop slopOF seg(method) TV b0 gap0 dU q1om(what the dU form omits when gap0 > dU) j0 jstart fwconf floormax | old source
+  The verdict is this engine's own (slop with the exact gap).  NEWoldform - OLD is expected = +seg(exact) - seg(old lower sum)
+  over T, i.e. a few 1e-7 .. 1e-5, POSITIVE; any other size or sign is a finding.
+==============================================================================
+FW_S13_C0b0  22  23 none  t2   OFF OFF  1200   2400 | NEW -1.467631204  NEWoldform -1.468493427  OLD -1.4685      +6.573e-06 | FAILS / not in clears list | z=3.974869915217 slop=9.530097e+00 slopOF=9.533361e+00 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:47
+FW_S13_C0b1  22  23 none  t2   ON  OFF  1200   2400 | NEW 0.958511599  NEWoldform 0.958511599  OLD 0.9585       +1.160e-05 | FAILS / not in clears list | z=3.974869915217 slop=3.467449e-01 slopOF=3.467449e-01 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:47
+FW_S13_C1b0  22  23 none  t2   OFF ON   1200   2400 | NEW -0.563663724  NEWoldform -0.564525947  OLD -0.5645      -2.595e-05 | FAILS / not in clears list | z=7.396536418113 slop=9.530097e+00 slopOF=9.533361e+00 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=94 | chain/soakstock14_fw_S13_d22.txt:47
+FW_S13_C1b1  22  23 none  t2   ON  ON   1200   2400 | NEW 1.862479079  NEWoldform 1.862479079  OLD 1.8625       -2.092e-05 | CLEARS / CLEARS | z=7.396536418113 slop=3.467449e-01 slopOF=3.467449e-01 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=94 | chain/soakstock14_fw_S13_d22.txt:47
+FW_S13_C0b0  22  23 sqrt2 t2   OFF OFF  1200   2400 | NEW -1.467631204  NEWoldform -1.468493427  OLD -1.4685      +6.573e-06 | FAILS / not in clears list | z=3.974869915217 slop=9.530097e+00 slopOF=9.533361e+00 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:67
+FW_S13_C0b1  22  23 sqrt2 t2   ON  OFF  1200   2400 | NEW 0.958511599  NEWoldform 0.958511599  OLD 0.9585       +1.160e-05 | FAILS / not in clears list | z=3.974869915217 slop=3.467449e-01 slopOF=3.467449e-01 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:67
+FW_S13_C1b0  22  23 sqrt2 t2   OFF ON   1200   2400 | NEW -0.563663724  NEWoldform -0.564525947  OLD -0.5645      -2.595e-05 | FAILS / not in clears list | z=7.396536418113 slop=9.530097e+00 slopOF=9.533361e+00 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=94 | chain/soakstock14_fw_S13_d22.txt:67
+FW_S13_C1b1  22  23 sqrt2 t2   ON  ON   1200   2400 | NEW 1.862479079  NEWoldform 1.862479079  OLD 1.8625       -2.092e-05 | CLEARS / CLEARS | z=7.396536418113 slop=3.467449e-01 slopOF=3.467449e-01 seg=0.000000002647(closed-form) TV=4025.374194 b0=4.344216 gap0=8.9369e-04 dU=1.3095e-03 q1om=0.00e+00 j0=46 jstart=46 fwconf=0 floormax=94 | chain/soakstock14_fw_S13_d22.txt:67
+FW_S13_C0b0  22  24 none  t2   OFF OFF  1200   2400 | NEW -1.453806446  NEWoldform -1.455508718  OLD -1.4555      -8.718e-06 | FAILS / not in clears list | z=4.024019188663 slop=9.526917e+00 slopOF=9.533361e+00 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:48
+FW_S13_C0b1  22  24 none  t2   ON  OFF  1200   2400 | NEW 0.968506328  NEWoldform 0.968506328  OLD 0.9685       +6.328e-06 | FAILS / not in clears list | z=4.024019188663 slop=3.580625e-01 slopOF=3.580625e-01 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:48
+FW_S13_C1b0  22  24 none  t2   OFF ON   1200   2400 | NEW -0.536540100  NEWoldform -0.538242371  OLD -0.5382      -4.237e-05 | FAILS / not in clears list | z=7.496024104111 slop=9.526917e+00 slopOF=9.533361e+00 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=95 | chain/soakstock14_fw_S13_d22.txt:48
+FW_S13_C1b1  22  24 none  t2   ON  ON   1200   2400 | NEW 1.885772674  NEWoldform 1.885772674  OLD 1.8858       -2.733e-05 | CLEARS / CLEARS | z=7.496024104111 slop=3.580625e-01 slopOF=3.580625e-01 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=95 | chain/soakstock14_fw_S13_d22.txt:48
+FW_S13_C0b0  22  24 sqrt2 t2   OFF OFF  1200   2400 | NEW -1.453806446  NEWoldform -1.455508718  OLD -1.4555      -8.718e-06 | FAILS / not in clears list | z=4.024019188663 slop=9.526917e+00 slopOF=9.533361e+00 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:68
+FW_S13_C0b1  22  24 sqrt2 t2   ON  OFF  1200   2400 | NEW 0.968506328  NEWoldform 0.968506328  OLD 0.9685       +6.328e-06 | FAILS / not in clears list | z=4.024019188663 slop=3.580625e-01 slopOF=3.580625e-01 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=0 | chain/soakstock14_fw_S13_d22.txt:68
+FW_S13_C1b0  22  24 sqrt2 t2   OFF ON   1200   2400 | NEW -0.536540100  NEWoldform -0.538242371  OLD -0.5382      -4.237e-05 | FAILS / not in clears list | z=7.496024104111 slop=9.526917e+00 slopOF=9.533361e+00 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=95 | chain/soakstock14_fw_S13_d22.txt:68
+FW_S13_C1b1  22  24 sqrt2 t2   ON  ON   1200   2400 | NEW 1.885772674  NEWoldform 1.885772674  OLD 1.8858       -2.733e-05 | CLEARS / CLEARS | z=7.496024104111 slop=3.580625e-01 slopOF=3.580625e-01 seg=0.000000002763(closed-form) TV=4025.374194 b0=4.344216 gap0=4.8853e-04 dU=1.3095e-03 q1om=0.00e+00 j0=47 jstart=47 fwconf=0 floormax=95 | chain/soakstock14_fw_S13_d22.txt:68
+==============================================================================
+SHARD SUMMARY d = 22: 16 rows run; 16 compared with an OLD value (NEWoldform vs OLD); 16 agree within the record's rounding + 2e-5; worst |new - old| = 4.237e-05; verdict mismatches: 0.  Range: the blocks and arities listed in dp2_drive.jobs_for(22).
+DONE -- dp2_drive terminal marker, d = 22.

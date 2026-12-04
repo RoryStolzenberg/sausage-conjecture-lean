@@ -1,0 +1,251 @@
+### soakstock20_nx3drive  DRIVER CONTENT-HASH f2a74ed48bcb1ab0  (sha256[:16] over soakstock20_nx3drive.py plus mcfloor1e_dp_v2.py, soakstock17_nxdrive.py, the project-local modules this shard loads)
+### ENGINE-HASH mcfloor1e_dp_v2.py = b0175870a6a79ade  (the engine's own, imported READ-ONLY and BYTE-IDENTICAL, rule 2)
+### NOT AN ENGINE: no bound is built here.  Every number is the imported engine's own certified DP optimum minus its own certified slop.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum appears in this file (rule 5); the content hash is deterministic provenance.
+### BAND NX3 -- the JOINT (nx, nU) refinement at the d = 6 corner, past every committed grid.  Rule 19's held-parameter clause.
+### THE CAVEAT THAT BINDS EVERY FW-ON COLUMN: Theorem FW's audit is lane fwread1's and its verdict binds every 'clause ON' column.  The clause-OFF columns are unaffected either way.
+==============================================================================
+CELL d6corner   tag d6_nU38400   d = 6   nU = 38400
+==============================================================================
+SETTINGS HELD CONSTANT ACROSS THIS SHARD, PRINTED HERE AND REPEATED IN EVERY ROW
+(rule 19(a): a driver prints every setting it did NOT vary, in every line it emits --
+a lever held across a family is invisible in every column of it):
+  engine        : mcfloor1e_dp_v2.py, imported READ-ONLY
+  gamma         : arccos(3/4) = 41.4096 deg -- ONE-SIDED (the row bounds every cell separated by AT LEAST gamma)
+  L_min         : 2.00
+  hole          : t(L_min) = 0.077350269, passed EXPLICITLY and never by the t=None sentinel (rule 11)
+  obtuse        : 'true' (the EXACT rho-hat = 1 branch)
+  mode          : 'cert'
+  lever a       : OFF at every row in this shard
+  lever c       : LEVER (c) IS nU ITSELF in leverc7_d7.txt's own naming -- that file's header reads 'VARIED: nU (the lever under test)'.  This band EXTENDS that lever past its committed top (9600) and varies nx jointly with it.
+  fw_nsub       : 64
+  T(6)         : 2.037183272
+  VARIED        : nx in [1200, 2400, 4800, 9600]; m in [7, 8, 9]; far cap in ['none', 'sqrt2']; lever b in [0, 1]; FW in [1]
+  NOT VARIED WITHIN THIS SHARD, VARIED ACROSS THE BAND : nU (this shard is at nU = 38400; the band runs nU in [9600, 19200])
+
+THE TESTED INEQUALITY, IN WORDS: the engine's certified lower bound
+Z*_lo MINUS its own certified slop, divided by T(d), is GREATER
+THAN OR EQUAL TO ONE.  A row that does not clear is NOT a claim
+that the cell is inhabited -- it is the absence of a certificate
+at that grid.
+
+ORIENTATION GATE (rule 19), run BEFORE any decision row.
+  In words: a planted value of -1e9 must be reported as DOES NOT
+  CLEAR, and a planted value of +1e9 as CLEARS.
+    planted (Z*-slop)/T = -1e+09 -> DOES NOT CLEAR   (required DOES NOT CLEAR)
+    planted (Z*-slop)/T = +1e+09 -> CLEARS   (required CLEARS)
+  -> FIRES (pass).  The comparison is oriented.
+
+PINNED RULER (rule 7).  Source: chain/leverc7_d7.txt L113-L115, block 'THE NEGATIVE ON RECORD: d = 6's three corner cells at nU = 9600', far-cap-none columns.
+  ANCHORED at nx = 1200 AND nU = 9600 -- the settings
+  that produced the COMMITTED number, NOT this shard's own
+  (nU = 38400).  The band pushes nU past every committed value,
+  so a ruler keyed by the shard's nU would have nothing to run
+  against; anchoring it is what keeps it able to fail.
+  The anchor row must reproduce the committed number to the four
+  decimals that artifact prints.  A miss ABORTS.
+    m=7    cap=none  FW=on b=off  committed     0.9662   measured     0.966217 ->     0.9662   MATCH
+    m=7    cap=none  FW=on b=on  committed     0.9668   measured     0.966829 ->     0.9668   MATCH
+    m=7    cap=sqrt2 FW=on b=off  committed     0.9662   measured     0.966217 ->     0.9662   MATCH
+    m=7    cap=sqrt2 FW=on b=on  committed     0.9668   measured     0.966829 ->     0.9668   MATCH
+    m=8    cap=none  FW=on b=off  committed     0.9821   measured     0.982140 ->     0.9821   MATCH
+    m=8    cap=none  FW=on b=on  committed     0.9827   measured     0.982696 ->     0.9827   MATCH
+    m=8    cap=sqrt2 FW=on b=off  committed     0.9821   measured     0.982140 ->     0.9821   MATCH
+    m=8    cap=sqrt2 FW=on b=on  committed     0.9827   measured     0.982696 ->     0.9827   MATCH
+    m=9    cap=none  FW=on b=off  committed     0.9967   measured     0.996747 ->     0.9967   MATCH
+    m=9    cap=none  FW=on b=on  committed     0.9973   measured     0.997258 ->     0.9973   MATCH
+    m=9    cap=sqrt2 FW=on b=off  committed     0.9967   measured     0.996747 ->     0.9967   MATCH
+    m=9    cap=sqrt2 FW=on b=on  committed     0.9973   measured     0.997258 ->     0.9973   MATCH
+  RULER: 12 of 12 MATCH.
+  SCOPE OF THAT VERDICT (rule 19's scope-reporting clause): it
+  ranged over d = 6, m in [7, 8, 9],
+  far cap in [none, sqrt2], FW ON only, lever b in [off, on],
+  L_min = 2.00, hole t(L_min), nx = 1200, nU = 9600 -- 12 rows.
+  IT DID NOT RANGE OVER: the FW-clause-OFF columns (no FW-off row
+  of this shard is pinned -- the committed C0 columns exist in
+  that artifact but this shard runs FW in [1] only), nor over
+  any nx but 1200, nor over any nU but 9600.  Those are
+  exactly the axes the ablation below moves, which is why the
+  ruler can fail: it is a fixed point the ablation departs FROM.
+
+THE ABLATION.  nx varied over [1200, 2400, 4800, 9600] at nU = 38400; every
+setting in the header above held.  The cost column is measured
+against nx = 1200 AT THIS SHARD'S OWN nU (rule 13: a
+reduction's cost is printed beside the reduced quantity).
+
+  d6corner  d=6   m=7       nx=1200  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.967888 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=7       nx=2400  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.968856 | does not clear | cost vs nx=1200:  +0.000968
+  d6corner  d=6   m=7       nx=4800  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969341 | does not clear | cost vs nx=1200:  +0.001453
+  d6corner  d=6   m=7       nx=9600  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969584 | does not clear | cost vs nx=1200:  +0.001696
+
+  d6corner  d=6   m=7       nx=1200  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.968041 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=7       nx=2400  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969009 | does not clear | cost vs nx=1200:  +0.000968
+  d6corner  d=6   m=7       nx=4800  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969494 | does not clear | cost vs nx=1200:  +0.001454
+  d6corner  d=6   m=7       nx=9600  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969737 | does not clear | cost vs nx=1200:  +0.001697
+
+  d6corner  d=6   m=7       nx=1200  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.967888 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=7       nx=2400  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.968856 | does not clear | cost vs nx=1200:  +0.000968
+  d6corner  d=6   m=7       nx=4800  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969341 | does not clear | cost vs nx=1200:  +0.001453
+  d6corner  d=6   m=7       nx=9600  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969584 | does not clear | cost vs nx=1200:  +0.001696
+
+  d6corner  d=6   m=7       nx=1200  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.968041 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=7       nx=2400  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969009 | does not clear | cost vs nx=1200:  +0.000968
+  d6corner  d=6   m=7       nx=4800  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969494 | does not clear | cost vs nx=1200:  +0.001454
+  d6corner  d=6   m=7       nx=9600  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.969737 | does not clear | cost vs nx=1200:  +0.001697
+
+  d6corner  d=6   m=8       nx=1200  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.983902 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=8       nx=2400  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.984902 | does not clear | cost vs nx=1200:  +0.001000
+  d6corner  d=6   m=8       nx=4800  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985403 | does not clear | cost vs nx=1200:  +0.001501
+  d6corner  d=6   m=8       nx=9600  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985654 | does not clear | cost vs nx=1200:  +0.001752
+
+  d6corner  d=6   m=8       nx=1200  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.984041 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=8       nx=2400  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985041 | does not clear | cost vs nx=1200:  +0.001000
+  d6corner  d=6   m=8       nx=4800  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985542 | does not clear | cost vs nx=1200:  +0.001501
+  d6corner  d=6   m=8       nx=9600  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985793 | does not clear | cost vs nx=1200:  +0.001752
+
+  d6corner  d=6   m=8       nx=1200  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.983902 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=8       nx=2400  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.984902 | does not clear | cost vs nx=1200:  +0.001000
+  d6corner  d=6   m=8       nx=4800  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985403 | does not clear | cost vs nx=1200:  +0.001501
+  d6corner  d=6   m=8       nx=9600  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985654 | does not clear | cost vs nx=1200:  +0.001752
+
+  d6corner  d=6   m=8       nx=1200  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.984041 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=8       nx=2400  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985041 | does not clear | cost vs nx=1200:  +0.001000
+  d6corner  d=6   m=8       nx=4800  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985542 | does not clear | cost vs nx=1200:  +0.001501
+  d6corner  d=6   m=8       nx=9600  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.985793 | does not clear | cost vs nx=1200:  +0.001752
+
+  d6corner  d=6   m=9       nx=1200  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.998332 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=9       nx=2400  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999360 | does not clear | cost vs nx=1200:  +0.001028
+  d6corner  d=6   m=9       nx=4800  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999876 | does not clear | cost vs nx=1200:  +0.001544
+  d6corner  d=6   m=9       nx=9600  nU=38400 cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000134 | CLEARS         | cost vs nx=1200:  +0.001802
+
+  d6corner  d=6   m=9       nx=1200  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.998460 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=9       nx=2400  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999488 | does not clear | cost vs nx=1200:  +0.001028
+  d6corner  d=6   m=9       nx=4800  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000004 | CLEARS         | cost vs nx=1200:  +0.001544
+  d6corner  d=6   m=9       nx=9600  nU=38400 cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000262 | CLEARS         | cost vs nx=1200:  +0.001802
+
+  d6corner  d=6   m=9       nx=1200  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.998332 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=9       nx=2400  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999360 | does not clear | cost vs nx=1200:  +0.001028
+  d6corner  d=6   m=9       nx=4800  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999876 | does not clear | cost vs nx=1200:  +0.001544
+  d6corner  d=6   m=9       nx=9600  nU=38400 cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000134 | CLEARS         | cost vs nx=1200:  +0.001802
+
+  d6corner  d=6   m=9       nx=1200  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.998460 | does not clear | cost vs nx=1200:  +0.000000
+  d6corner  d=6   m=9       nx=2400  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     0.999488 | does not clear | cost vs nx=1200:  +0.001028
+  d6corner  d=6   m=9       nx=4800  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000004 | CLEARS         | cost vs nx=1200:  +0.001544
+  d6corner  d=6   m=9       nx=9600  nU=38400 cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000262 | CLEARS         | cost vs nx=1200:  +0.001802
+
+REFINEMENT DRIFT (rule 7's discriminator):
+    m=7 cap=none FW=on b=off: v(1200)=0.967888  v(2400)=0.968856  v(4800)=0.969341  v(9600)=0.969584
+      movement 1200->2400 = +0.000968
+      movement 2400->4800 = +0.000485
+      movement 4800->9600 = +0.000243
+      Richardson ratio (1200->2400 over 2400->4800) = 1.994   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.999   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000243 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.969827 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=7 cap=none FW=on b=on: v(1200)=0.968041  v(2400)=0.969009  v(4800)=0.969494  v(9600)=0.969737
+      movement 1200->2400 = +0.000968
+      movement 2400->4800 = +0.000486
+      movement 4800->9600 = +0.000243
+      Richardson ratio (1200->2400 over 2400->4800) = 1.994   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.999   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000243 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.969980 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=7 cap=sqrt2 FW=on b=off: v(1200)=0.967888  v(2400)=0.968856  v(4800)=0.969341  v(9600)=0.969584
+      movement 1200->2400 = +0.000968
+      movement 2400->4800 = +0.000485
+      movement 4800->9600 = +0.000243
+      Richardson ratio (1200->2400 over 2400->4800) = 1.994   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.999   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000243 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.969827 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=7 cap=sqrt2 FW=on b=on: v(1200)=0.968041  v(2400)=0.969009  v(4800)=0.969494  v(9600)=0.969737
+      movement 1200->2400 = +0.000968
+      movement 2400->4800 = +0.000486
+      movement 4800->9600 = +0.000243
+      Richardson ratio (1200->2400 over 2400->4800) = 1.994   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.999   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000243 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.969980 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=8 cap=none FW=on b=off: v(1200)=0.983902  v(2400)=0.984902  v(4800)=0.985403  v(9600)=0.985654
+      movement 1200->2400 = +0.001000
+      movement 2400->4800 = +0.000501
+      movement 4800->9600 = +0.000251
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000251 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.985905 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=8 cap=none FW=on b=on: v(1200)=0.984041  v(2400)=0.985041  v(4800)=0.985542  v(9600)=0.985793
+      movement 1200->2400 = +0.001000
+      movement 2400->4800 = +0.000501
+      movement 4800->9600 = +0.000251
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000251 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.986044 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=8 cap=sqrt2 FW=on b=off: v(1200)=0.983902  v(2400)=0.984902  v(4800)=0.985403  v(9600)=0.985654
+      movement 1200->2400 = +0.001000
+      movement 2400->4800 = +0.000501
+      movement 4800->9600 = +0.000251
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000251 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.985905 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=8 cap=sqrt2 FW=on b=on: v(1200)=0.984041  v(2400)=0.985041  v(4800)=0.985542  v(9600)=0.985793
+      movement 1200->2400 = +0.001000
+      movement 2400->4800 = +0.000501
+      movement 4800->9600 = +0.000251
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000251 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 0.986044 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=9 cap=none FW=on b=off: v(1200)=0.998332  v(2400)=0.999360  v(4800)=0.999876  v(9600)=1.000134
+      movement 1200->2400 = +0.001028
+      movement 2400->4800 = +0.000515
+      movement 4800->9600 = +0.000258
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000258 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.000392 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=9 cap=none FW=on b=on: v(1200)=0.998460  v(2400)=0.999488  v(4800)=1.000004  v(9600)=1.000262
+      movement 1200->2400 = +0.001028
+      movement 2400->4800 = +0.000516
+      movement 4800->9600 = +0.000258
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000258 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.000520 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=9 cap=sqrt2 FW=on b=off: v(1200)=0.998332  v(2400)=0.999360  v(4800)=0.999876  v(9600)=1.000134
+      movement 1200->2400 = +0.001028
+      movement 2400->4800 = +0.000515
+      movement 4800->9600 = +0.000258
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000258 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.000392 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=9 cap=sqrt2 FW=on b=on: v(1200)=0.998460  v(2400)=0.999488  v(4800)=1.000004  v(9600)=1.000262
+      movement 1200->2400 = +0.001028
+      movement 2400->4800 = +0.000516
+      movement 4800->9600 = +0.000258
+      Richardson ratio (1200->2400 over 2400->4800) = 1.995   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.998   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000258 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.000520 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+
+==============================================================================
+THE VERDICT THIS SHARD EXISTS TO GIVE
+==============================================================================
+  In words: at this shard's nU, does any cell CLEAR -- i.e. does
+  (Z*_lo - slop_cert)/T reach 1.0 -- at any nx on the grid, and
+  does any cell's reading change when nx alone moves?
+  *** 6 ROW(S) CLEAR AT THIS nU ***
+      m=9 cap=none FW=on b=off  at nx = 9600:  1.000134 >= 1.0  CLEARS
+      m=9 cap=none FW=on b=on  at nx = 4800:  1.000004 >= 1.0  CLEARS
+      m=9 cap=none FW=on b=on  at nx = 9600:  1.000262 >= 1.0  CLEARS
+      m=9 cap=sqrt2 FW=on b=off  at nx = 9600:  1.000134 >= 1.0  CLEARS
+      m=9 cap=sqrt2 FW=on b=on  at nx = 4800:  1.000004 >= 1.0  CLEARS
+      m=9 cap=sqrt2 FW=on b=on  at nx = 9600:  1.000262 >= 1.0  CLEARS
+      A cell that clears is CERTIFIED at that grid: the bound
+      is a lower bound on the true infimum at the grid it was
+      computed on, so a finer grid clearing is a real closure.
+  6 READING(S) CHANGE WITH nx ALONE at this nU:
+      m=9 cap=none FW=on b=off: nx=1200 -> 0.998332; nx=9600 -> 1.000134
+      m=9 cap=none FW=on b=on: nx=1200 -> 0.998460; nx=4800 -> 1.000004
+      m=9 cap=none FW=on b=on: nx=1200 -> 0.998460; nx=9600 -> 1.000262
+      m=9 cap=sqrt2 FW=on b=off: nx=1200 -> 0.998332; nx=9600 -> 1.000134
+      m=9 cap=sqrt2 FW=on b=on: nx=1200 -> 0.998460; nx=4800 -> 1.000004
+      m=9 cap=sqrt2 FW=on b=on: nx=1200 -> 0.998460; nx=9600 -> 1.000262
+  LARGEST MOVEMENT of (Z*-slop)/T under an nx change in this shard: 0.001802
+  RULE 20: this is a statement about the cells THIS shard ran, at
+  the settings printed above.  It is not a statement about the
+  family, and it is not a statement about cells nobody ran.
+
+DONE -- soakstock20_nx3drive terminal marker.

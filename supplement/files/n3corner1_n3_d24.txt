@@ -1,0 +1,69 @@
+n3corner1_n3.txt -- generator chain/n3corner1_n3.py  CONTENT-HASH 631f360e7d249485  (sha256[:16] over the generator; no project-local import)
+ENGINE: the N = 3 pointed corner (hole 0, norms 2) of the covering gap, by LEMMA N3-BONF
+  (the m = 2 corner's own one-dimensional integrals plus the closed-form polar-cone measure),
+  in interval arithmetic (mpmath iv, dps 30).
+TESTED INEQUALITY, IN WORDS: the union-route margin
+  G3 = K E[h(A)^d ; A > 0] - 2 (1 - theta3),  A(u) = max over the THREE claimant directions,
+  is GREATER THAN OR EQUAL TO ZERO at every pointed 3-point direction set whose pairwise angles
+  all lie at or above 41.4096 deg and whose polar-cone measure theta3 is at most 0.0500.
+  The certified sufficient condition, panel by panel, is
+    psi(g12) + psi(g13) + psi(g23) >= 1,   psi(gamma) = 1 - gamma/(2 pi) - K J(gamma),
+  and a panel triple is IN SCOPE when the sum of its panels' UPPER endpoints reaches
+  2 pi - 4 pi theta_max (= 324.0000 deg), which is the constraint theta3 <= theta_max.
+  G3 >= 0 <=> E[h^d | A > 0] >= T(d)  (Prop 1.2's form); a certified region closes (E-theta')
+  at every m = 3 vertex cell in it, at every norms >= 2 (Lemma Phi-true), by margin_true >= G3.
+SCOPE: gamma panels of 2.000 deg on [41.4096, 180] deg (gamma is an INTERVAL in every evaluation);
+  2000 a-panels per gamma panel; realizability of the spherical triangle NOT imposed (a RELAXATION:
+  the swept region is strictly larger than the geometry admits); d in [24].
+
+==============================================================================
+d = 24    T(d) in [3.94973789636, 3.94973789636]
+==============================================================================
+  R1 Ecap identity: closed form T(d)/2 = 1.974868948 must lie in the quadrature enclosure [1.95586309, 1.994135939] -> PASS
+  R2 gamma=  60.0: this engine G2 in [0.38614613, 0.38910653]  committed [0.37830805, 0.39702273] -> OVERLAP
+  R2 gamma= 120.0: this engine G2 in [0.23981707, 0.24073275]  committed [0.23050191, 0.25011601] -> OVERLAP
+  R2 gamma= 170.0: this engine G2 in [0.04111081, 0.04179387]  committed [0.03162882, 0.05134470] -> OVERLAP
+     R2 sources (file|sha256[:16]): small2_pair_corner_d24.txt|7d694da097d7505b; soakstock12_corner_sub60_d24-26.txt|66c7869b1c3043e1
+  R3 END identities: J(180) in [0.000e+00, 1.338e-03] must contain 0 and psi(180) in [0.49932235, 0.50000000] must contain 1/2 -> PASS;  psi(0) in [-0.00975609, 0.00962386] must contain 0 (one-claimant identity) -> PASS
+  R4 the DEFINING object by Monte Carlo (400000 directions on S^{d-1}) against the S^2 quadrature,
+     with the reduction's COST K*R printed beside every configuration (rule 13):
+     (g12,g13,g23) deg        theta3   G3 direct       G3 MC    cost K*R    G3 bound        z
+     (180, 90, 90)           0.00000    +0.67765    +0.63064     0.00000    +0.67765    -1.23
+     (108, 108, 108)         0.05000    +0.77493    +0.79471     0.02623    +0.74869    +0.46
+     (120, 120, 120)         0.00000    +0.72083    +0.67474     0.00000    +0.72083    -1.18
+     (60, 132, 132)          0.05000    +0.70347    +0.67888     0.02603    +0.67744    -0.61
+     (41.4096, 150, 150)     0.02582    +0.56215    +0.58911     0.01320    +0.54895    +0.66
+     (90, 90, 90)            0.12500    +0.83728    +0.77288     0.07081    +0.76646    -1.72
+     (60, 60, 60)            0.25000    +0.83989    +0.81610     0.17699    +0.66291    -0.60
+     (41.4096, 41.4096, 41.4096)  0.32746    +0.70237    +0.68037     0.29640    +0.40598    -0.56
+     R4 verdict (|z| < 5 at every configuration and theta3 reproduced by MC): PASS
+  R5 the cost's two ANALYTIC values (rule 13, away from and at the equality case):
+     theta3 = 0 (flat) -> K*R must be 0: measured 0.00e+00, 0.00e+00
+     eta_3 = eta_1 at gamma = 100.0 deg -> K*R must equal K*J(gamma) exactly: measured 0.135248 vs K*J in [0.134655, 0.135841] -> PASS
+     the SAME cost by LEMMA N3-EXACT's 2-D conditional form at (108,108,108): 0.026236 vs the S^2 quadrature's 0.026234 -> PASS
+  SWEEP SCOPE: 34197 panel triples in scope (sum of panel upper ends >= 324.0000 deg); 70 panels on gamma in [41.4096, 180.0000] deg
+  SWEEP VERDICT: CERTIFIED -- every in-scope triple has psi_lo(g12)+psi_lo(g13)+psi_lo(g23) >= 1, i.e. G3 >= 0; worst sum 1.45554713 (slack +0.45554713) at panels [41.410,43.410]+[177.410,179.410]+[177.410,179.410]
+  REACH: LEMMA N3-BONF certifies G3 >= 0 for theta3 <= 0.350 at this d (the commissioned range is theta3 <= 0.0500); beyond it the dropped cost K*R exceeds the slack.
+  PLANTS (each drives the SAME verdict printer a real run uses; asserted on the PRINTED lines):
+     kernel h -> 1.01 h on all 70 panels: psi moved by up to 0.127979 -> verdict still CERTIFIED
+     kernel h -> 1.02 h on all 70 panels: psi moved by up to 0.273932 -> verdict still CERTIFIED
+     kernel h -> 1.03 h on all 70 panels: psi moved by up to 0.456794 -> verdict CAUGHT (NOT CERTIFIED)
+     psi - 1e9 on one panel                                     -> FIRED
+     psi + 1e9 on every panel                                   -> FIRED
+     absent psi (None) is a FAIL, not a comparison              -> FIRED
+     a sweep with NO in-scope triple REFUSES a verdict          -> FIRED
+     orientation gate: sum psi_lo = 1 - 3e-6 must FAIL          -> FIRED
+     a kernel scale <= 1.10 must be CAUGHT (smallest caught: 1.03) -> FIRED
+     kernel h -> 0.98 h (the SAFE direction) must still CERTIFY -> FIRED
+  GATES: R1=PASS  R2=PASS  R3=PASS  R4=PASS  R5=PASS  R5b=PASS  PLANTS=PASS
+  VERDICT d=24: the N = 3 pointed corner G3 >= 0 on theta3 in [0, 0.0500], every pairwise angle >= 41.4096 deg, every norms >= 2, hole 0, is CERTIFIED   [763s]
+  psi panel table (gamma_lo, gamma_hi, psi_lo, psi_hi) every 10th panel:
+    [ 41.410,  43.410]  psi in [0.46024662, 0.48974785]
+    [ 61.410,  63.410]  psi in [0.55112197, 0.56986269]
+    [ 81.410,  83.410]  psi in [0.58011136, 0.59378591]
+    [101.410, 103.410]  psi in [0.58026749, 0.59159808]
+    [121.410, 123.410]  psi in [0.56631107, 0.57642316]
+    [141.410, 143.410]  psi in [0.54482753, 0.55428207]
+    [161.410, 163.410]  psi in [0.51935466, 0.52848532]
+    [179.410, 180.000]  psi in [0.49880186, 0.50164000]
+

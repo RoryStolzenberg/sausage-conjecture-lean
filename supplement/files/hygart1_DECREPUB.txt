@@ -1,0 +1,39 @@
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+# GENERATOR: chain/hygart1_decrepub.py
+# No wall-clock or environment datum appears in this file (rule 5).
+# WHAT: the verification of the nine republished crossover tables (dockets 204, 205).
+#
+# THE TESTED PROPOSITION, IN WORDS: the committed driver's stdout, below its own
+#   `###` header block, is BYTE-IDENTICAL to the committed table's body, and the
+#   only header line that differs is the content-hash line.
+
+SCOPE (rule 19/20, in the same breath as the verdict): the sweep is
+  glob chain/pointfix2_dec_d*m*.txt, which returns 9 files:
+    pointfix2_dec_d5m4.txt
+    pointfix2_dec_d5m5.txt
+    pointfix2_dec_d6m4.txt
+    pointfix2_dec_d6m5.txt
+    pointfix2_dec_d6m6.txt
+    pointfix2_dec_d7m4.txt
+    pointfix2_dec_d7m5.txt
+    pointfix2_dec_d7m6.txt
+    pointfix2_dec_d7m7.txt
+
+  [OK] pointfix2_dec_d5m4.txt     body lines 65/65 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d5m5.txt     body lines 89/89 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d6m4.txt     body lines 88/88 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d6m5.txt     body lines 114/114 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d6m6.txt     body lines 135/135 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d7m4.txt     body lines 108/108 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d7m5.txt     body lines 133/133 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d7m6.txt     body lines 146/146 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+  [OK] pointfix2_dec_d7m7.txt     body lines 155/155 byte-identical=True   header lines differing=1   81e6d76e611826f6 -> 7e57f585b1602f34
+
+  -- ORIENTATION (rule 19): the SAME byte comparison against a planted table --
+  plant moves one @DEC row of d5m4: True (a plant that moves nothing REFUSES a
+    verdict, in those words, and this run would abort)
+  committed body vs UNPLANTED raw : IDENTICAL
+  committed body vs PLANTED   raw : DIFFERENT (caught)
+
+VERDICT: PASS -- 0 failing check(s); 9 tables republished.
+# TERMINAL RECORD hygart1_decrepub verdict=PASS

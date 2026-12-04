@@ -1,0 +1,104 @@
+# generator chain/gen5_census.py CONTENT-HASH 33d44f1dea11b320 (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 4000000 (choice only), sigmas 3.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.0015; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m6_c1-4-1  gamma 44.7390 deg  m 6  committed 1.033576
+  A = EMPTY on J600_s1 (n = 227): value 0.973827 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 1, 1, 1): 1.025001 T (2 cheap targets)
+  screen |A| = 5 types (0, 1, 1, 1, 2): 1.001974 T (2 cheap targets)
+  screen |A| = 5 types (1, 1, 1, 1, 2): 0.997335 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 1, 1, 1, 2): 1.020765 T (4 cheap targets)
+  top subsets by the screen: (0, 1, 1, 1, 1) 1.02500, (0, 1, 1, 1, 1, 2) 1.02077
+  |A| = 5 types (0, 1, 1, 1, 1): menu 6 targets -> value 1.026615 T (+0.026615) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: tight 1.02662, general@32 1.02035, general@40 1.02616, general@48 1.02661, general@58 1.02589, regular 1.02148
+  |A| = 6 types (0, 1, 1, 1, 1, 2): menu 7 targets -> value 1.025033 T (+0.025033) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: pointed0 0.97458, pointed1 0.97455, pointed2 1.02137, general@32 1.02497, general@40 1.02502, general@48 1.02468, general@58 1.02482
+  BEST subset |A| = 5 types (0, 1, 1, 1, 1) at 1.026615 T on the search grid
+  ladder J600_s1                    n =  227 cells 1.36e+05 value 1.026480 T margin +0.026480
+  window: 185 nodes on [34.8, 90.0] deg where the union floor beats A = EMPTY
+    stride  1 (185 nodes): value 1.026480 T (+0.026480)
+    stride  2 ( 93 nodes): value 1.026306 T (+0.026306)
+    stride  4 ( 47 nodes): value 1.025618 T (+0.025618)
+    stride  8 ( 24 nodes): value 1.023731 T (+0.023731)
+    stride 16 ( 13 nodes): value 1.021598 T (+0.021598)
+    stride 32 (  7 nodes): value 1.017282 T (+0.017282)
+  nodes kept: 7 (stride 32); targets used: tight x1, general@40 x1, general@48 x2, general@58 x3
+    leaf budget   2000 (7 general nodes): value 1.000797 T (+0.000797)
+  CERTIFY on J600_s1 with 7 nodes (7 general at budget 2000, 0 regular at M = 16000)
+  CERTIFY W_m6_c1-4-1 on J600_s1: value 2083308357204 target 2081768476320 margin +0.000797 T clears True recheck ok [Delta 1.677e-02 T, charge 9.741e-03 T, general leaves 7448]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-03 (a FALSE floor): margin +0.004090 T, moved +3.293e-03 T -> moves
+  ABLATION union floors withheld (A = EMPTY only): margin -0.026173 T (moved -2.697e-02 T) -> the union floor is load-bearing
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.010538 T, moved +9.741e-03 T -> moves
+RULER B band infima (L0=51/25 R=1 a=152 mu=3/10 tau=1, 227 bands, 7 interior samples + both endpoints each): violations 0; PLANT endpoint-max on 224 non-constant bands caught 224 -> PASS
+  RESULT W_m6_c1-4-1: CLEARS on J600_s1 (n = 227) at margin +0.000797 T with L0=51/25 R=1 a=152 mu=3/10 tau=1; |A| = 5 (0, 1, 1, 1, 1); committed 1.033576
+  sidecar R_W_m6_c1-4-1_J600_s1.json written
+# generator chain/gen5_census.py CONTENT-HASH e20c54fb392cd4f2 (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 8000000 (choice only), sigmas 2.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.003; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000,512000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m6_c1-4-1  gamma 44.7390 deg  m 6  committed 1.033576
+  A = EMPTY on J600_s1 (n = 227): value 0.973827 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 1, 1, 1): 1.026190 T (2 cheap targets)
+  screen |A| = 5 types (0, 1, 1, 1, 2): 1.002067 T (2 cheap targets)
+  screen |A| = 5 types (1, 1, 1, 1, 2): 0.998148 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 1, 1, 1, 2): 1.026544 T (4 cheap targets)
+  top subsets by the screen: (0, 1, 1, 1, 1, 2) 1.02654, (0, 1, 1, 1, 1) 1.02619
+  |A| = 6 types (0, 1, 1, 1, 1, 2): menu 7 targets -> value 1.027085 T (+0.027085) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: pointed0 0.97460, pointed1 0.97466, pointed2 1.02163, general@32 1.02647, general@40 1.02653, general@48 1.02700, general@58 1.02709
+  |A| = 5 types (0, 1, 1, 1, 1): menu 6 targets -> value 1.026907 T (+0.026907) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: tight 1.02674, general@32 1.02674, general@40 1.02656, general@48 1.02643, general@58 1.02657, regular 1.02148
+  subsets carried through the ladder: (0, 1, 1, 1, 1, 2) 1.02709, (0, 1, 1, 1, 1) 1.02691
+  ladder J600_s1                    n =  227 cells 1.36e+05 |A| = 6 (0, 1, 1, 1, 1, 2) value 1.026809 T margin +0.026809
+  ladder J600_s1                    n =  227 cells 1.36e+05 |A| = 5 (0, 1, 1, 1, 1) value 1.026701 T margin +0.026701
+  window: 176 nodes on [37.5, 90.0] deg where the union floor beats A = EMPTY
+    stride  1 (176 nodes): value 1.026809 T (+0.026809)
+    stride  2 ( 89 nodes): value 1.026589 T (+0.026589)
+    stride  4 ( 45 nodes): value 1.026072 T (+0.026072)
+    stride  8 ( 23 nodes): value 1.025068 T (+0.025068)
+    stride 16 ( 12 nodes): value 1.022284 T (+0.022284)
+    stride 32 (  7 nodes): value 1.017933 T (+0.017933)
+  nodes kept: 7 (stride 32); targets used: general@32 x7
+    leaf budget   2000 (7 general nodes): value 1.002233 T (+0.002233)
+  CERTIFY on J600_s1 with 7 nodes (7 general at budget 2000, 0 regular at M = 16000)
+  CERTIFY W_m6_c1-4-1 on J600_s1: value 2086268857831 target 2081768476320 margin +0.002233 T clears True recheck ok [Delta 1.677e-02 T, charge 9.741e-03 T, general leaves 7448]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-03 (a FALSE floor): margin +0.002233 T, moved +0.000e+00 T -> NON-DISCRIMINATING at this grid
+  PLANT FLOOR-UP +1e-02 (a FALSE floor): margin +135.504374 T, moved +1.355e+02 T -> moves
+  ABLATION union floors withheld (A = EMPTY only): margin -0.026173 T (moved -2.841e-02 T) -> the union floor is load-bearing
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.011974 T, moved +9.741e-03 T -> moves
+RULER B band infima (L0=51/25 R=1 a=152 mu=3/10 tau=1, 227 bands, 7 interior samples + both endpoints each): violations 0; PLANT endpoint-max on 224 non-constant bands caught 224 -> PASS
+  RESULT W_m6_c1-4-1: CLEARS on J600_s1 (n = 227) at margin +0.002233 T with L0=51/25 R=1 a=152 mu=3/10 tau=1; |A| = 6 (0, 1, 1, 1, 1, 2); committed 1.033576
+  sidecar R_W_m6_c1-4-1_J600_s1.json written
+# generator chain/gen5_census.py CONTENT-HASH a072e6d9dcd2b963 (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 8000000 (choice only), sigmas 2.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.003; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000,512000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m6_c1-4-1  gamma 44.7390 deg  m 6  committed 1.033576
+  A = EMPTY on J600_s1 (n = 227): value 0.973827 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 1, 1, 1): 1.026190 T (2 cheap targets)
+  screen |A| = 5 types (0, 1, 1, 1, 2): 1.002067 T (2 cheap targets)
+  screen |A| = 5 types (1, 1, 1, 1, 2): 0.998148 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 1, 1, 1, 2): 1.026544 T (4 cheap targets)
+  top subsets by the screen: (0, 1, 1, 1, 1, 2) 1.02654, (0, 1, 1, 1, 1) 1.02619
+  |A| = 6 types (0, 1, 1, 1, 1, 2): menu 7 targets -> value 1.027085 T (+0.027085) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: pointed0 0.97460, pointed1 0.97466, pointed2 1.02163, general@32 1.02647, general@40 1.02653, general@48 1.02700, general@58 1.02709
+  |A| = 5 types (0, 1, 1, 1, 1): menu 6 targets -> value 1.026907 T (+0.026907) instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]}; solo: tight 1.02674, general@32 1.02674, general@40 1.02656, general@48 1.02643, general@58 1.02657, regular 1.02148
+  subsets carried through the ladder: (0, 1, 1, 1, 1, 2) 1.02709, (0, 1, 1, 1, 1) 1.02691
+  ladder J600_s1                    n =  227 cells 1.36e+05 |A| = 6 (0, 1, 1, 1, 1, 2) value 1.026809 T margin +0.026809
+  ladder J600_s1                    n =  227 cells 1.36e+05 |A| = 5 (0, 1, 1, 1, 1) value 1.026701 T margin +0.026701
+  ladder J600_s1                    REGULAR-ONLY |A| = 5 (0, 1, 1, 1, 1) value 1.021485 T margin +0.021485
+  window: 178 nodes on [36.9, 90.0] deg where the union floor beats A = EMPTY
+    stride  1 (178 nodes): value 1.021485 T (+0.021485)
+    stride  2 ( 90 nodes): value 1.021275 T (+0.021275)
+    stride  4 ( 46 nodes): value 1.021113 T (+0.021113)
+    stride  8 ( 24 nodes): value 1.019426 T (+0.019426)
+    stride 16 ( 13 nodes): value 1.017278 T (+0.017278)
+    stride 32 (  7 nodes): value 1.012922 T (+0.012922)
+  nodes kept: 7 (stride 32); targets used: regular x7
+    leaf budget   2000 (0 general nodes): value 1.012922 T (+0.012922)
+  CERTIFY on J600_s1 with 7 nodes (0 general at budget 0, 7 regular at M = 16000)
+  CERTIFY W_m6_c1-4-1 on J600_s1: value 2108304433092 target 2081768476320 margin +0.012922 T clears True recheck ok [Delta 1.677e-02 T, charge 9.741e-03 T, general leaves 0]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-03 (a FALSE floor): margin +0.012922 T, moved +0.000e+00 T -> NON-DISCRIMINATING at this grid
+  PLANT FLOOR-UP +1e-02 (a FALSE floor): margin +135.504374 T, moved +1.355e+02 T -> moves
+  ABLATION union floors withheld (A = EMPTY only): margin -0.026173 T (moved -3.909e-02 T) -> the union floor is load-bearing
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.022662 T, moved +9.741e-03 T -> moves
+RULER B band infima (L0=51/25 R=1 a=152 mu=3/10 tau=1, 227 bands, 7 interior samples + both endpoints each): violations 0; PLANT endpoint-max on 224 non-constant bands caught 224 -> PASS
+  RESULT W_m6_c1-4-1: CLEARS on J600_s1 (n = 227) at margin +0.012922 T with L0=51/25 R=1 a=152 mu=3/10 tau=1; |A| = 5 (0, 1, 1, 1, 1); committed 1.033576
+  sidecar R_W_m6_c1-4-1_J600_s1.json written

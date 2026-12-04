@@ -1,0 +1,431 @@
+# phicert_phi.py  CONTENT-HASH 3e4f141d3135870b  (sha256[:16] of this file; no project-local import; mpmath 1.3.0 iv)
+# Object: Phi_d(R) = (2^{d/2} - T(d)) C_d(R - 45) - int_45^90 d csc^d t cot t C_d(R - t) dt (polkproof sec 2.3), T(d) = 2 kappa_{d-1}/kappa_d.
+# Every bracket [a, b] below is a rigorous enclosure (mpmath iv, directed rounding); decimals printed are rounded for display only, the gates compare the intervals.
+## d in [6, 29] -- d6-29.h1-sliver.above-escq, deep residue.  Tested inequality in words, per d: Phi_d(R) is GREATER THAN OR EQUAL TO Phi_d(85.5637) on [85.5637, R_max(m0)], and the LOWER end of the enclosure of Phi_d(85.5637) is the certified margin.
+
+## d = 6.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 15, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(6) in [+2.037183271576, +2.037183271576]  (exact: 32/5 x pi^-1);  2^(d/2) - T in [+5.962816728, +5.962816728];  Z_d in [+1.178097245096, +1.178097245096]
+  [PASS] RULER T(6) vs levyread 2.037183
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(6) in [+194.4627, +194.4627] -> floor 194
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 194, certdp2 194; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+    grind741 sec 4.1 class cap (max over profile) quoted: 198.8
+  quoted floors: floor M_flat (closed form, this engine) = 194; lencert1 sec 8 = 194; certdp2 G7 = 194; arityfree sec 4 = 199  ->  m0 = 194 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.907091e-01, +1.907091e-01];  R_max(m0) in [+133.926931906, +133.926931906] deg -> certification right end 133.9270 deg
+  [PASS] RULER w-form [+0.06358760531104, +0.06358760531104] meets rim form [+0.06358760531104, +0.06358760531104] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_6(85.5637) = 0.063587605311 vs [+0.063587605311040, +0.063587605311040] (R as the double)
+  [PASS] PLANT R = 180: Phi_6(180) in [-0.611364807, -0.611364807] vs one-point closed form [-0.611364807, -0.611364807] (levyread -0.611365)
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.004842644969, -0.004842644969], required -0.1 T C_d(R_h - 45) = [-0.004842644969, -0.004842644969]
+  [PASS] ORIENTATION: FALSE bound 'Phi_6 >= 0.06359396' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 6: CERTIFIED  Phi_6(R) >= Phi_6(85.5637) for every R in [85.5637, 133.9270] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_6 is GREATER THAN the upper end of the enclosure of Phi_6(85.5637); on each SLOPE box the lower bound of Phi_6' is GREATER THAN 0
+    Phi_6(85.5637) in [+0.0635876053110, +0.0635876053110]  ->  certified lower bound on the interval: 0.0635876053110 (binding point R = 85.5637 deg, the left end)
+    boxes: 17 accepted (3 SLOPE, 14 VALUE), 32 tested; smallest VALUE-box lower bound +0.068761 on [95.4909, 98.2363]; slope chain reaches 95.4909 deg; quadrature N = 15 pieces x order K = 16
+    Phi_6(right end 133.9270) in [+0.342092, +0.342092]
+
+## d = 7.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 15, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(7) in [+2.187500000000, +2.187500000000]  (exact: 35/16 x pi^0);  2^(d/2) - T in [+9.126208499, +9.126208499];  Z_d in [+1.066666666667, +1.066666666667]
+  [PASS] RULER T(7) vs levyread 2.187500
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(7) in [+424.4408, +424.4408] -> floor 424
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 424, certdp2 424; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+    grind741 sec 4.1 class cap (max over profile) quoted: 426.5
+  quoted floors: floor M_flat (closed form, this engine) = 424; lencert1 sec 8 = 424; certdp2 G7 = 424; arityfree sec 4 = 427  ->  m0 = 424 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.359584e-01, +1.359584e-01];  R_max(m0) in [+136.986178349, +136.986178349] deg -> certification right end 136.9862 deg
+  [PASS] RULER w-form [+0.06337443161907, +0.06337443161907] meets rim form [+0.06337443161907, +0.06337443161907] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_7(85.5637) = 0.0633744316191 vs [+0.063374431619065, +0.063374431619065] (R as the double)
+  [PASS] PLANT R = 180: Phi_7(180) in [-0.695503619, -0.695503619] vs one-point closed form [-0.695503619, -0.695503619]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.003143854873, -0.003143854873], required -0.1 T C_d(R_h - 45) = [-0.003143854873, -0.003143854873]
+  [PASS] ORIENTATION: FALSE bound 'Phi_7 >= 0.06338077' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 7: CERTIFIED  Phi_7(R) >= Phi_7(85.5637) for every R in [85.5637, 136.9862] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_7 is GREATER THAN the upper end of the enclosure of Phi_7(85.5637); on each SLOPE box the lower bound of Phi_7' is GREATER THAN 0
+    Phi_7(85.5637) in [+0.0633744316191, +0.0633744316191]  ->  certified lower bound on the interval: 0.0633744316191 (binding point R = 85.5637 deg, the left end)
+    boxes: 17 accepted (3 SLOPE, 14 VALUE), 32 tested; smallest VALUE-box lower bound +0.078229 on [95.8733, 98.8099]; slope chain reaches 95.8733 deg; quadrature N = 15 pieces x order K = 16
+    Phi_7(right end 136.9862) in [+0.657180, +0.657180]
+
+## d = 8.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 16, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(8) in [+2.328209453230, +2.328209453230]  (exact: 256/35 x pi^-1);  2^(d/2) - T in [+13.671790547, +13.671790547];  Z_d in [+0.981747704247, +0.981747704247]
+  [PASS] RULER T(8) vs levyread 2.328209
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(8) in [+907.4927, +907.4927] -> floor 907
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 907, certdp2 907; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+    grind741 sec 4.1 class cap (max over profile) quoted: 907.5
+  quoted floors: floor M_flat (closed form, this engine) = 907; lencert1 sec 8 = 907; certdp2 G7 = 907; arityfree sec 4 = 1226  ->  m0 = 907 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+9.594013e-02, +9.594013e-02];  R_max(m0) in [+139.334745639, +139.334745639] deg -> certification right end 139.3348 deg
+  [PASS] RULER w-form [+0.06077681709377, +0.06077681709377] meets rim form [+0.06077681709377, +0.06077681709377] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_8(85.5637) = 0.0607768170938 vs [+0.060776817093771, +0.060776817093771] (R as the double)
+  [PASS] PLANT R = 180: Phi_8(180) in [-0.771032984, -0.771032984] vs one-point closed form [-0.771032984, -0.771032984] (levyread -0.771033)
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.002042653292, -0.002042653292], required -0.1 T C_d(R_h - 45) = [-0.002042653292, -0.002042653292]
+  [PASS] ORIENTATION: FALSE bound 'Phi_8 >= 0.06078289' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 8: CERTIFIED  Phi_8(R) >= Phi_8(85.5637) for every R in [85.5637, 139.3348] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_8 is GREATER THAN the upper end of the enclosure of Phi_8(85.5637); on each SLOPE box the lower bound of Phi_8' is GREATER THAN 0
+    Phi_8(85.5637) in [+0.0607768170938, +0.0607768170938]  ->  certified lower bound on the interval: 0.0607768170938 (binding point R = 85.5637 deg, the left end)
+    boxes: 17 accepted (3 SLOPE, 14 VALUE), 32 tested; smallest VALUE-box lower bound +0.081836 on [96.1668, 99.2503]; slope chain reaches 96.1668 deg; quadrature N = 16 pieces x order K = 16
+    Phi_8(right end 139.3348) in [+1.130087, +1.130087]
+
+## d = 9.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 16, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(9) in [+2.460937500000, +2.460937500000]  (exact: 315/128 x pi^0);  2^(d/2) - T in [+20.166479498, +20.166479498];  Z_d in [+0.914285714286, +0.914285714286]
+  [PASS] RULER T(9) vs levyread 2.460938
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(9) in [+1909.9838, +1909.9838] -> floor 1909
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 1909, certdp2 1909; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+    grind741 sec 4.1 class cap (max over profile) quoted: 1910
+  quoted floors: floor M_flat (closed form, this engine) = 1909; lencert1 sec 8 = 1909; certdp2 G7 = 1909  ->  m0 = 1909 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+6.717923e-02, +6.717923e-02];  R_max(m0) in [+141.197587092, +141.197587092] deg -> certification right end 141.1976 deg
+  [PASS] RULER w-form [+0.05688782621222, +0.05688782621222] meets rim form [+0.05688782621222, +0.05688782621222] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_9(85.5637) = 0.0568878262122 vs [+0.056887826212223, +0.056887826212223] (R as the double)
+  [PASS] PLANT R = 180: Phi_9(180) in [-0.839866290, -0.839866290] vs one-point closed form [-0.839866290, -0.839866290]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.001327774546, -0.001327774546], required -0.1 T C_d(R_h - 45) = [-0.001327774546, -0.001327774546]
+  [PASS] ORIENTATION: FALSE bound 'Phi_9 >= 0.05689351' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 9: CERTIFIED  Phi_9(R) >= Phi_9(85.5637) for every R in [85.5637, 141.1976] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_9 is GREATER THAN the upper end of the enclosure of Phi_9(85.5637); on each SLOPE box the lower bound of Phi_9' is GREATER THAN 0
+    Phi_9(85.5637) in [+0.0568878262122, +0.0568878262122]  ->  certified lower bound on the interval: 0.0568878262122 (binding point R = 85.5637 deg, the left end)
+    boxes: 18 accepted (4 SLOPE, 14 VALUE), 34 tested; smallest VALUE-box lower bound +0.079020 on [96.3997, 99.5995]; slope chain reaches 96.3997 deg; quadrature N = 16 pieces x order K = 16
+    Phi_9(right end 141.1976) in [+1.809836, +1.809836]
+
+## d = 10.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 17, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(10) in [+2.586899392478, +2.586899392478]  (exact: 512/63 x pi^-1);  2^(d/2) - T in [+29.413100608, +29.413100608];  Z_d in [+0.859029241216, +0.859029241216]
+  [PASS] RULER T(10) vs levyread 2.586899
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(10) in [+3970.2806, +3970.2806] -> floor 3970
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 3970, certdp2 3970; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+  quoted floors: floor M_flat (closed form, this engine) = 3970; lencert1 sec 8 = 3970; certdp2 G7 = 3970  ->  m0 = 3970 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+4.678793e-02, +4.678793e-02];  R_max(m0) in [+142.707783560, +142.707783560] deg -> certification right end 142.7078 deg
+  [PASS] RULER w-form [+0.05241460151837, +0.05241460151837] meets rim form [+0.05241460151837, +0.05241460151837] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_10(85.5637) = 0.0524146015184 vs [+0.052414601518374, +0.052414601518374] (R as the double)
+  [PASS] PLANT R = 180: Phi_10(180) in [-0.903449362, -0.903449362] vs one-point closed form [-0.903449362, -0.903449362]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000863314544, -0.000863314544], required -0.1 T C_d(R_h - 45) = [-0.000863314544, -0.000863314544]
+  [PASS] ORIENTATION: FALSE bound 'Phi_10 >= 0.05241984' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 10: CERTIFIED  Phi_10(R) >= Phi_10(85.5637) for every R in [85.5637, 142.7078] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_10 is GREATER THAN the upper end of the enclosure of Phi_10(85.5637); on each SLOPE box the lower bound of Phi_10' is GREATER THAN 0
+    Phi_10(85.5637) in [+0.0524146015184, +0.0524146015184]  ->  certified lower bound on the interval: 0.0524146015184 (binding point R = 85.5637 deg, the left end)
+    boxes: 18 accepted (4 SLOPE, 14 VALUE), 34 tested; smallest VALUE-box lower bound +0.069104 on [96.5885, 99.8827]; slope chain reaches 96.5885 deg; quadrature N = 17 pieces x order K = 16
+    Phi_10(right end 142.7078) in [+2.759524, +2.759524]
+
+## d = 11.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 17, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(11) in [+2.707031250000, +2.707031250000]  (exact: 693/256 x pi^0);  2^(d/2) - T in [+42.547802746, +42.547802746];  Z_d in [+0.812698412698, +0.812698412698]
+  [PASS] RULER T(11) vs levyread 2.707031
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(11) in [+8170.4863, +8170.4863] -> floor 8170
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 8170, certdp2 8170; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+  quoted floors: floor M_flat (closed form, this engine) = 8170; lencert1 sec 8 = 8170; certdp2 G7 = 8170  ->  m0 = 8170 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+3.241835e-02, +3.241835e-02];  R_max(m0) in [+143.965168663, +143.965168663] deg -> certification right end 143.9652 deg
+  [PASS] RULER w-form [+0.04779491406607, +0.04779491406607] meets rim form [+0.04779491406607, +0.04779491406607] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_11(85.5637) = 0.0477949140661 vs [+0.047794914066070, +0.047794914066070] (R as the double)
+  [PASS] PLANT R = 180: Phi_11(180) in [-0.962865518, -0.962865518] vs one-point closed form [-0.962865518, -0.962865518]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000561412866, -0.000561412866], required -0.1 T C_d(R_h - 45) = [-0.000561412866, -0.000561412866]
+  [PASS] ORIENTATION: FALSE bound 'Phi_11 >= 0.04779969' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 11: CERTIFIED  Phi_11(R) >= Phi_11(85.5637) for every R in [85.5637, 143.9652] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_11 is GREATER THAN the upper end of the enclosure of Phi_11(85.5637); on each SLOPE box the lower bound of Phi_11' is GREATER THAN 0
+    Phi_11(85.5637) in [+0.0477949140661, +0.0477949140661]  ->  certified lower bound on the interval: 0.0477949140661 (binding point R = 85.5637 deg, the left end)
+    boxes: 18 accepted (4 SLOPE, 14 VALUE), 34 tested; smallest VALUE-box lower bound +0.051137 on [96.7456, 100.1185]; slope chain reaches 96.7456 deg; quadrature N = 17 pieces x order K = 16
+    Phi_11(right end 143.9652) in [+4.060049, +4.060049]
+
+## d = 12.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 18, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(12) in [+2.822072064521, +2.822072064521]  (exact: 2048/231 x pi^-1);  2^(d/2) - T in [+61.177927935, +61.177927935];  Z_d in [+0.773126317094, +0.773126317094]
+  [PASS] RULER T(12) vs levyread 2.822072
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(12) in [+16675.1784, +16675.1784] -> floor 16675
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 16675, certdp2 16675; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+    grind741 sec 4.1 class cap (max over profile) quoted: 1.67e+04
+  quoted floors: floor M_flat (closed form, this engine) = 16675; lencert1 sec 8 = 16675; certdp2 G7 = 16675  ->  m0 = 16675 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+2.237470e-02, +2.237470e-02];  R_max(m0) in [+145.027195008, +145.027195008] deg -> certification right end 145.0272 deg
+  [PASS] RULER w-form [+0.04328685273904, +0.04328685273904] meets rim form [+0.04328685273904, +0.04328685273904] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_12(85.5637) = 0.043286852739 vs [+0.043286852739039, +0.043286852739039] (R as the double)
+  [PASS] PLANT R = 180: Phi_12(180) in [-1.018925301, -1.018925301] vs one-point closed form [-1.018925301, -1.018925301] (levyread -1.018925)
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000365121116, -0.000365121116], required -0.1 T C_d(R_h - 45) = [-0.000365121116, -0.000365121116]
+  [PASS] ORIENTATION: FALSE bound 'Phi_12 >= 0.04329118' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 12: CERTIFIED  Phi_12(R) >= Phi_12(85.5637) for every R in [85.5637, 145.0272] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_12 is GREATER THAN the upper end of the enclosure of Phi_12(85.5637); on each SLOPE box the lower bound of Phi_12' is GREATER THAN 0
+    Phi_12(85.5637) in [+0.0432868527390, +0.0432868527390]  ->  certified lower bound on the interval: 0.0432868527390 (binding point R = 85.5637 deg, the left end)
+    boxes: 18 accepted (5 SLOPE, 13 VALUE), 34 tested; smallest VALUE-box lower bound +0.055109 on [100.3176, 103.7568]; slope chain reaches 100.3176 deg; quadrature N = 18 pieces x order K = 16
+    Phi_12(right end 145.0272) in [+5.816488, +5.816488]
+
+## d = 13.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 18, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(13) in [+2.932617187500, +2.932617187500]  (exact: 3003/1024 x pi^0);  2^(d/2) - T in [+87.577050804, +87.577050804];  Z_d in [+0.738816738817, +0.738816738817]
+  [PASS] RULER T(13) vs levyread 2.932617
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(13) in [+33796.1023, +33796.1023] -> floor 33796
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 33795, certdp2 33796; floor of the closed form agrees with: ['certdp2 G7']
+  quoted floors: floor M_flat (closed form, this engine) = 33796; lencert1 sec 8 = 33795; certdp2 G7 = 33796  ->  m0 = 33795 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.539046e-02, +1.539046e-02];  R_max(m0) in [+145.937939295, +145.937939295] deg -> certification right end 145.9380 deg
+  [PASS] RULER w-form [+0.03903232419634, +0.03903232419634] meets rim form [+0.03903232419634, +0.03903232419634] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_13(85.5637) = 0.0390323241963 vs [+0.039032324196340, +0.039032324196340] (R as the double)
+  [PASS] PLANT R = 180: Phi_13(180) in [-1.072236885, -1.072236885] vs one-point closed form [-1.072236885, -1.072236885]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000237474096, -0.000237474096], required -0.1 T C_d(R_h - 45) = [-0.000237474096, -0.000237474096]
+  [PASS] ORIENTATION: FALSE bound 'Phi_13 >= 0.03903623' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 13: CERTIFIED  Phi_13(R) >= Phi_13(85.5637) for every R in [85.5637, 145.9380] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_13 is GREATER THAN the upper end of the enclosure of Phi_13(85.5637); on each SLOPE box the lower bound of Phi_13' is GREATER THAN 0
+    Phi_13(85.5637) in [+0.0390323241963, +0.0390323241963]  ->  certified lower bound on the interval: 0.0390323241963 (binding point R = 85.5637 deg, the left end)
+    boxes: 20 accepted (5 SLOPE, 15 VALUE), 38 tested; smallest VALUE-box lower bound +0.056318 on [90.0000, 91.7481]; slope chain reaches 107.4806 deg; quadrature N = 18 pieces x order K = 16
+    Phi_13(right end 145.9380) in [+8.164629, +8.164629]
+
+## d = 14.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 19, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(14) in [+3.039154531023, +3.039154531023]  (exact: 4096/429 x pi^-1);  2^(d/2) - T in [+124.960845469, +124.960845469];  Z_d in [+0.708699124003, +0.708699124003]
+  [PASS] RULER T(14) vs levyread 3.039155
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(14) in [+68090.3116, +68090.3116] -> floor 68090
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 68090, certdp2 68090; floor of the closed form agrees with: ['lencert1 sec 8', 'certdp2 G7']
+  quoted floors: floor M_flat (closed form, this engine) = 68090; lencert1 sec 8 = 68090; certdp2 G7 = 68090  ->  m0 = 68090 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.055686e-02, +1.055686e-02];  R_max(m0) in [+146.727853109, +146.727853109] deg -> certification right end 146.7279 deg
+  [PASS] RULER w-form [+0.03510013115593, +0.03510013115593] meets rim form [+0.03510013115593, +0.03510013115593] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_14(85.5637) = 0.0351001311559 vs [+0.035100131155933, +0.035100131155933] (R as the double)
+  [PASS] PLANT R = 180: Phi_14(180) in [-1.123259300, -1.123259300] vs one-point closed form [-1.123259300, -1.123259300]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000154457826, -0.000154457826], required -0.1 T C_d(R_h - 45) = [-0.000154457826, -0.000154457826]
+  [PASS] ORIENTATION: FALSE bound 'Phi_14 >= 0.03510364' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 14: CERTIFIED  Phi_14(R) >= Phi_14(85.5637) for every R in [85.5637, 146.7279] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_14 is GREATER THAN the upper end of the enclosure of Phi_14(85.5637); on each SLOPE box the lower bound of Phi_14' is GREATER THAN 0
+    Phi_14(85.5637) in [+0.0351001311559, +0.0351001311559]  ->  certified lower bound on the interval: 0.0351001311559 (binding point R = 85.5637 deg, the left end)
+    boxes: 22 accepted (5 SLOPE, 17 VALUE), 42 tested; smallest VALUE-box lower bound +0.050238 on [90.0000, 91.7727]; slope chain reaches 114.8185 deg; quadrature N = 19 pieces x order K = 16
+    Phi_14(right end 146.7279) in [+11.280685, +11.280685]
+
+## d = 15.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 19, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(15) in [+3.142089843750, +3.142089843750]  (exact: 6435/2048 x pi^0);  2^(d/2) - T in [+177.877246140, +177.877246140];  Z_d in [+0.681984681985, +0.681984681985]
+  [PASS] RULER T(15) vs levyread 3.142090
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(15) in [+136484.2594, +136484.2594] -> floor 136484
+    RULER (rule 7, a scheme with no discretisation vs two quadratures): lencert1 136483, certdp2 136484; floor of the closed form agrees with: ['certdp2 G7']
+  quoted floors: floor M_flat (closed form, this engine) = 136484; lencert1 sec 8 = 136483; certdp2 G7 = 136484  ->  m0 = 136483 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+7.223321e-03, +7.223321e-03];  R_max(m0) in [+147.420546978, +147.420546978] deg -> certification right end 147.4206 deg
+  [PASS] RULER w-form [+0.03151441774058, +0.03151441774058] meets rim form [+0.03151441774058, +0.03151441774058] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_15(85.5637) = 0.0315144177406 vs [+0.031514417740583, +0.031514417740583] (R as the double)
+  [PASS] PLANT R = 180: Phi_15(180) in [-1.172341905, -1.172341905] vs one-point closed form [-1.172341905, -1.172341905]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000100464223, -0.000100464223], required -0.1 T C_d(R_h - 45) = [-0.000100464223, -0.000100464223]
+  [PASS] ORIENTATION: FALSE bound 'Phi_15 >= 0.03151757' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 15: CERTIFIED  Phi_15(R) >= Phi_15(85.5637) for every R in [85.5637, 147.4206] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_15 is GREATER THAN the upper end of the enclosure of Phi_15(85.5637); on each SLOPE box the lower bound of Phi_15' is GREATER THAN 0
+    Phi_15(85.5637) in [+0.0315144177406, +0.0315144177406]  ->  certified lower bound on the interval: 0.0315144177406 (binding point R = 85.5637 deg, the left end)
+    boxes: 24 accepted (5 SLOPE, 19 VALUE), 46 tested; smallest VALUE-box lower bound +0.044005 on [90.0000, 91.7944]; slope chain reaches 122.2991 deg; quadrature N = 19 pieces x order K = 16
+    Phi_15(right end 147.4206) in [+15.392664, +15.392664]
+
+## d = 16.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 20, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(16) in [+3.241764833091, +3.241764833091]  (exact: 65536/6435 x pi^-1);  2^(d/2) - T in [+252.758235167, +252.758235167];  Z_d in [+0.658077758003, +0.658077758003]
+  [PASS] RULER T(16) vs levyread 3.241765
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(16) in [+272361.2465, +272361.2465] -> floor 272361
+  quoted floors: floor M_flat (closed form, this engine) = 272361  ->  m0 = 272361 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+4.931884e-03, +4.931884e-03];  R_max(m0) in [+148.033254839, +148.033254839] deg -> certification right end 148.0333 deg
+  [PASS] RULER w-form [+0.02827306940151, +0.02827306940151] meets rim form [+0.02827306940151, +0.02827306940151] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_16(85.5637) = 0.0282730694015 vs [+0.028273069401508, +0.028273069401508] (R as the double)
+  [PASS] PLANT R = 180: Phi_16(180) in [-1.219753369, -1.219753369] vs one-point closed form [-1.219753369, -1.219753369]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000065345635, -0.000065345635], required -0.1 T C_d(R_h - 45) = [-0.000065345635, -0.000065345635]
+  [PASS] ORIENTATION: FALSE bound 'Phi_16 >= 0.02827590' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 16: CERTIFIED  Phi_16(R) >= Phi_16(85.5637) for every R in [85.5637, 148.0333] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_16 is GREATER THAN the upper end of the enclosure of Phi_16(85.5637); on each SLOPE box the lower bound of Phi_16' is GREATER THAN 0
+    Phi_16(85.5637) in [+0.0282730694015, +0.0282730694015]  ->  certified lower bound on the interval: 0.0282730694015 (binding point R = 85.5637 deg, the left end)
+    boxes: 26 accepted (6 SLOPE, 20 VALUE), 50 tested; smallest VALUE-box lower bound +0.037708 on [90.0000, 91.8135]; slope chain reaches 133.5250 deg; quadrature N = 20 pieces x order K = 16
+    Phi_16(right end 148.0333) in [+20.796253, +20.796253]
+
+## d = 17.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 20, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(17) in [+3.338470458984, +3.338470458984]  (exact: 109395/32768 x pi^0);  2^(d/2) - T in [+358.700201509, +358.700201509];  Z_d in [+0.636519036519, +0.636519036519]
+  [PASS] RULER T(17) vs levyread 3.338470
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(17) in [+541387.5621, +541387.5621] -> floor 541387
+  quoted floors: floor M_flat (closed form, this engine) = 541387  ->  m0 = 541387 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+3.360966e-03, +3.360966e-03];  R_max(m0) in [+148.579568011, +148.579568011] deg -> certification right end 148.5796 deg
+  [PASS] RULER w-form [+0.02535939346909, +0.02535939346909] meets rim form [+0.02535939346909, +0.02535939346909] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_17(85.5637) = 0.0253593934691 vs [+0.025359393469085, +0.025359393469085] (R as the double)
+  [PASS] PLANT R = 180: Phi_17(180) in [-1.265702845, -1.265702845] vs one-point closed form [-1.265702845, -1.265702845]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000042503301, -0.000042503301], required -0.1 T C_d(R_h - 45) = [-0.000042503301, -0.000042503301]
+  [PASS] ORIENTATION: FALSE bound 'Phi_17 >= 0.02536193' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 17: CERTIFIED  Phi_17(R) >= Phi_17(85.5637) for every R in [85.5637, 148.5796] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_17 is GREATER THAN the upper end of the enclosure of Phi_17(85.5637); on each SLOPE box the lower bound of Phi_17' is GREATER THAN 0
+    Phi_17(85.5637) in [+0.0253593934691, +0.0253593934691]  ->  certified lower bound on the interval: 0.0253593934691 (binding point R = 85.5637 deg, the left end)
+    boxes: 29 accepted (5 SLOPE, 24 VALUE), 56 tested; smallest VALUE-box lower bound +0.031398 on [90.0000, 91.8306]; slope chain reaches 133.9347 deg; quadrature N = 20 pieces x order K = 16
+    Phi_17(right end 148.5796) in [+27.874295, +27.874295]
+
+## d = 18.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 21, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(18) in [+3.432456882096, +3.432456882096]  (exact: 131072/12155 x pi^-1);  2^(d/2) - T in [+508.567543118, +508.567543118];  Z_d in [+0.616947898128, +0.616947898128]
+  [PASS] RULER T(18) vs levyread 3.432457
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(18) in [+1072422.4081, +1072422.4081] -> floor 1072422
+  quoted floors: floor M_flat (closed form, this engine) = 1072422  ->  m0 = 1072422 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+2.286582e-03, +2.286582e-03];  R_max(m0) in [+149.070014691, +149.070014691] deg -> certification right end 149.0701 deg
+  [PASS] RULER w-form [+0.02274938652965, +0.02274938652965] meets rim form [+0.02274938652965, +0.02274938652965] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_18(85.5637) = 0.0227493865296 vs [+0.022749386529647, +0.022749386529647] (R as the double)
+  [PASS] PLANT R = 180: Phi_18(180) in [-1.310355382, -1.310355382] vs one-point closed form [-1.310355382, -1.310355382]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000027645722, -0.000027645722], required -0.1 T C_d(R_h - 45) = [-0.000027645722, -0.000027645722]
+  [PASS] ORIENTATION: FALSE bound 'Phi_18 >= 0.02275166' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 18: CERTIFIED  Phi_18(R) >= Phi_18(85.5637) for every R in [85.5637, 149.0701] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_18 is GREATER THAN the upper end of the enclosure of Phi_18(85.5637); on each SLOPE box the lower bound of Phi_18' is GREATER THAN 0
+    Phi_18(85.5637) in [+0.0227493865296, +0.0227493865296]  ->  certified lower bound on the interval: 0.0227493865296 (binding point R = 85.5637 deg, the left end)
+    boxes: 31 accepted (4 SLOPE, 27 VALUE), 60 tested; smallest VALUE-box lower bound +0.025107 on [90.0000, 91.8459]; slope chain reaches 134.3026 deg; quadrature N = 21 pieces x order K = 16
+    Phi_18(right end 149.0701) in [+37.122577, +37.122577]
+
+## d = 19.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 21, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(19) in [+3.523941040039, +3.523941040039]  (exact: 230945/65536 x pi^0);  2^(d/2) - T in [+720.553402895, +720.553402895];  Z_d in [+0.599076740253, +0.599076740253]
+  [PASS] RULER T(19) vs levyread 3.523941
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(19) in [+2117780.7576, +2117780.7576] -> floor 2117780
+  quoted floors: floor M_flat (closed form, this engine) = 2117780  ->  m0 = 2117780 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.553309e-03, +1.553309e-03];  R_max(m0) in [+149.513013465, +149.513013465] deg -> certification right end 149.5131 deg
+  [PASS] RULER w-form [+0.02041614605425, +0.02041614605425] meets rim form [+0.02041614605425, +0.02041614605425] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_19(85.5637) = 0.0204161460543 vs [+0.020416146054251, +0.020416146054251] (R as the double)
+  [PASS] PLANT R = 180: Phi_19(180) in [-1.353843159, -1.353843159] vs one-point closed form [-1.353843159, -1.353843159]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000017981722, -0.000017981722], required -0.1 T C_d(R_h - 45) = [-0.000017981722, -0.000017981722]
+  [PASS] ORIENTATION: FALSE bound 'Phi_19 >= 0.02041819' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 19: CERTIFIED  Phi_19(R) >= Phi_19(85.5637) for every R in [85.5637, 149.5131] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_19 is GREATER THAN the upper end of the enclosure of Phi_19(85.5637); on each SLOPE box the lower bound of Phi_19' is GREATER THAN 0
+    Phi_19(85.5637) in [+0.0204161460543, +0.0204161460543]  ->  certified lower bound on the interval: 0.0204161460543 (binding point R = 85.5637 deg, the left end)
+    boxes: 34 accepted (5 SLOPE, 29 VALUE), 66 tested; smallest VALUE-box lower bound +0.035819 on [91.8598, 93.7196]; slope chain reaches 134.6348 deg; quadrature N = 21 pieces x order K = 16
+    Phi_19(right end 149.5131) in [+49.183290, +49.183290]
+
+## d = 20.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 22, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(20) in [+3.613112507470, +3.613112507470]  (exact: 524288/46189 x pi^-1);  2^(d/2) - T in [+1020.386887493, +1020.386887493];  Z_d in [+0.582673014898, +0.582673014898]
+  [PASS] RULER T(20) vs levyread 3.613113
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(20) in [+4170531.5870, +4170531.5870] -> floor 4170531
+    grind741 sec 4.1 class cap (max over profile) quoted: 4.17e+06
+  quoted floors: floor M_flat (closed form, this engine) = 4170531  ->  m0 = 4170531 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.053764e-03, +1.053764e-03];  R_max(m0) in [+149.915341914, +149.915341914] deg -> certification right end 149.9154 deg
+  [PASS] RULER w-form [+0.01833245958151, +0.01833245958151] meets rim form [+0.01833245958151, +0.01833245958151] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_20(85.5637) = 0.0183324595815 vs [+0.018332459581506, +0.018332459581506] (R as the double)
+  [PASS] PLANT R = 180: Phi_20(180) in [-1.396273664, -1.396273664] vs one-point closed form [-1.396273664, -1.396273664] (levyread -1.396274)
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000011695856, -0.000011695856], required -0.1 T C_d(R_h - 45) = [-0.000011695856, -0.000011695856]
+  [PASS] ORIENTATION: FALSE bound 'Phi_20 >= 0.01833429' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 20: CERTIFIED  Phi_20(R) >= Phi_20(85.5637) for every R in [85.5637, 149.9154] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_20 is GREATER THAN the upper end of the enclosure of Phi_20(85.5637); on each SLOPE box the lower bound of Phi_20' is GREATER THAN 0
+    Phi_20(85.5637) in [+0.0183324595815, +0.0183324595815]  ->  certified lower bound on the interval: 0.0183324595815 (binding point R = 85.5637 deg, the left end)
+    boxes: 35 accepted (4 SLOPE, 31 VALUE), 68 tested; smallest VALUE-box lower bound +0.022828 on [87.7819, 88.8909]; slope chain reaches 134.9366 deg; quadrature N = 22 pieces x order K = 16
+    Phi_20(right end 149.9154) in [+64.887551, +64.887551]
+
+## d = 21.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 22, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(21) in [+3.700138092041, +3.700138092041]  (exact: 969969/262144 x pi^0);  2^(d/2) - T in [+1444.454549778, +1444.454549778];  Z_d in [+0.567546385503, +0.567546385503]
+  [PASS] RULER T(21) vs levyread 3.700138
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(21) in [+8192467.6676, +8192467.6676] -> floor 8192467
+  quoted floors: floor M_flat (closed form, this engine) = 8192467  ->  m0 = 8192467 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+7.140021e-04, +7.140021e-04];  R_max(m0) in [+150.282530823, +150.282530823] deg -> certification right end 150.2826 deg
+  [PASS] RULER w-form [+0.01647224791182, +0.01647224791182] meets rim form [+0.01647224791182, +0.01647224791182] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_21(85.5637) = 0.0164722479118 vs [+0.016472247911818, +0.016472247911818] (R as the double)
+  [PASS] PLANT R = 180: Phi_21(180) in [-1.437735678, -1.437735678] vs one-point closed form [-1.437735678, -1.437735678]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000007607286, -0.000007607286], required -0.1 T C_d(R_h - 45) = [-0.000007607286, -0.000007607286]
+  [PASS] ORIENTATION: FALSE bound 'Phi_21 >= 0.01647390' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 21: CERTIFIED  Phi_21(R) >= Phi_21(85.5637) for every R in [85.5637, 150.2826] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_21 is GREATER THAN the upper end of the enclosure of Phi_21(85.5637); on each SLOPE box the lower bound of Phi_21' is GREATER THAN 0
+    Phi_21(85.5637) in [+0.0164722479118, +0.0164722479118]  ->  certified lower bound on the interval: 0.0164722479118 (binding point R = 85.5637 deg, the left end)
+    boxes: 36 accepted (4 SLOPE, 32 VALUE), 70 tested; smallest VALUE-box lower bound +0.020317 on [87.7819, 88.8909]; slope chain reaches 93.7677 deg; quadrature N = 22 pieces x order K = 16
+    Phi_21(right end 150.2826) in [+85.310588, +85.310588]
+
+## d = 22.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 23, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(22) in [+3.785165484016, +3.785165484016]  (exact: 1048576/88179 x pi^-1);  2^(d/2) - T in [+2044.214834516, +2044.214834516];  Z_d in [+0.553539364154, +0.553539364154]
+  [PASS] RULER T(22) vs levyread 3.785165
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(22) in [+16056546.6098, +16056546.6098] -> floor 16056546
+  quoted floors: floor M_flat (closed form, this engine) = 16056546  ->  m0 = 16056546 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+4.832534e-04, +4.832534e-04];  R_max(m0) in [+150.619135898, +150.619135898] deg -> certification right end 150.6192 deg
+  [PASS] RULER w-form [+0.01481130016276, +0.01481130016276] meets rim form [+0.01481130016276, +0.01481130016276] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_22(85.5637) = 0.0148113001628 vs [+0.014811300162765, +0.014811300162765] (R as the double)
+  [PASS] PLANT R = 180: Phi_22(180) in [-1.478303654, -1.478303654] vs one-point closed form [-1.478303654, -1.478303654]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000004947938, -0.000004947938], required -0.1 T C_d(R_h - 45) = [-0.000004947938, -0.000004947938]
+  [PASS] ORIENTATION: FALSE bound 'Phi_22 >= 0.01481278' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 22: CERTIFIED  Phi_22(R) >= Phi_22(85.5637) for every R in [85.5637, 150.6192] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_22 is GREATER THAN the upper end of the enclosure of Phi_22(85.5637); on each SLOPE box the lower bound of Phi_22' is GREATER THAN 0
+    Phi_22(85.5637) in [+0.0148113001628, +0.0148113001628]  ->  certified lower bound on the interval: 0.0148113001628 (binding point R = 85.5637 deg, the left end)
+    boxes: 36 accepted (4 SLOPE, 32 VALUE), 70 tested; smallest VALUE-box lower bound +0.015966 on [93.7887, 95.6830]; slope chain reaches 93.7887 deg; quadrature N = 23 pieces x order K = 16
+    Phi_22(right end 150.6192) in [+111.844088, +111.844088]
+
+## d = 23.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 23, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(23) in [+3.868326187134, +3.868326187134]  (exact: 2028117/524288 x pi^0);  2^(d/2) - T in [+2892.441049553, +2892.441049553];  Z_d in [+0.540520367146, +0.540520367146]
+  [PASS] RULER T(23) vs levyread 3.868326
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(23) in [+31404459.3923, +31404459.3923] -> floor 31404459
+  quoted floors: floor M_flat (closed form, this engine) = 31404459  ->  m0 = 31404459 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+3.267471e-04, +3.267471e-04];  R_max(m0) in [+150.928946897, +150.928946897] deg -> certification right end 150.9290 deg
+  [PASS] RULER w-form [+0.01332758104748, +0.01332758104748] meets rim form [+0.01332758104748, +0.01332758104748] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_23(85.5637) = 0.0133275810475 vs [+0.013327581047480, +0.013327581047480] (R as the double)
+  [PASS] PLANT R = 180: Phi_23(180) in [-1.518040945, -1.518040945] vs one-point closed form [-1.518040945, -1.518040945]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000003218218, -0.000003218218], required -0.1 T C_d(R_h - 45) = [-0.000003218218, -0.000003218218]
+  [PASS] ORIENTATION: FALSE bound 'Phi_23 >= 0.01332891' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 23: CERTIFIED  Phi_23(R) >= Phi_23(85.5637) for every R in [85.5637, 150.9290] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_23 is GREATER THAN the upper end of the enclosure of Phi_23(85.5637); on each SLOPE box the lower bound of Phi_23' is GREATER THAN 0
+    Phi_23(85.5637) in [+0.0133275810475, +0.0133275810475]  ->  certified lower bound on the interval: 0.0133275810475 (binding point R = 85.5637 deg, the left end)
+    boxes: 38 accepted (4 SLOPE, 34 VALUE), 74 tested; smallest VALUE-box lower bound +0.015899 on [87.7819, 88.8909]; slope chain reaches 97.6161 deg; quadrature N = 23 pieces x order K = 16
+    Phi_23(right end 150.9290) in [+146.287963, +146.287963]
+
+## d = 24.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 24, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(24) in [+3.949737896365, +3.949737896365]  (exact: 8388608/676039 x pi^-1);  2^(d/2) - T in [+4092.050262104, +4092.050262104];  Z_d in [+0.528378483965, +0.528378483965]
+  [PASS] RULER T(24) vs levyread 3.949738
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(24) in [+61306814.3285, +61306814.3285] -> floor 61306814
+  quoted floors: floor M_flat (closed form, this engine) = 61306814  ->  m0 = 61306814 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+2.207226e-04, +2.207226e-04];  R_max(m0) in [+151.215143056, +151.215143056] deg -> certification right end 151.2152 deg
+  [PASS] RULER w-form [+0.01200128785767, +0.01200128785767] meets rim form [+0.01200128785767, +0.01200128785767] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_24(85.5637) = 0.0120012878577 vs [+0.012001287857670, +0.012001287857670] (R as the double)
+  [PASS] PLANT R = 180: Phi_24(180) in [-1.557002201, -1.557002201] vs one-point closed form [-1.557002201, -1.557002201]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000002093164, -0.000002093164], required -0.1 T C_d(R_h - 45) = [-0.000002093164, -0.000002093164]
+  [PASS] ORIENTATION: FALSE bound 'Phi_24 >= 0.01200249' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 24: CERTIFIED  Phi_24(R) >= Phi_24(85.5637) for every R in [85.5637, 151.2152] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_24 is GREATER THAN the upper end of the enclosure of Phi_24(85.5637); on each SLOPE box the lower bound of Phi_24' is GREATER THAN 0
+    Phi_24(85.5637) in [+0.0120012878577, +0.0120012878577]  ->  certified lower bound on the interval: 0.0120012878577 (binding point R = 85.5637 deg, the left end)
+    boxes: 40 accepted (4 SLOPE, 36 VALUE), 78 tested; smallest VALUE-box lower bound +0.013961 on [87.7819, 88.8909]; slope chain reaches 101.4779 deg; quadrature N = 24 pieces x order K = 16
+    Phi_24(right end 151.2152) in [+190.969725, +190.969725]
+
+## d = 25.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 24, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(25) in [+4.029506444931, +4.029506444931]  (exact: 16900975/4194304 x pi^0);  2^(d/2) - T in [+5788.589245035, +5788.589245035];  Z_d in [+0.517019481618, +0.517019481618]
+  [PASS] RULER T(25) vs levyread 4.029506
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(25) in [+119473486.8186, +119473486.8186] -> floor 119473486
+  quoted floors: floor M_flat (closed form, this engine) = 119473486  ->  m0 = 119473486 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.489747e-04, +1.489747e-04];  R_max(m0) in [+151.480412246, +151.480412246] deg -> certification right end 151.4805 deg
+  [PASS] RULER w-form [+0.01081476802958, +0.01081476802958] meets rim form [+0.01081476802958, +0.01081476802958] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_25(85.5637) = 0.0108147680296 vs [+0.010814768029579, +0.010814768029579] (R as the double)
+  [PASS] PLANT R = 180: Phi_25(180) in [-1.595235144, -1.595235144] vs one-point closed form [-1.595235144, -1.595235144]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000001361406, -0.000001361406], required -0.1 T C_d(R_h - 45) = [-0.000001361406, -0.000001361406]
+  [PASS] ORIENTATION: FALSE bound 'Phi_25 >= 0.01081585' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 25: CERTIFIED  Phi_25(R) >= Phi_25(85.5637) for every R in [85.5637, 151.4805] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_25 is GREATER THAN the upper end of the enclosure of Phi_25(85.5637); on each SLOPE box the lower bound of Phi_25' is GREATER THAN 0
+    Phi_25(85.5637) in [+0.0108147680296, +0.0108147680296]  ->  certified lower bound on the interval: 0.0108147680296 (binding point R = 85.5637 deg, the left end)
+    boxes: 43 accepted (4 SLOPE, 39 VALUE), 84 tested; smallest VALUE-box lower bound +0.012184 on [87.7819, 88.8909]; slope chain reaches 107.2914 deg; quadrature N = 24 pieces x order K = 16
+    Phi_25(right end 151.4805) in [+248.898708, +248.898708]
+
+## d = 26.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 25, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(26) in [+4.107727412219, +4.107727412219]  (exact: 16777216/1300075 x pi^-1);  2^(d/2) - T in [+8187.892272588, +8187.892272588];  Z_d in [+0.506362713800, +0.506362713800]
+  [PASS] RULER T(26) vs levyread 4.107727
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(26) in [+232455004.3287, +232455004.3287] -> floor 232455004
+  quoted floors: floor M_flat (closed form, this engine) = 232455004  ->  m0 = 232455004 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+1.004703e-04, +1.004703e-04];  R_max(m0) in [+151.727043169, +151.727043169] deg -> certification right end 151.7271 deg
+  [PASS] RULER w-form [+0.00975236542703, +0.00975236542703] meets rim form [+0.00975236542703, +0.00975236542703] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_26(85.5637) = 0.00975236542703 vs [+0.009752365427028, +0.009752365427028] (R as the double)
+  [PASS] PLANT R = 180: Phi_26(180) in [-1.632781914, -1.632781914] vs one-point closed form [-1.632781914, -1.632781914]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000000885460, -0.000000885460], required -0.1 T C_d(R_h - 45) = [-0.000000885460, -0.000000885460]
+  [PASS] ORIENTATION: FALSE bound 'Phi_26 >= 0.00975334' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 26: CERTIFIED  Phi_26(R) >= Phi_26(85.5637) for every R in [85.5637, 151.7271] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_26 is GREATER THAN the upper end of the enclosure of Phi_26(85.5637); on each SLOPE box the lower bound of Phi_26' is GREATER THAN 0
+    Phi_26(85.5637) in [+0.0097523654270, +0.0097523654270]  ->  certified lower bound on the interval: 0.0097523654270 (binding point R = 85.5637 deg, the left end)
+    boxes: 45 accepted (5 SLOPE, 40 VALUE), 88 tested; smallest VALUE-box lower bound +0.010555 on [87.7819, 88.8909]; slope chain reaches 113.1477 deg; quadrature N = 25 pieces x order K = 16
+    Phi_26(right end 151.7271) in [+323.968176, +323.968176]
+
+## d = 27.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 25, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(27) in [+4.184487462044, +4.184487462044]  (exact: 35102025/8388608 x pi^0);  2^(d/2) - T in [+11581.053015498, +11581.053015498];  Z_d in [+0.496338702353, +0.496338702353]
+  [PASS] RULER T(27) vs levyread 4.184487
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(27) in [+451609780.1742, +451609780.1742] -> floor 451609780
+  quoted floors: floor M_flat (closed form, this engine) = 451609780  ->  m0 = 451609780 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+6.770920e-05, +6.770920e-05];  R_max(m0) in [+151.956997500, +151.956997500] deg -> certification right end 151.9570 deg
+  [PASS] RULER w-form [+0.00880023629439, +0.00880023629439] meets rim form [+0.00880023629439, +0.00880023629439] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_27(85.5637) = 0.00880023629439 vs [+0.008800236294390, +0.008800236294390] (R as the double)
+  [PASS] PLANT R = 180: Phi_27(180) in [-1.669680087, -1.669680087] vs one-point closed form [-1.669680087, -1.669680087]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000000575901, -0.000000575901], required -0.1 T C_d(R_h - 45) = [-0.000000575901, -0.000000575901]
+  [PASS] ORIENTATION: FALSE bound 'Phi_27 >= 0.00880112' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 27: CERTIFIED  Phi_27(R) >= Phi_27(85.5637) for every R in [85.5637, 151.9570] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_27 is GREATER THAN the upper end of the enclosure of Phi_27(85.5637); on each SLOPE box the lower bound of Phi_27' is GREATER THAN 0
+    Phi_27(85.5637) in [+0.0088002362944, +0.0088002362944]  ->  certified lower bound on the interval: 0.0088002362944 (binding point R = 85.5637 deg, the left end)
+    boxes: 48 accepted (4 SLOPE, 44 VALUE), 94 tested; smallest VALUE-box lower bound +0.009061 on [87.7819, 88.8909]; slope chain reaches 117.1062 deg; quadrature N = 25 pieces x order K = 16
+    Phi_27(right end 151.9570) in [+421.208112, +421.208112]
+
+## d = 28.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 26, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(28) in [+4.259865464524, +4.259865464524]  (exact: 67108864/5014575 x pi^-1);  2^(d/2) - T in [+16379.740134535, +16379.740134535];  Z_d in [+0.486887224807, +0.486887224807]
+  [PASS] RULER T(28) vs levyread 4.259865
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(28) in [+876176554.7776, +876176554.7776] -> floor 876176554
+  quoted floors: floor M_flat (closed form, this engine) = 876176554  ->  m0 = 876176554 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+4.560002e-05, +4.560002e-05];  R_max(m0) in [+152.171966699, +152.171966699] deg -> certification right end 152.1720 deg
+  [PASS] RULER w-form [+0.00794615872764, +0.00794615872764] meets rim form [+0.00794615872764, +0.00794615872764] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_28(85.5637) = 0.00794615872764 vs [+0.007946158727645, +0.007946158727645] (R as the double)
+  [PASS] PLANT R = 180: Phi_28(180) in [-1.705963451, -1.705963451] vs one-point closed form [-1.705963451, -1.705963451]
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000000374561, -0.000000374561], required -0.1 T C_d(R_h - 45) = [-0.000000374561, -0.000000374561]
+  [PASS] ORIENTATION: FALSE bound 'Phi_28 >= 0.00794695' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 28: CERTIFIED  Phi_28(R) >= Phi_28(85.5637) for every R in [85.5637, 152.1720] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_28 is GREATER THAN the upper end of the enclosure of Phi_28(85.5637); on each SLOPE box the lower bound of Phi_28' is GREATER THAN 0
+    Phi_28(85.5637) in [+0.0079461587276, +0.0079461587276]  ->  certified lower bound on the interval: 0.0079461587276 (binding point R = 85.5637 deg, the left end)
+    boxes: 50 accepted (6 SLOPE, 44 VALUE), 98 tested; smallest VALUE-box lower bound +0.013748 on [88.8909, 90.0000]; slope chain reaches 123.0289 deg; quadrature N = 26 pieces x order K = 16
+    Phi_28(right end 152.1720) in [+547.113762, +547.113762]
+
+## d = 29.  HELD: hole end R_h = 85.5637 deg; gamma = arccos(3/4); T(d) = 2 kappa_(d-1)/kappa_d exact; quadrature N = 26, K = 16; iv.prec = 113; box budget 4000; min box width 1e-7 deg; breakpoint 90 deg
+  T(29) in [+4.333933442831, +4.333933442831]  (exact: 145422675/33554432 x pi^0);  2^(d/2) - T in [+23166.141072478, +23166.141072478];  Z_d in [+0.477955787451, +0.477955787451]
+  [PASS] RULER T(29) vs levyread 4.333933
+  (ESC-Q) flat-corner cap, CLOSED FORM T(d)(d-1)Z_d 7^((d-1)/2)/2^(d/2): M_flat(29) in [+1697718247.6920, +1697718247.6920] -> floor 1697718247
+  quoted floors: floor M_flat (closed form, this engine) = 1697718247  ->  m0 = 1697718247 (the SMALLEST: widest interval, safe)
+  m0 C_d(gamma/2) in [+3.069095e-05, +3.069095e-05];  R_max(m0) in [+152.373417416, +152.373417416] deg -> certification right end 152.3735 deg
+  [PASS] RULER w-form [+0.00717934888429, +0.00717934888429] meets rim form [+0.00717934888429, +0.00717934888429] at R_h
+  [PASS] RULER levyread mpmath-30 Phi_29(85.5637) = 0.00717934888429 vs [+0.007179348884288, +0.007179348884288] (R as the double)
+  [PASS] PLANT R = 180: Phi_29(180) in [-1.741662614, -1.741662614] vs one-point closed form [-1.741662614, -1.741662614] (levyread -1.741663)
+  [PASS] PLANT T' = 1.1T at R_h: moved [-0.000000243610, -0.000000243610], required -0.1 T C_d(R_h - 45) = [-0.000000243610, -0.000000243610]
+  [PASS] ORIENTATION: FALSE bound 'Phi_29 >= 0.00718007' (1.0001 x the enclosure's top) -> verdict FALSE and violation certified at R_h
+  d = 29: CERTIFIED  Phi_29(R) >= Phi_29(85.5637) for every R in [85.5637, 152.3735] deg
+    tested inequality in words: on each VALUE box the decomposition lower bound of Phi_29 is GREATER THAN the upper end of the enclosure of Phi_29(85.5637); on each SLOPE box the lower bound of Phi_29' is GREATER THAN 0
+    Phi_29(85.5637) in [+0.0071793488843, +0.0071793488843]  ->  certified lower bound on the interval: 0.0071793488843 (binding point R = 85.5637 deg, the left end)
+    boxes: 52 accepted (6 SLOPE, 46 VALUE), 102 tested; smallest VALUE-box lower bound +0.011810 on [88.8909, 90.0000]; slope chain reaches 127.0343 deg; quadrature N = 26 pieces x order K = 16
+    Phi_29(right end 152.3735) in [+710.085806, +710.085806]
+
+# GATE FAILURES: 0 
+# END

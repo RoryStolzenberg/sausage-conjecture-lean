@@ -1,0 +1,211 @@
+soakstock19_agg.py -- LANE SOAKSTOCK19 aggregate, band G5
+REFUSES to pool shards whose generator content hashes differ; there is no --force.
+
+BAND G5: 56 shards on disk, 56 carry a terminal marker, 0 INCOMPLETE.
+    No shard was excluded for want of a terminal marker.
+    HASH CENSUS: 1 distinct generator content hash(es) among the complete shards:
+      a14e1d738c42987d  56 shards
+
+==============================================================================
+BAND G5 -- MEMBERS OF THE DOCKET-162 SMALL-ARITY RESIDUE
+==============================================================================
+THE TESTED INEQUALITY, IN WORDS, and the governing form is chosen by the MEASURED
+theta on each row (THEOREM-LEDGER sec 1's margin-identity row): at theta = 0,
+'the admitted member's E[rho-hat^d]/T(d), PLUS three standard errors, is LESS
+THAN ONE'; at theta > 0, 'the admitted member's margin_true, PLUS three standard
+errors, is LESS THAN ZERO'.  Either -> COUNTEREXAMPLE CANDIDATE.
+
+*** COUNTEREXAMPLE CANDIDATES: 0 ***
+    (none; every admitted member clears with three standard errors to spare)
+
+soakstock9's MINUS-sign SCREEN (a screen, never a verdict) fired on 0 of 168 scored rows.
+
+THE OBLIGATION FLOOR PER CELL, beside the DP's own failing value at the same cell.
+'DP' is gapfill18's committed nC1 (hole NONE, FW clause ON, nU = 2400, nx = 1200),
+the worse of the two far-cap readings; 'truth/bound' is the floor divided by it --
+the number this band exists to measure.  RULE 20: every floor is a fact about the
+members THIS construction admitted at that cell, not about the cell; the evidence
+and the enumeration come from the same generator, so the ratio bounds the DP's
+looseness only in so far as no lower member exists, which is not claimed.
+
+  cls      d   m  L_min   E/T floor        se    theta  rank ncap  arch       adm built     DP  truth/bound  verdict
+  flat     5   3   2.00    1.39978   0.00108   0.0000     2    3  anti        65   200  0.870504     1.608010  clears
+  flat     5   3   2.04    1.44417   0.00115   0.0000     2    3  anti        66   200  0.888307     1.625752  clears
+  flat     5   3   2.10    1.51711   0.00126   0.0000     2    3  anti        65   200  0.913132     1.661435  clears
+  flat     5   4   2.00    1.79519   0.00144   0.0000     3    4  anti       128   200  0.892660     2.011055  clears
+  flat     5   4   2.04    1.87743   0.00155   0.0000     3    4  anti       127   200  0.912421     2.057636  clears
+  flat     5   4   2.10    2.01478   0.00176   0.0000     3    4  anti       129   200  0.940127     2.143089  clears
+  flat     5   5   2.00    2.21270   0.00182   0.0000     4    5  anti       130   200  0.912375     2.425207  clears
+  flat     5   5   2.04    2.32229   0.00192   0.0000     4    5  anti       130   200  0.933965     2.486488  clears
+  flat     5   5   2.10    2.50067   0.00210   0.0000     4    5  anti       133   200  0.964374     2.593048  clears
+  flat     6   3   2.00    1.49966   0.00151   0.0000     2    3  anti        65   200  0.874013     1.715835  clears
+  flat     6   3   2.04    1.54530   0.00157   0.0000     2    3  anti        66   200  0.892573     1.731287  clears
+  flat     6   3   2.10    1.61963   0.00173   0.0000     2    3  anti        64   200  0.917859     1.764578  clears
+  flat     6   4   2.00    2.05320   0.00211   0.0000     3    4  anti       131   200  0.901774     2.276841  clears
+  flat     6   4   2.04    2.16566   0.00235   0.0000     3    4  anti       132   200  0.922489     2.347623  clears
+  flat     6   4   2.10    2.31114   0.00261   0.0000     3    4  anti       133   200  0.950868     2.430560  clears
+  flat     6   5   2.00    2.67835   0.00271   0.0000     4    5  anti       134   200  0.924879     2.895890  clears
+  flat     6   5   2.04    2.86776   0.00305   0.0000     4    5  anti       133   200  0.947463     3.026776  clears
+  flat     6   5   2.10    3.10651   0.00338   0.0000     4    5  anti       133   200  0.978540     3.174642  clears
+  flat     6   6   2.00    3.33504   0.00327   0.0000     5    6  anti       132   200  0.944325     3.531668  clears
+  flat     6   6   2.04    3.56366   0.00353   0.0000     5    6  anti       134   200  0.968534     3.679441  clears
+  flat     6   6   2.10    3.89873   0.00391   0.0000     5    6  anti       130   200  1.001972     3.891060  clears
+  flat     7   3   2.00    1.58007   0.00194   0.0000     2    3  anti        66   200  0.881272     1.792944  clears
+  flat     7   3   2.04    1.63330   0.00208   0.0000     2    3  anti        64   200  0.900693     1.813379  clears
+  flat     7   3   2.10    1.71613   0.00230   0.0000     2    3  anti        65   200  0.926553     1.852166  clears
+  flat     7   4   2.00    2.29804   0.00295   0.0000     3    4  anti       132   200  0.912684     2.517896  clears
+  flat     7   4   2.04    2.44497   0.00338   0.0000     3    4  anti       131   200  0.934363     2.616720  clears
+  flat     7   4   2.10    2.57450   0.00366   0.0000     3    4  anti       132   200  0.963377     2.672373  clears
+  flat     7   5   2.00    3.16893   0.00397   0.0000     4    5  anti       133   200  0.939723     3.372200  clears
+  flat     7   5   2.04    3.32036   0.00428   0.0000     4    5  anti       134   200  0.963425     3.446412  clears
+  flat     7   5   2.10    3.54270   0.00464   0.0000     4    5  anti       133   200  0.995293     3.559459  clears
+  flat     7   6   2.00    4.04949   0.00464   0.0000     5    6  anti       133   200  0.961747     4.210555  clears
+  flat     7   6   2.04    4.32051   0.00510   0.0000     5    6  anti       134   200  0.987146     4.376771  clears
+  flat     7   6   2.10    4.79550   0.00588   0.0000     5    6  anti       134   200  1.021422     4.694927  clears
+  flat     7   7   2.00    5.06891   0.00547   0.0000     6    7  anti       132   200  0.982312     5.160184  clears
+  flat     7   7   2.04    5.38767   0.00583   0.0000     6    7  anti       132   200  1.009336     5.337837  clears
+  flat     7   7   2.10    5.88714   0.00657   0.0000     6    7  anti       131   200  1.045925     5.628648  clears
+  flat     8   3   2.00    1.66203   0.00250   0.0000     2    3  anti        66   200  0.889808     1.867857  clears
+  flat     8   3   2.04    1.71548   0.00271   0.0000     2    3  anti        66   200  0.910053     1.885035  clears
+  flat     8   3   2.10    1.80966   0.00305   0.0000     2    3  anti        66   200  0.936398     1.932573  clears
+  flat     8   4   2.00    2.53776   0.00403   0.0000     3    4  anti       130   200  0.923756     2.747221  clears
+  flat     8   4   2.04    2.65766   0.00437   0.0000     3    4  anti       132   200  0.946317     2.808421  clears
+  flat     8   4   2.10    2.82251   0.00482   0.0000     3    4  anti       132   200  0.975811     2.892479  clears
+  flat     8   5   2.00    3.62338   0.00543   0.0000     4    5  anti       134   200  0.954499     3.796111  clears
+  flat     8   5   2.04    3.76682   0.00576   0.0000     4    5  anti       133   200  0.979247     3.846647  clears
+  flat     8   5   2.10    4.00081   0.00618   0.0000     4    5  anti       134   200  1.011751     3.954343  clears
+  flat     8   6   2.00    4.85250   0.00669   0.0000     5    6  anti       134   200  0.981280     4.945067  clears
+  flat     8   6   2.04    5.10628   0.00719   0.0000     5    6  anti       134   200  1.007992     5.065795  clears
+  flat     8   6   2.10    5.62267   0.00840   0.0000     5    6  anti       134   200  1.043216     5.389750  clears
+  flat     9   3   2.00    1.73140   0.00324   0.0000     2    3  anti        65   200  0.899384     1.925099  clears
+  flat     9   3   2.04    1.79560   0.00344   0.0000     2    3  anti        65   200  0.920440     1.950807  clears
+  flat     9   3   2.10    1.88471   0.00394   0.0000     2    3  anti        66   200  0.947109     1.989958  clears
+  flat     9   4   2.00    2.71841   0.00522   0.0000     3    4  anti       130   200  0.939046     2.894867  clears
+  flat     9   4   2.04    2.89043   0.00579   0.0000     3    4  anti       130   200  0.962708     3.002391  clears
+  flat     9   4   2.10    2.98737   0.00608   0.0000     3    4  anti       132   200  0.992941     3.008603  clears
+  flat     9   5   2.00    4.00286   0.00718   0.0000     4    5  anti       132   200  0.971684     4.119508  clears
+  flat     9   5   2.04    4.12763   0.00744   0.0000     4    5  anti       134   200  0.997595     4.137582  clears
+  flat     9   5   2.10    4.58033   0.00889   0.0000     4    5  anti       134   200  1.030846     4.443269  clears
+  flat     9   6   2.00    5.61818   0.00918   0.0000     5    6  anti       134   200  0.999258     5.622354  clears
+  flat     9   6   2.04    5.75332   0.00939   0.0000     5    6  anti       133   200  1.027132     5.601342  clears
+  flat     9   6   2.10    6.30426   0.01072   0.0000     5    6  anti       133   200  1.063034     5.930442  clears
+  flat    10   3   2.00    1.80596   0.00410   0.0000     2    3  anti        66   200  0.908413     1.988035  clears
+  flat    10   3   2.04    1.87279   0.00441   0.0000     2    3  anti        66   200  0.929999     2.013755  clears
+  flat    10   3   2.10    1.93263   0.00487   0.0000     2    3  anti        66   200  0.956734     2.020026  clears
+  flat    10   4   2.00    2.89165   0.00658   0.0000     3    4  anti       131   200  0.953010     3.034230  clears
+  flat    10   4   2.04    3.02028   0.00715   0.0000     3    4  anti       132   200  0.977624     3.089411  clears
+  flat    10   4   2.10    3.24343   0.00819   0.0000     3    4  anti       131   200  1.008351     3.216570  clears
+  flat    10   5   2.00    4.28303   0.00878   0.0000     4    5  anti       134   200  0.989146     4.330024  clears
+  flat    10   5   2.04    4.72302   0.01051   0.0000     4    5  anti       134   200  1.016191     4.647765  clears
+  flat    10   5   2.10    4.97353   0.01134   0.0000     4    5  anti       134   200  1.050098     4.736251  clears
+  flat    11   3   2.00    1.87292   0.00505   0.0000     2    3  anti        66   200  0.920545     2.034578  clears
+  flat    11   3   2.04    1.93128   0.00546   0.0000     2    3  anti        66   200  0.942716     2.048634  clears
+  flat    11   3   2.10    2.03473   0.00668   0.0000     2    3  anti        66   200  0.969322     2.099128  clears
+  flat    11   4   2.00    3.16310   0.00876   0.0000     3    4  anti       128   200  0.966267     3.273528  clears
+  flat    11   4   2.04    3.20592   0.00897   0.0000     3    4  anti       132   200  0.991743     3.232613  clears
+  flat    11   4   2.10    3.51499   0.01068   0.0000     3    4  anti       133   200  1.022814     3.436592  clears
+  flat    12   3   2.00    1.94561   0.00659   0.0000     2    3  anti        66   200  0.930489     2.090949  clears
+  flat    12   3   2.04    2.02499   0.00744   0.0000     2    3  anti        65   200  0.953034     2.124784  clears
+  flat    12   3   2.10    2.10845   0.00801   0.0000     2    3  anti        65   200  0.979483     2.152611  clears
+  flat    12   4   2.00    3.24370   0.01018   0.0000     3    4  anti       132   200  0.979874     3.310324  clears
+  flat    12   4   2.04    3.54975   0.01302   0.0000     3    4  anti       131   200  1.006205     3.527863  clears
+  flat    12   4   2.10    3.61798   0.01299   0.0000     3    4  anti       130   200  1.037586     3.486919  clears
+  flat    13   3   2.00    2.00038   0.00839   0.0000     2    3  anti        66   200  0.941219     2.125310  clears
+  flat    13   3   2.04    2.07005   0.00870   0.0000     2    3  anti        66   200  0.964111     2.147104  clears
+  flat    13   3   2.10    2.18561   0.01021   0.0000     2    3  anti        65   200  0.990271     2.207084  clears
+  flat    13   4   2.00    3.41200   0.01273   0.0000     3    4  anti       132   200  0.995249     3.428285  clears
+  flat    13   4   2.04    3.67970   0.01503   0.0000     3    4  anti       133   200  1.022527     3.598631  clears
+  flat    13   4   2.10    3.69110   0.01474   0.0000     3    4  anti       130   200  1.054320     3.500933  clears
+  flat    14   3   2.00    2.09668   0.01167   0.0000     2    3  anti        66   200  0.950686     2.205440  clears
+  flat    14   3   2.04    2.14894   0.01252   0.0000     2    3  anti        66   200  0.973872     2.206595  clears
+  flat    14   3   2.10    2.23616   0.01396   0.0000     2    3  anti        65   200  0.999618     2.237017  clears
+  flat    15   3   2.00    2.14437   0.01551   0.0000     2    3  anti        66   200  0.958613     2.236949  clears
+  flat    15   3   2.04    2.21482   0.01522   0.0000     2    3  anti        66   200  0.981850     2.255758  clears
+  flat    15   3   2.10    2.27058   0.01438   0.0000     2    3  anti        66   200  1.007315     2.254091  clears
+  flat    16   3   2.00    2.19652   0.02069   0.0000     2    3  anti        65   200  0.968254     2.268540  clears
+  flat    16   3   2.04    2.27061   0.01965   0.0000     2    3  anti        64   200  0.991588     2.289875  clears
+  flat    16   3   2.10    2.31111   0.01821   0.0000     2    3  anti        66   200  1.016572     2.273437  clears
+  flat    17   3   2.00    2.21438   0.02104   0.0000     2    3  anti        66   200  0.976598     2.267438  clears
+  flat    17   3   2.04    2.25535   0.02056   0.0000     2    3  anti        66   200  1.000154     2.255006  clears
+  flat    17   3   2.10    2.43083   0.02633   0.0000     2    3  anti        65   200  1.024574     2.372529  clears
+  flat    18   3   2.00    2.32521   0.03087   0.0000     2    3  anti        66   200  0.984168     2.362612  clears
+  flat    18   3   2.04    2.28961   0.02249   0.0000     2    3  anti        66   200  1.007734     2.272035  clears
+  flat    18   3   2.10    2.40119   0.02886   0.0000     2    3  anti        65   200  1.031555     2.327740  clears
+  flat    19   3   2.00    2.32842   0.02979   0.0000     2    3  anti        64   200  0.990522     2.350704  clears
+  flat    19   3   2.04    2.48195   0.05330   0.0000     2    3  anti        65   200  1.014290     2.446977  clears
+  flat    19   3   2.10    2.44549   0.03076   0.0000     2    3  anti        62   200  1.037480     2.357146  clears
+  flat    20   3   2.00    2.39050   0.04388   0.0000     2    3  anti        65   200  0.999281     2.392219  clears
+  flat    20   3   2.04    2.39363   0.04580   0.0000     2    3  anti        65   200  1.023079     2.339630  clears
+  flat    20   3   2.10    2.47659   0.03765   0.0000     2    3  anti        58   200  1.045686     2.368384  clears
+  pointed  5   4   2.00    1.29400   0.00090   0.1961     4    4  cap        173   200  0.892660     1.449599  clears
+  pointed  5   4   2.04    1.33333   0.00096   0.2009     4    4  cap        192   200  0.912421     1.461306  clears
+  pointed  5   4   2.10    1.37360   0.00103   0.2145     4    4  cap        194   200  0.940127     1.461080  clears
+  pointed  5   5   2.00    1.38228   0.00095   0.1424     5    5  cap        187   199  0.912375     1.515037  clears
+  pointed  5   5   2.04    1.39728   0.00097   0.1552     5    5  cap        199   200  0.933965     1.496069  clears
+  pointed  5   5   2.10    1.46831   0.00107   0.1563     5    5  cap        198   200  0.964374     1.522549  clears
+  pointed  6   4   2.00    1.42039   0.00126   0.1945     4    4  cap        174   200  0.901774     1.575102  clears
+  pointed  6   4   2.04    1.43923   0.00131   0.2051     4    4  cap        188   200  0.922489     1.560158  clears
+  pointed  6   4   2.10    1.50482   0.00144   0.2108     4    4  cap        191   200  0.950868     1.582575  clears
+  pointed  6   5   2.00    1.47953   0.00126   0.1631     5    5  cap        182   200  0.924879     1.599706  clears
+  pointed  6   5   2.04    1.55311   0.00136   0.1606     5    5  cap        198   200  0.947463     1.639230  clears
+  pointed  6   5   2.10    1.61327   0.00149   0.1684     5    5  cap        199   200  0.978540     1.648654  clears
+  pointed  6   6   2.00    1.66854   0.00143   0.1072     6    6  cap        184   200  0.944325     1.766916  clears
+  pointed  6   6   2.04    1.68694   0.00147   0.1158     6    6  cap        199   199  0.968534     1.741743  clears
+  pointed  6   6   2.10    1.73410   0.00159   0.1253     6    6  cap        200   200  1.001972     1.730683  clears
+  pointed  7   4   2.00    1.54398   0.00168   0.1909     4    4  cap        175   200  0.912684     1.691693  clears
+  pointed  7   4   2.04    1.55262   0.00174   0.2054     4    4  cap        185   200  0.934363     1.661691  clears
+  pointed  7   4   2.10    1.61742   0.00192   0.2123     4    4  cap        182   200  0.963377     1.678905  clears
+  pointed  7   5   2.00    1.69715   0.00179   0.1499     5    5  cap        182   200  0.939723     1.806009  clears
+  pointed  7   5   2.04    1.75835   0.00193   0.1517     5    5  cap        195   200  0.963425     1.825097  clears
+  pointed  7   5   2.10    1.84188   0.00213   0.1551     5    5  cap        199   200  0.995293     1.850590  clears
+  pointed  7   6   2.00    1.86522   0.00194   0.1111     6    6  cap        185   200  0.961747     1.939413  clears
+  pointed  7   6   2.04    1.89868   0.00203   0.1190     6    6  cap        199   200  0.987146     1.923405  clears
+  pointed  7   6   2.10    2.02636   0.00265   0.1700     6    6  cap        200   200  1.021422     1.983865  clears
+  pointed  7   7   2.00    2.07826   0.00221   0.0785     7    7  cap        192   200  0.982312     2.115687  clears
+  pointed  7   7   2.04    1.97243   0.00203   0.1067     7    7  cap        200   200  1.009336     1.954188  clears
+  pointed  7   7   2.10    2.17899   0.00239   0.1014     7    7  cap        200   200  1.045925     2.083313  clears
+  pointed  8   4   2.00    1.66723   0.00222   0.1881     4    4  cap        165   200  0.923756     1.804835  clears
+  pointed  8   4   2.04    1.68481   0.00230   0.2016     4    4  cap        184   200  0.946317     1.780386  clears
+  pointed  8   4   2.10    1.75036   0.00254   0.2097     4    4  cap        176   200  0.975811     1.793750  clears
+  pointed  8   5   2.00    1.88232   0.00242   0.1451     5    5  cap        180   200  0.954499     1.972052  clears
+  pointed  8   5   2.04    1.87437   0.00248   0.1600     5    5  cap        196   200  0.979247     1.914099  clears
+  pointed  8   5   2.10    1.92225   0.00266   0.1625     5    5  cap        197   200  1.011751     1.899920  clears
+  pointed  8   6   2.00    1.99249   0.00248   0.1243     6    6  cap        189   200  0.981280     2.030501  clears
+  pointed  8   6   2.04    2.13771   0.00341   0.1582     6    6  cap        199   200  1.007992     2.120758  clears
+  pointed  8   6   2.10    2.20317   0.00300   0.1288     6    6  cap        197   200  1.043216     2.111901  clears
+  pointed  9   4   2.00    1.79574   0.00308   0.2119     4    4  cap        171   200  0.939046     1.912300  clears
+  pointed  9   4   2.04    1.75464   0.00285   0.2093     4    4  cap        187   200  0.962708     1.822607  clears
+  pointed  9   4   2.10    1.91248   0.00409   0.2415     4    4  cap        187   200  0.992941     1.926073  clears
+  pointed  9   5   2.00    2.03714   0.00314   0.1480     5    5  cap        176   200  0.971684     2.096508  clears
+  pointed  9   5   2.04    2.07590   0.00353   0.1789     5    5  cap        198   200  0.997595     2.080909  clears
+  pointed  9   5   2.10    2.16984   0.00420   0.1970     5    5  cap        192   200  1.030846     2.104913  clears
+  pointed  9   6   2.00    2.36766   0.00364   0.1094     6    6  cap        178   200  0.999258     2.369414  clears
+  pointed  9   6   2.04    2.27243   0.00350   0.1313     6    6  cap        197   200  1.027132     2.212398  clears
+  pointed  9   6   2.10    2.44347   0.00442   0.1441     6    6  cap        195   200  1.063034     2.298581  clears
+  pointed 10   4   2.00    1.81307   0.00335   0.2037     4    4  cap        167   200  0.953010     1.902464  clears
+  pointed 10   4   2.04    1.91544   0.00373   0.1983     4    4  cap        178   200  0.977624     1.959283  clears
+  pointed 10   4   2.10    1.91503   0.00392   0.2180     4    4  cap        183   200  1.008351     1.899171  clears
+  pointed 10   5   2.00    2.16599   0.00394   0.1525     5    5  cap        170   200  0.989146     2.189762  clears
+  pointed 10   5   2.04    2.14995   0.00403   0.1666     5    5  cap        188   200  1.016191     2.115690  clears
+  pointed 10   5   2.10    2.32988   0.00485   0.1690     5    5  cap        190   200  1.050098     2.218723  clears
+  pointed 11   4   2.00    1.95492   0.00429   0.1978     4    4  cap        162   200  0.966267     2.023164  clears
+  pointed 11   4   2.04    1.97714   0.00452   0.2056     4    4  cap        183   200  0.991743     1.993596  clears
+  pointed 11   4   2.10    2.07641   0.00509   0.2097     4    4  cap        175   200  1.022814     2.030099  clears
+  pointed 12   4   2.00    2.07998   0.00578   0.2130     4    4  cap        163   200  0.979874     2.122705  clears
+  pointed 12   4   2.04    2.08503   0.00559   0.2079     4    4  cap        172   200  1.006205     2.072177  clears
+  pointed 12   4   2.10    2.19106   0.00749   0.2317     4    4  cap        173   200  1.037586     2.111694  clears
+  pointed 13   4   2.00    2.12779   0.00636   0.2013     4    4  cap        158   200  0.995249     2.137944  clears
+  pointed 13   4   2.04    2.17417   0.00686   0.2072     4    4  cap        180   200  1.022527     2.126277  clears
+  pointed 13   4   2.10    2.33700   0.00998   0.2392     4    4  cap        171   200  1.054320     2.216593  clears
+
+  Lowest floor over all 168 scored cells: 1.29400 T at (cls pointed, d = 5, m = 4, L_min = 2.00, arch cap); highest 6.30426 T at (cls flat, d = 9, m = 6, L_min = 2.10).
+  truth/bound over the 168 cells with a committed DP row: 1.4496x to 5.9304x.
+
+CELLS THAT ADMITTED NOTHING -- CONSTRUCTION CEILINGS, NOT EMPTINESSES:
+    (none: every completed shard admitted at least one member at at least one L_min)
+
+Each such return is a CONSTRUCTION CEILING under THAT architecture at THAT budget,
+in the shard's own words.  It is NOT an emptiness of the cell and no claim is made
+that any cell has no member.
+
+DONE -- soakstock19_agg terminal marker.

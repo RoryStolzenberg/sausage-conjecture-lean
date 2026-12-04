@@ -1,0 +1,63 @@
+vcover1_exhibit.txt -- generator chain/vcover1_exhibit.py
+ENGINE-HASH (sha256-16 of generator + project-local imports): 42303873624de342
+Grades: everything below is [measured] (Monte Carlo, se printed) or [float].
+
+==============================================================================
+S1/S2  vh1_vh2check.txt row `g62p34m3mixed d=6` rebuilt from vh1.gen_breadth
+       (seed = 1000*d + 37*m + int(gt) + int(psi), t = linspace(0.72, 1, m); vh1 L751-772)
+       vh1's printed ruler: gamma=54.70 theta=0.2620 tmin=0.72 dmin=2.0000, M_D1p=+0.3499
+==============================================================================
+
+[vh1 g62p34m3mixed d=6]  d=6 m=3 rank=3
+  claimants Y (claimant scale, |y_j| >= 2):
+    y_1 = [ 2.302882  1.253998  0.782562 -0.170681 -0.142128 -0.422535]  |y|=2.777778  t=0.720000
+    y_2 = [ 1.927994 -0.841910  0.195081  0.065199 -0.954666 -0.169293]  |y|=2.325581  t=0.860000
+    y_3 = [ 1.658075 -0.396049 -0.680883  0.083640  0.677041  0.406140]  |y|=2.000000  t=1.000000
+  packing: min pairwise centre distance (incl. 0) = 2.000000  (>= 2: YES)
+  gamma_min(E) = 54.6999 deg  (>= 60: NO)
+  Gordan: 0 not in conv(E) (theta > 0): True
+  facet-defining: min slack over j = +1.0000e+01  slacks=[10.0, 10.0, 10.0]
+  theta: MC 0.26014 +- 0.00031;  closed form 0.26031
+  t_min = 0.7200 (<1 so not the t=1 face (G)); rank=3, m=3
+  OBLIGATION (reader25_sliver.measure, n=200000): T(6) = 2.037183
+    E_full = 2.68135   E_full/T = 1.3162
+    E_cond = 3.27228 +- 0.00969   E_cond/T = 1.6063   (Prop 1.2's form)
+    p_null = P(N_0) = 0.26006  (vs theta 0.26014: agree YES)
+  margin_true = K E_full - 2 + B theta = +0.89729   [reader25 hull]
+  margin_true by vh1.true_margin                = +0.90855   [vh1 hull bisection]
+  M_route(E, 1) (Lemma A, box corner)           = +0.28051 +- 0.00232
+
+==============================================================================
+S3  M_route(E,1) (box corner, Lemma A) vs the TRUE margin of the genuine
+    packing cell on those directions at the smallest admissible norms, d=6.
+    m=2: y1 = 2 e1 (touching), y2 = L eta2 at angle gamma, L = max(2, 4 cos gamma) + 0.01.
+    m=3: y1, y2 as above; y3 = 2 e3 at 90 deg to both.
+==============================================================================
+ m  gamma     L2   theta   M_route(E,1)  margin_true  E_cond/T  E_full/T
+ 2  60.00  2.010  0.3329   +0.1523+-0.0021      +0.2125    1.1631    0.9368   facet_slack_min=+10.000
+ 2  55.00  2.304  0.3474   +0.1415+-0.0021      +0.3417    1.2586    0.9939   facet_slack_min=+10.000
+ 2  50.00  2.581  0.3601   +0.1344+-0.0020      +0.3957    1.3127    1.0145   facet_slack_min=+10.000
+ 2  45.00  2.838  0.3752   +0.1188+-0.0020      +0.4404    1.3518    1.0292   facet_slack_min=+10.000
+ 2  41.41  3.010  0.3849   +0.1105+-0.0020      +0.4283    1.3473    1.0182   facet_slack_min=+10.000
+ 2  35.00  3.287  0.4029   +0.0915+-0.0019      +0.3641    1.3051    0.9769   facet_slack_min=+10.000
+ 2  30.00  3.474  0.4165   +0.0803+-0.0019      +0.2748    1.2353    0.9253   facet_slack_min=+10.000
+ 2  20.00  3.769  0.4444   +0.0534+-0.0018      +0.1552    1.1357    0.8513   facet_slack_min=+10.000
+ 2  10.00  3.949  0.4716   +0.0272+-0.0017      +0.0678    1.0653    0.7938   facet_slack_min=+10.000
+ 3  60.00  2.010  0.1671   +0.3832+-0.0025      +0.8466    1.5067    1.3383   facet_slack_min=+10.000
+ 3  55.00  2.304  0.1731   +0.3665+-0.0025      +0.9853    1.5980    1.4045   facet_slack_min=+10.000
+ 3  50.00  2.581  0.1801   +0.3549+-0.0025      +1.0918    1.6650    1.4542   facet_slack_min=+10.000
+ 3  45.00  2.838  0.1879   +0.3377+-0.0024      +1.1040    1.6766    1.4563   facet_slack_min=+10.000
+ 3  41.41  3.010  0.1926   +0.3264+-0.0024      +1.0924    1.6792    1.4481   facet_slack_min=+10.000
+ 3  35.00  3.287  0.2013   +0.3075+-0.0024      +0.9992    1.6258    1.3971   facet_slack_min=+10.000
+ 3  30.00  3.474  0.2083   +0.2877+-0.0024      +0.8936    1.5628    1.3408   facet_slack_min=+10.000
+ 3  20.00  3.769  0.2219   +0.2574+-0.0023      +0.6977    1.4453    1.2359   facet_slack_min=+10.000
+ 3  10.00  3.949  0.2363   +0.2198+-0.0023      +0.5336    1.3488    1.1465   facet_slack_min=+10.000
+
+  Reading: M_route(E,1) is the value the whole (Phi)/coupling architecture
+  descends to for the fibre over E (rewalk1 sec4.2-4.3: margin_true(E,t) >=
+  M_route(E,t) >= M_route(E,1)).  Where it is NEGATIVE the box-corner
+  instrument is DEAD for that fibre whatever ceiling is certified; where the
+  true margin is nonetheless positive, the loss is the reduction's cost
+  (rule 13), printed beside it.
+
+wall-clock not recorded (rule 5); see log for runtime.

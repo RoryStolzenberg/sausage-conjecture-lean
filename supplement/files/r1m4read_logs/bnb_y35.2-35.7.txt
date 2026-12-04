@@ -1,0 +1,21 @@
+# generator chain/r1m4read_bnb.py   CONTENT-HASH c905b0c168cd2faa   (sha256[:16] over r1m4read_bnb.py + r1m4read_iv.py)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit); grade: interval arithmetic (directed rounding by nextafter on IEEE + - * / sqrt; Taylor-with-remainder cos/sin; bisection acos); dossier chain/r1m4read_READ.md
+# TESTED STATEMENT, IN WORDS: every box of (4-point gamma-code with 0 in conv, radius y) is either NOT case (c) or has a certified LOWER bound on M_2 = A_E(y) - A_Q3(y) - sigma_2(y) that is STRICTLY POSITIVE; PASS iff zero failures.
+# HELD (rule 19): slab y in [0.614355896702, 0.623082542962] rad (superset of [35.2, 35.7] deg); a in [0.72273424781340789, 1.246165085923953] rad (GAMMA_LO, min(2 Y1, pi)); b,c,e in [0, PI_HI], f in [0, 2 PI_HI]; MAXDEPTH=80; kernel tolerances [np.float64(0.004), np.float64(0.0004)] (lambda units), kernel N0=1024 maxdepth=30; Q3 grid 257 points; split = widest weighted side (c*max sin b, f*max sin e, y*2); no guard constants.
+# ORIENTATION GATE (tested inequality: LB > 0 discharges): gate code (great circle 0/42/84.4/181 deg, y=55): plant 0 -> code 5 LB +0.025749 ; FALSE reference +(LB+0.002) -> code 0 LB -0.002000 (must be 0 and negative) ; own MC ruler M_2 = +0.026102 +- 2.6e-04 (LB must not exceed it by 5 s.e.) ; PASS
+# Q3 reference grid: 257 radii, A_hi(Q3) from 0.201825197 to 0.205610798, max kernel width 1.4e-05 (46.3 s)
+# boxes by discharge: OPEN=8188, SEP=168, CLOSE=1862, CONV=0, NOTC=1300, MARGIN=2165, HEMI=2694  total=16377  maxdepth_reached=23
+# kernel tolerance levels used (boxes tested at each): [np.int64(16377), np.int64(298)]
+# min certified LB among MARGIN-discharged boxes, per y-bin:
+#   y in [35.200, 35.250]: no MARGIN box
+#   y in [35.250, 35.300]: no MARGIN box
+#   y in [35.300, 35.350]: no MARGIN box
+#   y in [35.350, 35.400]: no MARGIN box
+#   y in [35.400, 35.450]: no MARGIN box
+#   y in [35.450, 35.500]: +1.097104e-05
+#   y in [35.500, 35.550]: no MARGIN box
+#   y in [35.550, 35.600]: no MARGIN box
+#   y in [35.600, 35.650]: no MARGIN box
+#   y in [35.650, 35.700]: no MARGIN box
+FAILURES 0
+VERDICT PASS

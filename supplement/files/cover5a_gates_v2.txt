@@ -1,0 +1,24 @@
+### cover5a_floor.py  CONTENT-HASH fa055d2eded6e500  (sha256[:16] of this file plus species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/cover5a_floor.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY, neither edited nor copied.  LANE COVER5A, agent cover5a.  No wall-clock or environment datum in this file (rule 5).
+### TESTED INEQUALITY, IN WORDS, on every ceiling line: the certified DP optimum Z*_lo MINUS its certified slop (MINUS the ladder's budget charge, on cover lines), computed with the pointwise floor max(committed floor, member's own G + 3 s.e.), is >= T(d).  A ceiling BELOW T(d) means no sound floor can close the census on that instrument, because the member is in the class.
+GATES (rule 19: scope in the same breath as the verdict; a check that cannot fail says so)
+  G-ORIENT scope: (5,6)@41.4096 census (1,0,5), nU=2400.  Floor = 1.0 everywhere -> 1.671565 T, must CLEAR: PASS.  Floor = the committed max(F_FW,F_DS) through THIS file's keyed path -> 0.933780961 T against htpg1_drive.dp_value's 0.933780961 T through its ext_floor path: IDENTICAL, PASS (a differing digit here would mean the two floor paths are not the same object).
+  G-ORIENT verdict comparison handed -1e+09: reads FAILS, must read FAILS -> PASS
+  G-ORIENT verdict comparison handed +1e+09: reads CLEARS, must read CLEARS -> PASS
+  G-ADMIT 'cluster+T antipodal': ADMITTED (worst pair excess 2.22e-16 cos)
+  G-ADMIT 'cluster+T at TF floor from F0': ADMITTED (worst pair excess 2.22e-16 cos)
+  G-ADMIT 'crown': ADMITTED (worst pair excess 1.11e-16 cos)
+  G-ADMIT 'crown-b': ADMITTED (worst pair excess 0.00e+00 cos)
+  G-ADMIT PLANT: crown at azimuth 60.000 deg (F-F cosine 0.750098 against the floor 0.75, i.e. 0.0085 deg too close) -> REFUSED, PASS; the plant MOVED the admission input by 9.8e-05 in cosine (not zero).
+  G-IDENT scope: the cluster+T member at (5,6)@41.4096, MC n=8e6 (rng seed 4242, separate from the code rng).  Regime A (x < gamma/2 = 20.70 deg): exact G = 6 sigma_cap(x).  Regime B (20.70 < x <= R_circ = 24.09 deg, no triple overlap, T's cap disjoint): exact G = 6 sigma_cap(x) - 10 lens(x, 41.41 deg), lens = species1's CERTIFIED lens_hi (an upper bound by <= its printed excess), so the check is against a bound of a different KIND from the sampler.
+     x=20.70 deg: MC 0.018247 (se 4.7e-05)  exact 0.018366  (MC-exact)/se = -2.51
+     x=20.70 deg: MC 0.018247 (se 4.7e-05)  exact 0.018366  (MC-exact)/se = -2.51
+     x=20.70 deg: MC 0.018247 (se 4.7e-05)  exact 0.018366  (MC-exact)/se = -2.51
+     x=21.07 deg: MC 0.019534 (se 4.9e-05)  exact 0.019647  (MC-exact)/se = -2.30
+     x=22.00 deg: MC 0.023073 (se 5.3e-05)  exact 0.023225  (MC-exact)/se = -2.87
+     x=23.01 deg: MC 0.027329 (se 5.8e-05)  exact 0.027448  (MC-exact)/se = -2.07
+     x=24.03 deg: MC 0.031918 (se 6.2e-05)  exact 0.032020  (MC-exact)/se = -1.63
+  G-IDENT verdict: worst |z| = 2.87 against 4 s.e. -> PASS.  Could it fail? YES: a 2% plant on the MC at x=24 deg would read z = +8.6.
+  G-HELD: HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.2), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays); member MC n=8000000, floor from member = G +/- 3 s.e.; VARIED per row: d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400
+  G-HELD rngs: code rng = default_rng(<seed_code>), sample rng = default_rng(<seed_mc>), never the same generator (docket 200); the descent's fixed sample uses a third generator.
+DONE -- cover5a_floor terminal marker.

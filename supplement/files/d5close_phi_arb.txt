@@ -1,0 +1,112 @@
+# d5close_phi_arb.py  CONTENT-HASH 2c5150ce925d308b  (sha256[:16] of this file; no project-local import; python-flint 0.9.0, arb ball arithmetic, prec 256 bits)
+# Object: Phi_5(R) in the RIM form, closed-form antiderivative (no quadrature); Phi_5' by arb Taylor series on the same closed form; box enclosures by second-order Taylor forms with the remainder coefficient enclosed on the whole box.
+# HELD (rule 19): d = 5; T = 15/8; Z = 4/3; gamma = arccos(3/4); R_h = 85.5637 deg; breakpoint 90 deg; prec 256; box budget 20000 tests; min box width 1e-9 deg; acb.integral rel_tol 2^-120.
+# Every bracket is a rigorous ball enclosure (lower, upper ends printed); decimals are for display, the gates compare balls.
+
+### constants
+  gamma = arccos(3/4) = [41.4096221092709, 41.4096221092709] deg ;  C_5(gamma/2) = [0.00306112831908591, 0.00306112831908591]
+  m = 36: m C_5(gamma/2) = [0.1102006194871, 0.1102006194871];  C_5^-1 = [54.0390485325, 54.0390485325] deg;  R_max(36) = [146.665762522, 146.665762522] deg
+  m = 59: m C_5(gamma/2) = [0.1806065708261, 0.1806065708261];  C_5^-1 = [62.7515068767, 62.7515068767] deg;  R_max(59) = [137.953304178, 137.953304178] deg
+  m = 60: m C_5(gamma/2) = [0.1836676991452, 0.1836676991452];  C_5^-1 = [63.0828382086, 63.0828382086] deg;  R_max(60) = [137.621972846, 137.621972846] deg
+  [PASS] R_max(59) < 137.9534 deg (phicert's right end of the band)
+  [PASS] R_max(60) < 137.6220 deg (phicert's right end, pointed class)
+  [PASS] R_max(36) < 146.6658 deg (phicert's right end, sign-only class)
+  t(2) = [0.0773502691896258, 0.0773502691896258];  cos 85.5637 deg = [0.0773506999637142, 0.0773506999637142];  difference >= 4.308e-7
+  [PASS] cos(85.5637 deg) > t(2), so arccos t(2) > 85.5637 deg (cos decreasing on [0, 180])
+  corner bound: eps_5 = (2^(5/2) - T)/(5 2^(5/2)) = [7.66094644383, 7.66094644383] deg
+  [PASS] 48.8304 - 45 = 3.8304 deg < eps_5, so the corner hand bound covers (45, 48.8304]
+
+### rulers (rule 7)
+  R =        46: closed form [6.410836707069021e-8, 6.410836707069021e-8]   acb.integral [6.410836707069021e-8, 6.410836707069021e-8]   MEET
+  R =        50: closed form [3.615544509380146e-5, 3.615544509380146e-5]   acb.integral [3.615544509380146e-5, 3.615544509380146e-5]   MEET
+  R =        60: closed form [0.002271933149645079, 0.002271933149645079]   acb.integral [0.002271933149645079, 0.002271933149645079]   MEET
+  R =   85.5637: closed form [0.05981619265731347, 0.05981619265731347]   acb.integral [0.05981619265731347, 0.05981619265731347]   MEET
+  R =        88: closed form [0.06995068221630425, 0.06995068221630425]   acb.integral [0.06995068221630425, 0.06995068221630425]   MEET
+  R =        90: closed form [0.07864075920298538, 0.07864075920298538]   acb.integral [0.07864075920298538, 0.07864075920298538]   MEET
+  R =       100: closed form [0.1235377571896497, 0.1235377571896497]   acb.integral [0.1235377571896497, 0.1235377571896497]   MEET
+  R =     118.7: closed form [0.1719526953284453, 0.1719526953284453]   acb.integral [0.1719526953284453, 0.1719526953284453]   MEET
+  R =       130: closed form [0.1450556367284206, 0.1450556367284206]   acb.integral [0.1450556367284206, 0.1450556367284206]   MEET
+  R =   137.953: closed form [0.09168398588987396, 0.09168398588987396]   acb.integral [0.09168398588987396, 0.09168398588987396]   MEET
+  R =       146: closed form [0.008692047014807247, 0.008692047014807247]   acb.integral [0.008692047014807247, 0.008692047014807247]   MEET
+  R =  146.7167: closed form [-5.975737574984160e-7, -5.975737574984160e-7]   acb.integral [-5.975737574984160e-7, -5.975737574984160e-7]   MEET
+  R =       150: closed form [-0.04225573471353442, -0.04225573471353442]   acb.integral [-0.04225573471353442, -0.04225573471353442]   MEET
+  R =       180: closed form [-0.5161407592029854, -0.5161407592029854]   acb.integral [-0.5161407592029854, -0.5161407592029854]   MEET
+  largest |closed form - acb.integral| upper bound: 1.694e-50
+  [PASS] Phi_5(85.5637) = [0.059816192657313472420, 0.059816192657313472420] lies inside phicert's printed enclosure [0.0598161926573134, 0.0598161926573135]
+  [PASS] R = 180: Phi_5 [-0.516140759202985, -0.516140759202985] meets the one-point closed form [-0.516140759202985, -0.516140759202985]
+  [PASS] phicert_phi_d5.txt's 14 printed w-form values (13 decimals) agree with the closed form at all 14 abscissae (0 mismatches)
+
+### plants (rule 23)
+  [PASS] T' = 1.1T at R = 85.5637: moved [-0.007470813428689, -0.007470813428689]; required -0.1 T C_5(R - 45) = [-0.007470813428689, -0.007470813428689]
+  [PASS] T' = 1.1T at R = 120: moved [-0.05816627124481, -0.05816627124481]; required -0.1 T C_5(R - 45) = [-0.05816627124481, -0.05816627124481]
+  [PASS] T' = 1.1T at R = 170: moved [-0.1655638330482, -0.1655638330482]; required -0.1 T C_5(R - 45) = [-0.1655638330482, -0.1655638330482]
+  dPhi/dR at R = 88: series [0.244658111645, 0.244658111645] per rad; centred difference (h = 1e-6 deg) [0.244658111645, 0.244658111645]; |diff| 1.02e-16
+  [PASS] SERIES-DERIVATIVE ruler at 88: agrees with the difference quotient to < 1e-8 (|Phi'| > 0.01, so not a zero-vs-zero match)
+  dPhi/dR at R = 100: series [0.247879238576, 0.247879238576] per rad; centred difference (h = 1e-6 deg) [0.247879238576, 0.247879238576]; |diff| 1.54e-16
+  [PASS] SERIES-DERIVATIVE ruler at 100: agrees with the difference quotient to < 1e-8 (|Phi'| > 0.01, so not a zero-vs-zero match)
+  dPhi/dR at R = 125: series [-0.150047759264, -0.150047759264] per rad; centred difference (h = 1e-6 deg) [-0.150047759264, -0.150047759264]; |diff| 7.10e-17
+  [PASS] SERIES-DERIVATIVE ruler at 125: agrees with the difference quotient to < 1e-8 (|Phi'| > 0.01, so not a zero-vs-zero match)
+
+### orientation gates (rule 19): each FALSE claim must be refused by the sign the verdict uses
+  [PASS] FALSE bound 'Phi_5 >= 0.0599 on the band': Phi_5(85.5637).upper < 0.0599 -> violation certified
+  [PASS] FALSE claim 'Phi_5 >= Phi_5(125) on [125, 135]' (Phi_5 decreases there): prover refuses (min box width reached)
+  [PASS] FALSE claim 'Phi_5 > 0 on [146, 147.5]' (zero at 146.7167): prover refuses (min box width reached)
+  [PASS] FALSE claim 'Phi_5 > Phi_5(R_h) on [80, 86]': prover refuses (min box width reached)
+
+### CLAIM 1 (the band): Phi_5(R) >= Phi_5(85.5637) for every R in [85.5637, 137.9534] deg
+  tested inequality in words: on each VALUE box the LOWER end of the ball enclosing Phi_5 on the box is GREATER THAN the UPPER end of the ball enclosing Phi_5(85.5637); on each SLOPE box the LOWER end of the ball enclosing Phi_5' is GREATER THAN 0
+  CERTIFIED: 5 boxes (1 SLOPE, 4 VALUE), 8 tests; slope chain reaches 90.0000 deg; smallest VALUE lower end 0.068840012
+  [PASS] CLAIM 1 certified by the second engine
+  [PASS] VERDICT margin: Phi_5(85.5637).lower = 0.05981619265731347 >= 0.0598 (tested in words: the LOWER end is GREATER THAN 0.0598)
+
+### CLAIM 2 (no hole, sign only): Phi_5 > 0 on [48.8304, 146.6658] deg (and so on [48.8304, 137.6220])
+  Phi_5(48.8304) = [1.28303990932e-5, 1.28303990932e-5]
+  [PASS] Phi_5(48.8304) > 0 (left end, a point evaluation)
+  tested inequality in words: on each VALUE box the LOWER end of the ball enclosing Phi_5 is GREATER THAN 0; on each SLOPE box the LOWER end of the ball enclosing Phi_5' is GREATER THAN 0, chained from the left end
+  CERTIFIED: 25 boxes (4 SLOPE, 21 VALUE), 48 tests; smallest VALUE lower end 6.02840e-7
+  [PASS] CLAIM 2 certified by the second engine
+  Phi_5(146.6658) = [0.000623270846754, 0.000623270846754] (phicert: +0.000623271)
+
+### every accepted box, and an INCLUSION probe of this engine's own box enclosures
+  each accepted box's enclosure (VALUE: of Phi_5; SLOPE: of Phi_5') must contain the point values at 101 equally spaced points of the box
+    CLAIM 1 [  85.5637000,   90.0000000] S  lower 0.220330135
+    CLAIM 1 [  90.0000000,  101.9883500] V  lower 0.0688400117
+    CLAIM 1 [ 101.9883500,  113.9767000] V  lower 0.113822631
+    CLAIM 1 [ 113.9767000,  125.9650500] V  lower 0.140562079
+    CLAIM 1 [ 125.9650500,  137.9534000] V  lower 0.0735700608
+    CLAIM 2 [  48.8304000,   49.1520375] V  lower 2.24413353e-6
+    CLAIM 2 [  49.1520375,   49.4736750] V  lower 7.42623071e-6
+    CLAIM 2 [  49.4736750,   50.1169500] S  lower 5.00780091e-5
+    CLAIM 2 [  50.1169500,   50.7602250] S  lower 0.000711449255
+    CLAIM 2 [  50.7602250,   51.4035000] S  lower 0.00149625513
+    CLAIM 2 [  51.4035000,   52.0467750] V  lower 3.40724727e-5
+    CLAIM 2 [  52.0467750,   52.6900500] V  lower 8.03120128e-5
+    CLAIM 2 [  52.6900500,   53.9766000] S  lower 0.000199088399
+    CLAIM 2 [  53.9766000,   55.2631500] V  lower 6.02839726e-7
+    CLAIM 2 [  55.2631500,   56.5497000] V  lower 0.000272266371
+    CLAIM 2 [  56.5497000,   57.8362500] V  lower 0.000623373864
+    CLAIM 2 [  57.8362500,   59.1228000] V  lower 0.00107273220
+    CLAIM 2 [  59.1228000,   61.6959000] V  lower 0.000376507680
+    CLAIM 2 [  61.6959000,   64.2690000] V  lower 0.00201909409
+    CLAIM 2 [  64.2690000,   66.8421000] V  lower 0.00435292207
+    CLAIM 2 [  66.8421000,   69.4152000] V  lower 0.00749251708
+    CLAIM 2 [  69.4152000,   74.5614000] V  lower 0.00541228309
+    CLAIM 2 [  74.5614000,   79.7076000] V  lower 0.0182583193
+    CLAIM 2 [  79.7076000,   90.0000000] V  lower 0.0178015156
+    CLAIM 2 [  90.0000000,  104.1664500] V  lower 0.0607865755
+    CLAIM 2 [ 104.1664500,  118.3329000] V  lower 0.108318048
+    CLAIM 2 [ 118.3329000,  132.4993500] V  lower 0.0984231325
+    CLAIM 2 [ 132.4993500,  139.5825750] V  lower 0.0737879591
+    CLAIM 2 [ 139.5825750,  143.1241875] V  lower 0.0411705477
+    CLAIM 2 [ 143.1241875,  146.6658000] V  lower 0.000336103621
+  [PASS] inclusion: 3030 point values all inside their box enclosures (0 outside)
+  [PASS] inclusion-probe plant: the first-order form WITHOUT its remainder is caught on 24 VALUE boxes (the probe can fail)
+
+### phicert's 32 band boxes, re-evaluated (a FALSIFICATION probe of its lower bounds)
+  each phicert lower bound must lie BELOW the true function on its box; tested by the closed form at 201 equally spaced points per box (upper ends compared)
+  6432 points; smallest (true value - phicert lower bound), upper end: 0.0184813 at V R = 137.9534
+  [PASS] no phicert lower bound lies above the true value at any of 6432 points (0 violations)
+  [PASS] probe plant: phicert's last VALUE lower bound raised by +0.03 is flagged (the probe can fail)
+
+# GATE FAILURES: 0 
+# END

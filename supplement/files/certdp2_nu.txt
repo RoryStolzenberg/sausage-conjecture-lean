@@ -1,0 +1,36 @@
+### certdp2_nu  CONTENT-HASH 051e6036d6b81f45  (sha256[:16] over certdp2_nu.py + certdp2_certdp.py, its only project-local import)
+### NOT AN ENGINE: no bound is built here; certdp2_certdp.py (ENGINE CONTENT-HASH 368f8901b799170a) is called.
+### SCOPE: gamma = arccos(3/4) at the structural corner (one-sided); hole t(L_min); L_min = 2.00, uncapped; obtuse = the exact 1; nx = 1200; arities as listed.
+### TESTED INEQUALITY, IN WORDS: Z*_lo MINUS the certified slop is GREATER THAN OR EQUAL TO T(d).
+==============================================================================
+
+  C.1  THE SLOP IS EXACTLY PROPORTIONAL TO 1/nU, MEASURED.
+  max_gap = dU * sup sigma' with dU = pi/nU, so halving dU must halve the global slop; the BAND-LOCAL slop of lever b must halve too, since the per-band gaps carry the same dU factor.  If the ratio is not 2 the lever is not doing what its formula says.
+
+     d      m       nU   slop(base)    slop(a+b)   Z-slop/T      ratio working set
+    19     40     2400       3.1198       0.3794     1.0828          -      3.3 MB
+    19     40     4800       1.5596      0.18966     1.1364     2.0004      3.5 MB
+    19     40     9600       0.7797     0.094821     1.1633     2.0002      3.8 MB
+    19     40    19200      0.38983     0.047409     1.1782     2.0001      4.3 MB
+    25     40     2400        28.81      0.68556     1.0063          -      3.3 MB
+    25     40     4800       14.402      0.34272     1.0912     2.0004      3.5 MB
+    25     40     9600       7.2004      0.17135     1.1337     2.0001      3.8 MB
+    25     40    19200          3.6     0.085678     1.1571     1.9999      4.3 MB
+    29     40     2400       124.31      0.92551     0.9424          -      3.3 MB
+    29     40     4800        62.14       0.4627     1.0593     2.0002      3.5 MB
+    29     40     9600       31.067      0.23137     1.1178     1.9999      3.8 MB
+    29     40    19200       15.533      0.11572     1.1445     1.9994      4.3 MB
+
+  C.2  WHAT THE LEVERS DO TO THE SMALLEST CLEARING ARITY m1 -- the object the (H1) residue is made of.
+  m1 is scanned over EVERY INTEGER in [d+1, 400] and then a 1.30-geometric ladder to M(d); '-' means no swept arity clears.  Rule 20: a statement about the swept ladder.
+
+     d      T(d)    m1 base     m1 a+b  m1 a+b,2x  m1 a+b,4x
+    13    2.9326         27         19         17         16
+    15    3.1421         44         21         18         17
+    17    3.3385         98         23         19         18
+    19    3.5239        305         26         20         20
+    21    3.7001       1485         29         22         22
+    23    3.8683       9319         34         24         24
+    25    4.0295      58477         40         26         26
+    27    4.1845     366933         50         28         28
+    29    4.3339    2993188    2993188         30         30

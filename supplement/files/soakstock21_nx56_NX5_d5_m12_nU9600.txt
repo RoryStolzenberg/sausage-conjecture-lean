@@ -1,0 +1,155 @@
+### soakstock21_nx56drive  DRIVER CONTENT-HASH cc1c4e46a7183392  (sha256[:16] over soakstock21_nx56drive.py plus mcfloor1e_dp_v2.py, soakstock17_nxdrive.py, soakstock20_nx3drive.py, the project-local modules this shard loads)
+### ENGINE-HASH mcfloor1e_dp_v2.py = b0175870a6a79ade  (the engine's own, imported READ-ONLY and BYTE-IDENTICAL, rule 2)
+### NOT AN ENGINE: no bound is built here.  Every number is the imported engine's own certified DP optimum minus its own certified slop, divided by T(d).
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum appears in this file (rule 5); the content hash is deterministic provenance.
+### BAND NX5 -- the JOINT (nx, nU) refinement past every committed grid.
+### THE CAVEAT THAT BINDS EVERY FW-ON COLUMN, AND EVERY COLUMN HERE IS FW-ON: Theorem FW's audit is lane fwread1's and its verdict binds all of them.
+==============================================================================
+BAND NX5   tag NX5_d5_m12_nU9600   d = 5   m = 12   gamma = 41.4096 deg   nU = 9600
+==============================================================================
+SETTINGS HELD CONSTANT ACROSS THIS SHARD, PRINTED HERE AND REPEATED IN EVERY ROW
+(rule 19(a): a driver prints every setting it did NOT vary, in every line it emits --
+a lever held across a family is invisible in every column of it):
+  engine        : mcfloor1e_dp_v2.py, imported READ-ONLY
+  d             : 5
+  m             : 12
+  gamma         : 41.4096 deg  = arccos(3/4), the STRUCTURAL corner -- ONE-SIDED: a DP row at gamma bounds every cell separated by AT LEAST gamma (grind741 sec 1.1)
+  L_min         : 2.00
+  hole          : t(L_min) = 0.077350269, passed EXPLICITLY and never by the t=None sentinel (rule 11)
+  obtuse        : 'true' (the EXACT rho-hat = 1 branch)
+  mode          : 'cert'
+  lever a       : OFF at every row (the engine exposes no flag)
+  FW clause     : ON at every row of this shard
+  fw_nsub       : 64
+  species k     : 0 (one species)
+  T(5)         : 1.875000000
+  VARIED        : nx in [1200, 2400, 4800, 9600]; far cap in [none, sqrt2]; lever b in [off, on]
+  NOT VARIED WITHIN THIS SHARD, VARIED ACROSS THE BAND : nU (this shard is at nU = 9600), m, and -- band NX6 only -- gamma
+
+THE TESTED INEQUALITY, IN WORDS: the engine's certified lower bound
+Z*_lo MINUS its own certified slop, divided by T(d), is GREATER
+THAN OR EQUAL TO ONE.  A row that does not clear is NOT a claim
+that the cell is inhabited -- it is the ABSENCE OF A CERTIFICATE
+at that grid (rule 20).
+
+ORIENTATION GATE (rule 19), run BEFORE any decision row.
+  In words: a planted value of -1e9 must be reported as DOES NOT
+  CLEAR, and a planted value of +1e9 as CLEARS.
+    planted (Z*-slop)/T = -1e+09 -> DOES NOT CLEAR   (required DOES NOT CLEAR)
+    planted (Z*-slop)/T = +1e+09 -> CLEARS   (required CLEARS)
+  -> FIRES (pass).  The comparison is oriented.
+
+PINNED RULER (rule 7).  Source: chain/soakbank16_agg_stk15_W2.txt, block 'THE FRONTIER AT d = 5.', column 'value at corner', rows hole t(L_min), L_min = 2.00, far cap none (L36-L49) and far cap sqrt2 (L78-L91).
+  ANCHORED at nx = 1200 AND nU = 2400 -- the settings that
+  produced the COMMITTED number, NOT this shard's own (nU = 9600).  Both
+  bands push nU past every committed value, so a ruler keyed by the shard's
+  own nU would have nothing to run against; anchoring it is what keeps it
+  able to FAIL.  The anchor row must reproduce the committed number to the
+  four decimals that artifact prints.  A MISS ABORTS.
+    m=12   gamma=41.4096  cap=none  FW=on  b=off  committed     0.9963   measured     0.996277 ->     0.9963   MATCH
+    m=12   gamma=41.4096  cap=none  FW=on  b=on   committed     0.9971   measured     0.997111 ->     0.9971   MATCH
+    m=12   gamma=41.4096  cap=sqrt2 FW=on  b=off  committed     0.9963   measured     0.996277 ->     0.9963   MATCH
+    m=12   gamma=41.4096  cap=sqrt2 FW=on  b=on   committed     0.9971   measured     0.997111 ->     0.9971   MATCH
+  RULER: 4 of 4 MATCH.
+  SCOPE OF THAT VERDICT (rule 19's scope-reporting clause): it ranged over
+  d = 5, m = 12 ONLY, gamma = 41.4096 deg ONLY, far cap in [none, sqrt2],
+  lever b in [off, on], FW ON only, L_min = 2.00, hole t(L_min), nx = 1200,
+  nU = 2400 -- 4 rows.
+  IT DID NOT RANGE OVER: the FW-clause-OFF columns (this shard runs FW ON
+  only), nor any nx but 1200, nor any nU but 2400, nor any other
+  arity, nor any other gamma.  Those are exactly the axes the ablation below
+  moves, which is why the ruler can fail: it is a fixed point the ablation
+  departs FROM, not a restatement of it.
+
+THE ABLATION.  nx varied over [1200, 2400, 4800, 9600] at nU = 9600; every setting in the
+header above held.  The cost column is measured against nx = 1200 AT THIS
+SHARD'S OWN nU (rule 13: a reduction's cost is printed beside the reduced
+quantity, at every configuration reported).
+
+  nx5       d=5   m=12      nx=1200  nU=9600  cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000707 | CLEARS         | cost vs nx=1200:  +0.000000
+  nx5       d=5   m=12      nx=2400  nU=9600  cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001564 | CLEARS         | cost vs nx=1200:  +0.000858
+  nx5       d=5   m=12      nx=4800  nU=9600  cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001993 | CLEARS         | cost vs nx=1200:  +0.001286
+  nx5       d=5   m=12      nx=9600  nU=9600  cap=none  FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002208 | CLEARS         | cost vs nx=1200:  +0.001501
+
+  nx5       d=5   m=12      nx=1200  nU=9600  cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000915 | CLEARS         | cost vs nx=1200:  +0.000000
+  nx5       d=5   m=12      nx=2400  nU=9600  cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001773 | CLEARS         | cost vs nx=1200:  +0.000858
+  nx5       d=5   m=12      nx=4800  nU=9600  cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002202 | CLEARS         | cost vs nx=1200:  +0.001287
+  nx5       d=5   m=12      nx=9600  nU=9600  cap=none  FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002417 | CLEARS         | cost vs nx=1200:  +0.001501
+
+  nx5       d=5   m=12      nx=1200  nU=9600  cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000707 | CLEARS         | cost vs nx=1200:  +0.000000
+  nx5       d=5   m=12      nx=2400  nU=9600  cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001564 | CLEARS         | cost vs nx=1200:  +0.000858
+  nx5       d=5   m=12      nx=4800  nU=9600  cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001993 | CLEARS         | cost vs nx=1200:  +0.001286
+  nx5       d=5   m=12      nx=9600  nU=9600  cap=sqrt2 FW=on  b=off a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002208 | CLEARS         | cost vs nx=1200:  +0.001501
+
+  nx5       d=5   m=12      nx=1200  nU=9600  cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.000915 | CLEARS         | cost vs nx=1200:  +0.000000
+  nx5       d=5   m=12      nx=2400  nU=9600  cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.001773 | CLEARS         | cost vs nx=1200:  +0.000858
+  nx5       d=5   m=12      nx=4800  nU=9600  cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002202 | CLEARS         | cost vs nx=1200:  +0.001287
+  nx5       d=5   m=12      nx=9600  nU=9600  cap=sqrt2 FW=on  b=on  a=off hole=t(L)   obtuse=true      L=2.00 gam=41.4096 nsub=64  |     1.002417 | CLEARS         | cost vs nx=1200:  +0.001501
+
+REFINEMENT DRIFT (rule 7's discriminator).  A scheme still moving under its
+own refinement has not arrived, so a value here is a FLOOR on what a finer
+grid would give, never a converged one.
+    m=12 gamma=41.41 cap=none FW=on b=off: v(1200)=1.000707  v(2400)=1.001564  v(4800)=1.001993  v(9600)=1.002208
+      movement 1200->2400 = +0.000858
+      movement 2400->4800 = +0.000429
+      movement 4800->9600 = +0.000215
+      Richardson ratio (1200->2400 over 2400->4800) = 2.001   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.997   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000215 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.002422 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=12 gamma=41.41 cap=none FW=on b=on: v(1200)=1.000915  v(2400)=1.001773  v(4800)=1.002202  v(9600)=1.002417
+      movement 1200->2400 = +0.000858
+      movement 2400->4800 = +0.000429
+      movement 4800->9600 = +0.000215
+      Richardson ratio (1200->2400 over 2400->4800) = 2.001   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.997   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000215 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.002631 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=12 gamma=41.41 cap=sqrt2 FW=on b=off: v(1200)=1.000707  v(2400)=1.001564  v(4800)=1.001993  v(9600)=1.002208
+      movement 1200->2400 = +0.000858
+      movement 2400->4800 = +0.000429
+      movement 4800->9600 = +0.000215
+      Richardson ratio (1200->2400 over 2400->4800) = 2.001   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.997   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000215 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.002422 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+    m=12 gamma=41.41 cap=sqrt2 FW=on b=on: v(1200)=1.000915  v(2400)=1.001773  v(4800)=1.002202  v(9600)=1.002417
+      movement 1200->2400 = +0.000858
+      movement 2400->4800 = +0.000429
+      movement 4800->9600 = +0.000215
+      Richardson ratio (1200->2400 over 2400->4800) = 2.001   (near 2 = first order, near 4 = second order)
+      Richardson ratio (2400->4800 over 4800->9600) = 1.997   (near 2 = first order, near 4 = second order)
+      |last movement| = 0.000215 is what one further halving of the step would be expected to cost; the EXTRAPOLATED limit under a first-order model is 1.002631 (DIAGNOSTIC ONLY -- an extrapolation is not a certificate and no verdict below uses it)
+
+==============================================================================
+THE VERDICT THIS SHARD EXISTS TO GIVE
+==============================================================================
+  In words: at nU = 9600, does (Z*_lo - slop_cert)/T reach 1.0 at any nx
+  on this grid, for d = 5, m = 12, gamma = 41.4096 deg?
+  *** 16 ROW(S) CLEAR AT THIS nU ***
+      m=12 gamma=41.41 cap=none FW=on b=off  at nx = 1200:  1.000707 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=off  at nx = 2400:  1.001564 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=off  at nx = 4800:  1.001993 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=off  at nx = 9600:  1.002208 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=on  at nx = 1200:  1.000915 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=on  at nx = 2400:  1.001773 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=on  at nx = 4800:  1.002202 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=none FW=on b=on  at nx = 9600:  1.002417 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=off  at nx = 1200:  1.000707 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=off  at nx = 2400:  1.001564 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=off  at nx = 4800:  1.001993 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=off  at nx = 9600:  1.002208 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=on  at nx = 1200:  1.000915 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=on  at nx = 2400:  1.001773 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=on  at nx = 4800:  1.002202 >= 1.0  CLEARS
+      m=12 gamma=41.41 cap=sqrt2 FW=on b=on  at nx = 9600:  1.002417 >= 1.0  CLEARS
+      A cell that clears is CERTIFIED at that grid: the bound is a
+      lower bound on the true infimum at the grid it was computed on,
+      so a finer grid clearing is a real closure and not an artefact
+      of refinement.  Nothing about the coarser grids is invalidated:
+      a coarser grid giving a weaker bound is expected behaviour.
+  No reading changes with nx alone at this nU.
+  LARGEST MOVEMENT of (Z*_lo - slop_cert)/T under an nx change in this shard: 0.001501
+  RULE 20: every sentence above is about the cells THIS shard ran, at the
+  settings printed on every line.  It is not a statement about the family,
+  and it is not a statement about cells nobody ran.
+
+DONE -- soakstock21_nx56drive terminal marker.

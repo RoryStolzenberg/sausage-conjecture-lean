@@ -1,0 +1,18 @@
+# chain/gamfl_zcells.py CONTENT-HASH c7a0a9500b578f18 (this file + gapfill18_drive.py + mcfloor1e_dp_v2.py + dp2_engine.py + smalldesign2_lcds.py)  HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert; VARIED: gamma, implementation, far cap
+# gamma_f=acos(0.75) = 0.7227342478134157; minus gamma_0 = 5.32959e-17 rad
+# gamma_p=pred(gamma_f) = 0.7227342478134156; minus gamma_0 = -5.77264e-17 rad
+# gamma_dec=radians(41.4096) = 0.7227338619338438; minus gamma_0 = -3.8588e-7 rad
+# GAMMA GATE PASS: gamma_p < gamma_0, gamma_dec < gamma_0 (the class of codes at separation gamma_0 is inside each), gamma_f > gamma_0
+# tested, in words: 'the recomputed Z/T at a gamma below gamma_0 is at least the value the trees used, z_used (the %.6f print of sd2.dp_table)'; FAILS when Z/T < z_used
+# ORIENT-GATE PASS: planted Z/T = z_used - 1e-9 is flagged BELOW
+d	m	cap	I1f	I1f-committed	I1p	I1p-I1f	I1d	I1d-I1f	I2d	I2d-I1d	gap0/dU	q1om	z_used	min_below_minus_z_used
+5	4	0	0.8926596955180954	+0.000e+00	0.8926596955180937	-1.776e-15	0.8926596889877647	-6.530e-09	0.8926799529115182	+2.026e-05	0.77683	0.000e+00	0.892660	-3.110e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+5	4	1	0.8926596955180954	+0.000e+00	0.8926596955180937	-1.776e-15	0.8926596889877647	-6.530e-09	0.8926799529115182	+2.026e-05	0.77683	0.000e+00	0.892660	-3.110e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+5	5	0	0.9123752545536099	+0.000e+00	0.9123752545536106	+6.661e-16	0.9123752455478413	-9.006e-09	0.9124192491046665	+4.400e-05	0.58155	0.000e+00	0.912375	+2.455e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+5	5	1	0.9123752545536099	+0.000e+00	0.9123752545536106	+6.661e-16	0.9123752455478413	-9.006e-09	0.9124192491046665	+4.400e-05	0.58155	0.000e+00	0.912375	+2.455e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+6	4	0	0.901773700082343	+0.000e+00	0.9017737000823434	+3.331e-16	0.9017736986273046	-1.455e-09	0.9017851464990043	+1.145e-05	0.70028	0.000e+00	0.901774	-3.014e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+6	4	1	0.901773700082343	+0.000e+00	0.9017737000823434	+3.331e-16	0.9017736986273046	-1.455e-09	0.9017851464990043	+1.145e-05	0.70028	0.000e+00	0.901774	-3.014e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+7	4	0	0.9126841985611991	+0.000e+00	0.9126841985611941	-4.996e-15	0.9126841988133699	+2.522e-10	0.9126896849181231	+5.486e-06	0.64731	0.000e+00	0.912684	+1.986e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+7	4	1	0.9126841985611991	+0.000e+00	0.9126841985611941	-4.996e-15	0.9126841988133699	+2.522e-10	0.9126896849181231	+5.486e-06	0.64731	0.000e+00	0.912684	+1.986e-07	[HELD: L=2.00 hole=NONE FW=ON nsub=64 nx=1200 nU=2400 obtuse='true' lever_b=ON lever_a=OFF mode=cert]
+# SUMMARY: 4 of 8 (cell, cap) rows have a below-gamma_0 value under z_used
+# DONE

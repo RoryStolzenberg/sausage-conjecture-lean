@@ -1,0 +1,18 @@
+# generator chain/subm1_nxrung.py   CONTENT-HASH 985e6241fc9c6eaf   (sha256[:16] over subm1_nxrung.py + subm1_dprows.py + subcert1_qdcert.py + corner1_iv.py + mcfloor1e_dp_v2.py)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.  Dossier: chain/subm1_SUBM.md.
+# HELD: gamma = 0.72273424781341566 (the residue's float), hole NONE, lever b ON, lever a OFF, FW ON, fw_nsub = 64, mode cert, obtuse c = 1, floor = Glo_{Q_m} re-tabulated at each nx (M = 2000001); VARIED: nx in (2400, 4800), nU in (9600, 19200), the four records.
+# Tested inequality, in words: (Z*_lo - slop_cert)/T(d) >= 1 -> CLEARS; this row IS the W1-row ceiling (C_ALL's pointwise infimum is G_{Q_m}).
+
+   floor (d, m) = (5, 4) at nx = 2400: 2400 nodes, max enclosure width 6.31e-06
+   floor (d, m) = (5, 4) at nx = 4800: 4800 nodes, max enclosure width 6.31e-06
+   floor (d, m) = (6, 5) at nx = 2400: 2400 nodes, max enclosure width 1.52e-05
+   floor (d, m) = (6, 5) at nx = 4800: 4800 nodes, max enclosure width 1.52e-05
+
+    d  m     L   cap | nx2400/9600 nx2400/19200 | nx4800/9600 nx4800/19200 | verdict at the finest (nx, nU) run
+    5  4  2.10  none |   0.997425   0.998004 |   0.997834   0.998414 | STILL DEAD at (nx, nU) = (4800, 19200): 0.0016 T short
+    5  4  2.10 sqrt2 |   0.993121   0.993626 |   0.993474   0.993980 | STILL DEAD at (nx, nU) = (4800, 19200): 0.0060 T short
+    6  5  2.00  none |   0.999159   0.999902 |   0.999675   1.000417 | CLEARS at (nx, nU) = (4800, 19200) -- the (1200, 2400) kill was a GRID artefact at this record
+    6  5  2.00 sqrt2 |   0.999159   0.999902 |   0.999675   1.000417 | CLEARS at (nx, nU) = (4800, 19200) -- the (1200, 2400) kill was a GRID artefact at this record
+
+   For comparison, the nx = 1200 rungs at the same records (subm1_nurung.txt): read there.
+SCOPE: the four records above; nx in (2400, 4800); nU in (9600, 19200); nothing else.

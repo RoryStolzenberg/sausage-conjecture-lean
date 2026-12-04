@@ -1,0 +1,153 @@
+mcleanh5_n3min.txt -- generator chain/mcleanh5_n3min.py (copy of n3corner1_n3.py)  CONTENT-HASH b94aa545b591c928  (sha256[:16] over the generator; no project-local import)
+ENGINE: the N = 3 pointed corner (hole 0, norms 2) of the covering gap, by LEMMA N3-BONF
+  (the m = 2 corner's own one-dimensional integrals plus the closed-form polar-cone measure),
+  in interval arithmetic (mpmath iv, dps 30).
+TESTED INEQUALITY, IN WORDS: the union-route margin
+  G3 = K E[h(A)^d ; A > 0] - 2 (1 - theta3),  A(u) = max over the THREE claimant directions,
+  is GREATER THAN OR EQUAL TO ZERO at every pointed 3-point direction set whose pairwise angles
+  all lie at or above 41.4096 deg and whose polar-cone measure theta3 is at most 0.0500.
+  The certified sufficient condition, panel by panel, is
+    psi(g12) + psi(g13) + psi(g23) >= 1,   psi(gamma) = 1 - gamma/(2 pi) - K J(gamma),
+  and a panel triple is IN SCOPE when the sum of its panels' UPPER endpoints reaches
+  2 pi - 4 pi theta_max (= 324.0000 deg), which is the constraint theta3 <= theta_max.
+  G3 >= 0 <=> E[h^d | A > 0] >= T(d)  (Prop 1.2's form); a certified region closes (E-theta')
+  at every m = 3 vertex cell in it, at every norms >= 2 (Lemma Phi-true), by margin_true >= G3.
+SCOPE: gamma panels of 2.000 deg on [41.4096, 180] deg (gamma is an INTERVAL in every evaluation);
+  2000 a-panels per gamma panel; realizability of the spherical triangle NOT imposed (a RELAXATION:
+  the swept region is strictly larger than the geometry admits); d in [12].
+
+==============================================================================
+d = 12    T(d) in [2.82207206452, 2.82207206452]
+==============================================================================
+  R1 Ecap identity: closed form T(d)/2 = 1.411036032 must lie in the quadrature enclosure [1.404667247, 1.417444916] -> PASS
+  R2 gamma=  60.0: this engine G2 in [0.27818555, 0.28104811]  committed [0.27538793, 0.28386803] -> OVERLAP
+  R2 gamma= 120.0: this engine G2 in [0.20264639, 0.20353473]  committed [0.19845361, 0.20774311] -> OVERLAP
+  R2 gamma= 170.0: this engine G2 in [0.03549141, 0.03614501]  committed [0.03113742, 0.04051496] -> OVERLAP
+     R2 sources (file|sha256[:16]): small2_pair_corner_d12.txt|3c4a5f7b4a3c937d; soakstock12_corner_sub60_d12-14.txt|5df4db5d32a3ba3b
+  R3 END identities: J(180) in [0.000e+00, 9.146e-04] must contain 0 and psi(180) in [0.49935182, 0.50000000] must contain 1/2 -> PASS;  psi(0) in [-0.00454197, 0.00451355] must contain 0 (one-claimant identity) -> PASS
+  R4 the DEFINING object by Monte Carlo (400000 directions on S^{d-1}) against the S^2 quadrature,
+     with the reduction's COST K*R printed beside every configuration (rule 13):
+     (g12,g13,g23) deg        theta3   G3 direct       G3 MC    cost K*R    G3 bound        z
+     (180, 90, 90)           0.00000    +0.54883    +0.56424     0.00000    +0.54883    +2.05
+     (108, 108, 108)         0.05000    +0.64503    +0.65902     0.03672    +0.60831    +1.87
+     (120, 120, 120)         0.00000    +0.60927    +0.62214     0.00000    +0.60927    +1.72
+     (60, 132, 132)          0.05000    +0.54850    +0.54364     0.03643    +0.51207    -0.66
+     (41.4096, 150, 150)     0.02582    +0.40635    +0.39148     0.01847    +0.38788    -2.09
+     (90, 90, 90)            0.12500    +0.67235    +0.67273     0.09911    +0.57324    +0.05
+     (60, 60, 60)            0.25000    +0.58647    +0.58798     0.24760    +0.33887    +0.21
+     (41.4096, 41.4096, 41.4096)  0.32746    +0.43005    +0.43102     0.40373    +0.02631    +0.14
+     R4 verdict (|z| < 5 at every configuration and theta3 reproduced by MC): PASS
+  R5 the cost's two ANALYTIC values (rule 13, away from and at the equality case):
+     theta3 = 0 (flat) -> K*R must be 0: measured 0.00e+00, 0.00e+00
+     eta_3 = eta_1 at gamma = 100.0 deg -> K*R must equal K*J(gamma) exactly: measured 0.189291 vs K*J in [0.188707, 0.189873] -> PASS
+     the SAME cost by LEMMA N3-EXACT's 2-D conditional form at (108,108,108): 0.036718 vs the S^2 quadrature's 0.036716 -> PASS
+  SWEEP SCOPE: 34197 panel triples in scope (sum of panel upper ends >= 324.0000 deg); 70 panels on gamma in [41.4096, 180.0000] deg
+  SWEEP VERDICT: CERTIFIED -- every in-scope triple has psi_lo(g12)+psi_lo(g13)+psi_lo(g23) >= 1, i.e. G3 >= 0; worst sum 1.32673024 (slack +0.32673024) at panels [41.410,43.410]+[177.410,179.410]+[177.410,179.410]
+  REACH: LEMMA N3-BONF certifies G3 >= 0 for theta3 <= 0.350 at this d (the commissioned range is theta3 <= 0.0500); beyond it the dropped cost K*R exceeds the slack.
+  PLANTS (each drives the SAME verdict printer a real run uses; asserted on the PRINTED lines):
+     kernel h -> 1.01 h on all 70 panels: psi moved by up to 0.079385 -> verdict still CERTIFIED
+     kernel h -> 1.02 h on all 70 panels: psi moved by up to 0.157760 -> verdict still CERTIFIED
+     kernel h -> 1.03 h on all 70 panels: psi moved by up to 0.245058 -> verdict still CERTIFIED
+     kernel h -> 1.05 h on all 70 panels: psi moved by up to 0.450168 -> verdict CAUGHT (NOT CERTIFIED)
+     psi - 1e9 on one panel                                     -> FIRED
+     psi + 1e9 on every panel                                   -> FIRED
+     absent psi (None) is a FAIL, not a comparison              -> FIRED
+     a sweep with NO in-scope triple REFUSES a verdict          -> FIRED
+     orientation gate: sum psi_lo = 1 - 3e-6 must FAIL          -> FIRED
+     a kernel scale <= 1.10 must be CAUGHT (smallest caught: 1.05) -> FIRED
+     kernel h -> 0.98 h (the SAFE direction) must still CERTIFY -> FIRED
+  GATES: R1=PASS  R2=PASS  R3=PASS  R4=PASS  R5=PASS  R5b=PASS  PLANTS=PASS
+  VERDICT d=12: the N = 3 pointed corner G3 >= 0 on theta3 in [0, 0.0500], every pairwise angle >= 41.4096 deg, every norms >= 2, hole 0, is CERTIFIED
+  psi panel table (gamma_lo, gamma_hi, psi_lo, psi_hi) every 10th panel:
+    [ 41.410,  43.410]  psi in [0.33430783, 0.36301644]
+    [ 61.410,  63.410]  psi in [0.44542476, 0.46739579]
+    [ 81.410,  83.410]  psi in [0.50524680, 0.52151104]
+    [101.410, 103.410]  psi in [0.52757200, 0.54073156]
+    [121.410, 123.410]  psi in [0.53018945, 0.54173758]
+    [141.410, 143.410]  psi in [0.52229388, 0.53297356]
+    [161.410, 163.410]  psi in [0.50882847, 0.51908074]
+    [179.410, 180.000]  psi in [0.49849533, 0.50164000]
+  MCLEANH5 MIN-SLACK BLOCK (new output; reads the verdict's own psi_lo list):
+    TESTED INEQUALITY, IN WORDS: slack = psi_lo(g12) + psi_lo(g13) + psi_lo(g23) - 1, the LOWER
+    enclosure of sum psi - 1 on a panel triple; the certified margin eta is its MINIMUM over the
+    range, and 'sum psi >= 1 + eta' holds on the range iff every triple's slack >= eta.
+    HELD: panels as SCOPE above; triangle inequalities NOT imposed; gamma panels start at 41.4096 deg
+    (below gamma0 = arccos(3/4) = 41.4096221093 deg, one-sided).
+    (a) MIN over 34197 IN-SCOPE triples, sum of panel upper ends >= 324.0000 deg (theta3 <= 0.0500): certified min slack 0.326730235159588 at panels [41.4096,43.4096]+[177.4096,179.4096]+[177.4096,179.4096]
+    (a) ORIENTATION GATE: 'every slack >= min + 1e-12' -> False (must be FALSE); 'every slack >= min - 1e-12' -> True (must be TRUE) -> FIRED
+    (b) MIN over 59640 EVERY panel triple, no scope filter: certified min slack 0.00292349281587538 at panels [41.4096,43.4096]+[41.4096,43.4096]+[41.4096,43.4096]
+    (b) ORIENTATION GATE: 'every slack >= min + 1e-12' -> False (must be FALSE); 'every slack >= min - 1e-12' -> True (must be TRUE) -> FIRED
+    (b) identity: 3 * min_i psi_lo_i - 1 = 0.00292349281587538 at panel [41.4096,43.4096] (psi in [0.334307830938625, 0.36301643905845])
+    full psi table (panel, gamma_lo, gamma_hi, psi_lo, psi_hi):
+       0 [  41.4096,   43.4096]  [0.334307830938625, 0.36301643905845]
+       1 [  43.4096,   45.4096]  [0.347634285610044, 0.37569821037562]
+       2 [  45.4096,   47.4096]  [0.360504454841249, 0.387912075256022]
+       3 [  47.4096,   49.4096]  [0.372902118682784, 0.399643382786556]
+       4 [  49.4096,   51.4096]  [0.38481238280194, 0.410879008837722]
+       5 [  51.4096,   53.4096]  [0.396221881265735, 0.42160756913329]
+       6 [  53.4096,   55.4096]  [0.407118991619056, 0.431819641071735]
+       7 [  55.4096,   57.4096]  [0.41749405909207, 0.441507989784218]
+       8 [  57.4096,   59.4096]  [0.427339625457351, 0.45066779234392]
+       9 [  59.4096,   61.4096]  [0.436650656483702, 0.459296852211475]
+      10 [  61.4096,   63.4096]  [0.445424760096718, 0.467395793934736]
+      11 [  63.4096,   65.4096]  [0.453662385278021, 0.474968225884576]
+      12 [  65.4096,   67.4096]  [0.461366989480499, 0.482020856533313]
+      13 [  67.4096,   69.4096]  [0.468545160034964, 0.488563547696145]
+      14 [  69.4096,   71.4096]  [0.475206672899202, 0.494609286621427]
+      15 [  71.4096,   73.4096]  [0.481364470512441, 0.500174058377883]
+      16 [  73.4096,   75.4096]  [0.487034540008114, 0.505276601423267]
+      17 [  75.4096,   77.4096]  [0.492235674377766, 0.509938033595912]
+      18 [  77.4096,   79.4096]  [0.496989103410632, 0.514181344353574]
+      19 [  79.4096,   81.4096]  [0.501317989657646, 0.51803076332841]
+      20 [  81.4096,   83.4096]  [0.505246798718768, 0.521511036344673]
+      21 [  83.4096,   85.4096]  [0.50880057400289, 0.52464666792119]
+      22 [  85.4096,   87.4096]  [0.512004173738336, 0.527461220672902]
+      23 [  87.4096,   89.4096]  [0.514881559172, 0.529976786235434]
+      24 [  89.4096,   91.4096]  [0.517455246959231, 0.532213732954739]
+      25 [  91.4096,   93.4096]  [0.519746029523613, 0.534190738557625]
+      26 [  93.4096,   95.4096]  [0.521772976655924, 0.535924950541887]
+      27 [  95.4096,   97.4096]  [0.523553584509334, 0.537432143624446]
+      28 [  97.4096,   99.4096]  [0.525103937487915, 0.538726858262213]
+      29 [  99.4096,  101.4096]  [0.526438851838059, 0.539822522904365]
+      30 [ 101.4096,  103.4096]  [0.527572002218868, 0.540731562170163]
+      31 [ 103.4096,  105.4096]  [0.528516033569434, 0.541465492815114]
+      32 [ 105.4096,  107.4096]  [0.52928266023785, 0.542035009072413]
+      33 [ 107.4096,  109.4096]  [0.529882754042695, 0.542450058725877]
+      34 [ 109.4096,  111.4096]  [0.530326422692394, 0.542719911076955]
+      35 [ 111.4096,  113.4096]  [0.53062307978226, 0.542853217805335]
+      36 [ 113.4096,  115.4096]  [0.530781507416354, 0.542858067584936]
+      37 [ 115.4096,  117.4096]  [0.530809912355633, 0.542742035200354]
+      38 [ 117.4096,  119.4096]  [0.530715976470703, 0.542512225809654]
+      39 [ 119.4096,  121.4096]  [0.530506902172944, 0.542175314914834]
+      40 [ 121.4096,  123.4096]  [0.530189453408883, 0.541737584529086]
+      41 [ 123.4096,  125.4096]  [0.529769992726768, 0.541204955968031]
+      42 [ 125.4096,  127.4096]  [0.529254514859382, 0.54058301963895]
+      43 [ 127.4096,  129.4096]  [0.528648677211439, 0.539877062156236]
+      44 [ 129.4096,  131.4096]  [0.527957827591958, 0.539092091071747]
+      45 [ 131.4096,  133.4096]  [0.527187029490753, 0.538232857474556]
+      46 [ 133.4096,  135.4096]  [0.526341085162445, 0.537303876684914]
+      47 [ 135.4096,  137.4096]  [0.525424556750488, 0.536309447241477]
+      48 [ 137.4096,  139.4096]  [0.524441785656857, 0.535253668358365]
+      49 [ 139.4096,  141.4096]  [0.523396910339674, 0.534140456009016]
+      50 [ 141.4096,  143.4096]  [0.522293882700627, 0.532973557776573]
+      51 [ 143.4096,  145.4096]  [0.521136483206214, 0.531756566595387]
+      52 [ 145.4096,  147.4096]  [0.51992833487107, 0.5304929334948]
+      53 [ 147.4096,  149.4096]  [0.518672916217753, 0.52918597944428]
+      54 [ 149.4096,  151.4096]  [0.517373573314862, 0.527838906387932]
+      55 [ 151.4096,  153.4096]  [0.516033530983934, 0.526454807545859]
+      56 [ 153.4096,  155.4096]  [0.514655903254724, 0.525036677049131]
+      57 [ 155.4096,  157.4096]  [0.513243703137463, 0.523587418962909]
+      58 [ 157.4096,  159.4096]  [0.511799851768262, 0.522109855736183]
+      59 [ 159.4096,  161.4096]  [0.510327186967521, 0.520606736091451]
+      60 [ 161.4096,  163.4096]  [0.508828471225889, 0.519080742321463]
+      61 [ 163.4096,  165.4096]  [0.507306399085989, 0.517534496863348]
+      62 [ 165.4096,  167.4096]  [0.505763603791098, 0.515970567791235]
+      63 [ 167.4096,  169.4096]  [0.504202662842749, 0.514391472256218]
+      64 [ 169.4096,  171.4096]  [0.502626101496733, 0.512799675013869]
+      65 [ 171.4096,  173.4096]  [0.501036391338335, 0.511197572139321]
+      66 [ 173.4096,  175.4096]  [0.499435934037266, 0.509587415387829]
+      67 [ 175.4096,  177.4096]  [0.497826985740655, 0.507970857206913]
+      68 [ 177.4096,  179.4096]  [0.496211202110481, 0.506339085896243]
+      69 [ 179.4096,  180.0000]  [0.498495329057409, 0.50164]
+  MCLEANH5 d=12: min-slack block COMPLETE
+

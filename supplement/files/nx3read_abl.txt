@@ -1,0 +1,13 @@
+### nx3read_probe  CONTENT-HASH 0307c9aa9c74d0fe  (sha256[:16] over nx3read_probe.py + mcfloor1e_dp_v2.py + lminread_probe.py + certdp2_certdp.py + msandwich1_dp.py; this file plus every project-local module it loads, lminread_probe's own imports included)
+### mcfloor1e_dp_v2.py ENGINE-HASH b0175870a6a79ade (the one soakstock20_nx3_d6_nU38400.txt and mcfloor1e_gfront_d6.txt name: b0175870a6a79ade); lminread_probe.py alone d3923503b04b349a.  Both imported READ-ONLY.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.  NOT an engine; certifies nothing new.
+### PART abl.  Rule 10 (hole withheld) and the gamma float, NX3's strongest row, engine only.
+==============================================================================
+ORIENTATION GATE: tested inequality in words -- (Z*-slop)/T(6) is GREATER THAN OR EQUAL TO 1.  planted -1e9 -> DOES NOT CLEAR (required DOES NOT CLEAR); planted +1e9 -> CLEARS (required CLEARS) -> FIRES
+HELD (rule 19): d = 6, m = 9, L_min = 2.00, obtuse c = 1, FW ON, nsub = 64, mode cert, lever a OFF, lever b ON, far cap none, nx = 9600, nU = 38400.
+
+  BASE, this process: hole t(2), gamma = acos(0.75): 1.000261870669  (ruler: soakstock20_nx3_d6_nU38400.txt L125 1.000262 -> REPRODUCED)
+  TP AT THE CLOSURE GRID: a FALSE hole t = -0.97 in place of t(2) moved the row by -2.088468e-02 T -> FIRES (t is consumed here)
+  (a) HOLE WITHHELD (t = None at the dp level), gamma = acos(0.75): 1.000261870669   cost of withholding +0.000e+00 T   CLEARS without (HL), by +2.618707e-04 T
+  (b) gamma = radians(41.4096) = 0.7227338619338438 (3.86e-07 rad below arccos(3/4)), hole t(2): 1.000261866204   moved -4.465e-09 T against the float-gamma row   CLEARS by +2.618662e-04 T
+DONE -- nx3read_probe part abl terminal marker.

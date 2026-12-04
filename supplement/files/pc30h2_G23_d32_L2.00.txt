@@ -1,0 +1,376 @@
+### pc30h2_g23drive (copy of gapfill18_drive)  DRIVER+ENGINE CONTENT-HASH 6b04c80c0bbcceb2  (sha256[:16] over
+### pc30h2_g23drive.py plus mcfloor1e_dp_v2.py, its only project-local import)
+### ENGINE CONTENT-HASH b0175870a6a79ade  (mcfloor1e_dp_v2.py alone; it imports no
+### project-local module).  READ-ONLY and BYTE-IDENTICAL: this lane parameterises
+### the DRIVER, never the engine (rule 2).
+### NOT AN ENGINE: no bound is built here.  Every number is mcfloor1e_dp_v2's own
+### certified DP optimum and its own certified slop.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum appears in this file (rule 5); the content
+### hash is deterministic provenance, not environment.
+###
+### THE OBJECT: the arity classes chain/ledger3_AUDIT.md sec 1.3 found on NO ledger
+### row at any d -- (G1) W1(7) on [17, 60] and W1(6) on [16, 60] at obtuse c = 1;
+### (G2) W1(d) at m in [4, d]; (G3) the (H1) class's non-spanning flat cells at
+### m in [3, d].  Commission: the coordinator's LANE GAPFILL18 brief, 2026-09-04.
+###
+### THE CAVEAT THAT BINDS EVERY FW-ON NUMBER BELOW: Theorem FW's audit is lane
+### fwread1's and its verdict binds every 'clause ON' column here, together with
+### that lane's sec 4.3 EXACT-ARITY qualification.  The clause-OFF columns are
+### unaffected either way, which is why they are printed beside rather than instead.
+###
+### GRADE: [certified] under certdp1_CERTDP.md sec 1.3's arithmetic assumptions and
+### sec 1.4's exclusions, inherited through certdp2 sec 1.7 and onedp1 sec 1.5
+### unchanged, PLUS mcfloor1e_FWCERT.md's enclosure of the FW clause on the C1
+### columns.  A [certified] row is a certified value of the DP's bound, not by
+### itself a discharge of an (H1) obligation.
+==============================================================================
+
+ORIENTATION GATE (rule 19), run before any decision row.
+------------------------------------------------------------------------------
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its
+certified slop, divided by T(d), IS GREATER THAN OR EQUAL TO 1.
+  planted FALSE bound -1e9 must report FAILS  -> got FAILS
+  planted TRUE  bound +1e9 must report CLEARS -> got CLEARS
+  gate: FIRES (pass)
+
+NO chain/certdp2_residue_d32.txt EXISTS: the pinned ruler at d = 32 is replaced by
+the d = 29 VALUE ruler and the d = 29 BOUNDARY ruler below (pc30h2 change (3)).
+
+PINNED VALUE RULER at d = 29 -- ABORTS ON A MISS (rule 7; engine-path check)
+------------------------------------------------------------------------------
+SOURCE: chain/gapfill18_G23_d29.txt @ROW records (generator hash 1a26c520c479cb74),
+quoted by line number.  Same engine file, so this checks the COPY's call path, not
+the engine; the kind-different ruler at the run's own d is chain/pc30h2_dp2ruler.py.
+  committed L193: m=3 cap=none tC0/tC1/nC0/nC1 = 0.690852 1.047600 0.690852 1.047600
+    -> this copy: 0.690852 1.047600 0.690852 1.047600  -> MATCH
+  committed L219: m=16 cap=none tC0/tC1/nC0/nC1 = 0.870075 2.004560 0.870075 2.004560
+    -> this copy: 0.870075 2.004560 0.870075 2.004560  -> MATCH
+  committed L245: m=29 cap=none tC0/tC1/nC0/nC1 = 0.931586 2.395686 0.931586 2.395686
+    -> this copy: 0.931586 2.395686 0.931586 2.395686  -> MATCH
+  committed L250: m=3 cap=sqrt2 tC0/tC1/nC0/nC1 = 0.690852 1.047600 0.690852 1.047600
+    -> this copy: 0.690852 1.047600 0.690852 1.047600  -> MATCH
+  committed L276: m=16 cap=sqrt2 tC0/tC1/nC0/nC1 = 0.870075 2.004560 0.870075 2.004560
+    -> this copy: 0.870075 2.004560 0.870075 2.004560  -> MATCH
+  committed L302: m=29 cap=sqrt2 tC0/tC1/nC0/nC1 = 0.931586 2.395686 0.931586 2.395686
+    -> this copy: 0.931586 2.395686 0.931586 2.395686  -> MATCH
+  VALUE RULER: MATCH.  SCOPE: d = 29 ALONE, L_min = 2.00, m in {3, 16, 29},
+  both caps, nU = 2400, both holes, FW ON and OFF, lever b ON, lever a OFF, c = 1.
+
+PINNED RULER for d = 29 -- ABORTS ON A MISS (rule 7)
+------------------------------------------------------------------------------
+SOURCE: chain/certdp2_residue_d29.txt, the L_min = 2.000 rows, quoted verbatim
+with their line numbers.  That file prints NO Z value, so this ruler is a
+BOUNDARY reproduction and NOT a value: m1 must CLEAR and m1 - 1 must NOT.  Its
+own scope line (L3 of that file) reads: gamma = arccos(3/4); hole t(L_min);
+nx = 1200, nU = 2400; obtuse = the EXACT rho-hat = 1; LEVERS a AND b ON.
+THE RULER RUNS WITH LEVERS a AND b ON.  Every decision row below runs with both
+OFF, so this is a check on the engine path and the call shape at settings that
+differ from the rows it licenses.
+
+  committed L10:   29   2.000  False  1697718247 2817271 187465922         17  [30,60] U 78 U 101 U 132 U 171 U 223 U 290 U 376 U 489 U 636 U 827 U 1075 U 1398 U 1817 
+    -> L_min = 2.000, far cap none , m = 60: must FAIL; margin 0.968919 (FAILS)  -> MATCH
+  committed L12:   29   2.300  False  1697718247      30 1697718247         52  376 U 489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 
+    -> L_min = 2.300, far cap none , m = 30: must CLEAR; margin 1.154323 (CLEARS)  -> MATCH
+  committed L14:   29   2.700  False  1697718247      30 1697718247         44  636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 1482
+    -> L_min = 2.700, far cap none , m = 30: must CLEAR; margin 1.535986 (CLEARS)  -> MATCH
+  committed L11:   29   2.000   True  1697718247 2817271 187465922         17  [30,60] U 78 U 101 U 132 U 171 U 223 U 290 U 376 U 489 U 636 U 827 U 1075 U 1398 U 1817 
+    -> L_min = 2.000, far cap sqrt2, m = 60: must FAIL; margin 0.968919 (FAILS)  -> MATCH
+  committed L13:   29   2.300   True  1697718247      30 1697718247         74  489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 
+    -> L_min = 2.300, far cap sqrt2, m = 30: must CLEAR; margin 1.006120 (CLEARS)  -> MATCH
+  committed L15:   29   2.700   True  1697718247      30 1697718247         75  636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 1482
+    -> L_min = 2.700, far cap sqrt2, m = 30: must CLEAR; margin 1.006461 (CLEARS)  -> MATCH
+
+  RULER: MATCH.  SCOPE OF THIS RULER, in the same breath as its
+  verdict (rule 19): d = 29 ALONE, L_min = 2.00 ALONE, both far cap readings, hole
+  t(L_min), nx = 1200, nU = 2400, FW clause OFF, one arity per cap.  It says NOTHING
+  about any other d, arity, L_min, nU, hole, obtuse value or the FW clause.
+
+RULER RH -- THE HOLE TOGGLE, ACROSS ENGINES AND LANES (rule 7, rule 19)
+------------------------------------------------------------------------------
+SOURCE: chain/soakstock15_h0_SMOKE.txt, its RULER R1 block, quoted verbatim by line.  Generator
+chain/soakstock15_h0drive.py over chain/certdp2_certdp.py -- a DIFFERENT driver over
+a DIFFERENT engine file from this shard's mcfloor1e_dp_v2.py.  PINNED to that
+block's settings and not to this shard's: d = 5, gamma = arccos(3/4), L0 = 2.00,
+obtuse 'true' (c = 1), nx = 1200, nU = 2400, levers a and b OFF, far cap none.
+
+  committed L55: hole 0, cap none , m = 47: ratio = 1.004948
+    -> this driver, hole NONE via dp(t=None): 1.004948  -> MATCH
+  committed L56: hole 0, cap none , m = 48: ratio = 0.997248
+    -> this driver, hole NONE via dp(t=None): 0.997248  -> MATCH
+  committed L59: hole t(2), cap none , m = 48: Z-slop = 1.967421
+    -> this driver, hole t(2) via row(): Z-slop = 1.967421  -> MATCH
+    -> THE TOGGLE MOVED THE OBJECT BY +0.052043 of T(5) at d = 5, m = 48 -> LIVE
+
+  RULER RH: ALL 4 CHECKS MATCH.  SCOPE: d = 5 ALONE, m = 47 and 48
+  ALONE, L_min = 2.00, far cap none, obtuse c = 1, FW clause OFF, nx = 1200,
+  nU = 2400, levers a and b OFF.  It says NOTHING about any other d, arity, cap,
+  L_min or the FW clause -- it establishes only that BOTH hole call shapes in this
+  file compute what another lane's engine computes, and that the toggle between
+  them is a live coordinate somewhere.
+
+HOLE-LIVENESS SCAN at d = 32 (diagnostic; no verdict uses it) -- rule 19's
+requirement that a probe print how much its perturbation actually moved the
+object.  L_min = 2.00, far cap none, obtuse c = 1, FW clause OFF, nU = 2400,
+lever b ON (this file's decision setting), lever a OFF.
+       m   hole t(L)   hole NONE         +H  verdict on the toggle
+      20    0.866424    0.866424  +0.000000  moves NOTHING at this cell
+      32    0.903505    0.903505  +0.000000  moves NOTHING at this cell
+      33    0.898208    0.898208  +0.000000  moves NOTHING at this cell
+      40    0.907052    0.907052  +0.000000  moves NOTHING at this cell
+      60    0.906652    0.906652  +0.000000  moves NOTHING at this cell
+
+
+==============================================================================
+== BANDS G2+G3: arities m in [3, 32] at d = 32 -- the cells below the DP tables' floor ==
+d = 32;  T(32) = 4.5489108
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its certified
+slop, DIVIDED BY T(d), IS GREATER THAN OR EQUAL TO 1.  A cell that does not clear
+is NOT a claim that the cell is inhabited or that the obligation fails there; it
+is the ABSENCE OF A CERTIFICATE at these settings (rule 20).
+
+HELD AT EVERY LINE OF THIS BLOCK, PRINTED BECAUSE THEY WERE NOT VARIED (rule 19's
+held-parameter clause -- a setting held across a whole family is invisible in
+every column of it and no ruler inside the family can see it):
+  gamma      = 41.4096 deg = arccos(3/4), the structural corner.  ONE-SIDED:
+               grind741 sec 1.1 states 'The DP run at gamma is a valid lower bound
+               for every cell separated by AT LEAST gamma', and the RANGE that
+               bound is taken over is EVERY CELL SEPARATED BY AT LEAST gamma.
+  nx         = 1200         (the angular grid; band NX varied it from outside and
+               found three readings that move with it -- soakstock17 sec 3a.1)
+  fw_nsub    = 64
+  mode       = 'cert'
+  lever a    = OFF at EVERY row of this file, and the reason is SOUNDNESS, not
+               convention: lever a imposes G(90 deg) = 1, whose one-line proof
+               (certdp2's docstring item (iv)(a)) is that ADMISSIBILITY puts 0 in
+               conv{yhat_j}, forcing A(u) >= 0 for every u.  A POINTED cell -- the
+               (G1)/(G2) object -- has theta(E) > 0, i.e. a polar cone where
+               A(u) < 0, so the hypothesis FAILS there and the lever may not be
+               used.  Holding it off costs the flat (G3) cells something and is
+               the price of one table serving both classes.
+  lever b    = VARIED.  The DECISION columns run it ON; the '+b' column is the
+               ABLATION.  Lever b replaces (S3)'s GLOBAL dU * sup sigma' by the
+               per-band bound from the DP's own ceilings, and the engine takes
+               slop_cert = min(global, band-local), so ON is a certified
+               refinement and never a weakening.  It is ON in the campaign's own
+               committed d >= 13 rows (certdp2_residue_d*.txt scope line).
+  L1/L2/L3   = OFF  (onedp1's Bonferroni, coverage-linked budget, multi-rung)
+  oracle     = NONE;  bonf = NONE;  fw_scale = 1.0 (never a plant)
+  k          = 0 (one species): no budget charge, no Proposition RUNG
+VARIED: m, L_min, the far cap, the HOLE (t(L_min) and NONE), the FW clause, and nU.
+
+THE OBJECT.  ledger3_AUDIT.md sec 1.3 (G2) and (G3).  (G2) is W1(d) at m in [4, d]:
+a pointed cell with 4..d claimants, a sub-60 deg facet-defining pair, norms in
+[2, 2 sqrt 2].  (G3) is the (H1) obligation class's NON-SPANNING flat cells at
+m in [3, d]: 0 in conv of m <= d unit vectors forces linear dependence, so every
+(H1) cell of arity 3 <= m <= d is non-spanning, and prover1_NOTES.md sec 1.3's
+verdict GS-a(ii) puts exactly those in the obligation class.  ONE grid serves both
+because the DP row at (d, m, gamma, L_min, hole) is the same object; the classes
+differ in which hypotheses they supply to it, and the 'serves' column says which
+each arity serves.  m = 3 is (G3) only -- (G2)'s window is [4, d].
+
+WHAT THE HOLE COLUMNS MEAN.  Hole t(L_min) is the (H1) column: the row may assume
+the cell has a hole of depth theta_0 = arccos t.  Hole NONE is the row with NO (HL)
+clause at all -- the WEAKEST hypothesis, the one Lemma U's boxed statement names,
+and the one a (G2) verdict is taken on -- reached ONLY by dp(t=None), because row()
+substitutes T_HOLE(L) first.  t = 0.0 is a THIRD object (a hole clause at 90 deg)
+and is NEVER passed here.  A hole-NONE row that clears bounds strictly more cells
+than a hole-t row that clears.
+
+fwread1_FWREAD.md sec 4.3, THE QUALIFICATION THAT BINDS HARDEST HERE.  Grepped for
+the symbol m and for the RANGE the qualification is taken over (rule 19's citation
+and quantifier clauses; `grep -n "exact-arity\|EXACTLY m claimants" chain/fwread1_FWREAD.md`,
+run 2026-09-04, hits sec 4.3's heading and its body): 'a DP row at arity m bounds a
+cell only if that cell's coverage G is the coverage of EXACTLY m claimants at
+separation >= gamma; it does NOT bound a cell with m' > m claimants', the range
+being every cell of the class (m, gamma, L_min).  So every C1 line below is an
+EXACT-ARITY statement and a consumer must not read it as 'at least m'.  The C0
+lines carry (EX)'s own exact arity and nothing more.
+
+COLUMN KEY.  'C0' = FW clause OFF, 'C1' = FW clause ON.  '+C' = C1 MINUS C0, which
+is rule 13's cost of that reduction displayed beside the reduced quantity at every
+configuration reported.  'EX' = m*sigma_cap(gamma/2), the (EX) disjoint-caps
+identity's own quantity: (EX) is an IDENTITY for every code at separation >= gamma
+and is APPLIED at every row here; the engine REFUSES the cell when EX >= 1 (it
+raises 'degenerate cell'), so EX < 1 on a printed line is the statement that (EX)
+applied.  'FWb' = the largest U-index the FW floor forced (engine field
+`fw_floormax`): FWb = 0 means THE FW FLOOR NEVER BOUND ON THIS ROW and the C1
+column is then the C0 column by another name -- a tautology in the format of a
+result (rule 19), flagged rather than quoted.  'cf' = `fw_conflict`, the count of
+nodes where the certified floor EXCEEDED the certified ceiling; with a true floor
+it cannot happen and a non-zero value is reported, never clipped away silently.
+'tC0/tC1' are hole t(L_min), 'nC0/nC1' are hole NONE; all four run LEVER b ON.
+'+C' = tC1 - tC0 (the FW clause).  '+H' = tC1 - nC1 (what the hole hypothesis buys).
+'+b' = nC1 MINUS the same cell with LEVER b OFF (what the band-local slop bound
+buys over (S3)'s global one).  All three are rule 13's cost columns, displayed
+beside the reduced quantity at EVERY configuration reported.  'zT' and 'sT' are
+the nC1 cell's own Z*_lo / T(d) and slop_cert / T(d): a row whose sT exceeds its
+deficit failed on the INSTRUMENT and not on the object, and that distinction is
+not visible from the margin alone.
+
+'tC0/tC1' are hole t(L_min); 'nC0/nC1' are hole NONE.  '+H' = tC1 MINUS nC1.
+
+--- L_min = 2.00;  far cap none;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.6836    1.0597    0.6836    1.0597 |  +0.3761  +0.0000 +81.1915 |   1.0875    0.0278 |  2.281e-15     39    0 | tC1, nC1
+@ROW	G23	32	3	2.00	0	2400	0.683630	1.059695	0.683630	1.059695	0.376065	0.000000	81.191491	1.087480	0.027785	2.280806e-15	39	0	tC1+nC1
+     4   G2+G3   2400    0.7134    1.2176    0.7134    1.2176 |  +0.5041  +0.0000 +81.1837 |   1.2532    0.0356 |  3.041e-15     44    0 | tC1, nC1
+@ROW	G23	32	4	2.00	0	2400	0.713432	1.217578	0.713432	1.217578	0.504146	0.000000	81.183703	1.253150	0.035572	3.041075e-15	44	0	tC1+nC1
+     5   G2+G3   2400    0.7326    1.3512    0.7326    1.3512 |  +0.6186  +0.0000 +81.1762 |   1.3943    0.0430 |  3.801e-15     48    0 | tC1, nC1
+@ROW	G23	32	5	2.00	0	2400	0.732639	1.351236	0.732639	1.351236	0.618597	0.000000	81.176226	1.394286	0.043050	3.801344e-15	48	0	tC1+nC1
+     6   G2+G3   2400    0.7535    1.4758    0.7535    1.4758 |  +0.7223  +0.0000 +81.1690 |   1.5261    0.0503 |  4.562e-15     52    0 | tC1, nC1
+@ROW	G23	32	6	2.00	0	2400	0.753463	1.475783	0.753463	1.475783	0.722321	0.000000	81.168990	1.526069	0.050286	4.561613e-15	52	0	tC1+nC1
+     7   G2+G3   2400    0.7610    1.5693    0.7610    1.5693 |  +0.8084  +0.0000 +81.1620 |   1.6267    0.0573 |  5.322e-15     54    0 | tC1, nC1
+@ROW	G23	32	7	2.00	0	2400	0.760992	1.569344	0.760992	1.569344	0.808352	0.000000	81.161951	1.626668	0.057324	5.321882e-15	54	0	tC1+nC1
+     8   G2+G3   2400    0.7844    1.6733    0.7844    1.6733 |  +0.8889  +0.0000 +81.1551 |   1.7375    0.0642 |  6.082e-15     57    0 | tC1, nC1
+@ROW	G23	32	8	2.00	0	2400	0.784378	1.673289	0.784378	1.673289	0.888912	0.000000	81.155079	1.737486	0.064197	6.082150e-15	57	0	tC1+nC1
+     9   G2+G3   2400    0.7934    1.7569    0.7934    1.7569 |  +0.9635  +0.0000 +81.1483 |   1.8278    0.0709 |  6.842e-15     59    0 | tC1, nC1
+@ROW	G23	32	9	2.00	0	2400	0.793356	1.756884	0.793356	1.756884	0.963528	0.000000	81.148349	1.827810	0.070926	6.842419e-15	59	0	tC1+nC1
+    10   G2+G3   2400    0.8029    1.8368    0.8029    1.8368 |  +1.0340  +0.0000 +81.1417 |   1.9144    0.0775 |  7.603e-15     61    0 | tC1, nC1
+@ROW	G23	32	10	2.00	0	2400	0.802860	1.836830	0.802860	1.836830	1.033970	0.000000	81.141746	1.914359	0.077529	7.602688e-15	61	0	tC1+nC1
+    11   G2+G3   2400    0.8129    1.8940    0.8129    1.8940 |  +1.0811  +0.0000 +81.1353 |   1.9780    0.0840 |  8.363e-15     62    0 | tC1, nC1
+@ROW	G23	32	11	2.00	0	2400	0.812884	1.893985	0.812884	1.893985	1.081100	0.000000	81.135255	1.978006	0.084021	8.362957e-15	62	0	tC1+nC1
+    12   G2+G3   2400    0.8234    1.9726    0.8234    1.9726 |  +1.1492  +0.0000 +81.1289 |   2.0630    0.0904 |  9.123e-15     64    0 | tC1, nC1
+@ROW	G23	32	12	2.00	0	2400	0.823430	1.972604	0.823430	1.972604	1.149174	0.000000	81.128865	2.063015	0.090411	9.123226e-15	64	0	tC1+nC1
+    13   G2+G3   2400    0.8171    2.0244    0.8171    2.0244 |  +1.2073  +0.0000 +81.1226 |   2.1211    0.0967 |  9.883e-15     65    0 | tC1, nC1
+@ROW	G23	32	13	2.00	0	2400	0.817131	2.024402	0.817131	2.024402	1.207271	0.000000	81.122566	2.121112	0.096710	9.883494e-15	65	0	tC1+nC1
+    14   G2+G3   2400    0.8283    2.0722    0.8283    2.0722 |  +1.2439  +0.0000 +81.1164 |   2.1751    0.1029 |  1.064e-14     66    0 | tC1, nC1
+@ROW	G23	32	14	2.00	0	2400	0.828283	2.072160	0.828283	2.072160	1.243877	0.000000	81.116353	2.175083	0.102923	1.064376e-14	66	0	tC1+nC1
+    15   G2+G3   2400    0.8400    2.1184    0.8400    2.1184 |  +1.2785  +0.0000 +81.1102 |   2.2275    0.1091 |  1.140e-14     67    0 | tC1, nC1
+@ROW	G23	32	15	2.00	0	2400	0.839951	2.118408	0.839951	2.118408	1.278457	0.000000	81.110216	2.227468	0.109060	1.140403e-14	67	0	tC1+nC1
+    16   G2+G3   2400    0.8521    2.1641    0.8521    2.1641 |  +1.3120  +0.0000 +81.1042 |   2.2793    0.1151 |  1.216e-14     68    0 | tC1, nC1
+@ROW	G23	32	16	2.00	0	2400	0.852142	2.164133	0.852142	2.164133	1.311991	0.000000	81.104150	2.279258	0.115125	1.216430e-14	68	0	tC1+nC1
+    17   G2+G3   2400    0.8461    2.2108    0.8461    2.2108 |  +1.3647  +0.0000 +81.0982 |   2.3320    0.1211 |  1.292e-14     69    0 | tC1, nC1
+@ROW	G23	32	17	2.00	0	2400	0.846146	2.210845	0.846146	2.210845	1.364699	0.000000	81.098154	2.331966	0.121122	1.292457e-14	69	0	tC1+nC1
+    18   G2+G3   2400    0.8589    2.2570    0.8589    2.2570 |  +1.3981  +0.0000 +81.0922 |   2.3841    0.1271 |  1.368e-14     70    0 | tC1, nC1
+@ROW	G23	32	18	2.00	0	2400	0.858928	2.257041	0.858928	2.257041	1.398113	0.000000	81.092217	2.384099	0.127058	1.368484e-14	70	0	tC1+nC1
+    19   G2+G3   2400    0.8531    2.3047    0.8531    2.3047 |  +1.4516  +0.0000 +81.0863 |   2.4376    0.1329 |  1.445e-14     71    0 | tC1, nC1
+@ROW	G23	32	19	2.00	0	2400	0.853052	2.304689	0.853052	2.304689	1.451637	0.000000	81.086342	2.437623	0.132934	1.444511e-14	71	0	tC1+nC1
+    20   G2+G3   2400    0.8664    2.3537    0.8664    2.3537 |  +1.4873  +0.0000 +81.0805 |   2.4925    0.1388 |  1.521e-14     72    0 | tC1, nC1
+@ROW	G23	32	20	2.00	0	2400	0.866424	2.353718	0.866424	2.353718	1.487294	0.000000	81.080521	2.492473	0.138755	1.520538e-14	72	0	tC1+nC1
+    21   G2+G3   2400    0.8607    2.3475    0.8607    2.3475 |  +1.4868  +0.0000 +81.0747 |   2.4920    0.1445 |  1.597e-14     72    0 | tC1, nC1
+@ROW	G23	32	21	2.00	0	2400	0.860653	2.347496	0.860653	2.347496	1.486843	0.000000	81.074750	2.492021	0.144526	1.596564e-14	72	0	tC1+nC1
+    22   G2+G3   2400    0.8746    2.3980    0.8746    2.3980 |  +1.5234  +0.0000 +81.0690 |   2.5483    0.1502 |  1.673e-14     73    0 | tC1, nC1
+@ROW	G23	32	22	2.00	0	2400	0.874611	2.398046	0.874611	2.398046	1.523435	0.000000	81.069031	2.548291	0.150245	1.672591e-14	73	0	tC1+nC1
+    23   G2+G3   2400    0.8689    2.4500    0.8689    2.4500 |  +1.5811  +0.0000 +81.0634 |   2.6059    0.1559 |  1.749e-14     74    0 | tC1, nC1
+@ROW	G23	32	23	2.00	0	2400	0.868939	2.450019	0.868939	2.450019	1.581080	0.000000	81.063358	2.605936	0.155917	1.748618e-14	74	0	tC1+nC1
+    24   G2+G3   2400    0.8835    2.5034    0.8835    2.5034 |  +1.6199  +0.0000 +81.0577 |   2.6650    0.1615 |  1.825e-14     75    0 | tC1, nC1
+@ROW	G23	32	24	2.00	0	2400	0.883488	2.503434	0.883488	2.503434	1.619946	0.000000	81.057732	2.664978	0.161544	1.824645e-14	75	0	tC1+nC1
+    25   G2+G3   2400    0.8779    2.4976    0.8779    2.4976 |  +1.6197  +0.0000 +81.0521 |   2.6647    0.1671 |  1.901e-14     75    0 | tC1, nC1
+@ROW	G23	32	25	2.00	0	2400	0.877903	2.497610	0.877903	2.497610	1.619707	0.000000	81.052147	2.664739	0.167129	1.900672e-14	75	0	tC1+nC1
+    26   G2+G3   2400    0.8930    2.5525    0.8930    2.5525 |  +1.6595  +0.0000 +81.0466 |   2.7252    0.1727 |  1.977e-14     76    0 | tC1, nC1
+@ROW	G23	32	26	2.00	0	2400	0.893046	2.552536	0.893046	2.552536	1.659490	0.000000	81.046605	2.725206	0.172670	1.976699e-14	76	0	tC1+nC1
+    27   G2+G3   2400    0.8875    2.5469    0.8875    2.5469 |  +1.6593  +0.0000 +81.0411 |   2.7250    0.1782 |  2.053e-14     76    0 | tC1, nC1
+@ROW	G23	32	27	2.00	0	2400	0.887540	2.546871	0.887540	2.546871	1.659331	0.000000	81.041100	2.725047	0.178176	2.052726e-14	76	0	tC1+nC1
+    28   G2+G3   2400    0.8821    2.6033    0.8821    2.6033 |  +1.7213  +0.0000 +81.0356 |   2.7870    0.1836 |  2.129e-14     77    0 | tC1, nC1
+@ROW	G23	32	28	2.00	0	2400	0.882073	2.603334	0.882073	2.603334	1.721261	0.000000	81.035632	2.786977	0.183643	2.128753e-14	77	0	tC1+nC1
+    29   G2+G3   2400    0.8979    2.5978    0.8979    2.5978 |  +1.6999  +0.0000 +81.0302 |   2.7869    0.1891 |  2.205e-14     77    0 | tC1, nC1
+@ROW	G23	32	29	2.00	0	2400	0.897853	2.597802	0.897853	2.597802	1.699949	0.000000	81.030205	2.786872	0.189070	2.204780e-14	77	0	tC1+nC1
+    30   G2+G3   2400    0.8925    2.6558    0.8925    2.6558 |  +1.7633  +0.0000 +81.0248 |   2.8503    0.1945 |  2.281e-14     78    0 | tC1, nC1
+@ROW	G23	32	30	2.00	0	2400	0.892454	2.655790	0.892454	2.655790	1.763336	0.000000	81.024807	2.850259	0.194469	2.280806e-14	78	0	tC1+nC1
+    31   G2+G3   2400    0.8871    2.6503    0.8871    2.6503 |  +1.7633  +0.0000 +81.0194 |   2.8502    0.1998 |  2.357e-14     78    0 | tC1, nC1
+@ROW	G23	32	31	2.00	0	2400	0.887094	2.650349	0.887094	2.650349	1.763256	0.000000	81.019446	2.850178	0.199829	2.356833e-14	78	0	tC1+nC1
+    32   G2+G3   2400    0.9035    2.7099    0.9035    2.7099 |  +1.8064  +0.0000 +81.0141 |   2.9151    0.2052 |  2.433e-14     79    0 | tC1, nC1
+@ROW	G23	32	32	2.00	0	2400	0.903505	2.709938	0.903505	2.709938	1.806433	0.000000	81.014116	2.915097	0.205159	2.432860e-14	79	0	tC1+nC1
+
+--- L_min = 2.00;  far cap sqrt2;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.6836    1.0597    0.6836    1.0597 |  +0.3761  +0.0000 +81.1915 |   1.0875    0.0278 |  2.281e-15     39    0 | tC1, nC1
+@ROW	G23	32	3	2.00	1	2400	0.683630	1.059695	0.683630	1.059695	0.376065	0.000000	81.191491	1.087480	0.027785	2.280806e-15	39	0	tC1+nC1
+     4   G2+G3   2400    0.7134    1.2176    0.7134    1.2176 |  +0.5041  +0.0000 +81.1837 |   1.2532    0.0356 |  3.041e-15     44    0 | tC1, nC1
+@ROW	G23	32	4	2.00	1	2400	0.713432	1.217578	0.713432	1.217578	0.504146	0.000000	81.183703	1.253150	0.035572	3.041075e-15	44	0	tC1+nC1
+     5   G2+G3   2400    0.7326    1.3512    0.7326    1.3512 |  +0.6186  +0.0000 +81.1762 |   1.3943    0.0430 |  3.801e-15     48    0 | tC1, nC1
+@ROW	G23	32	5	2.00	1	2400	0.732639	1.351236	0.732639	1.351236	0.618597	0.000000	81.176226	1.394286	0.043050	3.801344e-15	48	0	tC1+nC1
+     6   G2+G3   2400    0.7535    1.4758    0.7535    1.4758 |  +0.7223  +0.0000 +81.1690 |   1.5261    0.0503 |  4.562e-15     52    0 | tC1, nC1
+@ROW	G23	32	6	2.00	1	2400	0.753463	1.475783	0.753463	1.475783	0.722321	0.000000	81.168990	1.526069	0.050286	4.561613e-15	52	0	tC1+nC1
+     7   G2+G3   2400    0.7610    1.5693    0.7610    1.5693 |  +0.8084  +0.0000 +81.1620 |   1.6267    0.0573 |  5.322e-15     54    0 | tC1, nC1
+@ROW	G23	32	7	2.00	1	2400	0.760992	1.569344	0.760992	1.569344	0.808352	0.000000	81.161951	1.626668	0.057324	5.321882e-15	54	0	tC1+nC1
+     8   G2+G3   2400    0.7844    1.6733    0.7844    1.6733 |  +0.8889  +0.0000 +81.1551 |   1.7375    0.0642 |  6.082e-15     57    0 | tC1, nC1
+@ROW	G23	32	8	2.00	1	2400	0.784378	1.673289	0.784378	1.673289	0.888912	0.000000	81.155079	1.737486	0.064197	6.082150e-15	57	0	tC1+nC1
+     9   G2+G3   2400    0.7934    1.7569    0.7934    1.7569 |  +0.9635  +0.0000 +81.1483 |   1.8278    0.0709 |  6.842e-15     59    0 | tC1, nC1
+@ROW	G23	32	9	2.00	1	2400	0.793356	1.756884	0.793356	1.756884	0.963528	0.000000	81.148349	1.827810	0.070926	6.842419e-15	59	0	tC1+nC1
+    10   G2+G3   2400    0.8029    1.8368    0.8029    1.8368 |  +1.0340  +0.0000 +81.1417 |   1.9144    0.0775 |  7.603e-15     61    0 | tC1, nC1
+@ROW	G23	32	10	2.00	1	2400	0.802860	1.836830	0.802860	1.836830	1.033970	0.000000	81.141746	1.914359	0.077529	7.602688e-15	61	0	tC1+nC1
+    11   G2+G3   2400    0.8129    1.8940    0.8129    1.8940 |  +1.0811  +0.0000 +81.1353 |   1.9780    0.0840 |  8.363e-15     62    0 | tC1, nC1
+@ROW	G23	32	11	2.00	1	2400	0.812884	1.893985	0.812884	1.893985	1.081100	0.000000	81.135255	1.978006	0.084021	8.362957e-15	62	0	tC1+nC1
+    12   G2+G3   2400    0.8234    1.9726    0.8234    1.9726 |  +1.1492  +0.0000 +81.1289 |   2.0630    0.0904 |  9.123e-15     64    0 | tC1, nC1
+@ROW	G23	32	12	2.00	1	2400	0.823430	1.972604	0.823430	1.972604	1.149174	0.000000	81.128865	2.063015	0.090411	9.123226e-15	64	0	tC1+nC1
+    13   G2+G3   2400    0.8171    2.0244    0.8171    2.0244 |  +1.2073  +0.0000 +81.1226 |   2.1211    0.0967 |  9.883e-15     65    0 | tC1, nC1
+@ROW	G23	32	13	2.00	1	2400	0.817131	2.024402	0.817131	2.024402	1.207271	0.000000	81.122566	2.121112	0.096710	9.883494e-15	65	0	tC1+nC1
+    14   G2+G3   2400    0.8283    2.0722    0.8283    2.0722 |  +1.2439  +0.0000 +81.1164 |   2.1751    0.1029 |  1.064e-14     66    0 | tC1, nC1
+@ROW	G23	32	14	2.00	1	2400	0.828283	2.072160	0.828283	2.072160	1.243877	0.000000	81.116353	2.175083	0.102923	1.064376e-14	66	0	tC1+nC1
+    15   G2+G3   2400    0.8400    2.1184    0.8400    2.1184 |  +1.2785  +0.0000 +81.1102 |   2.2275    0.1091 |  1.140e-14     67    0 | tC1, nC1
+@ROW	G23	32	15	2.00	1	2400	0.839951	2.118408	0.839951	2.118408	1.278457	0.000000	81.110216	2.227468	0.109060	1.140403e-14	67	0	tC1+nC1
+    16   G2+G3   2400    0.8521    2.1641    0.8521    2.1641 |  +1.3120  +0.0000 +81.1042 |   2.2793    0.1151 |  1.216e-14     68    0 | tC1, nC1
+@ROW	G23	32	16	2.00	1	2400	0.852142	2.164133	0.852142	2.164133	1.311991	0.000000	81.104150	2.279258	0.115125	1.216430e-14	68	0	tC1+nC1
+    17   G2+G3   2400    0.8461    2.2108    0.8461    2.2108 |  +1.3647  +0.0000 +81.0982 |   2.3320    0.1211 |  1.292e-14     69    0 | tC1, nC1
+@ROW	G23	32	17	2.00	1	2400	0.846146	2.210845	0.846146	2.210845	1.364699	0.000000	81.098154	2.331966	0.121122	1.292457e-14	69	0	tC1+nC1
+    18   G2+G3   2400    0.8589    2.2570    0.8589    2.2570 |  +1.3981  +0.0000 +81.0922 |   2.3841    0.1271 |  1.368e-14     70    0 | tC1, nC1
+@ROW	G23	32	18	2.00	1	2400	0.858928	2.257041	0.858928	2.257041	1.398113	0.000000	81.092217	2.384099	0.127058	1.368484e-14	70	0	tC1+nC1
+    19   G2+G3   2400    0.8531    2.3047    0.8531    2.3047 |  +1.4516  +0.0000 +81.0863 |   2.4376    0.1329 |  1.445e-14     71    0 | tC1, nC1
+@ROW	G23	32	19	2.00	1	2400	0.853052	2.304689	0.853052	2.304689	1.451637	0.000000	81.086342	2.437623	0.132934	1.444511e-14	71	0	tC1+nC1
+    20   G2+G3   2400    0.8664    2.3537    0.8664    2.3537 |  +1.4873  +0.0000 +81.0805 |   2.4925    0.1388 |  1.521e-14     72    0 | tC1, nC1
+@ROW	G23	32	20	2.00	1	2400	0.866424	2.353718	0.866424	2.353718	1.487294	0.000000	81.080521	2.492473	0.138755	1.520538e-14	72	0	tC1+nC1
+    21   G2+G3   2400    0.8607    2.3475    0.8607    2.3475 |  +1.4868  +0.0000 +81.0747 |   2.4920    0.1445 |  1.597e-14     72    0 | tC1, nC1
+@ROW	G23	32	21	2.00	1	2400	0.860653	2.347496	0.860653	2.347496	1.486843	0.000000	81.074750	2.492021	0.144526	1.596564e-14	72	0	tC1+nC1
+    22   G2+G3   2400    0.8746    2.3980    0.8746    2.3980 |  +1.5234  +0.0000 +81.0690 |   2.5483    0.1502 |  1.673e-14     73    0 | tC1, nC1
+@ROW	G23	32	22	2.00	1	2400	0.874611	2.398046	0.874611	2.398046	1.523435	0.000000	81.069031	2.548291	0.150245	1.672591e-14	73	0	tC1+nC1
+    23   G2+G3   2400    0.8689    2.4500    0.8689    2.4500 |  +1.5811  +0.0000 +81.0634 |   2.6059    0.1559 |  1.749e-14     74    0 | tC1, nC1
+@ROW	G23	32	23	2.00	1	2400	0.868939	2.450019	0.868939	2.450019	1.581080	0.000000	81.063358	2.605936	0.155917	1.748618e-14	74	0	tC1+nC1
+    24   G2+G3   2400    0.8835    2.5034    0.8835    2.5034 |  +1.6199  +0.0000 +81.0577 |   2.6650    0.1615 |  1.825e-14     75    0 | tC1, nC1
+@ROW	G23	32	24	2.00	1	2400	0.883488	2.503434	0.883488	2.503434	1.619946	0.000000	81.057732	2.664978	0.161544	1.824645e-14	75	0	tC1+nC1
+    25   G2+G3   2400    0.8779    2.4976    0.8779    2.4976 |  +1.6197  +0.0000 +81.0521 |   2.6647    0.1671 |  1.901e-14     75    0 | tC1, nC1
+@ROW	G23	32	25	2.00	1	2400	0.877903	2.497610	0.877903	2.497610	1.619707	0.000000	81.052147	2.664739	0.167129	1.900672e-14	75	0	tC1+nC1
+    26   G2+G3   2400    0.8930    2.5525    0.8930    2.5525 |  +1.6595  +0.0000 +81.0466 |   2.7252    0.1727 |  1.977e-14     76    0 | tC1, nC1
+@ROW	G23	32	26	2.00	1	2400	0.893046	2.552536	0.893046	2.552536	1.659490	0.000000	81.046605	2.725206	0.172670	1.976699e-14	76	0	tC1+nC1
+    27   G2+G3   2400    0.8875    2.5469    0.8875    2.5469 |  +1.6593  +0.0000 +81.0411 |   2.7250    0.1782 |  2.053e-14     76    0 | tC1, nC1
+@ROW	G23	32	27	2.00	1	2400	0.887540	2.546871	0.887540	2.546871	1.659331	0.000000	81.041100	2.725047	0.178176	2.052726e-14	76	0	tC1+nC1
+    28   G2+G3   2400    0.8821    2.6033    0.8821    2.6033 |  +1.7213  +0.0000 +81.0356 |   2.7870    0.1836 |  2.129e-14     77    0 | tC1, nC1
+@ROW	G23	32	28	2.00	1	2400	0.882073	2.603334	0.882073	2.603334	1.721261	0.000000	81.035632	2.786977	0.183643	2.128753e-14	77	0	tC1+nC1
+    29   G2+G3   2400    0.8979    2.5978    0.8979    2.5978 |  +1.6999  +0.0000 +81.0302 |   2.7869    0.1891 |  2.205e-14     77    0 | tC1, nC1
+@ROW	G23	32	29	2.00	1	2400	0.897853	2.597802	0.897853	2.597802	1.699949	0.000000	81.030205	2.786872	0.189070	2.204780e-14	77	0	tC1+nC1
+    30   G2+G3   2400    0.8925    2.6558    0.8925    2.6558 |  +1.7633  +0.0000 +81.0248 |   2.8503    0.1945 |  2.281e-14     78    0 | tC1, nC1
+@ROW	G23	32	30	2.00	1	2400	0.892454	2.655790	0.892454	2.655790	1.763336	0.000000	81.024807	2.850259	0.194469	2.280806e-14	78	0	tC1+nC1
+    31   G2+G3   2400    0.8871    2.6503    0.8871    2.6503 |  +1.7633  +0.0000 +81.0194 |   2.8502    0.1998 |  2.357e-14     78    0 | tC1, nC1
+@ROW	G23	32	31	2.00	1	2400	0.887094	2.650349	0.887094	2.650349	1.763256	0.000000	81.019446	2.850178	0.199829	2.356833e-14	78	0	tC1+nC1
+    32   G2+G3   2400    0.9035    2.7099    0.9035    2.7099 |  +1.8064  +0.0000 +81.0141 |   2.9151    0.2052 |  2.433e-14     79    0 | tC1, nC1
+@ROW	G23	32	32	2.00	1	2400	0.903505	2.709938	0.903505	2.709938	1.806433	0.000000	81.014116	2.915097	0.205159	2.432860e-14	79	0	tC1+nC1
+
+THE VERDICT THIS SHARD EXISTS TO GIVE
+------------------------------------------------------------------------------
+  d = 32, arities m in [3, 32], L_min in [2.0], both far caps, both holes,
+  FW clause ON and OFF, obtuse c = 1, gamma = arccos(3/4), nx = 1200, nU = 2400
+  (with the 4800/9600 ladder at the probe arities named in this file's SCOPE block).
+  Best margin over the whole arity range, per (L_min, far cap):
+    L = 2.00, cap none : SOME ARITY CLEARS; best margin 2.7099 at m = 32 (deficit -1.7099)
+    L = 2.00, cap sqrt2: SOME ARITY CLEARS; best margin 2.7099 at m = 32 (deficit -1.7099)
+
+
+==============================================================================
+SCOPE, IN THE SAME BREATH AS THE VERDICT (rule 19).
+  Dimension swept: 32 ALONE.  Band: G23.
+  Arities: 3 .. 32 (every integer).
+  L_min in [2.0].  Holes: t(L_min) AND NONE (dp(t=None)).
+  Far cap readings: BOTH (none and sqrt2).
+  Obtuse value: c = 1 ('true') on every DECISION row.  The '+O' diagnostic column
+  and the d <= 12 ruler are the ONLY places the committed 2^(d/2) appears.
+  FW clause: BOTH ON and OFF at every decision row.  fw_nsub = 64, fw_scale = 1.0.
+  nU = 2400 at every row; the ladder [4800, 9600] is run where 2400 does not clear
+  AND the arity is one of the probe arities [3, 17, 32] -- NOT at every failing
+  cell, which would be a four-fold cost for a column whose movement is already
+  measured at the probes.  Stated so the absence is a scope and not a silence.
+  nx = 1200 at EVERY row of this file, never varied here.  mode 'cert'.
+  LEVER a OFF at EVERY row (soundness, not convention -- see the block header).
+  LEVER b: the four decision columns run it ON; the '+b' column is its ablation,
+  so both settings appear on every line.  The d <= 12 ruler runs it OFF (certdp1's
+  own setting) and the d >= 13 ruler runs a AND b ON (certdp2's own); each says so.
+
+RULE 20, IN ITS OWN WORDS: every line above is a statement about the settings
+SWEPT, not about what exists between them, and NOT a claim that any residual cell
+is inhabited.  No member has been built at any of these cells.  A cell that fails
+to clear is the absence of a certificate at these settings, nothing more.  In
+particular 'no row covers m <= d' remains a fact about the ROWS and the files
+ledger3_AUDIT.md sec 1.3 swept, and this file changes that fact by ADDING rows,
+not by proving anything about what other constructions could cover them.
+
+DONE -- pc30h2_g23drive terminal marker.

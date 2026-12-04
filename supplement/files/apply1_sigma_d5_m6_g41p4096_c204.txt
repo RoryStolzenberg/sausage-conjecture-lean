@@ -1,0 +1,36 @@
+### apply1_sigma.py  CONTENT-HASH ad690148701f05b7  (sha256[:16] of this file plus apply1_lib.py, crown1_lib.py, crown1_rank.py, crown1_b6dp.py, extremal2_lib.py, extremal1_lib.py, extremal1_g5cert.py, extremal1_floor.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/apply1_sigma.py.  LANE APPLY1, agent apply1.
+### sigma(union of x-caps at crown1's SNAPPED targets) at (5,6)@41.4096 deg census (2, 0, 4), at every grade, decades and grid.
+### No wall-clock or environment datum in this file (rule 5); runtimes go to the log.
+
+HELD: n_mc=1000000000 per target (one rng stream per target, common random numbers across the grid), Hoeffding delta=1e-12 per node (simultaneous over 1200 nodes: 1.2e-09), GL nodes N=256 and 2N, enclosure panels N=512 per level, pair-based bounds from species1's CapTable (n=200001) and lens_hi (n=20000), targets SNAPPED to min slack >= 1e-9 vs LIM; cell d=5 m=6 gamma=41.4096 census=(2,0,4).  VARIED: the decade x, the target.
+
+GATE S1 (one cap against the certified cap table).  Object: sigma_4(cap of radius x) at x = 50 deg.
+  certified table [0.084302440, 0.084307736]; GL(N=256) 0.084306015; enclosure [0.083081145, 0.085540436] width 2.46e-03; MC 0.084280 +- 6.2e-05 -> PASS
+GATE S2 (two caps at gamma = 41.4096 deg against the certified identity 2 sigma_cap - lens_hi).
+  identity (certified, lower) 0.133535745; GL(N) 0.133533213 GL(2N) 0.133540230 drift 7.0e-06; enclosure [0.131673394, 0.135429444] width 3.76e-03; MC 0.133579 +- 7.6e-05; pair-based 0.133535745 -> PASS
+GATE S3 (plant: the MC inflated by 2 % must be rejected by the GL ruler at >= 8.0 sigma, bar pre-registered).
+  planted 1.02 x MC = 0.136250 against GL(2N) 0.133540: z = 35.6; MOVEMENT 2.672e-03 (must be non-zero) -> PASS
+
+TARGETS: 8 (decades 25, 40, 45, 50, 55, 60, 70, 80); snap eps per decade: 1.9e-06, 8.6e-07, 2.3e-08, 8.6e-07, 2.9e-06, 1.9e-06, 1.0e-08, 1.7e-07
+
+PER-DECADE TABLE.  Every number's grade is on its line.  'cost' = certified minus the float of the SAME union (rule 13).
+  x(deg) | crown1 float(n=4e6) | MC point (n) [measured] | s.e. | GL N / 2N [float] | Hoeffding lo [measured,1-1e-12] | encl LO / HI [certified] width | pair-based seqB / DS / deCaen / best [certified] | cost(best pair) | cost(encl LO) | cost(Hoeff)
+    25.0 | 0.035014 | 0.035222 (1000000000) | 5.8e-06 | 0.035056 / 0.035055 | 0.035104 | 0.034223 / 0.035903 w 1.68e-03 | 0.035154 / 0.035154 / 0.033016 / 0.035154 | -0.000068 | -0.000999 | -0.000118  G4 ok
+    40.0 | 0.132527 | 0.132818 (1000000000) | 1.1e-05 | 0.132389 / 0.132387 | 0.132700 | 0.130508 / 0.134282 w 3.77e-03 | 0.105554 / 0.099878 / 0.098145 / 0.105554 | -0.027263 | -0.002309 | -0.000118  G4 ok
+    45.0 | 0.182758 | 0.182759 (1000000000) | 1.2e-05 | 0.182449 / 0.182454 | 0.182642 | 0.180194 / 0.184727 w 4.53e-03 | 0.134157 / 0.134887 / 0.130669 / 0.134887 | -0.047872 | -0.002565 | -0.000118  G4 ok
+    50.0 | 0.236818 | 0.236923 (1000000000) | 1.3e-05 | 0.236798 / 0.236796 | 0.236805 | 0.234290 / 0.239314 w 5.02e-03 | 0.172043 / 0.167720 / 0.167843 / 0.172043 | -0.064879 | -0.002633 | -0.000118  G4 ok
+    55.0 | 0.296849 | 0.297687 (1000000000) | 1.4e-05 | 0.296884 / 0.296884 | 0.297569 | 0.294139 / 0.299639 w 5.50e-03 | 0.215790 / 0.215164 / 0.211646 / 0.215790 | -0.081896 | -0.003548 | -0.000118  G4 ok
+    60.0 | 0.361770 | 0.362094 (1000000000) | 1.5e-05 | 0.361521 / 0.361521 | 0.361977 | 0.358566 / 0.364483 w 5.92e-03 | 0.259107 / 0.265284 / 0.260506 / 0.265284 | -0.096810 | -0.003528 | -0.000118  G4 ok
+    70.0 | 0.498852 | 0.498593 (1000000000) | 1.6e-05 | 0.498524 / 0.498526 | 0.498476 | 0.495491 / 0.501557 w 6.07e-03 | 0.386243 / 0.373599 / 0.372389 / 0.386243 | -0.112351 | -0.003102 | -0.000118  G4 ok
+    80.0 | 0.635245 | 0.635377 (1000000000) | 1.5e-05 | 0.634829 / 0.634839 | 0.635260 | 0.631973 / 0.637694 w 5.72e-03 | 0.526658 / 0.503181 / 0.497180 / 0.526658 | -0.108719 | -0.003404 | -0.000118  G4 ok
+
+GATE S4 (containment on every target: enclosure LO <= GL(2N) <= HI, pair-based <= HI, MC inside the enclosure +- 8 s.e.): PASS
+
+READING.  The [certified] columns are the campaign's grade for a closing number (outward-rounded interval
+  arithmetic); the Hoeffding column is [measured] and is quoted as a ruler.  The enclosure's width is the
+  cost of N=512 panels per level (N^3 leaves); it shrinks like 1/N and no faster (the leaf thresholds are
+  enclosed by their panel extremes, a first-order scheme), which is what a rigorous generic-target integrator
+  costs today.  The pair-based bounds use only cap and lens areas and are loose where triple overlaps matter.
+wrote apply1_sigma_d5_m6_g41p4096_c204.json
+DONE -- apply1_sigma terminal marker.

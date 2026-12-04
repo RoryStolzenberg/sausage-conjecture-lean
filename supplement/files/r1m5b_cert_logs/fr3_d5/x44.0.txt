@@ -1,0 +1,8 @@
+# generator chain/r1m5b_cert3.py   CONTENT-HASH 227431e632f9b52b   (sha256[:16] over r1m5b_cert3.py + r1m5b_caplib3.py + r1m5b_eng.py + r1m5b_caplib.py + r1m5pave_gram_pilot.py + spread1_kill.py + data subm1_qmfloor.npz + r1prove1_floor.npz)
+# STATUS: GENERATED-ARTIFACT; grade [guard-float] (see the engine docstring); a PILOT of the certified grade, not a banked certificate
+# TESTED INEQUALITY, IN WORDS: a box is discharged when an OUTWARD upper bound of W_E over the box (B2: ten tabled lens uppers; B234: S_2 up - S_3 low + S_4 up at a CERTIFIED PD target) is BELOW the certified LOWER bound of W_{Q_4}(x_lo)
+# HELD (rule 19): mode frontier, d=5, x in [44.0000, 44.5000] deg, FULL GAUGE, GUARD_R=1e-12 GUARD_A=1e-13 EPS_C=1e-13 EPS_G=1e-12 CUP=1e-15 DELTA=1e-06, NOCONV dyadic 2^-10, lens table dtheta=0.020 deg x 64 nodes, 1024 cells, triple cells (64, 256, 1024), WMAX=8.0 deg, QUAD = least triple
+# engine-wide gates G1-G5: PASSED in r1m5b_cert3_logs/gate_d5.txt at this engine hash (not re-run); slab gates GS below
+# GS(i) B2 ORIENTATION on this slab: great-circle chain (spacing 1.8 x_hi), S_2 2.237e-02: code 5 (must be 5); vs FALSE reference S_2 / 2: code 0 (must be 0) -> PASS
+FRONTIER K=24: 148302 boxes; above K: nodes 607653, leaves CLOSE 35127, NOTC 140, NOCONV 3559, NONPSD 55465, B2 115052, B234-CORNER 0, B234-MIXED 0, B234-DOM 0, GAUGE 20333; B234 attempts 0; stats [0, 0, 0, 0, 0, 0, 0, 0]
+# TERMINAL RECORD: frontier written to r1m5b_cert_logs/fr3_d5/x44.0.npz

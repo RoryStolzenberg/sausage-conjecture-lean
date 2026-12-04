@@ -1,0 +1,64 @@
+### certdp1_certdp  CONTENT-HASH 60160c224ab5b2ff  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  Certified re-implementation of prover1_g2prime.g2prime_dp; prover1's file is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: gate
+==============================================================================
+
+RULE 7 RULERS AND RULE 19 GATES
+------------------------------------------------------------------------------
+  R1 kernel object identity: my Kernel(6, L=2, uncapped) vs prover1_g2prime.phi6's expression, 40001 pts with |cos x| > 1e-12 -> max|diff| = 7.99e-15  (must be 0 to machine precision)
+     THE ONE POINT EXCLUDED, AND WHY.  prover1's phi6 keys the acute branch on `a > 0` with a = cos x in float64, so at x = float(pi/2) (a = 6.1e-17 > 0) it returns 1; this file keys on x < pi/2 in mpmath, where float(pi/2) < pi/2, and its BAND infimum returns 1 there too, but its pointwise phi returns 2^(d/2).  The divergence is the single direction A = 0, which carries no measure, and on it lencert1_LENCERT.md sec 4 shows the exact rho-hat is 1, BELOW both conventions.  The band coefficients -- the only kernel values the DP reads -- agree: the 1 -> 2^(d/2) jump lands one band later in this engine, so TV(binf) is unchanged (measured: slop_prover reproduces prover1's 0.031580 exactly at the frontier cell).
+  R2 band infimum, EXACT formula vs 20001-pt SAMPLED minimum, 2000 random bands over 5 (L_min, cap) settings: most negative -1.07e-14, largest +8.47e-10
+     TESTED INEQUALITY, IN WORDS: a sampled minimum can only be GREATER THAN OR EQUAL TO the true infimum, so a NEGATIVE value beyond machine noise REFUTES the exact formula.  -> FIRES (pass)
+
+  R3 sigma_cap: prover1_g2prime.Sphere's cumulative-trapezoid quadrature vs this file's CLOSED-FORM recursion in mpmath (30 digits).  prover1's own gate g3 exists only at d = 6 (its closed form is hard-coded for S^5); every other dimension in the corpus has never had this check.
+     d   max |trapezoid - closed form| over 41 angles
+     5   4.448e-12
+     6   5.660e-12
+     7   6.899e-12
+     8   8.095e-12
+     9   9.369e-12
+    10   1.053e-11
+    11   1.178e-11
+    12   1.309e-11
+
+  GATE g1 (planted false bounds, the verdict's own sign -- the verdict CLEARS iff Z*_lo - slop >= target):
+     target := -1e9 -> CLEARS (correct: no bound is below -1e9)
+     target := +1e9 -> FAILS-TO-CLEAR (correct: no bound clears +1e9)
+     -> FIRES (pass).  Planted at +-1e9, never 0: rows with Z*-slop < 0 exist at large d, so 0 is not a bound the plant may use.
+
+  GATE g2 (a narrowed enclosure must be CAUGHT by the width check).  The width check: for every certified row, 0 <= plain - cert_lo must hold, and cert_lo must not exceed the float value by more than the environment drift 2e-05.
+     honest   : plain - cert_lo = +6.008e-05 -> accepted
+     NARROWED : plain - cert_lo = -9.399e-04 -> REJECTED (correct)
+     -> FIRES (pass)
+
+  GATE g5 (the slop bound must DOMINATE the measured discretisation movement).  TESTED INEQUALITY, IN WORDS: the certified slop at grid (nx, nU) is GREATER THAN OR EQUAL TO the change in Z*_lo produced by doubling both grids -- if it were not, the shadowing bound of (S4) would be too small to cover the movement it is there to cover.
+      nx    nU     Z*_lo      slop_cert   Z*_lo-slop    move
+      600  1200  1.996593   0.048499    1.948094   
+     1200  2400  2.001540   0.024372    1.977168   +0.004947
+     2400  4800  2.003307   0.012200    1.991107   +0.001768
+     -> FIRES (pass) at every refinement step; the parameter moves the answer (the moves are printed and are nonzero).
+
+THE ACCEPTANCE GATE (rule 7: another hand, same object)
+------------------------------------------------------------------------------
+  SCOPE: prover1's committed frontier row (m = 188, gamma = 42.338 deg, t = 0.0572965, committed kernel, nx = 1200, nU = 2400) and lencert1's committed L_min ramp at the SAME cell (lencert1_sweep/kernel content hash 8078b0085a6e7752), 9 rows, both far-cap readings.
+
+  A NECESSARY CORRECTION TO THE GATE'S OWN WORDING.  Bit-level agreement with the COMMITTED ARTIFACT is not attainable and the reason is not this engine.  prover1_g2prime.py at its committed content hash ffb19cdb28eff070, re-run UNMODIFIED on this machine, does not reproduce its own artifact:
+      grid            artifact     re-run today       diff
+      600/1200        1.996722     1.996727        +5.0e-06
+      1200/2400       2.001608     2.001600        -8.4e-06
+      2400/4800       2.003362     2.003365        +3.0e-06
+  (numpy 2.4.2, scipy 1.17.1; the engine hash is unchanged, so this is ENVIRONMENT drift, not an engine edit -- rule 15's content hash pins the code and cannot pin the library stack.)  The gate is therefore stated as a TOLERANCE of 2e-05, and is additionally run against prover1's engine EXECUTED LIVE, where agreement is at 1e-09.
+
+   L_min    cap  mine [float]     committed         dev |   [certified]  cert-float
+   2.000  False      1.954077      1.954085   -8.36e-06 |      1.961225   +7.15e-03
+   2.100  False      2.587294      2.587305   -1.14e-05 |      2.593847   +6.55e-03
+   2.100   True      2.584763      2.584774   -1.10e-05 |      2.591316   +6.55e-03
+   2.200  False      3.376822      3.376837   -1.48e-05 |      3.382621   +5.80e-03
+   2.300  False      4.275715      4.275710   +5.26e-06 |      4.280648   +4.93e-03
+   2.300   True      4.008979      4.008973   +5.55e-06 |      4.013909   +4.93e-03
+   2.500  False      5.697949      5.697940   +8.75e-06 |      5.700307   +2.36e-03
+   2.700  False      7.498362      7.498349   +1.30e-05 |      7.496882   -1.48e-03
+   2.700   True      5.468834      5.468822   +1.18e-05 |      5.468797   -3.65e-05
+
+  WORST DEVIATION FROM THE COMMITTED RAMP: 1.48e-05 (tolerance 2e-05, set by the environment drift measured above) -> PASS

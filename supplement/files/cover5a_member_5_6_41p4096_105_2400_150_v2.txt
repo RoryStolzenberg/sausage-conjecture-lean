@@ -1,0 +1,93 @@
+### cover5a_floor.py  CONTENT-HASH fa055d2eded6e500  (sha256[:16] of this file plus species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/cover5a_floor.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY, neither edited nor copied.  LANE COVER5A, agent cover5a.  No wall-clock or environment datum in this file (rule 5).
+### TESTED INEQUALITY, IN WORDS, on every ceiling line: the certified DP optimum Z*_lo MINUS its certified slop (MINUS the ladder's budget charge, on cover lines), computed with the pointwise floor max(committed floor, member's own G + 3 s.e.), is >= T(d).  A ceiling BELOW T(d) means no sound floor can close the census on that instrument, because the member is in the class.
+
+====================================================================================================
+CELL d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400   T(5)=1.8750000
+  pair floors (deg): {'TF': 44.98876, 'FT': 44.98876, 'FF': 41.40962}
+  HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.2), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays); member MC n=4000000, floor from member = G +/- 3 s.e.; VARIED per row: d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400
+  descent from 'cluster+T antipodal': accepted 0 of 150, fixed-sample ceiling 1.155922 T
+  descent from 'cluster+T at TF floor from F0': accepted 0 of 150, fixed-sample ceiling 1.039694 T
+  descent from 'crown': accepted 0 of 150, fixed-sample ceiling 0.990563 T
+  descent from 'crown-b': accepted 0 of 150, fixed-sample ceiling 1.049291 T
+  descent from 'random seed 0': accepted 39 of 150, fixed-sample ceiling 1.159492 T
+  descent from 'random seed 1': accepted 32 of 150, fixed-sample ceiling 1.198878 T
+  committed floor alone (no ladder): 0.933781 T  (deficit 0.066219 T)
+  member 'cluster+T antipodal': ADMITTED (worst pair slack -2.22e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03686/0.03669 (+0.00017)  x=30: 0.06651/0.06080 (+0.00571)  x=35: 0.10737/0.07985 (+0.02752)  x=40: 0.15965/0.10373 (+0.05591)  x=45: 0.22436/0.13629 (+0.08806)  x=60: 0.49434/0.26604 (+0.22830)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.153168 T   G+3se 1.154813 T
+        [25,40) only:   G-3se 0.989690 T   G+3se 0.991612 T
+        [25,35) only:   G-3se 0.968256 T   G+3se 0.969167 T
+  member 'cluster+T at TF floor from F0': ADMITTED (worst pair slack -2.22e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03702/0.03669 (+0.00032)  x=30: 0.06589/0.06080 (+0.00508)  x=35: 0.10437/0.07985 (+0.02453)  x=40: 0.15130/0.10373 (+0.04757)  x=45: 0.20708/0.13629 (+0.07079)  x=60: 0.41601/0.26604 (+0.14997)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.037974 T   G+3se 1.039475 T
+        [25,40) only:   G-3se 0.977442 T   G+3se 0.979302 T
+        [25,35) only:   G-3se 0.962827 T   G+3se 0.964631 T
+  member 'crown': ADMITTED (worst pair slack -1.11e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03692/0.03669 (+0.00022)  x=30: 0.06429/0.06080 (+0.00349)  x=35: 0.09919/0.07985 (+0.01934)  x=40: 0.14079/0.10373 (+0.03706)  x=45: 0.18969/0.13629 (+0.05340)  x=60: 0.37210/0.26604 (+0.10606)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 0.989168 T   G+3se 0.990496 T
+        [25,40) only:   G-3se 0.961928 T   G+3se 0.963728 T
+        [25,35) only:   G-3se 0.953011 T   G+3se 0.954784 T
+  member 'crown-b': ADMITTED (worst pair slack -0.00e+00 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03739/0.03669 (+0.00070)  x=30: 0.06735/0.06080 (+0.00655)  x=35: 0.10660/0.07985 (+0.02675)  x=40: 0.15452/0.10373 (+0.05078)  x=45: 0.21116/0.13629 (+0.07487)  x=60: 0.42369/0.26604 (+0.15765)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.047077 T   G+3se 1.048595 T
+        [25,40) only:   G-3se 0.983048 T   G+3se 0.983989 T
+        [25,35) only:   G-3se 0.966440 T   G+3se 0.968256 T
+  member 'random seed 0': ADMITTED (worst pair slack 2.98e-01 cos), min sep 63.124 deg
+     G(x) vs committed floor:  x=25: 0.03857/0.03669 (+0.00188)  x=30: 0.07740/0.06080 (+0.01659)  x=35: 0.13913/0.07985 (+0.05928)  x=40: 0.22511/0.10373 (+0.12138)  x=45: 0.33335/0.13629 (+0.19706)  x=60: 0.69943/0.26604 (+0.43339)
+     s.e. at 35 deg 1.7e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.443621 T   G+3se 1.446735 T
+        [25,40) only:   G-3se 1.095116 T   G+3se 1.097968 T
+        [25,35) only:   G-3se 1.022944 T   G+3se 1.025084 T
+  member 'random seed 1': ADMITTED (worst pair slack 3.05e-02 cos), min sep 43.986 deg
+     G(x) vs committed floor:  x=25: 0.03843/0.03669 (+0.00173)  x=30: 0.07639/0.06080 (+0.01558)  x=35: 0.13462/0.07985 (+0.05478)  x=40: 0.21266/0.10373 (+0.10892)  x=45: 0.31189/0.13629 (+0.17560)  x=60: 0.68550/0.26604 (+0.41946)
+     s.e. at 35 deg 1.7e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.408797 T   G+3se 1.411649 T
+        [25,40) only:   G-3se 1.073393 T   G+3se 1.076004 T
+        [25,35) only:   G-3se 1.015578 T   G+3se 1.017663 T
+  member 'descended cluster+T antipodal': ADMITTED (worst pair slack -2.22e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03694/0.03669 (+0.00025)  x=30: 0.06662/0.06080 (+0.00581)  x=35: 0.10765/0.07985 (+0.02780)  x=40: 0.15994/0.10373 (+0.05621)  x=45: 0.22483/0.13629 (+0.08854)  x=60: 0.49485/0.26604 (+0.22881)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.153716 T   G+3se 1.155378 T
+        [25,40) only:   G-3se 0.990650 T   G+3se 0.992575 T
+        [25,35) only:   G-3se 0.968256 T   G+3se 0.970079 T
+  member 'descended cluster+T at TF floor from F0': ADMITTED (worst pair slack -2.22e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03678/0.03669 (+0.00009)  x=30: 0.06583/0.06080 (+0.00502)  x=35: 0.10425/0.07985 (+0.02440)  x=40: 0.15124/0.10373 (+0.04750)  x=45: 0.20712/0.13629 (+0.07083)  x=60: 0.41591/0.26604 (+0.14987)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.037923 T   G+3se 1.039393 T
+        [25,40) only:   G-3se 0.977442 T   G+3se 0.979302 T
+        [25,35) only:   G-3se 0.962827 T   G+3se 0.963728 T
+  member 'descended crown': ADMITTED (worst pair slack -1.11e-16 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03687/0.03669 (+0.00018)  x=30: 0.06421/0.06080 (+0.00340)  x=35: 0.09900/0.07985 (+0.01915)  x=40: 0.14081/0.10373 (+0.03708)  x=45: 0.18980/0.13629 (+0.05350)  x=60: 0.37260/0.26604 (+0.10657)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 0.989586 T   G+3se 0.990948 T
+        [25,40) only:   G-3se 0.961928 T   G+3se 0.963728 T
+        [25,35) only:   G-3se 0.953011 T   G+3se 0.954784 T
+  member 'descended crown-b': ADMITTED (worst pair slack -0.00e+00 cos), min sep 41.410 deg
+     G(x) vs committed floor:  x=25: 0.03739/0.03669 (+0.00070)  x=30: 0.06723/0.06080 (+0.00642)  x=35: 0.10645/0.07985 (+0.02660)  x=40: 0.15468/0.10373 (+0.05095)  x=45: 0.21131/0.13629 (+0.07501)  x=60: 0.42386/0.26604 (+0.15782)
+     s.e. at 35 deg 1.5e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.047040 T   G+3se 1.048566 T
+        [25,40) only:   G-3se 0.983048 T   G+3se 0.984934 T
+        [25,35) only:   G-3se 0.966440 T   G+3se 0.968256 T
+  member 'descended random seed 0': ADMITTED (worst pair slack 3.10e-03 cos), min sep 41.928 deg
+     G(x) vs committed floor:  x=25: 0.03831/0.03669 (+0.00162)  x=30: 0.07316/0.06080 (+0.01235)  x=35: 0.12141/0.07985 (+0.04156)  x=40: 0.18158/0.10373 (+0.07784)  x=45: 0.25319/0.13629 (+0.11690)  x=60: 0.51298/0.26604 (+0.24694)
+     s.e. at 35 deg 1.6e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.156832 T   G+3se 1.158855 T
+        [25,40) only:   G-3se 1.022944 T   G+3se 1.025084 T
+        [25,35) only:   G-3se 0.992575 T   G+3se 0.994513 T
+  member 'descended random seed 1': ADMITTED (worst pair slack 3.74e-03 cos), min sep 41.732 deg
+     G(x) vs committed floor:  x=25: 0.03813/0.03669 (+0.00143)  x=30: 0.07289/0.06080 (+0.01208)  x=35: 0.12271/0.07985 (+0.04286)  x=40: 0.18573/0.10373 (+0.08200)  x=45: 0.26181/0.13629 (+0.12552)  x=60: 0.54056/0.26604 (+0.27453)
+     s.e. at 35 deg 1.6e-04;  CEILING (DP with member's own G as floor, no ladder):
+        full grid:      G-3se 1.195903 T   G+3se 1.198059 T
+        [25,40) only:   G-3se 1.029418 T   G+3se 1.031609 T
+        [25,35) only:   G-3se 0.994513 T   G+3se 0.996459 T
+  WORST member (smallest full-grid G+3se ceiling): 'crown' at 0.990496 T -> the coverage route's floor-alone ceiling at this census is BELOW T(5) (KILL on the floor-alone instrument)
+     its pair angles (deg): [[0.0, 44.99, 44.99, 44.99, 44.99, 44.99], [44.99, 0.0, 41.41, 41.41, 41.41, 41.41], [44.99, 41.41, 0.0, 41.41, 41.41, 41.41], [44.99, 41.41, 41.41, 0.0, 41.41, 41.41], [44.99, 41.41, 41.41, 41.41, 0.0, 67.97], [44.99, 41.41, 41.41, 41.41, 67.97, 0.0]]
+  LAMBDA*: fraction of the gap to the worst member's own G (+3se) a floor must capture, uniformly in x, to close on the FLOOR-ALONE instrument (8 bisection rounds, None = not even the member's own G closes): full grid None, on [25,40) only None, on [25,35) only None
+  B*: the smallest uniform bump on [25,35) deg closing this census on the floor alone (repaired bracket, hi0 = 0.10): 0.03611; the worst member's room over the committed floor at 25/30/35 deg is +0.00022 / +0.00349 / +0.01934, so a UNIFORM bump of B* is NOT SUPPLIABLE by this member's own coverage.
+  SUMMARY d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400 | committed floor-alone 0.933781 T | B* 0.03611 | worst member 'crown' | ceiling floor-alone: full 0.990496 T, [25,40) 0.963728 T, [25,35) 0.954784 T | lambda* full None [25,40) None [25,35) None | cover ceiling n/a | DOES NOT CLOSE on the floor-alone instrument even at the worst member's own coverage
+DONE -- cover5a_floor terminal marker.

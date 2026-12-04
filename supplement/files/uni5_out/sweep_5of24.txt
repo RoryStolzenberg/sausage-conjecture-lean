@@ -1,0 +1,201 @@
+# generator chain/uni5_engine.py CONTENT-HASH c618b69a0b3134ca (sha256[:16] over uni5_engine.py; no project-local imports on the soundness path; species1_dp_v3 read-only as a lens ruler)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock or environment datum (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; NSEG = 4096; NSUB = 64; T_5 = 15/8; eps = 5.0e-5 (lem:five-norms); blocks W (2, 2.04, 2.20) k 6..11, B3a (2.04, 2.10, 2.20) k 6..9, B3b (2.10, 2.20, 2.40) k 6; hole t(L1); gamma = least pair separation PRESENT in the class (lem:ds (iii) at the class upper ends); kernel = generalised prop:norm-kernel (iii) with phi_2 = min{(L1/2) sec, csc, sqrt2}, sqrt2 cap ON everywhere; floors = max(FW at gamma, DS, sequential Bonferroni over class orders, running max), A = EMPTY only (no union evaluator); nodes ON the U-grid; (D4) ceiling = min(Boole, pi - theta_0); D = superset; b_i by quasi-concavity endpoint minima; rungs on the grid, a_R = ceil(x_th/h) h; search set = instrument_grid() (choice only). search grid J600 s1; easy 0.020; fine True; layout ""; slack 1e-05; rungs all
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST the target ceil((1 + 5e-5) (15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+RULER L1 lens closed form vs E-form quadrature at 36 (x, g): max |diff| = 6.46e-42
+RULER L1b lens(x, 0) vs C_5(x): max |diff| = 5.74e-42
+RULER L2 record lens_hi (species1_dp_v3, read-only) minus closed form at gamma0, x = 25..80 deg: 9.05e-09, 2.23e-07, 9.47e-07, 3.29e-06, 7.81e-06 (each in [0, excess]: PASS)
+RULER C C_5 closed form vs quadrature: max |diff| = 9.86e-32
+RULER S sep(2sqrt2, 2sqrt2) = 41.409622 deg (arccos 3/4 = 41.409622)
+class W_m6_c1-5-0  gamma 54.0714 deg  theta0 85.564 deg  committed 1.004766
+  search grid J600_s1 (n = 211): one-species value 0.981371 T (margin -0.018629)
+  ladder search (96 instruments, coarse): best {"L0": "51/25", "rungs": [152], "mu": [0.3], "tau": [1]} -> 0.997887 T; next {"L0": "51/25", "rungs": [152], "mu": [0.4], "tau": [1]} 0.997589; {"L0": "51/25", "rungs": [152], "mu": [0.2], "tau": [1]} 0.995586
+  ladder search (2896 instruments, fine): best {"L0": "51/25", "rungs": [152], "mu": [0.35], "tau": [1]} -> 0.997973 T
+  ladder J600_s1                    n =  211  cells 1.27e+05  value 0.997973 T  margin -0.002027  (charge 0.011364)
+  ladder J1200_s1                   n =  421  cells 5.06e+05  value 1.010555 T  margin +0.010555  (charge 0.011364)
+  CERTIFY W_m6_c1-5-0 on J1200_s1: value 2106772960845  target 2085115325490  margin +0.010555 T  clears True  recheck ok  [Delta 8.939e-03 T, charge 1.136e-02 T, s-sum cost 1.05e-05 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.503792 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.021919 T, moved +1.136e-02 T -> moves
+RULER B band infima (L0=51/25 R=1 a=304 mu=3152519739159347/9007199254740992 tau=1, 421 bands, 7 samples each): violations 0; PLANT endpoint-max on 416 non-constant bands caught 415 -> FAIL
+  RESULT W_m6_c1-5-0: CLEARS on J1200_s1 (n = 421) at margin +0.010555 T with L0=51/25 R=1 a=304 mu=3152519739159347/9007199254740992 tau=1; committed 1.004766
+class W_m7_c2-1-4  gamma 41.4096 deg  theta0 85.564 deg  committed 1.009288
+  search grid J600_s1 (n = 232): one-species value 0.943327 T (margin -0.056673)
+  ladder search (96 instruments, coarse): best {"L0": "51/25", "rungs": [152], "mu": [0.2], "tau": [1]} -> 0.947905 T; next {"L0": "51/25", "rungs": [152], "mu": [0.1], "tau": [1]} 0.946320; {"L0": "51/25", "rungs": [152], "mu": [0.3], "tau": [1]} 0.946269
+  ladder search (2896 instruments, fine): best {"L0": "11/5", "rungs": [117, 160], "mu": [0.6, 0.0], "tau": [1, 1]} -> 0.950694 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 0.950694 T  margin -0.049306  (charge 0.022367)
+  ladder J1200_s1                   n =  463  cells 5.56e+05  value 0.962080 T  margin -0.037920  (charge 0.022367)
+  ladder J2400_s1                   n =  925  cells 2.22e+06  value 0.967674 T  margin -0.032326  (charge 0.022367)
+  ladder J4800_s2                   n =  925  cells 4.44e+06  value 0.969713 T  margin -0.030287  (charge 0.022367)
+  ladder J4800_s2_15-60s1           n = 1449  cells 6.96e+06  value 0.970363 T  margin -0.029637  (charge 0.022367)
+  ladder J9600_s4                   n =  925  cells 8.88e+06  value 0.970778 T  margin -0.029222  (charge 0.022367)
+  ladder J9600_s4_15-60s1           n = 2497  cells 2.40e+07  value 0.971759 T  margin -0.028241  (charge 0.022367)
+  ladder J38400_s16                 n =  925  cells 3.55e+07  value 0.971636 T  margin -0.028364  (charge 0.022367)
+  ladder J38400_s16_15-60s4         n = 2497  cells 9.59e+07  value 0.972623 T  margin -0.027377  (charge 0.022367)
+  RESULT W_m7_c2-1-4: NOT CLEARED uniformly at the ladder grids (best float margin -0.027377 T)
+class W_m8_c1-4-3  gamma 41.4096 deg  theta0 85.564 deg  committed 1.002443
+  search grid J600_s1 (n = 232): one-species value 0.968645 T (margin -0.031355)
+  ladder search (96 instruments, coarse): best {"L0": "51/25", "rungs": [152], "mu": [0.3], "tau": [1]} -> 0.983892 T; next {"L0": "51/25", "rungs": [152], "mu": [0.4], "tau": [1]} 0.983538; {"L0": "51/25", "rungs": [152], "mu": [0.2], "tau": [1]} 0.981897
+  ladder search (2896 instruments, fine): best {"L0": "51/25", "rungs": [152], "mu": [0.35], "tau": [1]} -> 0.983945 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 0.983945 T  margin -0.016055  (charge 0.011364)
+  ladder J1200_s1                   n =  463  cells 5.56e+05  value 0.995951 T  margin -0.004049  (charge 0.011364)
+  ladder J2400_s1                   n =  925  cells 2.22e+06  value 1.003032 T  margin +0.003032  (charge 0.011364)
+  CERTIFY W_m8_c1-4-3 on J2400_s1: value 2091263371554  target 2085115325490  margin +0.003032 T  clears True  recheck ok  [Delta 4.378e-03 T, charge 1.136e-02 T, s-sum cost 2.40e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.515508 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.014396 T, moved +1.136e-02 T -> moves
+RULER B band infima (L0=51/25 R=1 a=608 mu=3152519739159347/9007199254740992 tau=1, 925 bands, 7 samples each): violations 0; PLANT endpoint-max on 915 non-constant bands caught 915 -> PASS
+  RESULT W_m8_c1-4-3: CLEARS on J2400_s1 (n = 925) at margin +0.003032 T with L0=51/25 R=1 a=608 mu=3152519739159347/9007199254740992 tau=1; committed 1.002443
+class W_m8_c5-2-1  gamma 44.7390 deg  theta0 85.564 deg  committed 1.030859
+  search grid J600_s1 (n = 227): one-species value 1.013337 T (margin +0.013337)
+  ladder search (96 instruments, coarse): best one-species -> 1.013337 T; next {"L0": "11/5", "rungs": [160], "mu": [0.1], "tau": [0]} 1.013337; {"L0": "11/5", "rungs": [160], "mu": [0.2], "tau": [0]} 1.013244
+  ladder search (2896 instruments, fine): best {"L0": "51/25", "rungs": [117, 152], "mu": [0.2, 0.0], "tau": [1, 1]} -> 1.014927 T
+  ladder J600_s1                    n =  227  cells 1.36e+05  value 1.014927 T  margin +0.014927  (charge 0.012426)
+  CERTIFY W_m8_c5-2-1 on J600_s1: value 2117974674273  target 2087304593018  margin +0.014927 T  clears True  recheck ok  [Delta 1.751e-02 T, charge 1.243e-02 T, s-sum cost 3.78e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.014927 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.017412 T, moved +2.485e-03 T -> moves
+RULER B band infima (L0=51/25 R=2 a=117,152 mu=3602879701896397/18014398509481984,0 tau=1,1, 227 bands, 7 samples each): violations 0; PLANT endpoint-max on 222 non-constant bands caught 222 -> PASS
+  RESULT W_m8_c5-2-1: CLEARS on J600_s1 (n = 227) at margin +0.014927 T with L0=51/25 R=2 a=117,152 mu=3602879701896397/18014398509481984,0 tau=1,1; committed 1.030859
+class W_m9_c2-7-0  gamma 54.0714 deg  theta0 85.564 deg  committed 1.059435
+  search grid J600_s1 (n = 211): one-species value 1.033255 T (margin +0.033255)
+  ladder J600_s1                    n =  211  cells 1.27e+05  value 1.033255 T  margin +0.033255  (charge 0.000000)
+  CERTIFY W_m9_c2-7-0 on J600_s1: value 2130141101865  target 2061687381297  margin +0.033254 T  clears True  recheck ok  [Delta 1.938e-02 T, charge 0.000e+00 T, s-sum cost 1.42e-05 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.033254 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+RULER B band infima (w_2, 211 bands, 7 samples each): violations 0; PLANT endpoint-max on 210 non-constant bands caught 210 -> PASS
+  RESULT W_m9_c2-7-0: CLEARS on J600_s1 (n = 211) at margin +0.033254 T with w_2; committed 1.059435
+class W_m9_c7-1-1  gamma 44.7390 deg  theta0 85.564 deg  committed 1.052013
+  search grid J600_s1 (n = 227): one-species value 1.037467 T (margin +0.037467)
+  ladder J600_s1                    n =  227  cells 1.36e+05  value 1.037467 T  margin +0.037467  (charge 0.000000)
+  CERTIFY W_m9_c7-1-1 on J600_s1: value 2138826188762  target 2061687381297  margin +0.037467 T  clears True  recheck ok  [Delta 1.800e-02 T, charge 0.000e+00 T, s-sum cost 3.85e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.037467 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+RULER B band infima (w_2, 227 bands, 7 samples each): violations 0; PLANT endpoint-max on 226 non-constant bands caught 226 -> PASS
+  RESULT W_m9_c7-1-1: CLEARS on J600_s1 (n = 227) at margin +0.037467 T with w_2; committed 1.052013
+class W_m10_c3-0-7  gamma 41.4096 deg  theta0 85.564 deg  committed 1.005474
+  search grid J600_s1 (n = 232): one-species value 0.969508 T (margin -0.030492)
+  ladder search (96 instruments, coarse): best {"L0": "51/25", "rungs": [152], "mu": [0.1], "tau": [1]} -> 0.970636 T; next {"L0": "51/25", "rungs": [152], "mu": [0.2], "tau": [1]} 0.969861; {"L0": "51/25", "rungs": [152], "mu": [0.1], "tau": [0]} 0.969508
+  ladder search (2896 instruments, fine): best {"L0": "11/5", "rungs": [133, 160], "mu": [0.8, 0.0], "tau": [1, 1]} -> 0.985370 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 0.985370 T  margin -0.014630  (charge 0.048004)
+  ladder J1200_s1                   n =  463  cells 5.56e+05  value 0.998752 T  margin -0.001248  (charge 0.048004)
+  ladder J2400_s1                   n =  925  cells 2.22e+06  value 1.005542 T  margin +0.005542  (charge 0.048004)
+  CERTIFY W_m10_c3-0-7 on J2400_s1: value 2171973393053  target 2160652493049  margin +0.005541 T  clears True  recheck ok  [Delta 4.411e-03 T, charge 4.800e-02 T, s-sum cost 3.67e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.477893 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.021543 T, moved +1.600e-02 T -> moves
+RULER B band infima (L0=11/5 R=2 a=532,640 mu=3602879701896397/4503599627370496,0 tau=1,1, 925 bands, 7 samples each): violations 0; PLANT endpoint-max on 878 non-constant bands caught 878 -> PASS
+  RESULT W_m10_c3-0-7: CLEARS on J2400_s1 (n = 925) at margin +0.005541 T with L0=11/5 R=2 a=532,640 mu=3602879701896397/4503599627370496,0 tau=1,1; committed 1.005474
+class W_m10_c6-3-1  gamma 44.7390 deg  theta0 85.564 deg  committed 1.062267
+  search grid J600_s1 (n = 227): one-species value 1.043416 T (margin +0.043416)
+  ladder J600_s1                    n =  227  cells 1.36e+05  value 1.043416 T  margin +0.043416  (charge 0.000000)
+  CERTIFY W_m10_c6-3-1 on J600_s1: value 2151090783655  target 2061687381297  margin +0.043416 T  clears True  recheck ok  [Delta 1.833e-02 T, charge 0.000e+00 T, s-sum cost 4.28e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.046757 T, moved +3.340e-03 T -> moves
+RULER B band infima (w_2, 227 bands, 7 samples each): violations 0; PLANT endpoint-max on 226 non-constant bands caught 226 -> PASS
+  RESULT W_m10_c6-3-1: CLEARS on J600_s1 (n = 227) at margin +0.043416 T with w_2; committed 1.062267
+class W_m11_c2-1-8  gamma 41.4096 deg  theta0 85.564 deg  committed 1.015922
+  search grid J600_s1 (n = 232): one-species value 0.977527 T (margin -0.022473)
+  ladder search (96 instruments, coarse): best {"L0": "51/25", "rungs": [152], "mu": [0.2], "tau": [1]} -> 0.985105 T; next {"L0": "51/25", "rungs": [152], "mu": [0.3], "tau": [1]} 0.984022; {"L0": "51/25", "rungs": [152], "mu": [0.1], "tau": [1]} 0.982340
+  ladder search (2896 instruments, fine): best {"L0": "11/5", "rungs": [133, 160], "mu": [0.8, 0.0], "tau": [1, 1]} -> 0.996246 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 0.996246 T  margin -0.003754  (charge 0.048004)
+  ladder J1200_s1                   n =  463  cells 5.56e+05  value 1.010368 T  margin +0.010368  (charge 0.048004)
+  CERTIFY W_m11_c2-1-8 on J1200_s1: value 2181922611739  target 2160652493049  margin +0.010367 T  clears True  recheck ok  [Delta 8.892e-03 T, charge 4.800e-02 T, s-sum cost 4.03e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.473142 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.026369 T, moved +1.600e-02 T -> moves
+RULER B band infima (L0=11/5 R=2 a=266,320 mu=3602879701896397/4503599627370496,0 tau=1,1, 463 bands, 7 samples each): violations 0; PLANT endpoint-max on 439 non-constant bands caught 439 -> PASS
+  RESULT W_m11_c2-1-8: CLEARS on J1200_s1 (n = 463) at margin +0.010367 T with L0=11/5 R=2 a=266,320 mu=3602879701896397/4503599627370496,0 tau=1,1; committed 1.015922
+class W_m11_c4-6-1  gamma 44.7390 deg  theta0 85.564 deg  committed 1.069513
+  search grid J600_s1 (n = 227): one-species value 1.049346 T (margin +0.049346)
+  ladder J600_s1                    n =  227  cells 1.36e+05  value 1.049346 T  margin +0.049346  (charge 0.000000)
+  CERTIFY W_m11_c4-6-1 on J600_s1: value 2163314843899  target 2061687381297  margin +0.049346 T  clears True  recheck ok  [Delta 1.862e-02 T, charge 0.000e+00 T, s-sum cost 4.71e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.049346 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+RULER B band infima (w_2, 227 bands, 7 samples each): violations 0; PLANT endpoint-max on 226 non-constant bands caught 226 -> PASS
+  RESULT W_m11_c4-6-1: CLEARS on J600_s1 (n = 227) at margin +0.049346 T with w_2; committed 1.069513
+class W_m11_c9-0-2  gamma 41.4096 deg  theta0 85.564 deg  committed 1.061198
+  search grid J600_s1 (n = 232): one-species value 1.052805 T (margin +0.052805)
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 1.052805 T  margin +0.052805  (charge 0.000000)
+  CERTIFY W_m11_c9-0-2 on J600_s1: value 2170445430639  target 2061687381297  margin +0.052805 T  clears True  recheck ok  [Delta 1.828e-02 T, charge 0.000e+00 T, s-sum cost 2.99e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.056027 T, moved +3.222e-03 T -> moves
+RULER B band infima (w_2, 232 bands, 7 samples each): violations 0; PLANT endpoint-max on 231 non-constant bands caught 231 -> PASS
+  RESULT W_m11_c9-0-2: CLEARS on J600_s1 (n = 232) at margin +0.052805 T with w_2; committed 1.061198
+class B3a_m6_c5-0-1  gamma 44.9318 deg  theta0 85.651 deg  committed 1.017229
+  search grid J600_s1 (n = 227): one-species value 0.991640 T (margin -0.008360)
+  ladder search (96 instruments, coarse): best one-species -> 0.991640 T; next {"L0": "11/5", "rungs": [160], "mu": [0.1], "tau": [0]} 0.991451; {"L0": "11/5", "rungs": [160], "mu": [0.2], "tau": [0]} 0.990955
+  ladder search (2896 instruments, fine): best one-species -> 0.991640 T
+  ladder J600_s1                    n =  227  cells 1.36e+05  value 0.991640 T  margin -0.008360  (charge 0.000000)
+  ladder J1200_s1                   n =  452  cells 5.43e+05  value 1.005824 T  margin +0.005824  (charge 0.000000)
+  CERTIFY B3a_m6_c5-0-1 on J1200_s1: value 2073591712967  target 2061687381297  margin +0.005824 T  clears True  recheck ok  [Delta 8.338e-03 T, charge 0.000e+00 T, s-sum cost 2.96e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.522660 T, moved +1.355e+02 T -> moves
+RULER B band infima (w_51/25, 452 bands, 7 samples each): violations 0; PLANT endpoint-max on 444 non-constant bands caught 444 -> PASS
+  RESULT B3a_m6_c5-0-1: CLEARS on J1200_s1 (n = 452) at margin +0.005824 T with w_51/25; committed 1.017229
+class B3a_m7_c4-3-0  gamma 54.0714 deg  theta0 85.651 deg  committed 1.064548
+  search grid J600_s1 (n = 211): one-species value 1.040056 T (margin +0.040056)
+  ladder J600_s1                    n =  211  cells 1.27e+05  value 1.040056 T  margin +0.040056  (charge 0.000000)
+  CERTIFY B3a_m7_c4-3-0 on J600_s1: value 2144163203457  target 2061687381297  margin +0.040056 T  clears True  recheck ok  [Delta 1.867e-02 T, charge 0.000e+00 T, s-sum cost 1.22e-05 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.040056 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+RULER B band infima (w_51/25, 211 bands, 7 samples each): violations 0; PLANT endpoint-max on 207 non-constant bands caught 207 -> PASS
+  RESULT B3a_m7_c4-3-0: CLEARS on J600_s1 (n = 211) at margin +0.040056 T with w_51/25; committed 1.064548
+class B3a_m8_c3-2-3  gamma 41.4096 deg  theta0 85.651 deg  committed 1.022133
+  search grid J600_s1 (n = 232): one-species value 0.997766 T (margin -0.002234)
+  ladder search (96 instruments, coarse): best {"L0": "21/10", "rungs": [155], "mu": [0.1], "tau": [1]} -> 0.997853 T; next {"L0": "21/10", "rungs": [155], "mu": [0.2], "tau": [1]} 0.997819; {"L0": "21/10", "rungs": [155], "mu": [0.1], "tau": [0]} 0.997591
+  ladder search (2896 instruments, fine): best {"L0": "21/10", "rungs": [117, 155], "mu": [0.2, 0.0], "tau": [1, 1]} -> 1.001658 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 1.001658 T  margin +0.001658  (charge 0.007456)
+  CERTIFY B3a_m8_c3-2-3 on J600_s1: value 2080373360208  target 2077057708331  margin +0.001658 T  clears True  recheck ok  [Delta 1.747e-02 T, charge 7.456e-03 T, s-sum cost 2.45e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.506203 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.004143 T, moved +2.485e-03 T -> moves
+RULER B band infima (L0=21/10 R=2 a=117,155 mu=3602879701896397/18014398509481984,0 tau=1,1, 232 bands, 7 samples each): violations 0; PLANT endpoint-max on 224 non-constant bands caught 224 -> PASS
+  RESULT B3a_m8_c3-2-3: CLEARS on J600_s1 (n = 232) at margin +0.001658 T with L0=21/10 R=2 a=117,155 mu=3602879701896397/18014398509481984,0 tau=1,1; committed 1.022133
+class B3a_m9_c1-5-3  gamma 41.4096 deg  theta0 85.651 deg  committed 1.034198
+  search grid J600_s1 (n = 232): one-species value 1.014212 T (margin +0.014212)
+  ladder search (96 instruments, coarse): best {"L0": "21/10", "rungs": [155], "mu": [0.5], "tau": [1]} -> 1.038226 T; next {"L0": "21/10", "rungs": [155], "mu": [0.4], "tau": [1]} 1.037747; {"L0": "21/10", "rungs": [155], "mu": [0.6], "tau": [1]} 1.037210
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 1.038226 T  margin +0.038226  (charge 0.017407)
+  CERTIFY B3a_m9_c1-5-3 on J600_s1: value 2176276477244  target 2097572790089  margin +0.038226 T  clears True  recheck ok  [Delta 1.746e-02 T, charge 1.741e-02 T, s-sum cost 3.12e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.038226 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.055633 T, moved +1.741e-02 T -> moves
+RULER B band infima (L0=21/10 R=1 a=155 mu=1/2 tau=1, 232 bands, 7 samples each): violations 0; PLANT endpoint-max on 224 non-constant bands caught 224 -> PASS
+  RESULT B3a_m9_c1-5-3: CLEARS on J600_s1 (n = 232) at margin +0.038226 T with L0=21/10 R=1 a=155 mu=1/2 tau=1; committed 1.034198
+class B3a_m9_c4-5-0  gamma 54.0714 deg  theta0 85.651 deg  committed 1.094918
+  search grid J600_s1 (n = 211): one-species value 1.074390 T (margin +0.074390)
+  ladder J600_s1                    n =  211  cells 1.27e+05  value 1.074390 T  margin +0.074390  (charge 0.000000)
+  CERTIFY B3a_m9_c4-5-0 on J600_s1: value 2214945881821  target 2061687381297  margin +0.074390 T  clears True  recheck ok  [Delta 1.982e-02 T, charge 0.000e+00 T, s-sum cost 1.57e-05 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +0.074390 T, moved +0.000e+00 T -> NON-DISCRIMINATING
+RULER B band infima (w_51/25, 211 bands, 7 samples each): violations 0; PLANT endpoint-max on 207 non-constant bands caught 207 -> PASS
+  RESULT B3a_m9_c4-5-0: CLEARS on J600_s1 (n = 211) at margin +0.074390 T with w_51/25; committed 1.094918
+class B3b_m6_c2-2-2  gamma 41.4096 deg  theta0 85.775 deg  committed 1.020415
+  search grid J600_s1 (n = 232): one-species value 0.997497 T (margin -0.002503)
+  ladder search (96 instruments, coarse): best {"L0": "11/5", "rungs": [160], "mu": [0.3], "tau": [1]} -> 0.998144 T; next {"L0": "11/5", "rungs": [160], "mu": [0.4], "tau": [1]} 0.998085; {"L0": "11/5", "rungs": [160], "mu": [0.2], "tau": [1]} 0.998025
+  ladder search (2896 instruments, fine): best {"L0": "11/5", "rungs": [133, 160], "mu": [0.4, 0.0], "tau": [1, 1]} -> 1.003388 T
+  ladder J600_s1                    n =  232  cells 1.39e+05  value 1.003388 T  margin +0.003388  (charge 0.016001)
+  CERTIFY B3b_m6_c2-2-2 on J600_s1: value 2101557564373  target 2094675751884  margin +0.003388 T  clears True  recheck ok  [Delta 1.560e-02 T, charge 1.600e-02 T, s-sum cost 2.19e-06 T]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-3 (a FALSE floor): margin +135.500033 T, moved +1.355e+02 T -> moves
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.011389 T, moved +8.001e-03 T -> moves
+RULER B band infima (L0=11/5 R=2 a=133,160 mu=3602879701896397/9007199254740992,0 tau=1,1, 232 bands, 7 samples each): violations 0; PLANT endpoint-max on 217 non-constant bands caught 217 -> PASS
+  RESULT B3b_m6_c2-2-2: CLEARS on J600_s1 (n = 232) at margin +0.003388 T with L0=11/5 R=2 a=133,160 mu=3602879701896397/9007199254740992,0 tau=1,1; committed 1.020415
+== SUMMARY (class, record status, committed capped value, uniform margin, grid, instrument) ==
+  W_m6_c1-5-0            DIRECT   1.004766  +0.010555  J1200_s1  {"L0": "51/25", "rungs": [152], "mu": [0.35], "tau": [1]}
+  W_m7_c2-1-4            CLOSURE  1.009288  NOT CLEARED  None  {"L0": "11/5", "rungs": [117, 160], "mu": [0.6, 0.0], "tau": [1, 1]}
+  W_m8_c1-4-3            DIRECT   1.002443  +0.003032  J2400_s1  {"L0": "51/25", "rungs": [152], "mu": [0.35], "tau": [1]}
+  W_m8_c5-2-1            DIRECT   1.030859  +0.014927  J600_s1  {"L0": "51/25", "rungs": [117, 152], "mu": [0.2, 0.0], "tau": [1, 1]}
+  W_m9_c2-7-0            DIRECT   1.059435  +0.033254  J600_s1  one-species
+  W_m9_c7-1-1            DIRECT   1.052013  +0.037467  J600_s1  one-species
+  W_m10_c3-0-7           DIRECT   1.005474  +0.005541  J2400_s1  {"L0": "11/5", "rungs": [133, 160], "mu": [0.8, 0.0], "tau": [1, 1]}
+  W_m10_c6-3-1           DIRECT   1.062267  +0.043416  J600_s1  one-species
+  W_m11_c2-1-8           DIRECT   1.015922  +0.010367  J1200_s1  {"L0": "11/5", "rungs": [133, 160], "mu": [0.8, 0.0], "tau": [1, 1]}
+  W_m11_c4-6-1           DIRECT   1.069513  +0.049346  J600_s1  one-species
+  W_m11_c9-0-2           DIRECT   1.061198  +0.052805  J600_s1  one-species
+  B3a_m6_c5-0-1          DIRECT   1.017229  +0.005824  J1200_s1  one-species
+  B3a_m7_c4-3-0          DIRECT   1.064548  +0.040056  J600_s1  one-species
+  B3a_m8_c3-2-3          DIRECT   1.022133  +0.001658  J600_s1  {"L0": "21/10", "rungs": [117, 155], "mu": [0.2, 0.0], "tau": [1, 1]}
+  B3a_m9_c1-5-3          DIRECT   1.034198  +0.038226  J600_s1  {"L0": "21/10", "rungs": [155], "mu": [0.5], "tau": [1]}
+  B3a_m9_c4-5-0          DIRECT   1.094918  +0.074390  J600_s1  one-species
+  B3b_m6_c2-2-2          DIRECT   1.020415  +0.003388  J600_s1  {"L0": "11/5", "rungs": [133, 160], "mu": [0.4, 0.0], "tau": [1, 1]}

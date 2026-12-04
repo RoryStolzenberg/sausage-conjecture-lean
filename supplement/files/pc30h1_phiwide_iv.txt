@@ -1,0 +1,256 @@
+# pc30h1_phiwide.py  engine iv  CONTENT-HASH ea6b732555755eda  (sha256[:16] of this file + phicert_phi.py (3e4f141d3135870b) + d5close_phid_arb.py (3c685927face52be), both imported READ-ONLY)
+# Object: polkproof's Phi_d (sec 2.3) at d in [29, 41] (copy of gradelift_phiwide.py, see docstring for the four changes). Claims per d: (S) Phi_d > 0 on [85.5637, R_max(m*_d)]; (M) Phi_d >= Phi_d(85.5637) on [85.5637, R_max(m_left(d))]. R_max(m) = 180 + gamma/2 - C_d^-1(m C_d(gamma/2)), rounded UP to 1e-4 deg.
+# Every bracket is a rigorous enclosure from the named engine; decimals are display only.
+
+## d = 29 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 26, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 24, m_left = 24 (levyread, float, choose the intervals only)
+  R_max(m*_d = 24) in [+177.388463219, +177.388463219] -> right end 177.3885;  R_max(m*_d - 1 = 23) in [+177.425737563, +177.425737563] -> 177.4258;  R_max(m_left = 24) in [+177.388463219, +177.388463219] -> 177.3885
+  [PASS] RULER Phi_29(85.5637) in [+0.0071793488843, +0.0071793488843] vs levyread_phi mp30 0.00717934888429
+  [PASS] RULER levyread float interval-minimum 0.007179 (right end R = 177.388, rounded to 1e-3) lies in min(Phi_29(85.5637), Phi_29([177.3875, 177.3885])) +- 5e-7 = [+0.007179, +0.007180] (Phi_d decreasing at the right end; the rounding of R is the window)
+  (S) CERTIFIED Phi_29(R) > 0 for every R in [85.5637, 177.3885] deg: 66 VALUE boxes, 130 tested; certified lower bound of Phi_29 on the whole interval +1.764320e-03 (on [85.56370, 86.67278])
+      tested inequality in words: on each box the decomposition lower bound of Phi_29 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 24
+      Phi_29(right end 177.3885) in [+0.032200129, +0.032200129]
+  [PASS] ORIENTATION (a): Phi_29(R_max(m*_d - 1) rounded up = 177.4258) in [-0.003483879, -0.003483879] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_29(R_max(m*_d - 1) rounded DOWN = 177.4257, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.003388710, -0.003388710] is certified NEGATIVE: m*_d - 1 = 23 cannot be certified
+  LEFT END Phi_29(88.5139 = true hole arccos zeta_K(d) rounded down) in [+0.035458143, +0.035458143]
+  LEFT END Phi_29(90.0000 = 90 deg (pointed twin left end)) in [+0.074695892, +0.074695892]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_29 > 0 on [177.3885, 177.4258]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.3885: moved [-0.433383775, -0.433383775], required [-0.433383775, -0.433383775]; in units of the sign claim's margin Phi_29(right end) = +0.032200: -13.5x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_29(R) >= Phi_29(85.5637) for every R in [85.5637, 177.3885] = [R_h, R_max(24) rounded up]: 66 boxes (4 SLOPE, 62 VALUE), 130 tested; margin Phi_29(85.5637) >= 0.0071793488843
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_29(85.5637); SLOPE box lower bound of Phi_29' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 24 (levyread's m_left = 24)
+
+## d = 30 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 27, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 24, m_left = 24 (levyread, float, choose the intervals only)
+  R_max(m*_d = 24) in [+177.483851536, +177.483851536] -> right end 177.4839;  R_max(m*_d - 1 = 23) in [+177.519685830, +177.519685830] -> 177.5197;  R_max(m_left = 24) in [+177.483851536, +177.483851536] -> 177.4839
+  [PASS] RULER Phi_30(85.5637) in [+0.0064902906577, +0.0064902906577] vs levyread_phi mp30 0.00649029065765609
+  (S) CERTIFIED Phi_30(R) > 0 for every R in [85.5637, 177.4839] deg: 67 VALUE boxes, 132 tested; certified lower bound of Phi_30 on the whole interval +6.594589e-04 (on [90.00000, 91.36694])
+      tested inequality in words: on each box the decomposition lower bound of Phi_30 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 24
+      Phi_30(right end 177.4839) in [+0.035800211, +0.035800211]
+  [PASS] ORIENTATION (a): Phi_30(R_max(m*_d - 1) rounded up = 177.5197) in [-0.000591741, -0.000591741] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_30(R_max(m*_d - 1) rounded DOWN = 177.5196, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.000490619, -0.000490619] is certified NEGATIVE: m*_d - 1 = 23 cannot be certified
+  LEFT END Phi_30(88.5479 = true hole arccos zeta_K(d) rounded down) in [+0.034559825, +0.034559825]
+  LEFT END Phi_30(90.0000 = 90 deg (pointed twin left end)) in [+0.073426788, +0.073426788]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_30 > 0 on [177.4839, 177.5197]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.4839: moved [-0.440668982, -0.440668982], required [-0.440668982, -0.440668982]; in units of the sign claim's margin Phi_30(right end) = +0.035800: -12.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_30(R) >= Phi_30(85.5637) for every R in [85.5637, 177.4839] = [R_h, R_max(24) rounded up]: 67 boxes (5 SLOPE, 62 VALUE), 132 tested; margin Phi_30(85.5637) >= 0.0064902906577
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_30(85.5637); SLOPE box lower bound of Phi_30' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 24 (levyread's m_left = 24)
+
+## d = 31 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 27, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 24 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.607023307, +177.607023307] -> right end 177.6071;  R_max(m*_d - 1 = 22) in [+177.642997338, +177.642997338] -> 177.6430;  R_max(m_left = 24) in [+177.572522457, +177.572522457] -> 177.5726
+  [PASS] RULER Phi_31(85.5637) in [+0.0058705816596, +0.0058705816596] vs levyread_phi mp30 0.00587058165957436
+  (S) CERTIFIED Phi_31(R) > 0 for every R in [85.5637, 177.6071] deg: 74 VALUE boxes, 146 tested; certified lower bound of Phi_31 on the whole interval +6.362542e-04 (on [177.60175, 177.60710])
+      tested inequality in words: on each box the decomposition lower bound of Phi_31 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_31(right end 177.6071) in [+0.001930435, +0.001930435]
+  [PASS] ORIENTATION (a): Phi_31(R_max(m*_d - 1) rounded up = 177.6430) in [-0.036339505, -0.036339505] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_31(R_max(m*_d - 1) rounded DOWN = 177.6429, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.036233487, -0.036233487] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_31(88.5802 = true hole arccos zeta_K(d) rounded down) in [+0.033712555, +0.033712555]
+  LEFT END Phi_31(90.0000 = 90 deg (pointed twin left end)) in [+0.072218665, +0.072218665]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_31 > 0 on [177.6071, 177.6430]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.6071: moved [-0.447835101, -0.447835101], required [-0.447835101, -0.447835101]; in units of the sign claim's margin Phi_31(right end) = +0.001930: -232.0x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_31(R) >= Phi_31(85.5637) for every R in [85.5637, 177.5726] = [R_h, R_max(24) rounded up]: 68 boxes (5 SLOPE, 63 VALUE), 134 tested; margin Phi_31(85.5637) >= 0.0058705816596
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_31(85.5637); SLOPE box lower bound of Phi_31' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 24 (levyread's m_left = 24)
+
+## d = 32 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 28, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 24 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.688423581, +177.688423581] -> right end 177.6885;  R_max(m*_d - 1 = 22) in [+177.723108452, +177.723108452] -> 177.7232;  R_max(m_left = 24) in [+177.655160939, +177.655160939] -> 177.6552
+  [PASS] RULER Phi_32(85.5637) in [+0.0053127961099, +0.0053127961099] vs levyread_phi mp30 0.00531279610986722
+  (S) CERTIFIED Phi_32(R) > 0 for every R in [85.5637, 177.6885] deg: 76 VALUE boxes, 150 tested; certified lower bound of Phi_32 on the whole interval +7.107789e-04 (on [85.56370, 86.67278])
+      tested inequality in words: on each box the decomposition lower bound of Phi_32 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_32(right end 177.6885) in [+0.004281216, +0.004281216]
+  [PASS] ORIENTATION (a): Phi_32(R_max(m*_d - 1) rounded up = 177.7232) in [-0.034842975, -0.034842975] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_32(R_max(m*_d - 1) rounded DOWN = 177.7231, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.034730847, -0.034730847] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_32(88.6110 = true hole arccos zeta_K(d) rounded down) in [+0.032913401, +0.032913401]
+  LEFT END Phi_32(90.0000 = 90 deg (pointed twin left end)) in [+0.071067141, +0.071067141]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_32 > 0 on [177.6885, 177.7232]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.6885: moved [-0.454887774, -0.454887774], required [-0.454887774, -0.454887774]; in units of the sign claim's margin Phi_32(right end) = +0.004281: -106.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_32(R) >= Phi_32(85.5637) for every R in [85.5637, 177.6552] = [R_h, R_max(24) rounded up]: 72 boxes (5 SLOPE, 67 VALUE), 142 tested; margin Phi_32(85.5637) >= 0.0053127961099
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_32(85.5637); SLOPE box lower bound of Phi_32' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 24 (levyread's m_left = 24)
+
+## d = 33 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 28, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.764471791, +177.764471791] -> right end 177.7645;  R_max(m*_d - 1 = 22) in [+177.797956321, +177.797956321] -> 177.7980;  R_max(m_left = 23) in [+177.764471791, +177.764471791] -> 177.7645
+  [PASS] RULER Phi_33(85.5637) in [+0.0048103639971, +0.0048103639971] vs levyread_phi mp30 0.00481036399712362
+  (S) CERTIFIED Phi_33(R) > 0 for every R in [85.5637, 177.7645] deg: 78 VALUE boxes, 154 tested; certified lower bound of Phi_33 on the whole interval +4.557708e-04 (on [85.56370, 86.67278])
+      tested inequality in words: on each box the decomposition lower bound of Phi_33 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_33(right end 177.7645) in [+0.006474396, +0.006474396]
+  [PASS] ORIENTATION (a): Phi_33(R_max(m*_d - 1) rounded up = 177.7980) in [-0.033395616, -0.033395616] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_33(R_max(m*_d - 1) rounded DOWN = 177.7979, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.033277259, -0.033277259] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_33(88.6403 = true hole arccos zeta_K(d) rounded down) in [+0.032156383, +0.032156383]
+  LEFT END Phi_33(90.0000 = 90 deg (pointed twin left end)) in [+0.069968183, +0.069968183]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_33 > 0 on [177.7645, 177.7980]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.7645: moved [-0.461832445, -0.461832445], required [-0.461832445, -0.461832445]; in units of the sign claim's margin Phi_33(right end) = +0.006474: -71.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_33(R) >= Phi_33(85.5637) for every R in [85.5637, 177.7645] = [R_h, R_max(23) rounded up]: 78 boxes (5 SLOPE, 73 VALUE), 154 tested; margin Phi_33(85.5637) >= 0.0048103639971
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_33(85.5637); SLOPE box lower bound of Phi_33' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 34 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 29, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.835678672, +177.835678672] -> right end 177.8357;  R_max(m*_d - 1 = 22) in [+177.868042838, +177.868042838] -> 177.8681;  R_max(m_left = 23) in [+177.835678672, +177.835678672] -> 177.8357
+  [PASS] RULER Phi_34(85.5637) in [+0.0043574652555, +0.0043574652555] vs levyread_phi mp30 0.00435746525553053
+  (S) CERTIFIED Phi_34(R) > 0 for every R in [85.5637, 177.8357] deg: 82 VALUE boxes, 162 tested; certified lower bound of Phi_34 on the whole interval +2.388876e-04 (on [85.56370, 86.67278])
+      tested inequality in words: on each box the decomposition lower bound of Phi_34 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_34(right end 177.8357) in [+0.008424575, +0.008424575]
+  [PASS] ORIENTATION (a): Phi_34(R_max(m*_d - 1) rounded up = 177.8681) in [-0.032201672, -0.032201672] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_34(R_max(m*_d - 1) rounded DOWN = 177.8680, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.032076979, -0.032076979] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_34(88.6682 = true hole arccos zeta_K(d) rounded down) in [+0.031437955, +0.031437955]
+  LEFT END Phi_34(90.0000 = 90 deg (pointed twin left end)) in [+0.068918093, +0.068918093]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_34 > 0 on [177.8357, 177.8681]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.8357: moved [-0.468674011, -0.468674011], required [-0.468674011, -0.468674011]; in units of the sign claim's margin Phi_34(right end) = +0.008425: -55.6x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_34(R) >= Phi_34(85.5637) for every R in [85.5637, 177.8357] = [R_h, R_max(23) rounded up]: 81 boxes (6 SLOPE, 75 VALUE), 160 tested; margin Phi_34(85.5637) >= 0.0043574652555
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_34(85.5637); SLOPE box lower bound of Phi_34' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 35 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 29, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.902492013, +177.902492013] -> right end 177.9025;  R_max(m*_d - 1 = 22) in [+177.933808083, +177.933808083] -> 177.9339;  R_max(m_left = 23) in [+177.902492013, +177.902492013] -> 177.9025
+  [PASS] RULER Phi_35(85.5637) in [+0.0039489374477, +0.0039489374477] vs levyread_phi mp30 0.00394893744771689
+  (S) CERTIFIED Phi_35(R) > 0 for every R in [85.5637, 177.9025] deg: 85 VALUE boxes, 168 tested; certified lower bound of Phi_35 on the whole interval +5.525687e-05 (on [85.56370, 86.67278])
+      tested inequality in words: on each box the decomposition lower bound of Phi_35 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_35(right end 177.9025) in [+0.010203328, +0.010203328]
+  [PASS] ORIENTATION (a): Phi_35(R_max(m*_d - 1) rounded up = 177.9339) in [-0.031204935, -0.031204935] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_35(R_max(m*_d - 1) rounded DOWN = 177.9338, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.031073798, -0.031073798] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_35(88.6949 = true hole arccos zeta_K(d) rounded down) in [+0.030757015, +0.030757015]
+  LEFT END Phi_35(90.0000 = 90 deg (pointed twin left end)) in [+0.067913486, +0.067913486]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_35 > 0 on [177.9025, 177.9339]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.9025: moved [-0.475416992, -0.475416992], required [-0.475416992, -0.475416992]; in units of the sign claim's margin Phi_35(right end) = +0.010203: -46.6x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_35(R) >= Phi_35(85.5637) for every R in [85.5637, 177.9025] = [R_h, R_max(23) rounded up]: 82 boxes (7 SLOPE, 75 VALUE), 162 tested; margin Phi_35(85.5637) >= 0.0039489374477
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_35(85.5637); SLOPE box lower bound of Phi_35' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 36 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 30, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+177.965306059, +177.965306059] -> right end 177.9654;  R_max(m*_d - 1 = 22) in [+177.995639549, +177.995639549] -> 177.9957;  R_max(m_left = 23) in [+177.965306059, +177.965306059] -> 177.9654
+  [PASS] RULER Phi_36(85.5637) in [+0.0035801953978, +0.0035801953978] vs levyread_phi mp30 0.00358019539784053
+  (S) CERTIFIED Phi_36(R) > 0 for every R in [85.5637, 177.9654] deg: 89 VALUE boxes, 176 tested; certified lower bound of Phi_36 on the whole interval +1.001840e-04 (on [87.78185, 88.89092])
+      tested inequality in words: on each box the decomposition lower bound of Phi_36 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_36(right end 177.9654) in [+0.011679235, +0.011679235]
+  [PASS] ORIENTATION (a): Phi_36(R_max(m*_d - 1) rounded up = 177.9957) in [-0.030275344, -0.030275344] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_36(R_max(m*_d - 1) rounded DOWN = 177.9956, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.030137652, -0.030137652] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_36(88.7204 = true hole arccos zeta_K(d) rounded down) in [+0.030109147, +0.030109147]
+  LEFT END Phi_36(90.0000 = 90 deg (pointed twin left end)) in [+0.066951266, +0.066951266]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_36 > 0 on [177.9654, 177.9957]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 177.9654: moved [-0.482065572, -0.482065572], required [-0.482065572, -0.482065572]; in units of the sign claim's margin Phi_36(right end) = +0.011679: -41.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_36(R) >= Phi_36(85.5637) for every R in [85.5637, 177.9654] = [R_h, R_max(23) rounded up]: 87 boxes (7 SLOPE, 80 VALUE), 172 tested; margin Phi_36(85.5637) >= 0.0035801953978
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_36(85.5637); SLOPE box lower bound of Phi_36' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 37 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 30, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+178.024469279, +178.024469279] -> right end 178.0245;  R_max(m*_d - 1 = 22) in [+178.053879766, +178.053879766] -> 178.0539;  R_max(m_left = 23) in [+178.024469279, +178.024469279] -> 178.0245
+  [PASS] RULER Phi_37(85.5637) in [+0.0032471612869, +0.0032471612869] vs levyread_phi mp30 0.00324716128693971
+  (S) CERTIFIED Phi_37(R) > 0 for every R in [85.5637, 178.0245] deg: 94 VALUE boxes, 186 tested; certified lower bound of Phi_37 on the whole interval +1.621038e-03 (on [177.98152, 178.02450])
+      tested inequality in words: on each box the decomposition lower bound of Phi_37 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_37(right end 178.0245) in [+0.013208085, +0.013208085]
+  [PASS] ORIENTATION (a): Phi_37(R_max(m*_d - 1) rounded up = 178.0539) in [-0.029470287, -0.029470287] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_37(R_max(m*_d - 1) rounded DOWN = 178.0538, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.029325935, -0.029325935] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_37(88.7448 = true hole arccos zeta_K(d) rounded down) in [+0.029492250, +0.029492250]
+  LEFT END Phi_37(90.0000 = 90 deg (pointed twin left end)) in [+0.066028602, +0.066028602]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_37 > 0 on [178.0245, 178.0539]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 178.0245: moved [-0.488623637, -0.488623637], required [-0.488623637, -0.488623637]; in units of the sign claim's margin Phi_37(right end) = +0.013208: -37.0x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_37(R) >= Phi_37(85.5637) for every R in [85.5637, 178.0245] = [R_h, R_max(23) rounded up]: 91 boxes (6 SLOPE, 85 VALUE), 180 tested; margin Phi_37(85.5637) >= 0.0032471612869
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_37(85.5637); SLOPE box lower bound of Phi_37' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 38 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 31, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+178.080290818, +178.080290818] -> right end 178.0803;  R_max(m*_d - 1 = 22) in [+178.108832636, +178.108832636] -> 178.1089;  R_max(m_left = 23) in [+178.080290818, +178.080290818] -> 178.0803
+  [PASS] RULER Phi_38(85.5637) in [+0.0029462038461, +0.0029462038461] vs levyread_phi mp30 0.00294620384611923
+  (S) CERTIFIED Phi_38(R) > 0 for every R in [85.5637, 178.0803] deg: 98 VALUE boxes, 194 tested; certified lower bound of Phi_38 on the whole interval +1.636072e-03 (on [85.56370, 86.11824])
+      tested inequality in words: on each box the decomposition lower bound of Phi_38 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_38(right end 178.0803) in [+0.014540387, +0.014540387]
+  [PASS] ORIENTATION (a): Phi_38(R_max(m*_d - 1) rounded up = 178.1089) in [-0.028921873, -0.028921873] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_38(R_max(m*_d - 1) rounded DOWN = 178.1088, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.028770761, -0.028770761] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_38(88.7682 = true hole arccos zeta_K(d) rounded down) in [+0.028904609, +0.028904609]
+  LEFT END Phi_38(90.0000 = 90 deg (pointed twin left end)) in [+0.065142907, +0.065142907]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_38 > 0 on [178.0803, 178.1089]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 178.0803: moved [-0.495094806, -0.495094806], required [-0.495094806, -0.495094806]; in units of the sign claim's margin Phi_38(right end) = +0.014540: -34.0x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_38(R) >= Phi_38(85.5637) for every R in [85.5637, 178.0803] = [R_h, R_max(23) rounded up]: 95 boxes (6 SLOPE, 89 VALUE), 188 tested; margin Phi_38(85.5637) >= 0.0029462038461
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_38(85.5637); SLOPE box lower bound of Phi_38' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 39 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 31, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+178.133045893, +178.133045893] -> right end 178.1331;  R_max(m*_d - 1 = 22) in [+178.160768727, +178.160768727] -> 178.1608;  R_max(m_left = 23) in [+178.133045893, +178.133045893] -> 178.1331
+  [PASS] RULER Phi_39(85.5637) in [+0.0026740854285, +0.0026740854285] vs levyread_phi mp30 0.00267408542845264
+  (S) CERTIFIED Phi_39(R) > 0 for every R in [85.5637, 178.1331] deg: 101 VALUE boxes, 200 tested; certified lower bound of Phi_39 on the whole interval +1.445534e-03 (on [85.56370, 86.11824])
+      tested inequality in words: on each box the decomposition lower bound of Phi_39 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_39(right end 178.1331) in [+0.015638748, +0.015638748]
+  [PASS] ORIENTATION (a): Phi_39(R_max(m*_d - 1) rounded up = 178.1608) in [-0.028368364, -0.028368364] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_39(R_max(m*_d - 1) rounded DOWN = 178.1607, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.028210387, -0.028210387] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_39(88.7906 = true hole arccos zeta_K(d) rounded down) in [+0.028342902, +0.028342902]
+  LEFT END Phi_39(90.0000 = 90 deg (pointed twin left end)) in [+0.064291811, +0.064291811]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_39 > 0 on [178.1331, 178.1608]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 178.1331: moved [-0.501482460, -0.501482460], required [-0.501482460, -0.501482460]; in units of the sign claim's margin Phi_39(right end) = +0.015639: -32.1x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_39(R) >= Phi_39(85.5637) for every R in [85.5637, 178.1331] = [R_h, R_max(23) rounded up]: 98 boxes (5 SLOPE, 93 VALUE), 194 tested; margin Phi_39(85.5637) >= 0.0026740854285
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_39(85.5637); SLOPE box lower bound of Phi_39' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 40 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 32, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+178.182980316, +178.182980316] -> right end 178.1830;  R_max(m*_d - 1 = 22) in [+178.209929719, +178.209929719] -> 178.2100;  R_max(m_left = 23) in [+178.182980316, +178.182980316] -> 178.1830
+  [PASS] RULER Phi_40(85.5637) in [+0.0024279158883, +0.0024279158883] vs levyread_phi mp30 0.00242791588828322
+  (S) CERTIFIED Phi_40(R) > 0 for every R in [85.5637, 178.1830] deg: 103 VALUE boxes, 204 tested; certified lower bound of Phi_40 on the whole interval +1.276259e-03 (on [85.56370, 86.11824])
+      tested inequality in words: on each box the decomposition lower bound of Phi_40 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_40(right end 178.1830) in [+0.016742118, +0.016742118]
+  [PASS] ORIENTATION (a): Phi_40(R_max(m*_d - 1) rounded up = 178.2100) in [-0.028044462, -0.028044462] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_40(R_max(m*_d - 1) rounded DOWN = 178.2099, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.027879524, -0.027879524] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_40(88.8122 = true hole arccos zeta_K(d) rounded down) in [+0.027808018, +0.027808018]
+  LEFT END Phi_40(90.0000 = 90 deg (pointed twin left end)) in [+0.063473145, +0.063473145]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_40 > 0 on [178.1830, 178.2100]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 178.1830: moved [-0.507789761, -0.507789761], required [-0.507789761, -0.507789761]; in units of the sign claim's margin Phi_40(right end) = +0.016742: -30.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_40(R) >= Phi_40(85.5637) for every R in [85.5637, 178.1830] = [R_h, R_max(23) rounded up]: 99 boxes (6 SLOPE, 93 VALUE), 196 tested; margin Phi_40(85.5637) >= 0.0024279158883
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_40(85.5637); SLOPE box lower bound of Phi_40' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## d = 41 [iv].  HELD: R_h = 85.5637; gamma = arccos(3/4); quadrature N = 32, K = 16; iv.prec = 113; box budget 4000; min width 1e-7 deg; breakpoint 90; m*_d = 23, m_left = 23 (levyread, float, choose the intervals only)
+  R_max(m*_d = 23) in [+178.230314322, +178.230314322] -> right end 178.2304;  R_max(m*_d - 1 = 22) in [+178.256532159, +178.256532159] -> 178.2566;  R_max(m_left = 23) in [+178.230314322, +178.230314322] -> 178.2304
+  [PASS] RULER Phi_41(85.5637) in [+0.0022051123366, +0.0022051123366] vs levyread_phi mp30 0.00220511233661669
+  (S) CERTIFIED Phi_41(R) > 0 for every R in [85.5637, 178.2304] deg: 106 VALUE boxes, 210 tested; certified lower bound of Phi_41 on the whole interval +1.125888e-03 (on [85.56370, 86.11824])
+      tested inequality in words: on each box the decomposition lower bound of Phi_41 is GREATER THAN 0
+  [PASS] (S) sign claim at m*_d = 23
+      Phi_41(right end 178.2304) in [+0.017563436, +0.017563436]
+  [PASS] ORIENTATION (a): Phi_41(R_max(m*_d - 1) rounded up = 178.2566) in [-0.027757188, -0.027757188] is certified NEGATIVE
+  [PASS] ORIENTATION (a'): Phi_41(R_max(m*_d - 1) rounded DOWN = 178.2565, a point INSIDE [85.5637, R_max(m*_d - 1)]) in [-0.027585186, -0.027585186] is certified NEGATIVE: m*_d - 1 = 22 cannot be certified
+  LEFT END Phi_41(88.8328 = true hole arccos zeta_K(d) rounded down) in [+0.027293244, +0.027293244]
+  LEFT END Phi_41(90.0000 = 90 deg (pointed twin left end)) in [+0.062684919, +0.062684919]
+  [PASS] ORIENTATION (b): FALSE claim 'Phi_41 > 0 on [178.2304, 178.2566]' REFUSED (min box width reached)
+  PLANT T' = 1.1T at R = 178.2304: moved [-0.514019674, -0.514019674], required [-0.514019674, -0.514019674]; in units of the sign claim's margin Phi_41(right end) = +0.017563: -29.3x
+  [PASS] PLANT moved Phi by the required amount and FLIPPED the sign verdict at the right end
+  (M) CERTIFIED Phi_41(R) >= Phi_41(85.5637) for every R in [85.5637, 178.2304] = [R_h, R_max(23) rounded up]: 101 boxes (7 SLOPE, 94 VALUE), 200 tested; margin Phi_41(85.5637) >= 0.0022051123366
+      tested inequality in words: VALUE box lower bound GREATER THAN the upper end of Phi_41(85.5637); SLOPE box lower bound of Phi_41' GREATER THAN 0
+  [PASS] (M) margin claim certified at m = 23 (levyread's m_left = 23)
+
+## summary [iv]: d, m*_d, (S) right end deg, (S) certified, (S) certified lower bound on the interval (iv only), (M) certified at m
+   29   24   177.3885  CERTIFIED   +1.764320e-03  24
+   30   24   177.4839  CERTIFIED   +6.594589e-04  24
+   31   23   177.6071  CERTIFIED   +6.362542e-04  24
+   32   23   177.6885  CERTIFIED   +7.107789e-04  24
+   33   23   177.7645  CERTIFIED   +4.557708e-04  23
+   34   23   177.8357  CERTIFIED   +2.388876e-04  23
+   35   23   177.9025  CERTIFIED   +5.525687e-05  23
+   36   23   177.9654  CERTIFIED   +1.001840e-04  23
+   37   23   178.0245  CERTIFIED   +1.621038e-03  23
+   38   23   178.0803  CERTIFIED   +1.636072e-03  23
+   39   23   178.1331  CERTIFIED   +1.445534e-03  23
+   40   23   178.1830  CERTIFIED   +1.276259e-03  23
+   41   23   178.2304  CERTIFIED   +1.125888e-03  23
+
+# GATE FAILURES: 0 
+# END

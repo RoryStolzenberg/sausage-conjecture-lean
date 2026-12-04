@@ -1,0 +1,23 @@
+GENERATED-ARTIFACT (regenerate, do not edit) -- trkcert stage 2 -- the near-regular region: Lemma U and the 1-D certificate of G(M_orth(l), l) > 0
+generator: chain/trkcert_cert.py  CONTENT-HASH sha256[:16] = 0e73f290a1bd53f2 (this file alone; no project-local import)
+HELD (every line of this record): d = 5; T = T(5) = 15/8; l in [1, 1.134] (>= T^(1/5), exact check); Gram entries g_ik in [0, 1] (closure; g -> 0 handled by the cap); caps: fixed TCAP = 3.0 and the box cap min(TCAP, t_k^lo) (ratio 1.25), better route per box; root grid 4 (l) x 2^6 (g); beta quadrature: Freudenthal n^3 cells, cascade n = 4 -> 8 -> 16; split rule = best of the 3 widest (l scaled by 1/(L_HI-1)) halvings probed at n = 4; FAIL width 2^-24; rounding: 1 ulp outward (small arrays), a-priori REL = 2^-46, HERR = 2^-40 (per-cell path); NOT varied: the innermost-family reduction (tkread 4.2), the class clause c_1 = foot or |c_1| >= r_2 (tkread 1.4), Lemma M (tkread 4.1).
+VERDICT RULE, IN WORDS: every l-interval must carry a certified lower bound of G(M_orth(l), l) that is > 0; a non-positive bound after 12 bisections is a FAIL.
+n = 8: 64 l-intervals, all certified: True; min lb = 2.211756e-03 on [1.000000, 1.002094]; max lb = 4.7416e-02; intervals tile [1, 1.134] exactly: True
+   [1.000000, 1.002094]  lb = 2.211756e-03
+   [1.002094, 1.004188]  lb = 3.043948e-03
+   [1.004188, 1.006281]  lb = 3.871921e-03
+   [1.006281, 1.008375]  lb = 4.695706e-03
+   [1.008375, 1.010469]  lb = 5.515330e-03
+   [1.010469, 1.012563]  lb = 6.330821e-03
+n = 16: 64 l-intervals, all certified: True; min lb = 2.328688e-03 on [1.000000, 1.002094]; max lb = 4.7511e-02; intervals tile [1, 1.134] exactly: True
+   [1.000000, 1.002094]  lb = 2.328688e-03
+   [1.002094, 1.004188]  lb = 3.160482e-03
+   [1.004188, 1.006281]  lb = 3.988061e-03
+   [1.006281, 1.008375]  lb = 4.811453e-03
+   [1.008375, 1.010469]  lb = 5.630686e-03
+   [1.010469, 1.012563]  lb = 6.445789e-03
+PLANT T' = 1.9020 at l = 1 (n = 32): lb = +1.840e-05 (true T: +3.567e-03; moved by -3.549e-03) -> certified
+   planted 1-D certificate at T' = 1.9020, n = 8: all certified = False (T' < 1/sigma_5: False is resolution at n = 8, not a failure)
+PLANT T' = 1.9030 at l = 1 (n = 32): lb = -1.130e-04 (true T: +3.567e-03; moved by -3.680e-03) -> fires (not certified)
+   planted 1-D certificate at T' = 1.9030, n = 8: all certified = False (must be False: T' > 1/sigma_5 = 1.90220)
+STAGE 2 DONE

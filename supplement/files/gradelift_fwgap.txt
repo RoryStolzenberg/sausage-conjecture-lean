@@ -1,0 +1,18 @@
+# gradelift_fwgap.py  CONTENT-HASH 0f2feb060c5c03da  (this file + mcfloor1e_dp_v2.py; engine's own CONTENT-HASH b0175870a6a79ade, READ-ONLY)
+# HELD: L_min = 2.00, far cap sqrt2, hole t(2), obtuse 'true' (c = 1), lever a OFF (engine default), nx 1200, nU 2400, fw_nsub 64, gamma = arccos(3/4)
+# ORIENTATION: planted -1e9 -> FAILS; planted +1e9 -> CLEARS: FIRES
+# columns: (Z*_lo - slop)/T at (FW clause, lever b) = OFF/OFF, ON/OFF, OFF/ON, ON/ON; clears if >= 1
+  d = 6  k = 10   0.946120  1.003977  0.948014  1.005872   FW gain +0.0579   CLEARS (FW on)
+  d = 6  k = 11   0.958062  1.015881  0.959834  1.017653   FW gain +0.0578   CLEARS (FW on)
+  d = 6  k = 12   0.969970  1.026362  0.971640  1.028031   FW gain +0.0564   CLEARS (FW on)
+  d = 6  k = 13   0.980586  1.036857  0.982170  1.038441   FW gain +0.0563   CLEARS (FW on)
+  d = 6  k = 14   0.989916  1.047371  0.991427  1.048882   FW gain +0.0575   CLEARS (FW on)
+  d = 7  k =  9   0.925912  1.012446  0.929933  1.016468   FW gain +0.0865   CLEARS (FW on)
+  d = 7  k = 10   0.938999  1.028149  0.942738  1.031888   FW gain +0.0891   CLEARS (FW on)
+  d = 7  k = 11   0.952191  1.041938  0.955685  1.045432   FW gain +0.0897   CLEARS (FW on)
+  d = 7  k = 12   0.965480  1.055782  0.968760  1.059062   FW gain +0.0903   CLEARS (FW on)
+  d = 7  k = 13   0.976970  1.067692  0.980064  1.070786   FW gain +0.0907   CLEARS (FW on)
+  d = 7  k = 14   0.988519  1.079629  0.991449  1.082560   FW gain +0.0911   CLEARS (FW on)
+
+# cells not cleared with the FW clause ON: 0 of 11
+# END

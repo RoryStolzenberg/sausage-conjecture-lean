@@ -1,0 +1,135 @@
+# generator chain/subcert1_qdcert.py   CONTENT-HASH b0c1f43f711d5c9b   (sha256[:16] over subcert1_qdcert.py + corner1_iv.py + mcfloor1e_dp_v2.py + corner1_cornercert.py -- this file plus every project-local module it imports, computed by the engine at run start)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.  Dossier: chain/subcert1_SUBCERT.md.
+# LANE SUBCERT1: a CERTIFIED two-sided enclosure of G_{Q_d}(x), the union of the d caps of the REGULAR gamma-simplex on S^(d-1).  This is the floor of Lemma SUB-d (chain/spread1_SPREAD.md sec 3), item (ii) of its sec 3.3.
+# Every row below is [certified] unless its own line says otherwise.  The MC rows (R2, R4) are RULERS, not inputs: no sampled number enters the enclosure.
+# HELD, PRINTED IN EVERY LINE (rule 19): gamma = 41.409600 deg, rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000025523528990323, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [lever_a OFF], M = 2000001 nodes per recursion level, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path
+# No wall-clock or environment datum in this file (rule 5); runtimes in chain/subcert1_logs/.
+
+== GATE P1 (orientation, rule 19), on the EXACT comparison every verdict below uses ==
+   tested inequality, IN WORDS: 'the certified enclosure [Glo, Ghi] CONTAINS the comparand v', i.e. Glo <= v AND v <= Ghi.  A comparand outside must be reported OUTSIDE, with the side named.
+     comparand 0.305 vs [0.30, 0.31] -> CONTAINED (want CONTAINED)
+     comparand 0.290 vs [0.30, 0.31] -> OUTSIDE (want OUTSIDE)
+     comparand 0.320 vs [0.30, 0.31] -> OUTSIDE (want OUTSIDE)
+   both signs correct -> PASS.  The DELIBERATELY FALSE bound fed each run is the 'below'/'above' pair above; it MOVED the verdict from CONTAINED to OUTSIDE, so the comparison is not inverted and not a tautology.
+
+== RULER R1 (RAN): cross-lane, CERTIFIED vs CERTIFIED.  corner1_cornercert.corner_profile (agent `corner1`, a DIFFERENT derivation and a DIFFERENT implementation of the same recursion, hard-coded at rho_0 = 1/2) against this engine at rho_0 = 1/2, i.e. gamma = 60 deg.  Threshold-free: the two enclosures must OVERLAP at every node. ==
+   d= 5 k=5 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +1.132e-14 (want >= 0) -> AGREE ; max midpoint difference 9.231e-11 ; my max width 1.012e-04, corner1's 1.012e-04
+   d= 6 k=6 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +6.284e-14 (want >= 0) -> AGREE ; max midpoint difference 8.527e-11 ; my max width 2.377e-04, corner1's 2.377e-04
+   d= 7 k=7 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +2.043e-14 (want >= 0) -> AGREE ; max midpoint difference 1.637e-10 ; my max width 5.255e-04, corner1's 5.255e-04
+   d= 6 k=4 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +4.197e-14 (want >= 0) -> AGREE ; max midpoint difference 9.913e-11 ; my max width 6.998e-05, corner1's 6.998e-05
+   d=41 k=6 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +2.676e-14 (want >= 0) -> AGREE ; max midpoint difference 5.640e-09 ; my max width 1.062e-03, corner1's 1.063e-03
+   R1 scope: d in {5,6,7,41}, k in {4,5,6,7}, 70 nodes each, rho_0 = 1/2 ONLY (corner1's engine admits no other).  It therefore checks the RECURSION, the panel algebra and the arithmetic; it does NOT check the rho-generalisation, which R2-R5 do.
+
+== THE CERTIFIED ENCLOSURE, and the RULE-13 COST of every reduction, at every configuration reported ==
+   d = 5, k = d = 5.  HELD, PRINTED IN EVERY LINE (rule 19): gamma = 41.409600 deg, rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000025523528990323, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [lever_a OFF], M = 2000001 nodes per recursion level, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path
+     enclosure WIDTH Ghi-Glo over the 1200 DP nodes: max 1.160e-05, mean 2.606e-06, median 1.608e-06; at the 3 widest nodes x = [148.45 149.44 150.42] deg
+     COST of the gamma reduction (rho_0 = float64 UPPER bound on cos gamma, i.e. gamma' <= gamma; Lemma SUB-d applied to Q_d(gamma), itself a gamma'-code, gives G_{Q_d(gamma)} >= G_{Q_d(gamma')}): mpmath.iv encloses cos gamma in [0.75000025523528990323, 0.75000025523528990323] (width 0.000e+00), so rho_0 IS cos gamma to float64 resolution; measured sensitivity to a ONE-ULP change in rho_0, both sides at M = 400001: max |Glo(rho_0) - Glo(rho_0 - 1ulp)| = 5.943e-12 over the 1200 nodes
+     COST of the node reduction (profile read at s_hi >= cos x, G non-increasing in s), both sides at M = 400001: max |Glo(s_hi) - Glo(s_lo)| = 0.000e+00 over the 1200 nodes
+     COST of the clip to [0, 1]: 0 of 1200 nodes where the raw Glo exceeded 1 (G_{Q_d} == 1 above x = arccos(s0); s0 = -0.894427, arccos s0 = 153.4350 deg -- the support identity, which is a THEOREM here, not a clamp)
+     support residual (F must VANISH at the left edge of every level; a mis-derived cosine shift or multiplicity puts this at O(1)): [0.000e+00 7.759e-07 3.880e-06 8.186e-06 3.096e-05]
+     nodes in the sigma-straddles-1 band, per level (bounded by the two trivially valid sides rather than by a panel): [0, 0, 0, 1]
+   d = 6, k = d = 6.  HELD, PRINTED IN EVERY LINE (rule 19): gamma = 41.409600 deg, rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000025523528990323, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [lever_a OFF], M = 2000001 nodes per recursion level, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path
+     enclosure WIDTH Ghi-Glo over the 1200 DP nodes: max 2.801e-05, mean 5.527e-06, median 2.680e-06; at the 3 widest nodes x = [144.51 145.49 146.48] deg
+     COST of the gamma reduction (rho_0 = float64 UPPER bound on cos gamma, i.e. gamma' <= gamma; Lemma SUB-d applied to Q_d(gamma), itself a gamma'-code, gives G_{Q_d(gamma)} >= G_{Q_d(gamma')}): mpmath.iv encloses cos gamma in [0.75000025523528990323, 0.75000025523528990323] (width 0.000e+00), so rho_0 IS cos gamma to float64 resolution; measured sensitivity to a ONE-ULP change in rho_0, both sides at M = 400001: max |Glo(rho_0) - Glo(rho_0 - 1ulp)| = 4.580e-12 over the 1200 nodes
+     COST of the node reduction (profile read at s_hi >= cos x, G non-increasing in s), both sides at M = 400001: max |Glo(s_hi) - Glo(s_lo)| = 0.000e+00 over the 1200 nodes
+     COST of the clip to [0, 1]: 0 of 1200 nodes where the raw Glo exceeded 1 (G_{Q_d} == 1 above x = arccos(s0); s0 = -0.889757, arccos s0 = 152.8427 deg -- the support identity, which is a THEOREM here, not a clamp)
+     support residual (F must VANISH at the left edge of every level; a mis-derived cosine shift or multiplicity puts this at O(1)): [0.000e+00 7.833e-07 3.777e-06 7.703e-06 2.728e-05 6.623e-05]
+     nodes in the sigma-straddles-1 band, per level (bounded by the two trivially valid sides rather than by a panel): [0, 0, 0, 0, 1]
+   d = 7, k = d = 7.  HELD, PRINTED IN EVERY LINE (rule 19): gamma = 41.409600 deg, rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000025523528990323, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [lever_a OFF], M = 2000001 nodes per recursion level, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path
+     enclosure WIDTH Ghi-Glo over the 1200 DP nodes: max 6.435e-05, mean 1.152e-05, median 4.178e-06; at the 3 widest nodes x = [140.56 141.55 142.54] deg
+     COST of the gamma reduction (rho_0 = float64 UPPER bound on cos gamma, i.e. gamma' <= gamma; Lemma SUB-d applied to Q_d(gamma), itself a gamma'-code, gives G_{Q_d(gamma)} >= G_{Q_d(gamma')}): mpmath.iv encloses cos gamma in [0.75000025523528990323, 0.75000025523528990323] (width 0.000e+00), so rho_0 IS cos gamma to float64 resolution; measured sensitivity to a ONE-ULP change in rho_0, both sides at M = 400001: max |Glo(rho_0) - Glo(rho_0 - 1ulp)| = 1.786e-11 over the 1200 nodes
+     COST of the node reduction (profile read at s_hi >= cos x, G non-increasing in s), both sides at M = 400001: max |Glo(s_hi) - Glo(s_lo)| = 0.000e+00 over the 1200 nodes
+     COST of the clip to [0, 1]: 0 of 1200 nodes where the raw Glo exceeded 1 (G_{Q_d} == 1 above x = arccos(s0); s0 = -0.886405, arccos s0 = 152.4250 deg -- the support identity, which is a THEOREM here, not a clamp)
+     support residual (F must VANISH at the left edge of every level; a mis-derived cosine shift or multiplicity puts this at O(1)): [0.000e+00 7.874e-07 3.706e-06 7.402e-06 2.496e-05 5.867e-05 1.629e-04]
+     nodes in the sigma-straddles-1 band, per level (bounded by the two trivially valid sides rather than by a panel): [0, 0, 0, 0, 0, 1]
+
+== RULER R3 (RAN): an IDENTITY, not a refinement (rule 7's 'differ in KIND'). For x <= gamma/2 the d caps of Q_d are pairwise disjoint (any two centres are gamma apart), so G_{Q_d}(x) = d * sigma_d(x) EXACTLY.  The enclosure must contain that value; sigma_d is the certified cap measure, an independent closed form (sin-power antiderivative recursion). ==
+   d = 5: x(deg) = [ 4.     8.    12.    16.    20.    20.705]
+      d*sigma_d(x) exact   = [2.223387356e-05 3.540121776e-04 1.777683678e-03 5.554794661e-03
+ 1.336450404e-02 1.530560962e-02]
+      enclosure Glo        = [2.223387355e-05 3.540121776e-04 1.777683678e-03 5.554794661e-03
+ 1.336450404e-02 1.530560962e-02]
+      |Glo - d*sigma_d|    = [5.968e-15 5.201e-15 6.160e-15 6.078e-15 5.359e-15 7.046e-15]   -> CONTAINED at every node
+   d = 6: x(deg) = [ 4.     8.    12.    16.    20.    20.705]
+      d*sigma_d(x) exact   = [1.685306612e-06 5.355557656e-05 4.019941509e-04 1.666685885e-03
+ 4.981085035e-03 5.898204194e-03]
+      enclosure Glo        = [1.685306487e-06 5.355557650e-05 4.019941509e-04 1.666685885e-03
+ 4.981085035e-03 5.898204194e-03]
+      |Glo - d*sigma_d|    = [1.255e-13 5.390e-14 3.875e-14 3.328e-14 2.896e-14 2.874e-14]   -> CONTAINED at every node
+   d = 7: x(deg) = [ 4.     8.    12.    16.    20.    20.705]
+      d*sigma_d(x) exact   = [1.262464699e-07 8.006262920e-06 8.981736375e-05 4.939986194e-04
+ 1.833437132e-03 2.244589207e-03]
+      enclosure Glo        = [1.262464590e-07 8.006262910e-06 8.981736374e-05 4.939986194e-04
+ 1.833437132e-03 2.244589207e-03]
+      |Glo - d*sigma_d|    = [1.094e-14 1.091e-14 1.006e-14 1.074e-14 1.056e-14 1.216e-14]   -> CONTAINED at every node
+
+== RULER R5 (RAN): two CLOSED FORMS, again identities.  (a) d = 2, k = 2: the union of two arcs of half-width x on S^1 whose centres subtend gamma.  (b) k = 1: a single cap, G = sigma_d(x). ==
+   (a) d=2,k=2  x(deg) [ 10.    25.    41.41  60.    90.   120.   160.  ]
+       exact two-arc  [0.111111111 0.253915556 0.34508     0.44836     0.615026667 0.781693333
+ 1.         ]
+       enclosure      [[0.111111111 0.253915554 0.345079995 0.448359994 0.61502666  0.781693326
+ 0.999999988], [0.111111111 0.253915663 0.34508011  0.448360111 0.615026778 0.781693446
+ 1.         ]]
+       max |Glo-exact| 1.173e-08 -> CONTAINED at every node
+   (b) d=5, k=1 vs certified sigma_d at x <= 90 deg: max |Glo - sigma_lo| 7.903e-09 -> CONTAINED
+   (b) d=6, k=1 vs certified sigma_d at x <= 90 deg: max |Glo - sigma_lo| 5.590e-09 -> CONTAINED
+   (b) d=7, k=1 vs certified sigma_d at x <= 90 deg: max |Glo - sigma_lo| 9.878e-09 -> CONTAINED
+
+== RULER R2 (RAN): CROSS-LANE, DIFFERENT IN KIND.  spread1's Monte Carlo G_{Q_d} at n = 3.2e7 directions (chain/spread1_subfloor_<cell>.npz, agent `spread1`, computed before this lane existed and never read by this engine's certified path).  Reported as the worst node deviation IN UNITS OF ITS OWN s.e., which is the only threshold-free statistic here. ==
+   d = 6 (d6_m7_g41.41): max deviation 2.27 s.e. at x = 58.46 deg; 1132 of 1200 nodes outside the enclosure at all, worst absolute gap 1.809e-04, mean |MC - midpoint| 6.717e-05 (s.e. mean 6.080e-05)
+   d = 7 (d7_m8_g41.41): max deviation 1.52 s.e. at x = 60.26 deg; 1102 of 1200 nodes outside the enclosure at all, worst absolute gap 1.211e-04, mean |MC - midpoint| 3.557e-05 (s.e. mean 5.716e-05)
+   R2 SCOPE: d in {6,7} only -- spread1 computed no d = 5 shard, so d = 5 is ABSENT from this ruler and is carried by R1, R3, R4 and R5 instead.
+
+== RULER R4 (RAN): this lane's OWN Monte Carlo, own sampler, own seed, n = 32000000 directions per d.  A containment ruler only. ==
+   d = 5, x(deg) = [ 25.    35.    41.41  55.    70.    85.   100.   130.  ]
+      own MC        [0.030358 0.083825 0.133123 0.274991 0.472111 0.67349  0.838269 0.98926 ] (s.e. [3.03e-05 4.90e-05 6.01e-05 7.89e-05 8.83e-05 8.29e-05 6.51e-05 1.82e-05])
+      enclosure Glo [0.030365 0.083826 0.133155 0.274971 0.471991 0.673338 0.838257 0.989195]
+      deviation in s.e. units [0.21 0.01 0.55 0.14 1.11 1.34 0.   0.  ] -> CONTAINED (<= 3 s.e.) at every node
+   d = 6, x(deg) = [ 25.    35.    41.41  55.    70.    85.   100.   130.  ]
+      own MC        [0.014259 0.053605 0.096676 0.238782 0.457167 0.6858   0.863478 0.995151] (s.e. [2.10e-05 3.98e-05 5.22e-05 7.54e-05 8.81e-05 8.21e-05 6.07e-05 1.23e-05])
+      enclosure Glo [0.014235 0.053583 0.096687 0.238769 0.457262 0.685942 0.863492 0.995036]
+      deviation in s.e. units [1.15 0.52 0.22 0.01 1.08 1.73 0.23 0.  ] -> CONTAINED (<= 3 s.e.) at every node
+   d = 7, x(deg) = [ 25.    35.    41.41  55.    70.    85.   100.   130.  ]
+      own MC        [0.006576 0.033948 0.069859 0.207112 0.442135 0.695484 0.882941 0.997756] (s.e. [1.43e-05 3.20e-05 4.51e-05 7.16e-05 8.78e-05 8.14e-05 5.68e-05 8.36e-06])
+      enclosure Glo [0.006557 0.03395  0.06987  0.207053 0.442114 0.695395 0.882753 0.997447]
+      deviation in s.e. units [1.32 0.08 0.24 0.6  0.   0.   0.   0.  ] -> CONTAINED (<= 3 s.e.) at every node
+
+== RULER R6 (RAN): refinement drift.  A scheme still moving under its own refinement has not arrived (rule 7).  Width AND midpoint at M, 2M, 4M. ==
+   d=5 M=50001   max width 2.548e-04   midpoint drift vs previous M: n/a
+   d=5 M=100001  max width 1.274e-04   midpoint drift vs previous M: 4.211e-06
+   d=5 M=200001  max width 6.371e-05   midpoint drift vs previous M: 2.112e-06
+   d=5 M=400001  max width 3.188e-05   midpoint drift vs previous M: 1.059e-06
+   d=6 M=50001   max width 5.922e-04   midpoint drift vs previous M: n/a
+   d=6 M=100001  max width 2.961e-04   midpoint drift vs previous M: 4.939e-06
+   d=6 M=200001  max width 1.481e-04   midpoint drift vs previous M: 2.483e-06
+   d=6 M=400001  max width 7.410e-05   midpoint drift vs previous M: 1.246e-06
+   d=7 M=50001   max width 1.324e-03   midpoint drift vs previous M: n/a
+   d=7 M=100001  max width 6.619e-04   midpoint drift vs previous M: 5.607e-06
+   d=7 M=200001  max width 3.310e-04   midpoint drift vs previous M: 2.818e-06
+   d=7 M=400001  max width 1.656e-04   midpoint drift vs previous M: 1.415e-06
+
+== RULE 23: THE RULERS THAT RAN, BY NAME, WITH WHAT EACH PRODUCED ==
+   R1 corner1_cornercert.corner_profile at rho_0 = 1/2 ... RAN (5 (d,k) pairs)
+   R2 spread1's MC at n = 3.2e7, d in {6,7} ................ RAN; d = 5 ABSENT
+   R3 exact disjoint-cap identity G = d sigma_d, x <= gamma/2 RAN (all d)
+   R4 this lane's own MC, n = 32000000 ...................... RAN (all d)
+   R5 d = 2 two-arc closed form; k = 1 cap closed form ...... RAN
+   R6 refinement drift at M = 50k/100k/200k/400k ............ RAN (all d)
+   NOMINATED AND ABSENT: sixcap1_lib's certified six-cap S^4 union -- NOT RUN in this build (its API takes six generic centres at crown1's snapped targets, not five simplex centres at arbitrary gamma); reported ABSENT rather than omitted, because a build that omits it and a build that passes it print the same clean page.
+
+== THE FLOOR, at selected DP nodes (Glo is the certified LOWER bound fed to the consumer; every number on this line is [certified]) ==
+   HELD, PRINTED IN EVERY LINE (rule 19): gamma = 41.409600 deg, rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000025523528990323, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [lever_a OFF], M = 2000001 nodes per recursion level, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path
+   x(deg)    d=5 Glo      width    d=6 Glo      width    d=7 Glo      width  
+    20.705   0.015305610 1.30e-14  0.005898204 7.02e-14  0.002244589 2.35e-14
+    25.036   0.030508415 2.22e-08  0.014323623 3.35e-08  0.006608007 1.39e-08
+    30.016   0.053720417 6.27e-08  0.030117067 7.55e-08  0.016658326 3.66e-08
+    41.421   0.133256410 2.74e-07  0.096780104 3.08e-07  0.069951681 2.52e-07
+    50.011   0.217555835 6.10e-07  0.178876313 7.95e-07  0.146776279 8.90e-07
+    59.972   0.337140524 1.26e-06  0.306059134 1.97e-06  0.277516518 2.84e-06
+    70.005   0.472076078 2.23e-06  0.457364114 4.04e-06  0.442239271 6.95e-06
+    79.967   0.608020230 3.48e-06  0.612264805 7.07e-06  0.614233189 1.37e-05
+    89.928   0.733213091 4.95e-06  0.752284376 1.09e-05  0.767335608 2.31e-05
+   110.000   0.915144816 8.03e-06  0.937542208 1.94e-05  0.952990047 4.47e-05
+   150.423   0.999986618 1.16e-05  0.999986212 1.38e-05  0.999966596 3.34e-05
+
+# npz written: chain/subcert1_qdfloor.npz  (keys xg, glo_d<d>, ghi_d<d>)

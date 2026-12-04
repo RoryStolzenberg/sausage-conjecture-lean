@@ -1,0 +1,142 @@
+### soakstock14_fwdrive  DRIVER+ENGINE CONTENT-HASH e976f80ea7991b76  (sha256[:16] over soakstock14_fwdrive.py plus mcfloor1e_dp_v2.py, its only project-local import)
+### ENGINE CONTENT-HASH b0175870a6a79ade  (mcfloor1e_dp_v2.py alone; it imports no project-local module).  READ-ONLY and BYTE-IDENTICAL: this lane parameterises the DRIVER, never the engine (rule 2).
+### NOT AN ENGINE: no bound is built here.  Every number is mcfloor1e_dp_v2.row's own certified DP optimum and its own certified slop.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum appears in this file (rule 5); the content hash is deterministic provenance, not environment.
+###
+### THE CAVEAT THAT BINDS EVERY FW-ON NUMBER BELOW.  Theorem FW has ONE READ and lane fwread1 is auditing it at this writing.  IF THAT LANE RETURNS FAIL, EVERY 'clause ON' COLUMN HERE IS VOID; if it returns PASS-QUALIFIED, the qualification binds.  The 'clause OFF' columns are unaffected either way, which is why they are printed beside rather than instead.
+###
+### GRADE: [certified] under certdp1_CERTDP.md sec 1.3's arithmetic assumptions and sec 1.4's exclusions, inherited through certdp2 sec 1.7 and onedp1 sec 1.5 unchanged, PLUS mcfloor1e_FWCERT.md's enclosure of the FW clause.  A [certified] row is a certified value of the DP's bound, not by itself a discharge of an (H1) obligation.
+==============================================================================
+ORIENTATION GATE (rule 19).  THE TESTED INEQUALITY, IN WORDS: 'the certified DP
+optimum Z*_lo MINUS its certified slop is GREATER THAN OR EQUAL TO T(d) = 1.0000000'.
+A planted -1e9 must report FAILS (got FAILS); a planted +1e9 must report CLEARS
+(got CLEARS) -> FIRES (pass)
+
+RULER RF1 -- mcfloor1e sec 4.1's CERTIFIED FW FRONTIER AT d = 6, L_min = 2.00
+------------------------------------------------------------------------------
+The quantity: gamma*_MC(m) = the SMALLEST SWEPT gamma at which the clause-ON
+certified row clears T(6).  The committed value, quoted from mcfloor1e_FWCERT.md
+sec 0 item 2 at its stated range ('the certified frontier at L_min = 2.00, hole
+t(2) and hole 0 identical, both far caps identical: at d = 6 gamma*_MC(m) = 48,
+45, 43 deg for m = 7, 8, 9'), is 48, 45, 43 at m = 7, 8, 9.
+SETTINGS ARE PINNED TO THAT LANE'S, not to this row's (annex 2026-09-03: a ruler
+must run at the settings that produced the COMMITTED number): {'mode': 'cert', 'obtuse': 'true', 'nx': 1200, 'nU': 2400, 'fw_nsub': 64}, hole
+t(L), UNCAPPED, lever b OFF, clause ON.  The grid is 1 deg from the arithmetic
+floor arccos(3/4) = 41.4096 deg, which is mcfloor1e's own resolution there.
+THIS RULER IS THRESHOLD-FREE: it compares two integers.
+  m = 7: committed gamma*_MC = 48 deg, this driver = 48.0  -> MATCH
+  m = 8: committed gamma*_MC = 45 deg, this driver = 45.0  -> MATCH
+  m = 9: committed gamma*_MC = 43 deg, this driver = 43.0  -> MATCH
+  RF1: 3 of 3 arities MATCH exactly.  Scope: d = 6, m in [7, 8, 9], L_min = 2.00,
+  uncapped, hole t(2), clause ON, lever b OFF, 1 deg grid on [41.4096, 50].
+
+== THE SWEEP: d = 22, gamma = 41.4096 deg ==
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its certified
+slop is GREATER THAN OR EQUAL TO T(22) = 3.7851655.  A cell that does NOT
+clear is NOT a claim that the cell is inhabited or that the obligation fails there;
+it is the ABSENCE OF A CERTIFICATE (rule 20).
+
+COLUMNS.  Each entry is (Z*_lo - slop_cert)/T(d).  'OFF/OFF' is the UNREDUCED
+counterpart; the three GAIN columns are that setting MINUS OFF/OFF, which is
+rule 13's cost displayed beside the reduced quantity at every configuration
+reported.  'C' = the FW clause, 'b' = the band-local slop lever.
+
+--- hole t(L_min);  far cap none;  L_min = 2.00 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4685   -0.5645    0.9585    1.8625 |  +0.9040  +2.4270  +3.3310 | C1b1
+    24   -1.4555   -0.5382    0.9685    1.8858 |  +0.9173  +2.4240  +3.3413 | C1b1
+    25   -1.4423   -0.5116    0.9787    1.9095 |  +0.9307  +2.4211  +3.3518 | C1b1
+    26   -1.4423   -0.5116    0.9758    1.9065 |  +0.9307  +2.4181  +3.3489 | C1b1
+    27   -1.4289   -0.4846    0.9863    1.9307 |  +0.9444  +2.4153  +3.3596 | C1b1
+    28   -1.4289   -0.4572    0.9835    1.9552 |  +0.9718  +2.4124  +3.3842 | C1b1
+    29   -1.4153   -0.4294    0.9942    1.9802 |  +0.9860  +2.4096  +3.3955 | C1b1
+
+--- hole t(L_min);  far cap none;  L_min = 2.04 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -2.0444   -1.0729    0.9869    1.9584 |  +0.9716  +3.0313  +4.0029 | C1b1
+    24   -2.0306   -1.0444    0.9975    1.9838 |  +0.9863  +3.0281  +4.0144 | C1b1
+    25   -2.0166   -1.0155    1.0084    2.0096 |  +1.0011  +3.0250  +4.0261 | C0b1, C1b1
+    26   -2.0166   -1.0155    1.0053    2.0064 |  +1.0011  +3.0219  +4.0230 | C0b1, C1b1
+    27   -2.0023   -0.9861    1.0165    2.0327 |  +1.0162  +3.0189  +4.0350 | C0b1, C1b1
+    28   -2.0023   -0.9564    1.0135    2.0594 |  +1.0459  +3.0158  +4.0618 | C0b1, C1b1
+    29   -1.9879   -0.9262    1.0250    2.0866 |  +1.0617  +3.0128  +4.0745 | C0b1, C1b1
+
+--- hole t(L_min);  far cap sqrt2;  L_min = 2.00 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4685   -0.5645    0.9585    1.8625 |  +0.9040  +2.4270  +3.3310 | C1b1
+    24   -1.4555   -0.5382    0.9685    1.8858 |  +0.9173  +2.4240  +3.3413 | C1b1
+    25   -1.4423   -0.5116    0.9787    1.9095 |  +0.9307  +2.4211  +3.3518 | C1b1
+    26   -1.4423   -0.5116    0.9758    1.9065 |  +0.9307  +2.4181  +3.3489 | C1b1
+    27   -1.4289   -0.4846    0.9863    1.9307 |  +0.9444  +2.4153  +3.3596 | C1b1
+    28   -1.4289   -0.4572    0.9835    1.9552 |  +0.9718  +2.4124  +3.3842 | C1b1
+    29   -1.4153   -0.4294    0.9942    1.9802 |  +0.9860  +2.4096  +3.3955 | C1b1
+
+--- hole t(L_min);  far cap sqrt2;  L_min = 2.04 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4816   -0.5199    0.9895    1.9511 |  +0.9617  +2.4710  +3.4327 | C1b1
+    24   -1.4679   -0.4917    1.0003    1.9764 |  +0.9761  +2.4681  +3.4443 | C0b1, C1b1
+    25   -1.4540   -0.4631    1.0113    2.0022 |  +0.9908  +2.4653  +3.4562 | C0b1, C1b1
+    26   -1.4540   -0.4632    1.0085    1.9993 |  +0.9908  +2.4625  +3.4533 | C0b1, C1b1
+    27   -1.4399   -0.4342    1.0199    2.0256 |  +1.0057  +2.4597  +3.4654 | C0b1, C1b1
+    28   -1.4399   -0.4047    1.0172    2.0523 |  +1.0351  +2.4570  +3.4921 | C0b1, C1b1
+    29   -1.4255   -0.3749    1.0288    2.0794 |  +1.0506  +2.4543  +3.5049 | C0b1, C1b1
+
+--- hole 0;  far cap none;  L_min = 2.00 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4685   -0.5645    0.9585    1.8625 |  +0.9040  +2.4270  +3.3310 | C1b1
+    24   -1.4555   -0.5382    0.9685    1.8858 |  +0.9173  +2.4240  +3.3413 | C1b1
+    25   -1.4423   -0.5116    0.9787    1.9095 |  +0.9307  +2.4211  +3.3518 | C1b1
+    26   -1.4423   -0.5116    0.9758    1.9065 |  +0.9307  +2.4181  +3.3489 | C1b1
+    27   -1.4289   -0.4846    0.9863    1.9307 |  +0.9444  +2.4153  +3.3596 | C1b1
+    28   -1.4289   -0.4572    0.9835    1.9552 |  +0.9718  +2.4124  +3.3842 | C1b1
+    29   -1.4153   -0.4294    0.9942    1.9802 |  +0.9860  +2.4096  +3.3955 | C1b1
+
+--- hole 0;  far cap none;  L_min = 2.04 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -2.0444   -1.0729    0.9869    1.9584 |  +0.9716  +3.0313  +4.0029 | C1b1
+    24   -2.0306   -1.0444    0.9975    1.9838 |  +0.9863  +3.0281  +4.0144 | C1b1
+    25   -2.0166   -1.0155    1.0084    2.0096 |  +1.0011  +3.0250  +4.0261 | C0b1, C1b1
+    26   -2.0166   -1.0155    1.0053    2.0064 |  +1.0011  +3.0219  +4.0230 | C0b1, C1b1
+    27   -2.0023   -0.9861    1.0165    2.0327 |  +1.0162  +3.0189  +4.0350 | C0b1, C1b1
+    28   -2.0023   -0.9564    1.0135    2.0594 |  +1.0459  +3.0158  +4.0618 | C0b1, C1b1
+    29   -1.9879   -0.9262    1.0250    2.0866 |  +1.0617  +3.0128  +4.0745 | C0b1, C1b1
+
+--- hole 0;  far cap sqrt2;  L_min = 2.00 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4685   -0.5645    0.9585    1.8625 |  +0.9040  +2.4270  +3.3310 | C1b1
+    24   -1.4555   -0.5382    0.9685    1.8858 |  +0.9173  +2.4240  +3.3413 | C1b1
+    25   -1.4423   -0.5116    0.9787    1.9095 |  +0.9307  +2.4211  +3.3518 | C1b1
+    26   -1.4423   -0.5116    0.9758    1.9065 |  +0.9307  +2.4181  +3.3489 | C1b1
+    27   -1.4289   -0.4846    0.9863    1.9307 |  +0.9444  +2.4153  +3.3596 | C1b1
+    28   -1.4289   -0.4572    0.9835    1.9552 |  +0.9718  +2.4124  +3.3842 | C1b1
+    29   -1.4153   -0.4294    0.9942    1.9802 |  +0.9860  +2.4096  +3.3955 | C1b1
+
+--- hole 0;  far cap sqrt2;  L_min = 2.04 ---
+     m     C0 b0     C1 b0     C0 b1     C1 b1 |       +C       +b     +C+b | clears at
+    23   -1.4816   -0.5199    0.9895    1.9511 |  +0.9617  +2.4710  +3.4327 | C1b1
+    24   -1.4679   -0.4917    1.0003    1.9764 |  +0.9761  +2.4681  +3.4443 | C0b1, C1b1
+    25   -1.4540   -0.4631    1.0113    2.0022 |  +0.9908  +2.4653  +3.4562 | C0b1, C1b1
+    26   -1.4540   -0.4632    1.0085    1.9993 |  +0.9908  +2.4625  +3.4533 | C0b1, C1b1
+    27   -1.4399   -0.4342    1.0199    2.0256 |  +1.0057  +2.4597  +3.4654 | C0b1, C1b1
+    28   -1.4399   -0.4047    1.0172    2.0523 |  +1.0351  +2.4570  +3.4921 | C0b1, C1b1
+    29   -1.4255   -0.3749    1.0288    2.0794 |  +1.0506  +2.4543  +3.5049 | C0b1, C1b1
+
+SCOPE, IN THE SAME BREATH AS THE VERDICT (rule 19).
+  d = 22;  T(22) = 3.7851655.
+  arities [23, 24, 25, 26, 27, 28, 29] (given on the command line).
+  gamma FIXED at 41.4096 deg, which is ONE-SIDED: grind741 sec 1.1 (grepped for
+  the symbol gamma) states 'The DP run at gamma is a valid lower bound for every
+  cell separated by at least gamma', and the RANGE that bound is taken over is
+  EVERY CELL SEPARATED BY AT LEAST gamma.
+  L_min in [2.0, 2.04];  far-cap readings [False, True];  hole columns ['t(L)', '0'].
+  grid nx = 1200, nU = 2400, FW sub-panels nsub = 64;  obtuse branch at the EXACT rho-hat = 1.
+  SLOP LEVER a: OFF at every row (the engine default).  LEVER b: BOTH settings
+  printed per cell, never one.  k = 0 at every row: this is the ONE-SPECIES
+  certified row, so no budget charge and no Proposition RUNG.
+
+RULE 20, IN ITS OWN WORDS: this is a statement about the (d, m, gamma, L_min)
+settings SWEPT, not about what exists between them, and NOT a claim that any
+residual cell is inhabited.  No member has been built at any of these cells.
+
+DONE -- soakstock14_fwdrive terminal marker.

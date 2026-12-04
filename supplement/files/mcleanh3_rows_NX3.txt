@@ -1,0 +1,34 @@
+### mcleanh3_drive  DRIVER+ENGINE CONTENT-HASH 575af54a4d492da1  (sha256[:16] over mcleanh3_drive.py + dp2_engine.py)
+### ENGINE CONTENT-HASH 16fda0e3093b5fc5  (dp2_engine.py alone; it imports no project-local module; expected 16fda0e3093b5fc5)
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum in this file (rule 5).  Family NX3, d = 6.
+### GRADE: every NEW number is [certified] under dp2_engine.py's (A1)-(A4) and the validity of the constraint
+###        set and Lemma LEN (dp2_REPORT.md sec 1).  OLD numbers are strings copied from the record named on
+###        each row.  A certified row is a certified value of the DP's bound.
+==============================================================================
+GAMMA GATE (tested in words: 2*gh is LESS THAN OR EQUAL TO arccos(3/4), exactly, at 40 digits):
+  gh passed      = 0.3613669309669219  (= math.radians(41.4096)/2)  2*gh - arccos(3/4) = -3.8588e-7 -> ADMITTED
+  PLANT: old gh  = 0.36136712390670783  (= math.acos(0.75)/2)      2*gh - arccos(3/4) = 5.32959e-17 -> REFUSED (must be REFUSED)
+  dp2 gh_lo      = 0.3613671239067078  (f_down(arccos(3/4)/2), used by dp2_rows_d* and left3041h3_rows_d*): ADMITTED
+  GAMMA GATE: FIRES (pass)
+TESTED INEQUALITY, IN WORDS, EVERY ROW: the certified DP optimum Z*_lo MINUS its certified slop IS GREATER
+THAN OR EQUAL TO T(d) (T at its upper float); CLEARS iff the rounded-down margin is >= 0.
+  gate: planted z-slop=-1000000000 must read FAILS -> FAILS
+  gate: planted z-slop=+1000000000 must read CLEARS -> CLEARS
+  gate: planted z-slop=+2.03718327 must read FAILS -> FAILS
+  gate: planted z-slop=+2.037183274 must read CLEARS -> CLEARS
+  gate: planted z-slop=+2.037183272 must read FAILS -> FAILS
+  gate: planted z-slop=+1e+300 must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  gate: planted z-slop=+nan must read REFUSED-INFEASIBLE -> REFUSED-INFEASIBLE
+  ORIENTATION GATE: FIRES (pass)
+  cap-measure rulers at d = 6 (two kinds; the build ABORTS above 1e-30 and on a table node outside its bracket vs the dps-200 recursion at 16 nodes): |betainc - sin^n recursion @dps200| max 6.567e-35; |betainc - quadrature| max 1.033e-40  -> PASSED
+  T(6) upper float = 2.0371832715762603
+HELD AT EVERY ROW (rule 19; also printed in [...] on every row): obtuse c = 1 ('true'); lever a OFF (dp2_engine
+  has none); ceil_mode 'up'; cap table n = 200001 at dps 40; FW nsub = 64; gh = gamma_dec/2 (above).
+VARIED in this shard: m, far cap.
+COLUMNS: label d m L cap | NEW (Z-slop)/T at gamma_dec [exact first-band gap]  eps=NEW-1  margin/T | NEWoldform [slop with dU at band 0] | OLD (copied) | NEW-OLD  NEWoldform-OLD | gshift = NEW(gamma_dec) - NEW(gh_lo) | NEW verdict / OLD verdict | z slop seg gap0 dU q1om j0 jstart floormax fwconf | old source [held]
+==============================================================================
+ROW NX3    6   9 2.00 none  | NEW 1.000263347 eps=+0.000263 margin/T=+2.633e-04 | NEWoldform 1.000262363 | OLD 1.000262  | +1.347e-06 +3.629e-07 | gshift NA | CLEARS / CLEARS | z=2.038497918600 slop=7.781615e-04 seg=0.011785418199(closed-form) gap0=6.3322e-05 dU=8.1814e-05 q1om=0.00e+00 j0=2566 jstart=2566 floormax=3249 fwconf=0 | chain/soakstock20_nx3_d6_nU38400.txt:125  | [d=6 m=9 L=2.00 cap=none hole=t(L) obtuse=true gh=0.36136693096692191 nx=9600 nU=38400 lever_a=OFF lever_b=ON FW=ON nsub=64 ceil=up tabn=200001 plant=none]
+==============================================================================
+SHARD SUMMARY NX3: 1 rows run (the fixed list mcleanh3_drive.jobs('NX3', 6)); 0 not CLEARS; 0 flagged (margin <= 0 or verdict change); 0 without an OLD row.
+DONE -- mcleanh3_drive terminal marker, NX3.

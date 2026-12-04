@@ -1,0 +1,38 @@
+### certdp1_certdp  CONTENT-HASH 60160c224ab5b2ff  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  Certified re-implementation of prover1_g2prime.g2prime_dp; prover1's file is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: sweep
+==============================================================================
+
+DELIVERABLES B and C -- [certified] ROWS AND THE RESIDUE
+==============================================================================
+  SCOPE, IN THE SAME BREATH AS THE VERDICT: gamma = arccos(3/4) = 41.4096 deg held at the structural corner (grind741 sec 1.2 -- one-sided, so the row is valid for every cell separated by AT LEAST gamma); hole t = (2/sqrt3 - 1)/L_min (grind741 sec 1.3 -- the weakest hole hypothesis the class can present); grid nx = 1200, nU = 2400; arities = EVERY INTEGER in [d+1, 60], then a 1.30-geometric ladder to M(d), M(d) quoted from lencert1_LENCERT.md sec 8's (ESC-Q) cap and NOT recomputed here. Between ladder points nothing is certified: the SINGLE-CROSSING assumption lencert1 sec 8 states is UNVERIFIED above m = 60 and is inherited unchanged.
+  TESTED INEQUALITY, IN WORDS: the certified lower bound Z*_lo MINUS THE CERTIFIED SLOP at this cell is GREATER THAN OR EQUAL TO T(d).  Every row below is [certified] under (A1)-(A4).
+
+  m1   = smallest swept arity that clears
+  res  = the swept arities that do NOT clear (a row that does not clear is NOT a claim that the cell is inhabited or that the obligation fails there -- it is the absence of a certificate)
+
+   d   L_min    cap    M(d)     m1  #cert   Z-slop@m1     /T(d)  cert-float  residue (swept arities not cleared)
+   8   2.000  False     907     17     55    2.337922    1.0042   +8.39e-03  [9,16]
+   8   2.000   True     907     17     55    2.337922    1.0042   +8.39e-03  [9,16]
+   8   2.050  False     907     14     58    2.344648    1.0071   +7.90e-03  [9,13]
+   8   2.050   True     907     14     58    2.343298    1.0065   +7.90e-03  [9,13]
+   8   2.100  False     907     12     60    2.355184    1.0116   +7.31e-03  [9,11]
+   8   2.100   True     907     12     60    2.342710    1.0062   +7.31e-03  [9,11]
+   8   2.200  False     907      9     63    2.374250    1.0198   +5.79e-03  -
+   8   2.200   True     907     10     62    2.369053    1.0175   +5.79e-03  9
+   8   2.300  False     907      9     63    2.512397    1.0791   +3.71e-03  -
+   8   2.300   True     907      9     63    2.379121    1.0219   +3.71e-03  -
+   8   2.500  False     907      9     63    2.798829    1.2021   -2.90e-03  -
+   8   2.500   True     907      9     63    2.440847    1.0484   -2.89e-03  -
+   8   2.700  False     907      9     63    3.097311    1.3303   -1.44e-02  -
+   8   2.700   True     907      9     63    2.455642    1.0547   -1.07e-02  -
+   8   2.828  False     907      9     63    3.291880    1.4139   -2.57e-02  -
+   8   2.828   True     907      9     63    2.456000    1.0549   -1.07e-02  -
+
+  DELIVERABLE C -- THE RESIDUE SENTENCE PER DIMENSION, AT CERTIFIED GRADE
+
+  d = 8:
+    far cap none : L>=2.00: [9,16] | L>=2.05: [9,13] | L>=2.10: [9,11] | L>=2.20: EMPTY | L>=2.30: EMPTY | L>=2.50: EMPTY | L>=2.70: EMPTY | L>=2.83: EMPTY
+    far cap sqrt2: L>=2.00: [9,16] | L>=2.05: [9,13] | L>=2.10: [9,11] | L>=2.20: 9 | L>=2.30: EMPTY | L>=2.50: EMPTY | L>=2.70: EMPTY | L>=2.83: EMPTY
+    SENTENCE: touching-neighbour cells at the arities listed above are the only (H1) sliver cells at d = 8 that the length-aware DP does not certify, AMONG THE ARITIES SWEPT (rule 20: this is a statement about the swept ladder, not about what exists between its points above m = 60).

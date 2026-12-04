@@ -1,0 +1,19 @@
+# generator chain/r1m4_bnb.py   CONTENT-HASH a0582c39a0d2e43d   (sha256[:16] over r1m4_bnb.py + sixcap1_lib.py + apply1_lib.py + apply1_sigma.py + apply1_b6dp.py + crown1_lib.py + crown1_rank.py + crown1_b6dp.py + extremal2_lib.py + extremal1_lib.py + extremal1_g5cert.py + extremal1_floor.py + cover5a_floor.py + species1_dp_v3.py + htpg1_drive.py + htpg1_ht.py + soakbank26_localise_v2.py)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit); grade: guard-based float with explicit error terms (the grade of sixcap1_lib's S^2 kernel per sixread1); dossier chain/r1m4_R1M4.md
+# TESTED STATEMENT, IN WORDS: every box of (4-point gamma-code with 0 in conv, radius y) is either NOT case (c) or has a certified LOWER bound on M_2 = A_E(y) - A_Q3(y) - sigma_2(y) that is STRICTLY POSITIVE; PASS iff zero failures.
+# HELD (rule 19): slab y in [48.700000000, 49.200000000] deg; a in [41.409616380, 98.400000000] deg; b,c,e in [0,180], f in [0,360] deg; MAXDEPTH=60; GUARD_ANG=1e-07 rad; GUARD_REF=1e-09; kernel eps [np.float64(1e-08), np.float64(1e-08), np.float64(1e-10), np.float64(1e-08), np.float64(1e-09), np.float64(1e-09), np.float64(1e-09), np.float64(1e-07)]; split = weighted widest side (c*max sin b, f*max sin e, y*3)
+# ORIENTATION GATE (tested inequality: LB > 0 discharges): gate code (4 points on a great circle, edges 12 13 23 34, y=55): plant 0 -> code 5 LB +0.025762 ; FALSE reference +(LB+0.002) -> code 0 LB -0.002000 (must be 0 and negative) ; MC ruler M_2 = +0.026143 +- 3.7e-04 (LB must not exceed it by 5 s.e.) ; PASS
+# boxes by discharge: OPEN=49135, SEP=938, CLOSE=11882, CONV=0, NOTC=2367, MARGIN=19385, CONV-H=14564  total=98271  maxdepth_reached=31
+# min certified LB among MARGIN-discharged boxes, per y-bin (rule 13: where the margin lives):
+#   y in [48.700, 48.750]: no MARGIN box
+#   y in [48.750, 48.800]: no MARGIN box
+#   y in [48.800, 48.850]: no MARGIN box
+#   y in [48.850, 48.900]: no MARGIN box
+#   y in [48.900, 48.950]: no MARGIN box
+#   y in [48.950, 49.000]: +1.003029e-06
+#   y in [49.000, 49.050]: no MARGIN box
+#   y in [49.050, 49.100]: no MARGIN box
+#   y in [49.100, 49.150]: no MARGIN box
+#   y in [49.150, 49.200]: no MARGIN box
+FAILURES 0
+VERDICT PASS

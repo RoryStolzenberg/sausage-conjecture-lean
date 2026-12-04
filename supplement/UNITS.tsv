@@ -1,0 +1,27 @@
+# One row per re-run unit: a command line run in a fresh work directory (see rerun.py), the records it
+# rewrites (relative to files/), and a regular expression for the run times and paths masked before the comparison (- = none).
+item	unit	cost_core_min	command	outputs	mask
+S.1	s01-shard0	3	{py} -u trkcert_cert.py bnb 0 8 trkcert_bnb_0.txt noU	trkcert_bnb_0.txt	-
+S.1	s01-agg	1	{py} -u trkcert_cert.py agg trkcert_bnb.txt trkcert_bnb_0.txt trkcert_bnb_1.txt trkcert_bnb_2.txt trkcert_bnb_3.txt trkcert_bnb_4.txt trkcert_bnb_5.txt trkcert_bnb_6.txt trkcert_bnb_7.txt	trkcert_bnb.txt	-
+S.2	s02-d05	6	{py} -u clb1_reenc.py shard --d 5	clb1_reenc_d05.txt	-
+S.3	s03-eta-d05	10	{py} -u n3r1_n3r.py --d 5 --panel 2.0 --na 2000 --rna 800 --rns 800 --out n3r1_n3r_d5.txt	n3r1_n3r_d5.txt	-
+S.3	s03-part-d05	3	{py} -u n3corner1_n3.py --d 5 --panel 2.0 --na 2000 --theta_max 0.05 --out n3corner1_n3_d5.txt	n3corner1_n3_d5.txt	\[[0-9]+s\]$
+S.4	s04-second-d45	13	{py} -u r4599_Bcert.py --d 45 --N 100000 --out r4599_out/r4599_Bcert_d45.txt	r4599_out/r4599_Bcert_d45.txt	-
+S.4	s04-agg	1	ln -s . chain && {py} -u alldh1_fwrow_cert.py --mode agg --glob 'chain/alldh1_FWROW_shard*of12.txt' --out chain/alldh1_FWROW_AGG.txt	alldh1_FWROW_AGG.txt	-
+S.4	s04-compare	1	{py} -u r4599_Bagg.py > r4599_out/r4599_BAGG.txt	r4599_out/r4599_BAGG.txt	-
+S.5	s05-stair	1	{py} -u alld_stair.py	alld_stair.txt	-
+S.6	s06-g23-d8	3	DP2_CACHE=dp2_cache {py} -u mcleanh3_drive.py --fam G23 --d 8 --gshift > /dev/null	mcleanh3_rows_G23_d8.txt	-
+S.7	s07-iv-y25.2	1	{py} -u r1m4read_bnb.py 25.2 25.7 80 > r1m4read_logs/bnb_y25.2-25.7.txt 2>&1	r1m4read_logs/bnb_y25.2-25.7.txt	\([0-9.]+ s\)$
+S.7	s07-float-y25.2	1	{py} -u r1m4_bnb.py 25.200 25.700 0.000000000 180.000000000 60 3e9 > r1m4_logs/bnb_y25.200-25.700_a0.txt 2>&1	r1m4_logs/bnb_y25.200-25.700_a0.txt	-
+S.7	s07-tree	2	{py} -u r1m5b_tree.py 400 0.05 > r1m5b_logs/tree.txt	r1m5b_logs/tree.txt	-
+S.8	s08-d7m4-k9-0	3	{py} -u mcleanh2_pf2tree_slack2.py --cells 7:4 --lmins 2.00 --subtree 9:0 --cellroot on --exact on --capgamma 54.0000 --empty on --lipmode both --filter on --maxdepth 60 --maxbox 3000000 --probe-every 4 --slop-every 8 --stall on --nbox 60 --skip-parent-battery --maxsec 250000 --tag pf2_d7m4_L200_k9-0 > mcleanh2_logs/pf2_d7m4_L200_k9-0.log 2>&1	mcleanh2_logs/pf2_d7m4_L200_k9-0.log	^# ARGV .*|built in [0-9.]+s$|secs=[0-9.e+-]+|boxes_per_sec=[0-9.e+-]+
+S.8	s08-b2-root60	1	{py} -u s8cov_root60.py > s8cov_logs/root60_d5m4_L200.log 2>&1	s8cov_logs/root60_d5m4_L200.log	built in [0-9.]+s$|secs=[0-9.e+-]+|boxes_per_sec=[0-9.e+-]+
+S.8	s08-zcells	12	DP2_CACHE=dp2_cache CERTDP2_CACHE=certdp2_cache {py} -u gamfl_zcells.py > gamfl_zcells.txt	gamfl_zcells.txt	-
+S.9	s09-uni5-W-m6-5-1-0	1	cp versions/b912d6a33/uni5_engine.py uni5_engine.py && {py} -u uni5_engine.py class --block W --m 6 --counts 5,1,0 --fine --emit uni5_out/emit > /dev/null	uni5_out/emit/UniRow/R_W_m6_c5-1-0_J600_s1.json	-
+S.9	s09-gen5-W-m6-2-2-2	7	cp versions/94b1a46c2/gen5_census.py versions/94b1a46c2/gen5_slice.py versions/94b1a46c2/gen5h1_simplex.py versions/94b1a46c2/uni5_engine.py . && {py} -u gen5_census.py list --only W_m6_c2-2-2 --out gen5_out/logs/W_m6_c2-2-2.txt > /dev/null 2>&1	gen5_out/rows/R_W_m6_c2-2-2_J1200_s1.json gen5_out/logs/W_m6_c2-2-2.txt	-
+S.9	s09-uni5-W-m7-1-4-2	2	cp versions/b912d6a33/uni5_engine.py uni5_engine.py && {py} -u uni5_engine.py class --block W --m 7 --counts 1,4,2 --fine --emit uni5_out/emit > /dev/null	uni5_out/emit/UniRow/R_W_m7_c1-4-2_J9600_s4_15-60s1.json	-
+S.10	s10-iv-d5	1	{py} -u phicert_phi.py 5 > phicert_phi_d5.txt	phicert_phi_d5.txt	-
+S.10	s10-arb-d5	1	{py} -u d5close_phi_arb.py > d5close_phi_arb.txt	d5close_phi_arb.txt	-
+S.10	s10-arb-d29-41	2	{py} -u pc30h1_phiwide.py arb 29 41 4 > pc30h1_phiwide_arb.txt	pc30h1_phiwide_arb.txt	-
+S.10	s10-iv-d29-41	23	{py} -u pc30h1_phiwide.py iv 29 41 4 > pc30h1_phiwide_iv.txt	pc30h1_phiwide_iv.txt	-
+S.10	s10-arb-d6-29	2	{py} -u gradelift_phiwide.py arb 6 29 4 > gradelift_phiwide_arb.txt	gradelift_phiwide_arb.txt	-

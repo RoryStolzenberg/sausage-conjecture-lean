@@ -1,0 +1,83 @@
+### certdp2_certdp  CONTENT-HASH 368f8901b799170a  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  A COPY of certdp1_certdp.py (CONTENT-HASH 60160c224ab5b2ff, READ-ONLY, neither imported nor edited) extended with the two-species Lagrange kernel of twospec1_dp.py (CONTENT-HASH a40a9c62a6fcdfb1, READ-ONLY) and with STRAT38 sec 4.4's three slop levers, ALL DEFAULT OFF.  prover1_g2prime.py is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: gate2
+==============================================================================
+
+PART A -- THE ACCEPTANCE GATE FOR THE TWO-SPECIES KERNEL
+==============================================================================
+  Every gate below prints its TESTED INEQUALITY IN WORDS and its SCOPE in the same breath as its verdict (rule 19).
+
+  G0  THIS FILE IS A COPY: with every lever OFF and obtuse='committed' it must reproduce certdp1_certdp.py's own committed rows.
+  SCOPE: prover1's frontier cell (m = 188, gamma = 42.338 deg, t = 0.0572965), lencert1's nine-row L_min ramp at that cell, nx = 1200, nU = 2400, both far-cap readings -- i.e. the whole of certdp1_CERTDP.md sec 2.2's table.
+  TESTED INEQUALITY, IN WORDS: this file's [float] and [certified] values at each of those nine rows differ from certdp1_gate.txt's by LESS THAN 2e-05 (certdp1 sec 2.1's library-stack drift; DP rows are quotable to 1e-05).
+
+   L_min    cap  mine [float]       certdp1        dev |   mine [cert]       certdp1        dev
+   2.000  False      1.954077      1.954085  -8.36e-06 |      1.961225      1.961225  +2.01e-07
+   2.100  False      2.587294      2.587305  -1.14e-05 |      2.593847      2.593847  +2.53e-07
+   2.100   True      2.584763      2.584774  -1.10e-05 |      2.591316      2.591316  +1.67e-07
+   2.200  False      3.376822      3.376837  -1.48e-05 |      3.382621      3.382621  +1.61e-07
+   2.300  False      4.275715      4.275710  +5.26e-06 |      4.280648      4.280648  +1.23e-07
+   2.300   True      4.008979      4.008973  +5.55e-06 |      4.013909      4.013909  +3.85e-07
+   2.500  False      5.697949      5.697940  +8.75e-06 |      5.700307      5.700307  +1.55e-07
+   2.700  False      7.498362      7.498349  +1.30e-05 |      7.496882      7.496882  -1.78e-07
+   2.700   True      5.468834      5.468822  +1.18e-05 |      5.468797      5.468797  +2.54e-07
+  WORST DEVIATION 1.48e-05 vs tolerance 2e-05 -> PASS
+
+  G1  RULER (rule 7, another hand on the same object): the two-species bound at k = m, L0 = 2.
+  At L0 = 2 the two branch kernels COINCIDE (phi_L = phi_2), so K_lam = phi_2^d for every lam and the budget charge is maximised away by lam* = 0; the row must therefore be prover1's committed frontier row 1.970028 THROUGH THIS CODE PATH, not by a special case.  SCOPE: prover1's frontier cell, committed kernel, obtuse='committed', nx = 1200, nU = 2400, mode 'plain' with prover1's own slop constant.
+     S_max(k = m = 188, L0 = 2) = 1.000000  (saturated at 1)
+     bound = 1.970019   committed 1.970028   dev -8.57e-06   lam* = 0
+     TESTED INEQUALITY, IN WORDS: |mine - 1.970028| < 2e-05 -> PASS
+
+  G2  RULER: the k = 0 column IS certdp1's certified length-aware row.
+  At S_max = 0 the lam = 1e6 rung is admissible and K_lam = phi_L^d exactly (sup phi_L^d < 1e6 at every setting below), so the two-species bound must equal certdp1's row for the SAME (d, m, L_min, cap) BIT FOR BIT -- this is an identity of code paths, so its tolerance is 1e-12, not 1e-05.
+  SCOPE: the structural corner gamma = arccos(3/4), hole t(L_min), obtuse='committed', nx = 1200, nU = 2400, d in {5, 6, 7, 12}, m in {16, 30}, L_min in {2.10, 2.30, 2.70}, both far-cap readings -- 48 rows.
+     WORST |two-species(k=0) - certdp1 row| over 48 rows = 1.78e-15  -> PASS
+
+  G3  The two-species band infimum, EXACT formula vs a 20001-point SAMPLED minimum.
+  TESTED INEQUALITY, IN WORDS: a sampled minimum can only be GREATER THAN OR EQUAL TO the true infimum, so a NEGATIVE (sampled - exact) beyond machine noise REFUTES the formula.  SCOPE: 1200 random bands over 6 (L0, cap, lam, obtuse) settings at d = 6.
+     most negative -5.33e-15, largest +5.59e-10 -> FIRES (pass)
+     PLANT: the same comparison against a deliberately WRONG band infimum (the phi_L branch only, i.e. the lam term dropped, which must OVER-state the infimum wherever lam binds):
+     planted worst = -1.307e+01 -> CAUGHT
+
+  G4  ORIENTATION GATE (rule 19).  The margin routine is fed a deliberately FALSE bound of -1e9 and +1e9 and must report the violation with the sign the verdict uses.  TESTED INEQUALITY, IN WORDS: the two-species bound is GREATER THAN OR EQUAL TO T(6).
+     planted -1e9 -> margin -1.000e+09 (must be NEGATIVE = 'FAILS to clear'); planted +1e9 -> +1.000e+09 (must be POSITIVE = 'CLEARS') -> FIRES (pass)
+
+  G5  THE CERTIFIED BUDGET S_max, and the monotonicity the k-bisection rests on.
+  TESTED INEQUALITY, IN WORDS: S_max(k) is NON-DECREASING in k and the two-species bound is NON-INCREASING in k, so the largest clearing k is found by bisection without missing a gap.  SCOPE: m = 170, L0 in {2.04, 2.30}, every k in [0, 40], d = 6, structural corner, hole t(2).
+     L0 = 2.04: S_max(0) = 0, S_max(20) = 0.798774, S_max(40) = 1.000000 (saturates at 1); bound(0) = 2.249292 -> bound(40) = 2.009559
+     L0 = 2.30: S_max(0) = 0, S_max(20) = 1.000000, S_max(40) = 1.000000 (saturates at 1); bound(0) = 4.170389 -> bound(40) = 2.009559
+     monotone in both -> FIRES (pass)
+     PLANT: a budget deliberately shrunk 100x (S_max/100) must raise the bound, i.e. must be visible as a flattering change:
+     honest S_max -> 2.009559; shrunk 100x -> 4.093468; movement +2.0839 -> CAUGHT
+
+  G6  lam MOVES THE ANSWER (rule 19: a parameter that is not a coordinate reports a tautology).  SCOPE: m = 188, L0 = 2.30, d = 6, structural corner, hole t(2), the 21-point lam grid.
+     Z*-slop over the grid: min 1.968733, max 4.233464, SPREAD 2.264730 -> FIRES (pass)
+     interior maximiser check at k = 16: lam* = 1.5 (grid ends 0 and 1e6)
+
+  G7  RULER: M(d), the (ESC-Q) arity ceiling at the flat corner L = 2 sqrt2, recomputed here by mpmath quadrature, against lencert1_LENCERT.md sec 8's COMMITTED column (a different quadrature in a different lane).
+  TESTED INEQUALITY, IN WORDS: my M(d) EQUALS lencert1's at every d it publishes.  SCOPE: d in [5, 15], the eleven rows of that table.
+     d =  5   mine       86   lencert1       86   ok
+     d =  6   mine      194   lencert1      194   ok
+     d =  7   mine      424   lencert1      424   ok
+     d =  8   mine      907   lencert1      907   ok
+     d =  9   mine     1909   lencert1     1909   ok
+     d = 10   mine     3970   lencert1     3970   ok
+     d = 11   mine     8170   lencert1     8170   ok
+     d = 12   mine    16675   lencert1    16675   ok
+     d = 13   mine    33796   lencert1    33795   DIFFERS
+     d = 14   mine    68090   lencert1    68090   ok
+     d = 15   mine   136484   lencert1   136483   DIFFERS
+     -> MISMATCH [(13, 33796, 33795), (15, 136484, 136483)]
+
+  G8  THE THREE LEVERS, EACH AS AN ABLATION AT ONE CELL.
+  TESTED INEQUALITY, IN WORDS: lever b's band-local slop is LESS THAN OR EQUAL TO the global slop it replaces (it is the same summation by parts with a per-band gap bound in place of a global one), and the certified value with a lever ON is a lower bound of the same object, so Z*-slop may move either way and its movement is the lever's value.  SCOPE: d in {6, 15, 19, 25}, m = 40, L_min = 2, uncapped, obtuse='true', nx = 1200, nU = 2400.
+
+    d       T(d)  base Z-slop           +a           +b         +a+b  slop base / +b
+    6     2.0372       2.3411       2.3411       2.3428       2.3428  0.0166 / 0.01485
+   15     3.1421       3.0616       3.0616       3.5307       3.5307  0.6857 / 0.2166
+   19     3.5239       1.0752       1.0752       3.8156       3.8156  3.12 / 0.3794
+   25     4.0295     -24.0700     -24.0700       4.0550       4.0550  28.81 / 0.6856
+     lever b's slop <= lever-off slop at every row -> FIRES (pass)
+     SOUNDNESS OF LEVER a, IN ONE LINE: admissibility gives 0 in conv{yhat_j}; writing 0 = sum_j lam_j <u, yhat_j> with lam >= 0 and sum lam = 1 forces some <u, yhat_j> >= 0, so A(u) >= 0 and x_u <= 90 deg for EVERY u, i.e. G(90 deg) = 1.

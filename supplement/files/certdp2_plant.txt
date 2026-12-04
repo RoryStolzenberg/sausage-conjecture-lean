@@ -1,0 +1,45 @@
+### certdp2_plant  CONTENT-HASH b34fd7197053f08d  (sha256[:16] over certdp2_plant.py + certdp2_certdp.py, its only project-local import)
+### NOT AN ENGINE: no bound is computed here.  This file tries to REFUTE the three novel claims of certdp2_certdp.py.
+==============================================================================
+
+  P1  THE BAND-LOCAL SLOP (lever b) AGAINST THE DISCREPANCY ITSELF
+      TESTED INEQUALITY, IN WORDS: for every trajectory feasible for the DP's own ceilings, the shadowing discrepancy D = (grid-shadow band cost) - (true band cost) satisfies |D| <= SLOP_local.  A trajectory with |D| > SLOP_local REFUTES lever b.
+      SCOPE: d in {6, 15, 19, 25}, m = 40, L_min = 2, uncapped, obtuse = 'true', nx = 1200, nU = 2400, structural corner, hole t(2); 4202 trajectories per cell -- the ceiling-riding and start-pinned extremes, the 200 staircases that jump where |Delta binf| is largest, and 4000 random monotone staircases, all clamped to the ceilings and all with u_i placed just below a grid point so every delta_i is as negative as the argument allows.
+
+        d  SLOP_global   SLOP_local       max|D|    shrunk/40  headroom     plant
+        6     0.016596     0.014852    0.0058293   0.00037129      2.55    CAUGHT
+       15      0.68569      0.21659      0.11127    0.0054148      1.95    CAUGHT
+       19       3.1198       0.3794      0.23128    0.0094849      1.64    CAUGHT
+       25        28.81      0.68556      0.37623     0.017139      1.82    CAUGHT
+      -> FIRES (pass); RULE 19 PLANT (SLOP_local/40 must be exceeded by max|D|): CAUGHT at every d -- the probe can fail
+
+  P2  G(90deg) = 1 (lever a) ON EVERY COMMITTED d = 6 WITNESS
+      TESTED INEQUALITY, IN WORDS: at an ADMISSIBLE cell (0 in conv{yhat_j}) the nearest-claimant angle x_u = arccos(max_j <u, yhat_j>) is AT MOST 90 degrees for EVERY direction u, so G(90deg) = 1.  A direction with x_u > 90deg at an admissible witness REFUTES lever a.
+
+      witness                                                      m max x_u (deg)    verdict
+      rem45_witness_d6_m155.npy                                  155     81.13166         ok
+      rem45_witness_d6_m169.npy                                  169     83.50290         ok
+      rem45_witness_d6_m188.npy                                  188     80.99263         ok
+      rem45_witness_d6_m198.npy                                  198     82.54548         ok
+      soakstock6_wit_bandA_m157_b9.npy                           157     81.25338         ok
+      walkpress1_zeta_rungtest1_wavemember_L2700_m188_r0F_b31.   188     77.55668         ok
+      PLANT: the same measurement on a deliberately NON-ADMISSIBLE claimant set (the 52 directions of rem45_witness_d6_m155.npy with yhat_1 > 0.20, which do not contain 0 in their hull) -> max x_u = 105.4277 deg -> CAUGHT
+      -> FIRES (pass).  Rule 20, in its own words: this is a statement about the witnesses BUILT so far; the THEOREM is the one-line convexity argument in certdp2_certdp.py's docstring, and these probes exist to refute it.
+
+  P3  THE CERTIFIED TWO-SPECIES BOUND AGAINST REAL CODES
+      TESTED INEQUALITY, IN WORDS: the certified two-species bound at (m, k, L0) -- k read from the blob's OWN norms -- is LESS THAN OR EQUAL TO that blob's measured E[FLOOR^6], and FLOOR = min(1/S, csc x_u) is a proven pointwise lower bound on rho-hat (twospec1 sec 1 Proposition FLOOR), so a violation means the relaxation over-charges a real code and the bound is no lower bound.
+      SCOPE: the committed d = 6 witnesses above, L0 = 2.30, 400000 uniform directions each, structural corner, hole t(2), nx = 1200, nU = 2400, obtuse = 'true', uncapped.
+
+      witness                                      m     k  bound[cert]   E[FLOOR^6]    verdict    no-charge
+      rem45_witness_d6_m155.npy                  155    32     2.051109     5.678898         ok     4.108338
+      rem45_witness_d6_m169.npy                  169    26     2.012862     6.683509         ok     4.166137
+      rem45_witness_d6_m188.npy                  188    24     1.968733     7.536756         ok     4.233464
+      rem45_witness_d6_m198.npy                  198     8     2.816660    10.491495         ok     4.264144
+      soakstock6_wit_bandA_m157_b9.npy           157    40     2.045021     5.042710         ok     4.117277
+      walkpress1_zeta_rungtest1_wavemember_L27   188   n/a            -            - DIRECTIONS ONLY (|y| = 1)
+      -> FIRES (pass)
+      RULE 19 PLANT, AND THIS PROBE'S RESOLUTION STATED RATHER THAN IMPLIED.  The probe fires on any bound inflated by a factor of 2.47 or more -- that is E[FLOOR^6]/bound at its TIGHTEST witness, soakstock6_wit_bandA_m157_b9.npy -- and on nothing smaller.  Planting a 3x inflation of the certified bound at that witness: 3x... -> CAUGHT (the probe can fail)
+      The DIAGNOSTIC column above is the same maximisation with the Lagrange budget charge lam*S_max DROPPED -- the unsound shortcut this construction exists to avoid.  It does NOT exceed E[FLOOR^6] at any witness, and that is NOT a pass: it means this comparison is too slack to detect that particular error, because the class bound sits 2.5x-5x below these members' own values (twospec1_TWOSPEC.md sec 7's 47%-74% split cost is most of that gap).  Stated so the check's silence is not read as its passing.
+
+  VERDICT: all three novel claims SURVIVE their falsifiers.
+  Rule 20, in its own words: these are statements about the trajectories, witnesses and directions BUILT here, not theorems about every feasible object.  The theorems are lever a's convexity line and lever b's summation by parts; these probes exist to refute them and did not.

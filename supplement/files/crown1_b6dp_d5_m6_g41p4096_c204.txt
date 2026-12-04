@@ -1,0 +1,45 @@
+### crown1_b6dp.py  CONTENT-HASH 75f08936cb9b81a5  (sha256[:16] of this file plus crown1_lib.py, extremal2_lib.py, extremal1_lib.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/crown1_b6dp.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992) through chain/cover5a_floor.py (read-only).  LANE CROWN1, agent crown1.
+### WOULD THE SIX-POINT CONTRACTION ROUTE CLOSE (5,6)@41.4096 deg census (2, 0, 4)?  The committed DP and cover at max(F_c, B6), where B6 is crown1_rank.py part C's best dominating rank-5 target union.
+### No wall-clock or environment datum in this file (rule 5); runtimes go to the log.
+
+GATE G-ORIENT (rule 19).  TESTED INEQUALITY, IN WORDS: the certified DP optimum minus its
+  certified slop, with the pointwise floor in force, is GREATER THAN OR EQUAL TO T(d);
+  'CLOSES' means that inequality HOLDS.  T(5) = 1.875000000.
+  verdict(0.500000 T) -> DOES NOT CLOSE                                    PASS
+  verdict(1.500000 T) -> CLOSES                                            PASS
+  verdict(1.000000 T) -> CLOSES                                            PASS
+  verdict(1.000000 T) -> DOES NOT CLOSE                                    PASS
+  floor=1.0 everywhere -> 1.671565 T, must CLEAR                           PASS
+  floor=0.0 everywhere -> 0.928605 T, must NOT clear                       PASS
+  the floor MOVES the DP: 1.0 minus 0.0 = +0.742960 T, must be > 0         PASS
+  G-ORIENT: PASS (7 checks, every one printed above; a check absent here did not run)
+
+SOURCE: chain/crown1_rank.txt part C, census (2, 0, 4).  Parsed 8 B6 samples at x = 25, 40, 45, 50, 55, 60, 70, 80 deg.
+        REFUSED and therefore CONTRIBUTING NOTHING: 30 deg, 35 deg (rule 11).
+
+  x(deg) | committed F_c |   B6 step | floor used | (B6 below F_c contributes nothing)
+    25.0 |      0.037187 |  0.035014 |   0.037187 |
+    30.0 |      0.063505 |  0.035014 |   0.063505 |
+    35.0 |      0.086797 |  0.035014 |   0.086797 |
+    40.0 |      0.107986 |  0.132527 |   0.132527 |
+    45.0 |      0.142923 |  0.182758 |   0.182758 |
+    50.0 |      0.177519 |  0.236818 |   0.236818 |
+    55.0 |      0.222063 |  0.296849 |   0.296849 |
+    60.0 |      0.273667 |  0.361770 |   0.361770 |
+    70.0 |      0.380254 |  0.498852 |   0.498852 |
+    80.0 |      0.510983 |  0.635245 |   0.635245 |
+    89.0 |      0.624142 |  0.635245 |   0.635245 |
+
+HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.20), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays), Rmax=2 in every cover call; the floor is max(committed F_c, B6 step) made non-decreasing and flattened beyond 90 deg.  NO sampling band applies here: B6 is a MAXIMUM over targets from crown1_rank.py part C (each target's union measured at n=4e6 there), not an envelope over members, so there is no min-over-K multiple-comparison exposure to guard.  B6 samples used: 8 at 25/40/45/50/55/60/70/80 deg; REFUSED and contributing nothing: 30/35.  Cell d=5 m=6 gamma=41.4096 census=(2,0,4).  VARIED: nU in [2400, 38400].
+TESTED INEQUALITY, IN WORDS: the certified DP optimum minus its certified slop, with the
+  pointwise floor max(committed F_c, B6 step), is GREATER THAN OR EQUAL TO T(5) = 1.875000000.
+  nU=  2400  B6 floor-alone 0.976745 T | B6 COVER 0.996208 T -> DOES NOT CLOSE (-0.003792 T) by 'ladder L0=2.20 budget k=2 R=2'  [103s]
+  nU= 38400  B6 floor-alone 0.980804 T | B6 COVER 1.000270 T -> CLOSES (margin +0.000270 T) by 'ladder L0=2.20 budget k=2 R=2'  [380s]
+
+  READING, with its direction: B6 comes from a DESCENT, so these are LOWER bounds on what
+  the six-point contraction route could deliver.  A CLOSES verdict is therefore a sound
+  positive signal -- the route would suffice, and what is owed is the PATH argument of
+  crown1_path.py section 2.4.  A DOES NOT CLOSE verdict is NOT a kill of the route.
+
+DONE -- crown1_b6dp terminal marker.

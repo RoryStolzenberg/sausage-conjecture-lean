@@ -1,0 +1,22 @@
+### certdp2_residue  CONTENT-HASH b30b49e7ce7ff614  (sha256[:16] over certdp2_residue.py + certdp2_certdp.py, its only project-local import)
+### NOT AN ENGINE: no bound is built here; the certified DP of certdp2_certdp.py (ENGINE CONTENT-HASH 368f8901b799170a) is called with levers a and b ON.
+### SCOPE, IN THE SAME BREATH AS THE VERDICT: gamma = arccos(3/4) at the structural corner, which is ONE-SIDED (grind741 sec 1.1: 'The DP run at gamma is a valid lower bound for every cell separated by at least gamma'); hole t(L_min); nx = 1200, nU = 2400; obtuse branch = the EXACT rho-hat = 1 (lencert1 Remark N0); levers a (G(90deg) = 1) and b (band-local slop) ON; arities = EVERY INTEGER in [d+1, 60] then a 1.30-geometric ladder to M(d).  BETWEEN LADDER POINTS NOTHING IS CERTIFIED: lencert1 sec 8's single-crossing assumption above m = 60 is inherited UNVERIFIED.
+### TESTED INEQUALITY, IN WORDS: Z*_lo MINUS the certified band-local slop is GREATER THAN OR EQUAL TO T(d).
+### ORIENTATION GATE (rule 19): the verdict routine is fed a planted bound of -1e9 and +1e9 and must report the violation with the sign the verdict uses.
+###   d = 18: planted -1e9 -> margin -1.000e+09 (NEGATIVE = 'FAILS to clear'); planted +1e9 -> +1.000e+09 (POSITIVE = 'CLEARS') -> FIRES (pass)
+==============================================================================
+
+   d   L_min    cap        M(d)      m1      m2     #clear  residue (swept arities that do NOT clear)
+  18   2.000  False     1072422      24 1072422         75  [19,23]
+  18   2.000   True     1072422      24 1072422         75  [19,23]
+  18   2.300  False     1072422      19 1072422         80  -
+  18   2.300   True     1072422      19 1072422         80  -
+  18   2.700  False     1072422      19 1072422         80  -
+  18   2.700   True     1072422      19 1072422         80  -
+
+  THE RESIDUE SENTENCE, PER DIMENSION, AT CERTIFIED GRADE WITH LEVERS a AND b ON
+
+  d = 18:
+    far cap none : L>=2.00: [19,23] | L>=2.30: EMPTY | L>=2.70: EMPTY
+    far cap sqrt2: L>=2.00: [19,23] | L>=2.30: EMPTY | L>=2.70: EMPTY
+    SENTENCE: touching-neighbour cells at the arities listed above are the only (H1) sliver cells at d = 18 that the length-aware DP does not certify, AMONG THE ARITIES SWEPT (rule 20: a statement about the swept ladder, not about what exists between its points above m = 60, and not about what other constructions could produce).

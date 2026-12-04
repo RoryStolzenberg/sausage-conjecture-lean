@@ -1,0 +1,73 @@
+# chain/stk27read_rerun.py  CONTENT-HASH 68b4661ea5da48b7  cell=d7m4_L200 d=7 m=4 L_min=2.00  (this driver plus pointfix2_pltree.py and every project-local module it imports)
+# ENGINE NOW: chain/pointfix2_pltree.py CONTENT-HASH 590796384122b9ee; the banked shards' engine: a074f5833c61ccd6 (= git 48323852); DIFFERENT: fold1 187098da + keyfix1 aeccde59 -- this is a re-derivation at the REPAIRED engine
+# TABLE MODULES NOW: smalldesign3_lcds2.py 8544a3564bf7009d; smalldesign2_lcds.py 7b03e28d983a5aba; thetacert1_theta_cert_v2.py file sha16 aa37e7774423617d
+# HELD (rule 19): NB=16 NS=1024 NPSI=16000 NR=1201 theta_tol=0.002 EXACT_K=16 LIFT_EXACT_MAX=14 filter=on exact=on lift=on empty=on lipmode=both lip=iden,neg cellroot=on maxdepth=60 maxbox=3000000 maxsec=3600 probe_every=4 slop_every=8 stall=on level k=9 -- the stk27_PS shard command line's settings (soak_jobs.tsv row stk27_PS_d7m4_L200_k9-0); sampler N_angle=20000 N_gauss=20000 seed=20260924
+# THE TESTED INEQUALITY, IN WORDS: 'I_lo at the box's LOWER pair angles, small caps at L_min plus the norm lift (exact per-pair AND Lemma LIFT, componentwise minimum), is at least (1 - theta_lo)(T(d) - 1), theta_lo the certified Plackett lower bound at the box's UPPER-angle corner'; a box CLEARS iff that holds; CERTIFIED iff no box is left.
+
+== (1) INDEPENDENT AGGREGATION of the committed shards chain/pointfix2_stk27_PS_d7m4_L200_k9-*.txt
+  manifest rows n=19; shards parsed=19; header/terminal hash pairs seen=[('a074f5833c61ccd6', 'a074f5833c61ccd6')]; shards FAILING any of [header hash == terminal enginehash == a074f5833c61ccd6, verdict CERTIFIED, subtree==9:i/19, cell triple, tag]: 0  -> ALL 75-CLASS CHECKS PASS at this cell
+
+== (2) gamma_1 RECOMPUTED from chain/pointfix2_dec_d7m4.txt (@DEC rows, decision column hole NONE FWon obtuse true, both far caps)
+  far cap fc=0: 8 grid rows, gamma_1 = 54.0 deg (ratio 1.002428 there)
+  far cap fc=1: 8 grid rows, gamma_1 = 54.0 deg (ratio 1.002428 there)
+  gamma_1 = max over far caps = 54.0 deg; manifest's cap (max over rows of min over pairs of the upper angle) = 54.0000 deg -> AGREE
+
+# d=7 T=[2.1875000000, 2.1875000000]; theta_A = T(1 - z)/(T - 1) = 0.160845 with z = 0.912684 read by sd2.dp_table() from chain/soakstock19_agg_G5.txt (file sha16 4296df77606061dc) -- Lemma U-prime's threshold, a dependency of half (B) the delivery text does not name; column (5b) below ablates it
+
+== (3) LEVEL-9 LIVE SET REBUILT at the repaired engine (P.build_level, the code path write_manifest uses; nothing written)
+# EMPTY depth=8 discarded=2 of 28 boxes -- no Gram of unit vectors lies in this box: a triple violates the spherical triangle inequality, one lower angle exceeding the sum of the other two upper angles (T2); running totals T1=0 T2=2 X=0 FLOOR=0 kept=87
+  committed manifest: 19 boxes; rebuilt at the repaired engine: 19 boxes; in both: 19; only in the committed manifest: 0 []; only in the rebuild: 0 [] -> IDENTICAL PARTITIONS
+
+== (4) COVERAGE of the capped root by the NO-CLEARING level-9 partition (this file's replay of the split rule on the engine's own capped_cell_root / box_empty / prune_orbits)
+  no-clearing partition at depth 9: 107 canonical boxes, 36 discarded as EMPTY along the way; rebuilt live set subset of it: True; committed manifest subset of it: True
+  sampled Grams in the capped root: 40000 (20000 angle-uniform, PD-accepted 20000 of 217088 draws; 20000 Gaussian-direction); min pair angle ranges over [41.410, 54.000] deg, max pair angle over [53.031, 177.507] deg (rule 19: the sampler ranges over the root, not a corner of it)
+  COVERAGE: 40000 of 40000 sampled Grams lie in some partition box under some relabeling; UNCOVERED = 0; in more than one box (boundaries/overlaps) = 21159 -> NO GAP FOUND BY THIS SAMPLE
+  PLANT: partition box [0] dropped -> 36 of the first 4000 sampled Grams become UNCOVERED (DISCRIMINATING: the sampler sees a missing box)
+  partition boxes NOT in the rebuilt live set: 88; of these, at depth 0 under the repaired bound: CLEAR by the bound = 88, discharged by Lemma U-prime = 0, FAIL = 0 -> every box outside the live set clears, so live set + cleared boxes + empties = the root
+
+== (5) EVERY SUBTREE of the rebuilt live set RUN TO COMPLETION at the repaired engine, (5a) Lemma U-prime ON (theta_A=0.1608) and (5b) OFF (theta_A=None)
+  [5a-UprimeON] subtree 9:0/19 -> CERTIFIED depth=5 boxes=26 reason=live set empty worst_margin=-0.01773 T
+  [5a-UprimeON] subtree 9:1/19 -> CERTIFIED depth=5 boxes=13 reason=live set empty worst_margin=-0.01557 T
+  [5a-UprimeON] subtree 9:2/19 -> CERTIFIED depth=7 boxes=23 reason=live set empty worst_margin=-0.00683 T
+  [5a-UprimeON] subtree 9:3/19 -> CERTIFIED depth=7 boxes=27 reason=live set empty worst_margin=-0.00669 T
+  [5a-UprimeON] subtree 9:4/19 -> CERTIFIED depth=4 boxes=8 reason=live set empty worst_margin=-0.01592 T
+  [5a-UprimeON] subtree 9:5/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.02015 T
+  [5a-UprimeON] subtree 9:6/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.01041 T
+  [5a-UprimeON] subtree 9:7/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00106 T
+  [5a-UprimeON] subtree 9:8/19 -> CERTIFIED depth=2 boxes=5 reason=live set empty worst_margin=-0.00167 T
+  [5a-UprimeON] subtree 9:9/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00146 T
+  [5a-UprimeON] subtree 9:10/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00574 T
+  [5a-UprimeON] subtree 9:11/19 -> CERTIFIED depth=3 boxes=5 reason=live set empty worst_margin=-0.01138 T
+  [5a-UprimeON] subtree 9:12/19 -> CERTIFIED depth=3 boxes=6 reason=live set empty worst_margin=-0.01138 T
+  [5a-UprimeON] subtree 9:13/19 -> CERTIFIED depth=2 boxes=4 reason=live set empty worst_margin=-0.01083 T
+  [5a-UprimeON] subtree 9:14/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00091 T
+  [5a-UprimeON] subtree 9:15/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00091 T
+  [5a-UprimeON] subtree 9:16/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00545 T
+  [5a-UprimeON] subtree 9:17/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00563 T
+  [5a-UprimeON] subtree 9:18/19 -> CERTIFIED depth=1 boxes=2 reason=live set empty worst_margin=-0.00091 T
+  [5a-UprimeON] TALLY over 19 subtrees: {'CERTIFIED': 19} -> HALF (B) CERTIFIED AT THE REPAIRED ENGINE
+  [5b-UprimeOFF] subtree 9:0/19 -> CERTIFIED depth=9 boxes=60 reason=live set empty worst_margin=-0.00755 T
+  [5b-UprimeOFF] subtree 9:1/19 -> CERTIFIED depth=7 boxes=17 reason=live set empty worst_margin=-0.00020 T
+  [5b-UprimeOFF] subtree 9:2/19 -> CERTIFIED depth=7 boxes=23 reason=live set empty worst_margin=-0.00683 T
+  [5b-UprimeOFF] subtree 9:3/19 -> CERTIFIED depth=7 boxes=27 reason=live set empty worst_margin=-0.00669 T
+  [5b-UprimeOFF] subtree 9:4/19 -> CERTIFIED depth=4 boxes=8 reason=live set empty worst_margin=-0.01592 T
+  [5b-UprimeOFF] subtree 9:5/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.02015 T
+  [5b-UprimeOFF] subtree 9:6/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.01041 T
+  [5b-UprimeOFF] subtree 9:7/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00106 T
+  [5b-UprimeOFF] subtree 9:8/19 -> CERTIFIED depth=2 boxes=5 reason=live set empty worst_margin=-0.00167 T
+  [5b-UprimeOFF] subtree 9:9/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00146 T
+  [5b-UprimeOFF] subtree 9:10/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00574 T
+  [5b-UprimeOFF] subtree 9:11/19 -> CERTIFIED depth=3 boxes=5 reason=live set empty worst_margin=-0.01138 T
+  [5b-UprimeOFF] subtree 9:12/19 -> CERTIFIED depth=3 boxes=6 reason=live set empty worst_margin=-0.01138 T
+  [5b-UprimeOFF] subtree 9:13/19 -> CERTIFIED depth=2 boxes=4 reason=live set empty worst_margin=-0.01083 T
+  [5b-UprimeOFF] subtree 9:14/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00091 T
+  [5b-UprimeOFF] subtree 9:15/19 -> CERTIFIED depth=4 boxes=9 reason=live set empty worst_margin=-0.00091 T
+  [5b-UprimeOFF] subtree 9:16/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00545 T
+  [5b-UprimeOFF] subtree 9:17/19 -> CERTIFIED depth=1 boxes=3 reason=live set empty worst_margin=-0.00563 T
+  [5b-UprimeOFF] subtree 9:18/19 -> CERTIFIED depth=1 boxes=2 reason=live set empty worst_margin=-0.00091 T
+  [5b-UprimeOFF] TALLY over 19 subtrees: {'CERTIFIED': 19} -> HALF (B) CERTIFIED AT THE REPAIRED ENGINE  [ablation: with Lemma U-prime OFF the verdict is UNCHANGED, so theta_A / soakstock19's z is NOT load-bearing for this cell]
+
+== (6) ORIENTATION at the repaired engine on the capped root (maxdepth 2; the plant multiplies the target)
+  target x 1e6 -> NOT_DECIDED worst margin -542856.750 T (must be NOT_DECIDED and NEGATIVE: True); target x 1e-6 -> CERTIFIED (must be CERTIFIED: True); true target at depth 2 -> NOT_DECIDED worst margin -0.15021 T; the plant MOVED the worst margin by 542856.600 T
+
+# VERDICT LINE cell=d7m4_L200: committed-shard audit PASS; gamma_1 54.0 deg agrees with the manifest cap; level-9 partition IDENTICAL between the banked engine and the repaired one; coverage sample uncovered=0, boxes outside the live set failing at depth 0 = 0; repaired-engine subtrees: {'5a-UprimeON': {'CERTIFIED': 19}, '5b-UprimeOFF': {'CERTIFIED': 19}} -> HALF (B) RE-DERIVED CERTIFIED at engine 590796384122b9ee with and without Lemma U-prime

@@ -1,0 +1,22 @@
+### certdp2_residue  CONTENT-HASH b30b49e7ce7ff614  (sha256[:16] over certdp2_residue.py + certdp2_certdp.py, its only project-local import)
+### NOT AN ENGINE: no bound is built here; the certified DP of certdp2_certdp.py (ENGINE CONTENT-HASH 368f8901b799170a) is called with levers a and b ON.
+### SCOPE, IN THE SAME BREATH AS THE VERDICT: gamma = arccos(3/4) at the structural corner, which is ONE-SIDED (grind741 sec 1.1: 'The DP run at gamma is a valid lower bound for every cell separated by at least gamma'); hole t(L_min); nx = 1200, nU = 2400; obtuse branch = the EXACT rho-hat = 1 (lencert1 Remark N0); levers a (G(90deg) = 1) and b (band-local slop) ON; arities = EVERY INTEGER in [d+1, 60] then a 1.30-geometric ladder to M(d).  BETWEEN LADDER POINTS NOTHING IS CERTIFIED: lencert1 sec 8's single-crossing assumption above m = 60 is inherited UNVERIFIED.
+### TESTED INEQUALITY, IN WORDS: Z*_lo MINUS the certified band-local slop is GREATER THAN OR EQUAL TO T(d).
+### ORIENTATION GATE (rule 19): the verdict routine is fed a planted bound of -1e9 and +1e9 and must report the violation with the sign the verdict uses.
+###   d = 26: planted -1e9 -> margin -1.000e+09 (NEGATIVE = 'FAILS to clear'); planted +1e9 -> +1.000e+09 (POSITIVE = 'CLEARS') -> FIRES (pass)
+==============================================================================
+
+   d   L_min    cap        M(d)      m1      m2     #clear  residue (swept arities that do NOT clear)
+  26   2.000  False   232455004      43 110926581         50  [27,42] U [44,45] U 489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 144204555 U 187465922 U 232455004
+  26   2.000   True   232455004      43 110926581         50  [27,42] U [44,45] U 489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 144204555 U 187465922 U 232455004
+  26   2.300  False   232455004      27 232455004         62  827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 120923 U 157200 U 204360 U 265668 U 345368 U 448978 U 583672 U 758773 U 986405 U 1282327 U 1667025
+  26   2.300   True   232455004      27 232455004         92  -
+  26   2.700  False   232455004      27 232455004         53  1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 120923 U 157200 U 204360 U 265668 U 345368 U 448978 U 583672 U 758773 U 986405 U 1282327 U 1667025 U 2167132 U 2817271 U 3662453 U 4761189 U 6189545 U 8046409 U 10460332 U 13598431 U 17677961 U 22981349
+  26   2.700   True   232455004      27 232455004         92  -
+
+  THE RESIDUE SENTENCE, PER DIMENSION, AT CERTIFIED GRADE WITH LEVERS a AND b ON
+
+  d = 26:
+    far cap none : L>=2.00: [27,42] U [44,45] U 489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 144204555 U 187465922 U 232455004 | L>=2.30: 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 120923 U 157200 U 204360 U 265668 U 345368 U 448978 U 583672 U 758773 U 986405 U 1282327 U 1667025 | L>=2.70: 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 120923 U 157200 U 204360 U 265668 U 345368 U 448978 U 583672 U 758773 U 986405 U 1282327 U 1667025 U 2167132 U 2817271 U 3662453 U 4761189 U 6189545 U 8046409 U 10460332 U 13598431 U 17677961 U 22981349
+    far cap sqrt2: L>=2.00: [27,42] U [44,45] U 489 U 636 U 827 U 1075 U 1398 U 1817 U 2362 U 3071 U 3992 U 5190 U 6747 U 8772 U 11403 U 14824 U 19271 U 25052 U 32568 U 42338 U 55040 U 71552 U 93018 U 144204555 U 187465922 U 232455004 | L>=2.30: EMPTY | L>=2.70: EMPTY
+    SENTENCE: touching-neighbour cells at the arities listed above are the only (H1) sliver cells at d = 26 that the length-aware DP does not certify, AMONG THE ARITIES SWEPT (rule 20: a statement about the swept ladder, not about what exists between its points above m = 60, and not about what other constructions could produce).

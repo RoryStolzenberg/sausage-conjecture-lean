@@ -1,0 +1,125 @@
+# LANE SOAKSTOCK15 -- THE d = 5 HOLE-0 COLUMN AT THE COMMITTED OBTUSE KERNEL
+# GENERATOR chain/soakstock15_h0drive.py over ENGINE chain/certdp2_certdp.py, imported READ-ONLY
+# DRIVER+ENGINE CONTENT-HASH 79ed480a7591d6c2  (sha256[:16] of soakstock15_h0drive.py plus certdp2_certdp.py, the only project-local module it imports)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+# No wall-clock or environment datum appears in this file (rule 5); the content hash is deterministic provenance, not environment.
+==============================================================================
+
+WHY THE COMMITTED KERNEL IS SOUND AT THESE CELLS, AND WHAT THIS IS
+NOT A STATEMENT ABOUT.  A (Hyp) band cell is FLAT and ADMISSIBLE:
+admissibility puts 0 in the convex hull of the claimant directions,
+so there is NO OBTUSE DIRECTION to price and the committed kernel
+value c = 2^(d/2) = 5.657 is a valid lower bound there.  That is the
+whole licence for the 'committed' columns below.
+IT IS NOT A STATEMENT ABOUT POINTED CELLS.  bridge1_BRIDGE.md sec 5's
+Lemma U transfers a two-species row to a POINTED cell only for
+1 <= c <= T(5) = 1.875, and the committed c = 5.657 is ABOVE that, so
+a committed-kernel row says nothing about a pointed vertex cell.  The
+c = 1 columns are printed beside for exactly that reason: they are the
+ones that transfer, and they are band D5A's column through a
+DIFFERENT ENGINE.
+
+THE HOLE CONVENTION, because it decides whether this file measures the
+right object.  certdp2_certdp.dp() removes the (HL) constraint when
+`t is None` -- both the ceiling and the DONE mask are guarded by it --
+so dp(t=None) IS hole 0.  But certdp2_certdp.row(), the only wrapper,
+does `t = T_HOLE(L) if t is None else t` BEFORE calling dp(), so
+row(t=None) is hole t(L) and THE HOLE-0 COLUMN IS UNREACHABLE THROUGH
+row().  This driver calls dp() DIRECTLY for the hole-0 rows and uses
+row() unchanged for the hole-t(L) rows.  t = 0.0 IS NOT HOLE 0 HERE
+and is never passed: dp() sets theta0 = acos(t), so 0.0 would give a
+BINDING 90 deg ceiling -- a third object, neither hole (rule 11).
+
+== ORIENTATION GATE (rule 19), run BEFORE any cell ==
+   THE TESTED INEQUALITY, IN WORDS: 'the certified DP optimum Z*_lo
+   MINUS its certified slop is GREATER THAN OR EQUAL TO
+   T(5) = 1.8750000'.  Reported as a ratio to T(5),
+   so the tested number is 'ratio >= 1'.
+   planted         0.500000 ->    FAILS  (required    FAILS)  ok
+   planted         1.500000 ->   CLEARS  (required   CLEARS)  ok
+   planted         0.999999 ->    FAILS  (required    FAILS)  ok
+   planted         1.000001 ->   CLEARS  (required   CLEARS)  ok
+   planted   None (absence) ->  REFUSED  (required  REFUSED)  ok
+   ORIENTATION GATE: PASS
+
+== RULER R1 -- BAND D5A REPRODUCED ACROSS ENGINES (rule 7) ==
+   SCOPE, and these are D5A's settings PINNED here, not this row's
+   (the annex: a ruler runs at the settings that produced the
+   COMMITTED number): d = 5, gamma = arccos(3/4), L0 = 2.00,
+   obtuse = 'true' (c = 1), nx = 1200, nU = 2400, levers a and b
+   OFF, both far-cap readings.  Primary: band D5A's shards,
+   generator soakstock12_drive2.py DRIVER+ENGINE content hash
+   29060360a7301b13, aggregate soakstock15_agg_stk14_D5A.txt.
+   D5A's (W1) hole-0 column reads ALL at m = 47 and `-` at m = 48;
+   `-` is that driver's own word for 'not even k = 0 clears'.
+   hole 0, cap none , m = 47: ratio = 1.004948 ->  CLEARS  (D5A says  CLEARS)  ok
+   hole 0, cap none , m = 48: ratio = 0.997248 ->   FAILS  (D5A says   FAILS)  ok
+   hole 0, cap sqrt2, m = 47: ratio = 1.004948 ->  CLEARS  (D5A says  CLEARS)  ok
+   hole 0, cap sqrt2, m = 48: ratio = 0.997248 ->   FAILS  (D5A says   FAILS)  ok
+   hole t(2), cap none , m = 48: Z-slop = 1.967421  (D5A prints 1.967421)  ok
+   hole t(2), cap sqrt2, m = 48: Z-slop = 1.967421  (D5A prints 1.967421)  ok
+   RULER R1: PASS
+
+== RULER R2 -- certdp1's COMMITTED d = 5 ROW REPRODUCED (rule 7) ==
+   SCOPE, PINNED to certdp1's settings and not this row's:
+   d = 5, m = 17 (that file's own m1), L_min = 2.000,
+   obtuse = 'committed' (c = 2^(d/2)), hole t(L) -- the engine's own
+   default -- gamma = arccos(3/4), nx = 1200, nU = 2400, levers a
+   and b OFF, both far-cap readings.  Primary: certdp1_sweep_d5.txt,
+   engine content hash 60160c224ab5b2ff, columns m1 and Z-slop@m1.
+   THE RANGE THE QUOTED BOUND IS TAKEN OVER (rule 19's quantifier
+   clause): m1 is the SMALLEST SWEPT ARITY THAT CLEARS over that
+   file's swept set, and Z-slop@m1 is the bound AT that arity.
+   cap none : Z-slop = 1.883062  (certdp1 prints 1.883062; |diff| tol 5e-06)  ok
+   cap sqrt2: Z-slop = 1.883062  (certdp1 prints 1.883062; |diff| tol 5e-06)  ok
+   RULER R2: PASS
+
+==============================================================================
+THE TESTED INEQUALITY, IN WORDS, EVERY ROW: the certified DP optimum
+Z*_lo MINUS its certified slop is GREATER THAN OR EQUAL TO
+T(5) = 1.8750000.  Every entry below is that quantity
+DIVIDED BY T(5), so the tested number is 'entry >= 1'.  This is the
+ONE-SPECIES row: k = 0, no budget charge, no Proposition RUNG.
+
+HELD AT ONE SETTING ON EVERY ROW OF THIS FILE and therefore invisible
+to every column of it (rule 19's held-parameter clause): d = 5;
+gamma FIXED at the STRUCTURAL CORNER arccos(3/4) = 41.4096 deg, which is ONE-SIDED --
+grind741_GRIND741.md sec 1.1 (grepped for the symbol gamma): 'The DP
+run at gamma is a valid lower bound for every cell separated by at
+least gamma', and the RANGE that bound is taken over is EVERY CELL
+SEPARATED BY AT LEAST gamma;  grid nx = 1200, nU = 2400;  mode
+'cert';  k = 0.  A cross-lane run varying one of these from OUTSIDE
+is the only check that can see them.
+
+COLUMNS.  'c1' is obtuse 'true' (c = 1), 'cC' is obtuse 'committed'
+(c = 2^(d/2)).  'h0' is hole 0, 'hT' is hole t(L).  'L0' is levers a
+and b OFF, 'L1' is both ON.  A REFUSED cell prints 'REFUSED' and is
+never a number (rule 11).
+
+--- L_min = 2.00;  far cap none ---
+     m   c1 h0 L0   c1 h0 L1   cC h0 L0   cC h0 L1 |   cC hT L0   cC hT L1 |  cC h0 verdict
+    48    0.99725    0.99755    0.99481    0.99755 |    1.04685    1.04960 |          FAILS
+    49    0.98986    0.99015    0.98742    0.99015 |    1.04085    1.04359 |          FAILS
+
+--- L_min = 2.00;  far cap sqrt2 ---
+     m   c1 h0 L0   c1 h0 L1   cC h0 L0   cC h0 L1 |   cC hT L0   cC hT L1 |  cC h0 verdict
+    48    0.99725    0.99755    0.99481    0.99755 |    1.04685    1.04960 |          FAILS
+    49    0.98986    0.99015    0.98742    0.99015 |    1.04085    1.04359 |          FAILS
+
+==============================================================================
+SCOPE RANGED OVER, IN THE SAME BREATH AS THE VERDICT (rule 19's
+scope-reporting clause):
+  arities 48..49 (2 of 2 integers present);  L_min [2.0];
+  far-cap readings ['none', 'sqrt2'];
+  hole columns [0, t(L)];  obtuse branches ['true', 'committed'];
+  levers a+b [OFF, ON].
+  Cells the engine REFUSED: 0 (reported as REFUSED, never as
+  a number).
+
+RULE 20, IN ITS OWN WORDS: this is a statement about the (m, L_min,
+cap, hole, kernel, lever) settings SWEPT, not about what exists
+between them, and NOT a claim that any residual cell is inhabited.
+A row that does not clear is the ABSENCE OF A CERTIFICATE, never a
+claim that the obligation fails there.
+
+DONE -- soakstock15_h0drive terminal marker.

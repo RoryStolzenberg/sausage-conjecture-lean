@@ -1,0 +1,254 @@
+# generator chain/subm1_qmcert.py   CONTENT-HASH 824985b4e66da46e   (sha256[:16] over subm1_qmcert.py + subcert1_qdcert.py + corner1_iv.py + corner1_cornercert.py + mcfloor1e_dp_v2.py + spread1_kill.py + isoper2_price.py -- this file plus every project-local module it imports, transitively, computed at run start)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.  Dossier: chain/subm1_SUBM.md.
+# LANE SUBM1: a CERTIFIED two-sided enclosure of G_{Q_m}(x) on S^(d-1) for m <= d -- the floor of Lemma SUB-m AND, on C_ALL / the pointed W1 row, the pointwise class infimum itself.  A thin driver over subcert1_qdcert.qd_profile(d, k=m).
+# Every row below is [certified] unless its own line says otherwise.  MC rows (R4) are RULERS, not inputs.
+# HELD, PRINTED IN EVERY LINE (rule 19): gamma = 0.72273424781341566 rad = 41.409622109 deg = radians(degrees(mcfloor1e_dp_v2.GAMMA_STRUCT)), gapfill18_drive.raw()'s exact float (NOT the rounded 41.4096 deg of spread1/subcert1), rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000000000000000000, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [the lever_a-ON grid is its first 960 nodes plus pi/2 = node 960, a SUBSET], M = 2000001 nodes per recursion level, reductions priced at Mc = 200001, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path; d in [5, 6, 7, 8, 9, 10, 11, 12, 13], m in the residue windows {5: (4, 5), 6: (4, 5, 6), 7: (4, 5, 6, 7), 8: (4, 5, 6), 9: (4, 5, 6), 10: (4, 5), 11: (4,), 12: (4,), 13: (4,)}
+# No wall-clock or environment datum in this file (rule 5); runtimes in chain/subm1_logs/.
+
+== GATE P1 (orientation, rule 19), on the EXACT comparison every verdict below uses ==
+   tested inequality, IN WORDS: 'the certified enclosure [Glo, Ghi] CONTAINS the comparand v', i.e. Glo <= v AND v <= Ghi; a comparand outside is reported OUTSIDE with the side named.
+     comparand 0.305 vs [0.30, 0.31] -> CONTAINED (want CONTAINED)
+     comparand 0.290 vs [0.30, 0.31] -> OUTSIDE (want OUTSIDE)
+     comparand 0.320 vs [0.30, 0.31] -> OUTSIDE (want OUTSIDE)
+   both signs correct -> PASS; the deliberately false comparands MOVED the verdict from CONTAINED to OUTSIDE by 0.01 and 0.01 in G.
+
+== RULER R1 (RAN): CROSS-LANE, CERTIFIED vs CERTIFIED, at k < d.  corner1_cornercert.corner_profile (agent `corner1`, an independent derivation and implementation of the same recursion, hard-coded at rho_0 = 1/2) against subcert1's qd_profile at rho_0 = 1/2, i.e. gamma = 60 deg, at the (d, k) SHAPES of this lane's residue. Threshold-free: the two enclosures must OVERLAP at every node. ==
+   d= 5 k=4 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +9.104e-15 (want >= 0) -> AGREE ; max midpoint difference 7.385e-11 ; widths 5.620e-05 vs 5.620e-05
+   d= 7 k=4 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +1.177e-14 (want >= 0) -> AGREE ; max midpoint difference 1.249e-10 ; widths 8.265e-05 vs 8.265e-05
+   d= 7 k=5 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +1.465e-14 (want >= 0) -> AGREE ; max midpoint difference 1.544e-10 ; widths 1.585e-04 vs 1.585e-04
+   d= 9 k=6 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +1.754e-14 (want >= 0) -> AGREE ; max midpoint difference 2.408e-10 ; widths 3.807e-04 vs 3.807e-04
+   d=10 k=5 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +5.462e-14 (want >= 0) -> AGREE ; max midpoint difference 2.445e-10 ; widths 2.216e-04 vs 2.216e-04
+   d=13 k=4 M=200001 over 70 nodes s in [-0.9990, 0.9962]: min overlap +1.577e-14 (want >= 0) -> AGREE ; max midpoint difference 2.837e-10 ; widths 1.338e-04 vs 1.338e-04
+   R1 scope: six (d, k) pairs with k < d, rho_0 = 1/2 ONLY (corner1 admits no other).  It checks the k < d recursion path, the panel algebra and the arithmetic; it does NOT check the rho-generalisation, which R3-R5 do.
+
+== THE CERTIFIED ENCLOSURES at M = 2000001, one per residue pair, with the RULE-13 COST of both reductions at Mc = 200001 (both sides at the same Mc) ==
+   HELD, PRINTED IN EVERY LINE (rule 19): gamma = 0.72273424781341566 rad = 41.409622109 deg = radians(degrees(mcfloor1e_dp_v2.GAMMA_STRUCT)), gapfill18_drive.raw()'s exact float (NOT the rounded 41.4096 deg of spread1/subcert1), rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000000000000000000, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [the lever_a-ON grid is its first 960 nodes plus pi/2 = node 960, a SUBSET], M = 2000001 nodes per recursion level, reductions priced at Mc = 200001, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path; d in [5, 6, 7, 8, 9, 10, 11, 12, 13], m in the residue windows {5: (4, 5), 6: (4, 5, 6), 7: (4, 5, 6, 7), 8: (4, 5, 6), 9: (4, 5, 6), 10: (4, 5), 11: (4,), 12: (4,), 13: (4,)}
+      d   m   max width     mean w   median w   cost_gam cost_node  nclip    x(G=1)  support residual per level
+      5   4   6.305e-06  1.503e-06  9.816e-07   3.79e-11  0.00e+00      0   154.34 deg  [5.55e-16 3.29e-07 1.08e-06 3.17e-06]
+      5   5   1.160e-05  2.607e-06  1.608e-06   5.70e-11  0.00e+00      0   153.43 deg  [0.00e+00 1.63e-07 7.89e-07 1.68e-06 6.32e-06]
+      6   4   7.866e-06  1.787e-06  1.007e-06   2.71e-11  0.00e+00      0   154.34 deg  [3.33e-16 4.61e-07 1.44e-06 3.95e-06]
+      6   5   1.520e-05  3.205e-06  1.673e-06   3.18e-11  0.00e+00      0   153.43 deg  [5.55e-16 3.25e-07 1.03e-06 2.85e-06 7.65e-06]
+      6   6   2.801e-05  5.527e-06  2.680e-06   3.81e-11  0.00e+00      0   152.84 deg  [0.00e+00 1.64e-07 7.67e-07 1.58e-06 5.57e-06 1.36e-05]
+      7   4   9.146e-06  1.983e-06  9.414e-07   4.46e-11  0.00e+00      0   154.34 deg  [6.66e-16 5.55e-07 1.72e-06 4.59e-06]
+      7   5   1.818e-05  3.660e-06  1.591e-06   7.12e-11  0.00e+00      0   153.43 deg  [3.33e-16 4.52e-07 1.36e-06 3.59e-06 9.15e-06]
+      7   6   3.470e-05  6.546e-06  2.597e-06   1.05e-10  0.00e+00      0   152.84 deg  [5.55e-16 3.22e-07 9.93e-07 2.66e-06 6.88e-06 1.75e-05]
+      7   7   6.435e-05  1.152e-05  4.178e-06   1.36e-10  0.00e+00      0   152.42 deg  [0.00e+00 1.65e-07 7.53e-07 1.51e-06 5.10e-06 1.21e-05 3.34e-05]
+      8   4   1.030e-05  2.192e-06  9.098e-07   2.92e-11  0.00e+00      0   154.34 deg  [5.55e-16 6.49e-07 1.98e-06 5.17e-06]
+      8   5   2.076e-05  4.088e-06  1.528e-06   3.54e-11  0.00e+00      0   153.43 deg  [6.66e-16 5.44e-07 1.64e-06 4.21e-06 1.04e-05]
+      8   6   4.046e-05  7.442e-06  2.492e-06   4.13e-11  0.00e+00      0   152.84 deg  [3.33e-16 4.46e-07 1.32e-06 3.37e-06 8.34e-06 2.04e-05]
+      9   4   1.130e-05  2.331e-06  8.141e-07   4.75e-11  0.00e+00      0   154.34 deg  [9.99e-16 7.18e-07 2.19e-06 5.66e-06]
+      9   5   2.305e-05  4.419e-06  1.382e-06   7.84e-11  0.00e+00      0   153.43 deg  [5.55e-16 6.34e-07 1.89e-06 4.77e-06 1.16e-05]
+      9   6   4.547e-05  8.163e-06  2.270e-06   1.13e-10  0.00e+00      0   152.84 deg  [6.66e-16 5.36e-07 1.59e-06 3.97e-06 9.61e-06 2.29e-05]
+     10   4   1.226e-05  2.507e-06  7.796e-07   3.06e-11  0.00e+00      0   154.34 deg  [8.88e-16 7.94e-07 2.40e-06 6.14e-06]
+     10   5   2.512e-05  4.764e-06  1.304e-06   4.04e-11  0.00e+00      0   153.43 deg  [9.99e-16 7.02e-07 2.09e-06 5.25e-06 1.26e-05]
+     11   4   1.311e-05  2.622e-06  6.846e-07   4.91e-11  0.00e+00      0   154.34 deg  [1.11e-15 8.51e-07 2.58e-06 6.57e-06]
+     12   4   1.396e-05  2.778e-06  6.545e-07   3.10e-11  0.00e+00      0   154.34 deg  [9.99e-16 9.17e-07 2.76e-06 6.99e-06]
+     13   4   1.470e-05  2.875e-06  5.658e-07   5.09e-11  0.00e+00      0   154.34 deg  [1.22e-15 9.67e-07 2.91e-06 7.36e-06]
+   (cost_gam: max |Glo(rho_0) - Glo(rho_0 - 1 ulp)| over the 1200 nodes, the gamma reduction gamma' <= gamma, sound by Lemma SUB-m applied to Q_m(gamma) itself; cost_node: max |Glo(s_hi) - Glo(s_lo)|, the node reduction; nclip: nodes where the raw Glo exceeded 1; x(G=1) = arccos s0(m, rho_0), the support identity's angle above which G_{Q_m} == 1 -- a THEOREM, not a clamp.)
+   npz written: chain/subm1_qmfloor.npz (keys xg, gam, glo_d<d>_m<m>, ghi_d<d>_m<m>)
+
+== RULER R2 (RAN): the SAME code path at k = d against subcert1_qdfloor.npz (agent `subcert1`, M = 2000001), TWO WAYS.  (a) subcert1 priced at the ROUNDED gamma = 41.4096 deg (rho_0 = 0.75000025523528990323), this lane at the residue's gamma (rho_0 = 0.75000000000000000000); the two x-grids share nodes 960..1199 EXACTLY (those do not depend on gamma), so at the 240 common nodes the two enclosures must agree to within the rho-sensitivity of the difference in rho_0 (-2.552e-07) -- want max |diff| <= 2e-6.  (b) At d = 5, RECOMPUTED here at subcert1's exact rho_0 and grid: want BIT-IDENTICAL, a check on this driver's wiring. ==
+   (a) d = m = 5 at the 240 common nodes: max |Glo - subcert1 Glo| = 1.212e-07, max |Ghi - subcert1 Ghi| = 1.217e-07 -> AGREE within the rho difference
+   (a) d = m = 6 at the 240 common nodes: max |Glo - subcert1 Glo| = 1.293e-07, max |Ghi - subcert1 Ghi| = 1.293e-07 -> AGREE within the rho difference
+   (a) d = m = 7 at the 240 common nodes: max |Glo - subcert1 Glo| = 1.352e-07, max |Ghi - subcert1 Ghi| = 1.345e-07 -> AGREE within the rho difference
+   (b) d = m = 5 recomputed at subcert1's rho_0 = 0.75000025523528990323 and grid: max |Glo - subcert1 Glo| = 0.000e+00, max |Ghi - subcert1 Ghi| = 0.000e+00 -> BIT-IDENTICAL
+
+== RULER R3 (RAN): an IDENTITY.  For x <= gamma/2 the m caps are pairwise disjoint, so G_{Q_m}(x) = m * sigma_d(x) EXACTLY; sigma_d is the certified cap measure (subcert1_qdcert.sigma_cap_iv, a sin-power antiderivative recursion). ==
+   d= 5 m=4: max |Glo - m sigma_d| = 5.291e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 5 m=5: max |Glo - m sigma_d| = 6.585e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 6 m=4: max |Glo - m sigma_d| = 8.373e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 6 m=5: max |Glo - m sigma_d| = 1.046e-13 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 6 m=6: max |Glo - m sigma_d| = 1.255e-13 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 7 m=4: max |Glo - m sigma_d| = 7.287e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 7 m=5: max |Glo - m sigma_d| = 9.081e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 7 m=6: max |Glo - m sigma_d| = 1.088e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 7 m=7: max |Glo - m sigma_d| = 1.267e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 8 m=4: max |Glo - m sigma_d| = 8.364e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 8 m=5: max |Glo - m sigma_d| = 1.045e-13 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 8 m=6: max |Glo - m sigma_d| = 1.254e-13 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 9 m=4: max |Glo - m sigma_d| = 6.421e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 9 m=5: max |Glo - m sigma_d| = 7.998e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d= 9 m=6: max |Glo - m sigma_d| = 9.576e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d=10 m=4: max |Glo - m sigma_d| = 8.480e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d=10 m=5: max |Glo - m sigma_d| = 1.060e-13 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d=11 m=4: max |Glo - m sigma_d| = 7.735e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d=12 m=4: max |Glo - m sigma_d| = 8.403e-14 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   d=13 m=4: max |Glo - m sigma_d| = 8.332e-15 over x(deg) = [ 4.   8.  12.  16.  20.  20.7] -> CONTAINED at every node
+   R3 worst |Glo - m sigma_d| over all pairs: 1.255e-13.  (The first DP node IS x = gamma/2, so the fed floor's first entry is this identity's value.)
+
+== RULER R5 (RAN): a CLOSED FORM at the REAL rho_0 and k < d -- G_{Q_2}(x) = 2 sigma_d(x) - lens(x; gamma), lens by spread1_kill.lens_exact (agent `spread1`, a 1-D trace quadrature).  This is the one ruler that sees the k < d path AT gamma = 41.4096 deg; R1 sees it only at 60 deg. ==
+   d= 5 k=2: x(deg) [15. 25. 35. 45. 60. 75. 90.]
+      closed form  [0.001721793 0.012602836 0.041842644 0.095984729 0.229258452 0.413372639
+ 0.615026728]
+      enclosure    [[0.001721793 0.012602834 0.041842635 0.095984697 0.229258359 0.413372449
+ 0.615026417], [0.001721793 0.012602838 0.041842658 0.095984762 0.229258545 0.413372829
+ 0.615027039]]
+      max(Glo-exact, exact-Ghi) = [-2.35e-15 -2.24e-09 -9.02e-09 -3.25e-08 -9.29e-08 -1.90e-07 -3.11e-07] -> CONTAINED (tolerance 1e-9 on the float quadrature's own error)
+   d= 9 k=2: x(deg) [15. 25. 35. 45. 60. 75. 90.]
+      closed form  [5.659913144e-06 3.003534292e-04 3.597578411e-03 1.979844073e-02
+ 1.104081352e-01 3.243372581e-01 6.150267284e-01]
+      enclosure    [[5.659913141e-06 3.003518248e-04 3.597574286e-03 1.979842991e-02
+ 1.104080738e-01 3.243370382e-01 6.150262403e-01], [5.659913147e-06 3.003550326e-04 3.597582534e-03 1.979845156e-02
+ 1.104081966e-01 3.243374780e-01 6.150272159e-01]]
+      max(Glo-exact, exact-Ghi) = [-2.97e-15 -1.60e-09 -4.12e-09 -1.08e-08 -6.14e-08 -2.20e-07 -4.87e-07] -> CONTAINED (tolerance 1e-9 on the float quadrature's own error)
+   d=13 k=2: x(deg) [15. 25. 35. 45. 60. 75. 90.]
+      closed form  [2.099518090e-08 7.958541048e-06 3.323658214e-04 4.348989516e-03
+ 5.609751122e-02 2.629488444e-01 6.150267281e-01]
+      enclosure    [[2.099517704e-08 7.956529936e-06 3.323611666e-04 4.348982166e-03
+ 5.609747280e-02 2.629486281e-01 6.150261105e-01], [2.099518526e-08 7.960552161e-06 3.323704763e-04 4.348996866e-03
+ 5.609754964e-02 2.629490607e-01 6.150273457e-01]]
+      max(Glo-exact, exact-Ghi) = [-3.86e-15 -2.01e-09 -4.65e-09 -7.35e-09 -3.84e-08 -2.16e-07 -6.18e-07] -> CONTAINED (tolerance 1e-9 on the float quadrature's own error)
+
+== RULER R4 (RAN): this lane's OWN Monte Carlo, own sampler, own seed, n = 4000000 directions per (d, m), at 8 nodes.  Containment in units of its own s.e. ==
+   d= 5 m=4: MC [0.02454 0.07148 0.11659 0.25024 0.44294 0.64595 0.81829 0.98572] ; Glo [0.0246  0.07159 0.11659 0.2503  0.44276 0.64598 0.81818 0.98567] ; deviation (s.e.) [0.7  0.82 0.01 0.29 0.68 0.15 0.41 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 5 m=5: MC [0.03044 0.08393 0.13315 0.275   0.47201 0.67344 0.83833 0.98934] ; Glo [0.03036 0.08383 0.13316 0.27497 0.47199 0.67334 0.83826 0.98919] ; deviation (s.e.) [0.83 0.74 0.01 0.09 0.   0.25 0.04 0.86] -> CONTAINED (<= 3 s.e.)
+   d= 6 m=4: MC [0.00952 0.03935 0.07471 0.19935 0.4062  0.63748 0.83028 0.99158] ; Glo [0.00962 0.03954 0.07483 0.19948 0.40591 0.63731 0.83021 0.99149] ; deviation (s.e.) [2.02 1.94 0.89 0.64 1.13 0.62 0.1  0.39] -> CONTAINED (<= 3 s.e.)
+   d= 6 m=5: MC [0.01199 0.04703 0.08665 0.22111 0.43469 0.66495 0.84948 0.99376] ; Glo [0.01194 0.04687 0.08642 0.22085 0.43444 0.66486 0.84947 0.99371] ; deviation (s.e.) [0.93 1.52 1.62 1.21 0.91 0.17 0.   0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 6 m=6: MC [0.01421 0.05356 0.09662 0.23882 0.45739 0.6858  0.86336 0.99516] ; Glo [0.01423 0.05358 0.09669 0.23877 0.45726 0.68594 0.86349 0.99504] ; deviation (s.e.) [0.38 0.25 0.49 0.18 0.38 0.62 0.76 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 7 m=4: MC [0.00376 0.02188 0.04825 0.15963 0.37364 0.62976 0.84059 0.99491] ; Glo [0.00379 0.02189 0.04817 0.15971 0.37357 0.62946 0.84057 0.99483] ; deviation (s.e.) [0.92 0.03 0.75 0.42 0.25 1.1  0.   0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 7 m=5: MC [0.00472 0.02632 0.05629 0.17814 0.40147 0.65715 0.8591  0.99632] ; Glo [0.00472 0.02619 0.05617 0.17805 0.40127 0.65718 0.85908 0.99624] ; deviation (s.e.) [0.18 1.53 1.06 0.47 0.7  0.13 0.   0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 7 m=6: MC [0.00563 0.0302  0.06326 0.19375 0.42388 0.67845 0.87288 0.99718] ; Glo [0.00564 0.0302  0.06334 0.19358 0.42357 0.67842 0.87251 0.99703] ; deviation (s.e.) [0.38 0.02 0.71 0.78 1.09 0.   1.15 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 7 m=7: MC [0.00656 0.03393 0.06985 0.20706 0.44205 0.69516 0.88281 0.99774] ; Glo [0.00656 0.03395 0.06987 0.20705 0.44211 0.6954  0.88275 0.99745] ; deviation (s.e.) [0.08 0.27 0.16 0.   0.25 1.01 0.   0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 8 m=4: MC [0.0015  0.01214 0.0311  0.12817 0.34478 0.62201 0.84955 0.99685] ; Glo [0.0015  0.01213 0.03107 0.12828 0.34477 0.62224 0.84967 0.99679] ; deviation (s.e.) [0.2  0.19 0.26 0.67 0.01 0.99 0.69 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 8 m=5: MC [0.00185 0.01458 0.03654 0.14392 0.37167 0.65001 0.86764 0.99777] ; Glo [0.00187 0.01463 0.03652 0.1439  0.37157 0.6501  0.8675  0.99769] ; deviation (s.e.) [1.2  0.83 0.11 0.1  0.32 0.4  0.09 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 8 m=6: MC [0.00226 0.01709 0.0414  0.15744 0.39332 0.67188 0.88062 0.99832] ; Glo [0.00224 0.01699 0.04148 0.15725 0.39326 0.67148 0.88039 0.99815] ; deviation (s.e.) [0.54 1.65 0.78 0.95 0.08 1.24 0.08 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 9 m=4: MC [5.99000e-04 6.71025e-03 1.99763e-02 1.03381e-01 3.19483e-01 6.15878e-01
+ 8.57949e-01 9.98029e-01] ; Glo [5.99391e-04 6.73113e-03 2.00717e-02 1.03272e-01 3.18867e-01 6.15518e-01
+ 8.57798e-01 9.97980e-01] ; deviation (s.e.) [0.03 0.51 1.36 0.7  2.58 1.33 0.46 0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 9 m=5: MC [7.60750e-04 8.21000e-03 2.37867e-02 1.16309e-01 3.44767e-01 6.43688e-01
+ 8.74748e-01 9.98645e-01] ; Glo [7.48416e-04 8.16967e-03 2.37574e-02 1.16502e-01 3.44727e-01 6.43496e-01
+ 8.74996e-01 9.98539e-01] ; deviation (s.e.) [0.89 0.89 0.38 1.2  0.07 0.51 1.5  0.  ] -> CONTAINED (<= 3 s.e.)
+   d= 9 m=6: MC [9.06250e-04 9.54850e-03 2.71638e-02 1.27929e-01 3.65796e-01 6.64970e-01
+ 8.87584e-01 9.99029e-01] ; Glo [8.97113e-04 9.53820e-03 2.71425e-02 1.27909e-01 3.65753e-01 6.64991e-01
+ 8.87376e-01 9.98785e-01] ; deviation (s.e.) [0.61 0.21 0.25 0.08 0.01 0.09 0.   0.  ] -> CONTAINED (<= 3 s.e.)
+   d=10 m=4: MC [2.29000e-04 3.71800e-03 1.30010e-02 8.31703e-02 2.95217e-01 6.09360e-01
+ 8.65297e-01 9.98747e-01] ; Glo [2.40441e-04 3.73926e-03 1.29781e-02 8.32822e-02 2.95410e-01 6.09190e-01
+ 8.65132e-01 9.98705e-01] ; deviation (s.e.) [1.51 0.7  0.4  0.81 0.85 0.53 0.52 0.  ] -> CONTAINED (<= 3 s.e.)
+   d=10 m=5: MC [2.94250e-04 4.51850e-03 1.54115e-02 9.45093e-02 3.19982e-01 6.36991e-01
+ 8.81561e-01 9.99165e-01] ; Glo [3.00367e-04 4.56168e-03 1.54547e-02 9.44399e-02 3.20298e-01 6.37274e-01
+ 8.81737e-01 9.99047e-01] ; deviation (s.e.) [0.71 1.29 0.7  0.45 1.35 1.18 1.09 0.  ] -> CONTAINED (<= 3 s.e.)
+   d=11 m=4: MC [9.57500e-05 2.08000e-03 8.35050e-03 6.73568e-02 2.73693e-01 6.03028e-01
+ 8.71942e-01 9.99207e-01] ; Glo [9.68940e-05 2.07939e-03 8.39811e-03 6.72503e-02 2.74051e-01 6.03195e-01
+ 8.71809e-01 9.99152e-01] ; deviation (s.e.) [0.23 0.03 1.05 0.84 1.61 0.68 0.3  0.  ] -> CONTAINED (<= 3 s.e.)
+   d=12 m=4: MC [3.82500e-05 1.13950e-03 5.41950e-03 5.42783e-02 2.54598e-01 5.97853e-01
+ 8.77915e-01 9.99497e-01] ; Glo [3.92000e-05 1.15750e-03 5.43796e-03 5.43611e-02 2.54520e-01 5.97484e-01
+ 8.77930e-01 9.99431e-01] ; deviation (s.e.) [0.31 1.07 0.5  0.73 0.3  1.33 0.09 0.  ] -> CONTAINED (<= 3 s.e.)
+   d=13 m=4: MC [1.75000e-05 6.39500e-04 3.54450e-03 4.39473e-02 2.36607e-01 5.92009e-01
+ 8.83530e-01 9.99685e-01] ; Glo [1.59132e-05 6.44970e-04 3.52318e-03 4.39789e-02 2.36604e-01 5.92018e-01
+ 8.83575e-01 9.99607e-01] ; deviation (s.e.) [0.76 0.43 0.72 0.31 0.   0.03 0.28 0.  ] -> CONTAINED (<= 3 s.e.)
+   R4 worst deviation over all pairs and nodes: 2.58 s.e.  (x(deg) = [ 25.    35.    41.41  55.    70.    85.   100.   130.  ])
+
+== RULER R6 (RAN): refinement drift at three pairs spanning the residue.  Width AND midpoint at M, 2M, 4M; a scheme still moving has not arrived (rule 7). ==
+   d= 5 m=4 M=100001  max width 7.230e-05   midpoint drift vs previous M: n/a
+   d= 5 m=4 M=200001  max width 3.616e-05   midpoint drift vs previous M: 4.024e-09
+   d= 5 m=4 M=400001  max width 1.809e-05   midpoint drift vs previous M: 1.430e-09
+   d= 9 m=6 M=100001  max width 5.012e-04   midpoint drift vs previous M: n/a
+   d= 9 m=6 M=200001  max width 2.507e-04   midpoint drift vs previous M: 2.334e-09
+   d= 9 m=6 M=400001  max width 1.254e-04   midpoint drift vs previous M: 6.141e-10
+   d=13 m=4 M=100001  max width 1.926e-04   midpoint drift vs previous M: n/a
+   d=13 m=4 M=200001  max width 9.632e-05   midpoint drift vs previous M: 6.881e-10
+   d=13 m=4 M=400001  max width 4.819e-05   midpoint drift vs previous M: 1.443e-10
+
+== RULE 23: THE RULERS THAT RAN, BY NAME, WITH WHAT EACH PRODUCED ==
+   R1 corner1_cornercert.corner_profile at rho_0 = 1/2, k < d ... RAN (6 pairs)
+   R2 subcert1_qdfloor.npz bit-identity at k = d ................ RAN (3 pairs)
+   R3 exact disjoint-cap identity G = m sigma_d, x <= gamma/2 ... RAN (all 20 pairs)
+   R4 own MC, n = 4000000 ......................................... RAN (all pairs)
+   R5 k = 2 closed form 2 sigma_d - lens at the real rho_0 ...... RAN (d = 5, 9, 13)
+   R6 refinement drift M = 100k/200k/400k ....................... RAN (3 pairs)
+   NOMINATED AND ABSENT: spread1's Monte Carlo G_{Q_d} (its shards are k = d at d in {6,7} only, so no m < d comparand exists) -- ABSENT, stated rather than omitted.
+
+== THE FLOORS at selected DP nodes (Glo, [certified]; width beside) ==
+   HELD, PRINTED IN EVERY LINE (rule 19): gamma = 0.72273424781341566 rad = 41.409622109 deg = radians(degrees(mcfloor1e_dp_v2.GAMMA_STRUCT)), gapfill18_drive.raw()'s exact float (NOT the rounded 41.4096 deg of spread1/subcert1), rho_0 = Fraction(float64 upper bound on cos gamma) = 0.75000000000000000000, x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx=1200) [the lever_a-ON grid is its first 960 nodes plus pi/2 = node 960, a SUBSET], M = 2000001 nodes per recursion level, reductions priced at Mc = 200001, grid uniform in s = cos x on [s0, 1], arithmetic = corner1_iv outward-rounded float64 intervals + mpmath.iv for the 1200 node cosines, NOTHING sampled on the certified path; d in [5, 6, 7, 8, 9, 10, 11, 12, 13], m in the residue windows {5: (4, 5), 6: (4, 5, 6), 7: (4, 5, 6, 7), 8: (4, 5, 6), 9: (4, 5, 6), 10: (4, 5), 11: (4,), 12: (4,), 13: (4,)}
+   d= 5  x(deg)   m=4 Glo     width   m=5 Glo     width 
+          20.705   0.0122445 1.1e-14  0.0153056 1.4e-14
+          25.036   0.0247169 1.5e-08  0.0305085 2.2e-08
+          30.016   0.0447821 4.3e-08  0.0537205 6.3e-08
+          41.421   0.1166877 1.8e-07  0.1332565 2.7e-07
+          50.011   0.1955658 3.9e-07  0.2175560 6.1e-07
+          59.972   0.3103060 7.8e-07  0.3371407 1.3e-06
+          70.005   0.4428364 1.3e-06  0.4720762 2.2e-06
+          79.967   0.5793090 2.0e-06  0.6080204 3.5e-06
+          89.928   0.7077752 2.9e-06  0.7332132 4.9e-06
+   d= 6  x(deg)   m=4 Glo     width   m=5 Glo     width   m=6 Glo     width 
+          20.705   0.0039321 4.8e-14  0.0049152 6.0e-14  0.0058982 7.2e-14
+          25.036   0.0096795 2.1e-08  0.0120178 2.7e-08  0.0143237 3.4e-08
+          30.016   0.0212798 4.5e-08  0.0258192 6.0e-08  0.0301171 7.6e-08
+          41.421   0.0749064 1.5e-07  0.0865101 2.2e-07  0.0967802 3.1e-07
+          50.011   0.1457481 3.5e-07  0.1636195 5.4e-07  0.1788765 7.9e-07
+          59.972   0.2614370 7.7e-07  0.2858895 1.3e-06  0.3060593 2.0e-06
+          70.005   0.4059965 1.5e-06  0.4345349 2.5e-06  0.4573643 4.0e-06
+          79.967   0.5609618 2.4e-06  0.5898330 4.2e-06  0.6122650 7.1e-06
+          89.928   0.7076598 3.5e-06  0.7331018 6.3e-06  0.7522845 1.1e-05
+   d= 7  x(deg)   m=4 Glo     width   m=5 Glo     width   m=6 Glo     width   m=7 Glo     width 
+          20.705   0.0012826 1.4e-14  0.0016033 1.8e-14  0.0019239 2.2e-14  0.0022446 2.5e-14
+          25.036   0.0038181 7.4e-09  0.0047551 9.5e-09  0.0056851 1.2e-08  0.0066080 1.4e-08
+          30.016   0.0101327 1.7e-08  0.0123941 2.3e-08  0.0145668 3.0e-08  0.0166584 3.7e-08
+          41.421   0.0482342 8.7e-08  0.0562357 1.3e-07  0.0634202 1.8e-07  0.0699518 2.5e-07
+          50.011   0.1090907 2.5e-07  0.1234469 4.0e-07  0.1358497 6.0e-07  0.1467764 8.9e-07
+          59.972   0.2212899 6.8e-07  0.2433941 1.1e-06  0.2617908 1.8e-06  0.2775167 2.8e-06
+          70.005   0.3736618 1.5e-06  0.4013762 2.5e-06  0.4236806 4.2e-06  0.4422395 7.0e-06
+          79.967   0.5443955 2.6e-06  0.5733568 4.6e-06  0.5959290 8.1e-06  0.6142334 1.4e-05
+          89.928   0.7075563 4.0e-06  0.7330018 7.4e-06  0.7521870 1.3e-05  0.7673357 2.3e-05
+   d= 8  x(deg)   m=4 Glo     width   m=5 Glo     width   m=6 Glo     width 
+          20.705   0.0004231 4.8e-14  0.0005289 6.0e-14  0.0006347 7.1e-14
+          25.036   0.0015164 1.9e-08  0.0018916 2.4e-08  0.0022653 2.9e-08
+          30.016   0.0048354 3.4e-08  0.0059492 4.4e-08  0.0070306 5.3e-08
+          41.421   0.0311209 9.0e-08  0.0365779 1.3e-07  0.0415376 1.7e-07
+          50.011   0.0818894 2.3e-07  0.0933241 3.5e-07  0.1033061 5.1e-07
+          59.972   0.1879204 6.3e-07  0.2077837 1.0e-06  0.2244476 1.7e-06
+          70.005   0.3448683 1.5e-06  0.3716822 2.5e-06  0.3933796 4.3e-06
+          79.967   0.5291833 2.8e-06  0.5581826 5.0e-06  0.5808484 8.8e-06
+          89.928   0.7074615 4.5e-06  0.7329103 8.4e-06  0.7520981 1.5e-05
+   d= 9  x(deg)   m=4 Glo     width   m=5 Glo     width   m=6 Glo     width 
+          20.705   0.0001408 1.4e-14  0.0001760 1.7e-14  0.0002111 2.0e-14
+          25.036   0.0006059 6.7e-09  0.0007565 8.4e-09  0.0009068 1.0e-08
+          30.016   0.0023128 1.2e-08  0.0028576 1.6e-08  0.0033906 1.9e-08
+          41.421   0.0201069 4.5e-08  0.0237980 6.5e-08  0.0271879 8.8e-08
+          50.011   0.0615958 1.5e-07  0.0706444 2.4e-07  0.0786166 3.6e-07
+          59.972   0.1599671 5.3e-07  0.1777349 8.9e-07  0.1927484 1.4e-06
+          70.005   0.3189737 1.4e-06  0.3448410 2.5e-06  0.3658767 4.2e-06
+          79.967   0.5150500 2.9e-06  0.5440463 5.3e-06  0.5667690 9.3e-06
+          89.928   0.7073738 4.9e-06  0.7328256 9.2e-06  0.7520157 1.7e-05
+   d=10  x(deg)   m=4 Glo     width   m=5 Glo     width 
+          20.705   0.0000471 5.0e-14  0.0000589 6.2e-14
+          25.036   0.0002434 1.9e-08  0.0003040 2.4e-08
+          30.016   0.0011087 3.4e-08  0.0013741 4.3e-08
+          41.421   0.0130039 6.7e-08  0.0154849 8.9e-08
+          50.011   0.0464003 1.6e-07  0.0535238 2.3e-07
+          59.972   0.1364219 5.0e-07  0.1522567 8.2e-07
+          70.005   0.2955194 1.4e-06  0.3204151 2.4e-06
+          79.967   0.5018061 3.0e-06  0.5307661 5.5e-06
+          89.928   0.7072916 5.3e-06  0.7327462 1.0e-05
+   d=11  x(deg)   m=4 Glo     width 
+          20.705   0.0000159 1.6e-14
+          25.036   0.0000982 7.9e-09
+          30.016   0.0005327 1.4e-08
+          41.421   0.0084169 3.2e-08
+          50.011   0.0349929 1.0e-07
+          59.972   0.1165097 4.1e-07
+          70.005   0.2741617 1.3e-06
+          79.967   0.4893141 3.1e-06
+          89.928   0.7072141 5.7e-06
+   d=12  x(deg)   m=4 Glo     width 
+          20.705   0.0000054 5.0e-14
+          25.036   0.0000398 2.0e-08
+          30.016   0.0002565 3.5e-08
+          41.421   0.0054514 5.9e-08
+          50.011   0.0264131 1.1e-07
+          59.972   0.0996186 4.0e-07
+          70.005   0.2546325 1.3e-06
+          79.967   0.4774708 3.2e-06
+          89.928   0.7071405 6.1e-06
+   d=13  x(deg)   m=4 Glo     width 
+          20.705   0.0000018 1.8e-14
+          25.036   0.0000162 8.5e-09
+          30.016   0.0001238 1.5e-08
+          41.421   0.0035327 2.8e-08
+          50.011   0.0199507 6.9e-08
+          59.972   0.0852563 3.2e-07
+          70.005   0.2367165 1.2e-06
+          79.967   0.4661961 3.2e-06
+          89.928   0.7070703 6.4e-06
+
+SCOPE: gamma = 41.4096 deg; 20 (d, m) pairs [(5, 4), (5, 5), (6, 4), (6, 5), (6, 6), (7, 4), (7, 5), (7, 6), (7, 7), (8, 4), (8, 5), (8, 6), (9, 4), (9, 5), (9, 6), (10, 4), (10, 5), (11, 4), (12, 4), (13, 4)]; M = 2000001; the x-grid above; nothing else.

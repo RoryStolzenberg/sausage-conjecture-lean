@@ -1,0 +1,147 @@
+### htpg1_drive.py  CONTENT-HASH 2f41dcb9a5f44958  (sha256[:16] of this driver plus htpg1_ht.py plus species1_dp_v3.py -- rule 15's provenance clause; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/htpg1_drive.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY and NEITHER EDITED NOR COPIED.
+### TABLES: chain/htpg1_ht.py (CONTENT-HASH 8bdb6aaf2d5a4eba), certified Theorem HT and Lemma PG.
+### LANE HTPG, agent htpg1.  No wall-clock or environment datum in this file (rule 5); runtimes are in the log, not here.
+
+
+==============================================================================
+THE MEASUREMENT -- what Theorem HT and Lemma PG are worth INSIDE the DP
+at the last open (H1) window corner, nU = 2400
+==============================================================================
+HELD, every setting these rows did NOT vary (rule 19): d = 6, m = 7, kernel L = 2.00 one-species, L_min = 2.00, hole t(2.00) = 0.0773503, obtuse 'true' (c = 1), mode cert, nx = 1200, FW ON (nsub 64), lever a OFF, lever b ON, far cap NONE, species thresholds (L_M, L_F) = (2.04, 2.20), n_lens = 20000, NO two-species ladder (the floor alone -- the ladder is a strictly larger search over the SAME quantity and cannot change which FLOOR binds, which is what these rows measure), HT tau-placement grid 0.25 deg, HT tau-threshold grid 1.0 deg, lens npan = 4000, R = R_exact.
+TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its certified slop MINUS the ladder's budget charge is >= T(6) = 2.0371833
+
+COLUMNS.  (a) = the COMMITTED shape, np.maximum(F_FW, F_DS), FW only -- species1's clause exactly.  (b) = the same with the wall-count factor raised to max(FW, F_HT), Theorem HT, still a pointwise max.  (c) = the RUNNING composition, F[i+1] = max(F[i] + dW_i, F_DS[i+1]), with the HT factor -- the strongest object the two clauses make together, and in NEITHER parent.  PG = Lemma PG's Delta, additive to any of them.
+
+-- gamma = 41.4096 deg, the row covering [41.4096, 42.0) deg. HT band table built in 34 s; its factor peaks at 6.9995 (FW's peaks at 7.0000).
+   LEMMA PG at this row: L0 = 1/sin(42.0 deg / 2) = 2.7904 (the WINDOW'S TOP -- the pair realising the cell's own minimum separation gamma* in [41.4096, 42.0) has max(r_i, r_j) >= 1/sin(gamma*/2) >= 1/sin(42.0 deg /2), so the top is the sound endpoint and this row bounds only cells with gamma* in that window, NOT the whole ray gamma* >= 41.4096); ONE cap, not two; Delta = +0.000214 T.
+   census     (a)FW+DS    (b)+HT      (c)running  (b)-(a)     (c)-(a)     (c)+PG     
+   (1, 0, 6)  0.968122    0.968122    0.968122    +0.000000   +0.000000   0.968337    fails
+   (1, 1, 5)  0.976383    0.976383    0.976383    +0.000000   +0.000000   0.976597    fails
+   (1, 2, 4)  0.984706    0.984706    0.984706    +0.000000   +0.000000   0.984920    fails
+   (1, 3, 3)  0.997325    0.997325    0.997325    +0.000000   +0.000000   0.997540    fails
+   (1, 4, 2)  1.014447    1.014447    1.014447    +0.000000   +0.000000   1.014662    CLEARS
+   (1, 5, 1)  1.036449    1.036449    1.036449    +0.000000   +0.000000   1.036664    CLEARS
+   (1, 6, 0)  1.065606    1.065606    1.065606    +0.000000   +0.000000   1.065820    CLEARS
+   (2, 0, 5)  0.976383    0.976383    0.976383    +0.000000   +0.000000   0.976597    fails
+   (2, 1, 4)  0.986099    0.986099    0.986099    +0.000000   +0.000000   0.986313    fails
+   (2, 2, 3)  0.998738    0.998738    0.998738    +0.000000   +0.000000   0.998952    fails
+   (2, 3, 2)  1.015891    1.015891    1.015891    +0.000000   +0.000000   1.016105    CLEARS
+   (2, 4, 1)  1.039445    1.039445    1.039445    +0.000000   +0.000000   1.039659    CLEARS
+   (2, 5, 0)  1.070372    1.070372    1.070372    +0.000000   +0.000000   1.070587    CLEARS
+   (3, 0, 4)  0.986099    0.986099    0.986099    +0.000000   +0.000000   0.986313    fails
+   (3, 1, 3)  1.000154    1.000154    1.000154    +0.000000   +0.000000   1.000368    CLEARS
+   (3, 2, 2)  1.018790    1.018790    1.018790    +0.000000   +0.000000   1.019004    CLEARS
+   (3, 3, 1)  1.043966    1.043966    1.043966    +0.000000   +0.000000   1.044181    CLEARS
+   (3, 4, 0)  1.076814    1.076814    1.076814    +0.000000   +0.000000   1.077028    CLEARS
+   (4, 0, 3)  1.001571    1.001571    1.001571    +0.000000   +0.000000   1.001785    CLEARS
+   (4, 1, 2)  1.021700    1.021700    1.021700    +0.000000   +0.000000   1.021915    CLEARS
+   (4, 2, 1)  1.047001    1.047001    1.047001    +0.000000   +0.000000   1.047215    CLEARS
+   (4, 3, 0)  1.083353    1.083353    1.083353    +0.000000   +0.000000   1.083568    CLEARS
+   (5, 0, 2)  1.023160    1.023160    1.023160    +0.000000   +0.000000   1.023374    CLEARS
+   (5, 1, 1)  1.051586    1.051586    1.051586    +0.000000   +0.000000   1.051800    CLEARS
+   (5, 2, 0)  1.089998    1.089998    1.089998    +0.000000   +0.000000   1.090212    CLEARS
+   (6, 0, 1)  1.056212    1.056212    1.056212    +0.000000   +0.000000   1.056427    CLEARS
+   (6, 1, 0)  1.098460    1.098460    1.098460    +0.000000   +0.000000   1.098675    CLEARS
+   (7, 0, 0)  1.107122    1.107122    1.107122    +0.000000   +0.000000   1.107336    CLEARS
+   TIGHTEST census at this cell: (1, 0, 6) at 0.968337 -> cell OPEN at HT + PG + the species clause, over the censuses swept (28 of them, all with k_T >= 1).
+
+-- gamma = 42.0000 deg, the row covering [42.0000, 43.0) deg. HT band table built in 29 s; its factor peaks at 6.9996 (FW's peaks at 7.0000).
+   LEMMA PG at this row: L0 = 1/sin(43.0 deg / 2) = 2.7285 (the WINDOW'S TOP -- the pair realising the cell's own minimum separation gamma* in [42.0000, 43.0) has max(r_i, r_j) >= 1/sin(gamma*/2) >= 1/sin(43.0 deg /2), so the top is the sound endpoint and this row bounds only cells with gamma* in that window, NOT the whole ray gamma* >= 42.0000); ONE cap, not two; Delta = +0.000240 T.
+   census     (a)FW+DS    (b)+HT      (c)running  (b)-(a)     (c)-(a)     (c)+PG     
+   (1, 0, 6)  0.970902    0.970902    0.972278    +0.000000   +0.001376   0.972518    fails
+   (1, 1, 5)  0.977798    0.977798    0.977798    +0.000000   +0.000000   0.978038    fails
+   (1, 2, 4)  0.986133    0.986133    0.986133    +0.000000   +0.000000   0.986373    fails
+   (1, 3, 3)  0.998771    0.998771    0.998771    +0.000000   +0.000000   0.999011    fails
+   (1, 4, 2)  1.014479    1.014479    1.014479    +0.000000   +0.000000   1.014719    CLEARS
+   (1, 5, 1)  1.036482    1.036482    1.036482    +0.000000   +0.000000   1.036722    CLEARS
+   (1, 6, 0)  1.065641    1.065641    1.065641    +0.000000   +0.000000   1.065881    CLEARS
+   (2, 0, 5)  0.979182    0.979182    0.979182    +0.000000   +0.000000   0.979422    fails
+   (2, 1, 4)  0.987528    0.987528    0.987528    +0.000000   +0.000000   0.987768    fails
+   (2, 2, 3)  1.000187    1.000187    1.000187    +0.000000   +0.000000   1.000427    CLEARS
+   (2, 3, 2)  1.015924    1.015924    1.015924    +0.000000   +0.000000   1.016164    CLEARS
+   (2, 4, 1)  1.039477    1.039477    1.039477    +0.000000   +0.000000   1.039717    CLEARS
+   (2, 5, 0)  1.070411    1.070411    1.070411    +0.000000   +0.000000   1.070651    CLEARS
+   (3, 0, 4)  0.988926    0.988926    0.988926    +0.000000   +0.000000   0.989166    fails
+   (3, 1, 3)  1.001605    1.001605    1.001605    +0.000000   +0.000000   1.001845    CLEARS
+   (3, 2, 2)  1.018821    1.018821    1.018821    +0.000000   +0.000000   1.019061    CLEARS
+   (3, 3, 1)  1.043999    1.043999    1.043999    +0.000000   +0.000000   1.044239    CLEARS
+   (3, 4, 0)  1.076849    1.076849    1.076849    +0.000000   +0.000000   1.077089    CLEARS
+   (4, 0, 3)  1.003024    1.003024    1.003024    +0.000000   +0.000000   1.003264    CLEARS
+   (4, 1, 2)  1.021732    1.021732    1.021732    +0.000000   +0.000000   1.021972    CLEARS
+   (4, 2, 1)  1.047036    1.047036    1.047036    +0.000000   +0.000000   1.047276    CLEARS
+   (4, 3, 0)  1.083384    1.083384    1.083384    +0.000000   +0.000000   1.083624    CLEARS
+   (5, 0, 2)  1.024655    1.024655    1.024655    +0.000000   +0.000000   1.024895    CLEARS
+   (5, 1, 1)  1.051624    1.051624    1.051624    +0.000000   +0.000000   1.051864    CLEARS
+   (5, 2, 0)  1.090028    1.090028    1.090028    +0.000000   +0.000000   1.090268    CLEARS
+   (6, 0, 1)  1.056251    1.056251    1.056251    +0.000000   +0.000000   1.056491    CLEARS
+   (6, 1, 0)  1.098495    1.098495    1.098495    +0.000000   +0.000000   1.098736    CLEARS
+   (7, 0, 0)  1.107151    1.107151    1.107151    +0.000000   +0.000000   1.107391    CLEARS
+   TIGHTEST census at this cell: (1, 0, 6) at 0.972518 -> cell OPEN at HT + PG + the species clause, over the censuses swept (28 of them, all with k_T >= 1).
+
+-- gamma = 43.0000 deg, the row covering [43.0000, 44.0) deg. HT band table built in 28 s; its factor peaks at 6.9996 (FW's peaks at 7.0000).
+   LEMMA PG at this row: L0 = 1/sin(44.0 deg / 2) = 2.6695 (the WINDOW'S TOP -- the pair realising the cell's own minimum separation gamma* in [43.0000, 44.0) has max(r_i, r_j) >= 1/sin(gamma*/2) >= 1/sin(44.0 deg /2), so the top is the sound endpoint and this row bounds only cells with gamma* in that window, NOT the whole ray gamma* >= 43.0000); ONE cap, not two; Delta = +0.000290 T.
+   census     (a)FW+DS    (b)+HT      (c)running  (b)-(a)     (c)-(a)     (c)+PG     
+   (1, 0, 6)  0.976399    0.976399    0.977781    +0.000000   +0.001382   0.978071    fails
+   (1, 1, 5)  0.981940    0.981940    0.981940    +0.000000   +0.000000   0.982230    fails
+   (1, 2, 4)  0.988909    0.988909    0.988909    +0.000000   +0.000000   0.989200    fails
+   (1, 3, 3)  1.000169    1.000169    1.000169    +0.000000   +0.000000   1.000459    CLEARS
+   (1, 4, 2)  1.014463    1.014463    1.014463    +0.000000   +0.000000   1.014754    CLEARS
+   (1, 5, 1)  1.036469    1.036469    1.036469    +0.000000   +0.000000   1.036760    CLEARS
+   (1, 6, 0)  1.065629    1.065629    1.065629    +0.000000   +0.000000   1.065919    CLEARS
+   (2, 0, 5)  0.981940    0.981940    0.981940    +0.000000   +0.000000   0.982230    fails
+   (2, 1, 4)  0.990309    0.990309    0.990309    +0.000000   +0.000000   0.990599    fails
+   (2, 2, 3)  1.001587    1.001587    1.001587    +0.000000   +0.000000   1.001877    CLEARS
+   (2, 3, 2)  1.017355    1.017355    1.017355    +0.000000   +0.000000   1.017645    CLEARS
+   (2, 4, 1)  1.039464    1.039464    1.039464    +0.000000   +0.000000   1.039754    CLEARS
+   (2, 5, 0)  1.070394    1.070394    1.070394    +0.000000   +0.000000   1.070685    CLEARS
+   (3, 0, 4)  0.991711    0.991711    0.991711    +0.000000   +0.000000   0.992001    fails
+   (3, 1, 3)  1.003007    1.003007    1.003007    +0.000000   +0.000000   1.003297    CLEARS
+   (3, 2, 2)  1.018805    1.018805    1.018805    +0.000000   +0.000000   1.019096    CLEARS
+   (3, 3, 1)  1.043985    1.043985    1.043985    +0.000000   +0.000000   1.044275    CLEARS
+   (3, 4, 0)  1.076834    1.076834    1.076834    +0.000000   +0.000000   1.077125    CLEARS
+   (4, 0, 3)  1.004430    1.004430    1.004430    +0.000000   +0.000000   1.004720    CLEARS
+   (4, 1, 2)  1.021716    1.021716    1.021716    +0.000000   +0.000000   1.022006    CLEARS
+   (4, 2, 1)  1.047020    1.047020    1.047020    +0.000000   +0.000000   1.047310    CLEARS
+   (4, 3, 0)  1.083371    1.083371    1.083371    +0.000000   +0.000000   1.083661    CLEARS
+   (5, 0, 2)  1.024639    1.024639    1.024639    +0.000000   +0.000000   1.024929    CLEARS
+   (5, 1, 1)  1.051607    1.051607    1.051607    +0.000000   +0.000000   1.051897    CLEARS
+   (5, 2, 0)  1.090016    1.090016    1.090016    +0.000000   +0.000000   1.090306    CLEARS
+   (6, 0, 1)  1.056234    1.056234    1.056234    +0.000000   +0.000000   1.056525    CLEARS
+   (6, 1, 0)  1.098480    1.098480    1.098480    +0.000000   +0.000000   1.098770    CLEARS
+   (7, 0, 0)  1.107142    1.107142    1.107142    +0.000000   +0.000000   1.107432    CLEARS
+   TIGHTEST census at this cell: (1, 0, 6) at 0.978071 -> cell OPEN at HT + PG + the species clause, over the censuses swept (28 of them, all with k_T >= 1).
+
+-- gamma = 44.0000 deg, the row covering [44.0000, 45.0) deg. HT band table built in 28 s; its factor peaks at 6.9996 (FW's peaks at 7.0000).
+   LEMMA PG at this row: L0 = 1/sin(45.0 deg / 2) = 2.6131 (the WINDOW'S TOP -- the pair realising the cell's own minimum separation gamma* in [44.0000, 45.0) has max(r_i, r_j) >= 1/sin(gamma*/2) >= 1/sin(45.0 deg /2), so the top is the sound endpoint and this row bounds only cells with gamma* in that window, NOT the whole ray gamma* >= 44.0000); ONE cap, not two; Delta = +0.000350 T.
+   census     (a)FW+DS    (b)+HT      (c)running  (b)-(a)     (c)-(a)     (c)+PG     
+   (1, 0, 6)  0.981934    0.983324    0.983324    +0.001390   +0.001390   0.983674    fails
+   (1, 1, 5)  0.986109    0.986109    0.986109    +0.000000   +0.000000   0.986459    fails
+   (1, 2, 4)  0.991705    0.991705    0.991705    +0.000000   +0.000000   0.992055    fails
+   (1, 3, 3)  1.001580    1.001580    1.001580    +0.000000   +0.000000   1.001930    CLEARS
+   (1, 4, 2)  1.015901    1.015901    1.015901    +0.000000   +0.000000   1.016251    CLEARS
+   (1, 5, 1)  1.036464    1.036464    1.036464    +0.000000   +0.000000   1.036814    CLEARS
+   (1, 6, 0)  1.065615    1.065615    1.065615    +0.000000   +0.000000   1.065965    CLEARS
+   (2, 0, 5)  0.986109    0.986109    0.986109    +0.000000   +0.000000   0.986459    fails
+   (2, 1, 4)  0.993109    0.993109    0.993109    +0.000000   +0.000000   0.993459    fails
+   (2, 2, 3)  1.003001    1.003001    1.003001    +0.000000   +0.000000   1.003351    CLEARS
+   (2, 3, 2)  1.017348    1.017348    1.017348    +0.000000   +0.000000   1.017698    CLEARS
+   (2, 4, 1)  1.039458    1.039458    1.039458    +0.000000   +0.000000   1.039808    CLEARS
+   (2, 5, 0)  1.070385    1.070385    1.070385    +0.000000   +0.000000   1.070735    CLEARS
+   (3, 0, 4)  0.993109    0.993109    0.993109    +0.000000   +0.000000   0.993459    fails
+   (3, 1, 3)  1.004424    1.004424    1.004424    +0.000000   +0.000000   1.004774    CLEARS
+   (3, 2, 2)  1.020254    1.020254    1.020254    +0.000000   +0.000000   1.020604    CLEARS
+   (3, 3, 1)  1.043979    1.043979    1.043979    +0.000000   +0.000000   1.044329    CLEARS
+   (3, 4, 0)  1.076824    1.076824    1.076824    +0.000000   +0.000000   1.077174    CLEARS
+   (4, 0, 3)  1.005849    1.005849    1.005849    +0.000000   +0.000000   1.006199    CLEARS
+   (4, 1, 2)  1.023170    1.023170    1.023170    +0.000000   +0.000000   1.023520    CLEARS
+   (4, 2, 1)  1.047013    1.047013    1.047013    +0.000000   +0.000000   1.047363    CLEARS
+   (4, 3, 0)  1.083363    1.083363    1.083363    +0.000000   +0.000000   1.083713    CLEARS
+   (5, 0, 2)  1.026100    1.026100    1.026100    +0.000000   +0.000000   1.026450    CLEARS
+   (5, 1, 1)  1.051599    1.051599    1.051599    +0.000000   +0.000000   1.051949    CLEARS
+   (5, 2, 0)  1.090006    1.090006    1.090006    +0.000000   +0.000000   1.090356    CLEARS
+   (6, 0, 1)  1.056225    1.056225    1.056225    +0.000000   +0.000000   1.056575    CLEARS
+   (6, 1, 0)  1.098470    1.098470    1.098470    +0.000000   +0.000000   1.098820    CLEARS
+   (7, 0, 0)  1.107129    1.107129    1.107129    +0.000000   +0.000000   1.107479    CLEARS
+   TIGHTEST census at this cell: (1, 0, 6) at 0.983674 -> cell OPEN at HT + PG + the species clause, over the censuses swept (28 of them, all with k_T >= 1).
+

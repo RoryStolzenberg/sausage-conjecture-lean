@@ -1,0 +1,945 @@
+### r4599_Bagg  CONTENT-HASH 5f99fd46ef6d9f26 (sha256[:16] of r4599_Bagg.py)
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit).  No wall-clock datum (rule 5).
+EXPECTED hashes: A1 5984074aa11207e7; A2 e92b7ab57ae919f4 (r4599_Bcert.py + alldrdh3_B.py, computed now from disk).
+TESTED, IN WORDS: (1) both implementations' V read CLEAR (B > T_d strictly) at every (d, k); (2) the two certified B/T enclosures INTERSECT at every (d, k).
+ORIENTATION GATE: clear('CLEAR', 1+1e-12) -> True; clear('CLEAR', 1-1e-12) -> False; clear('FAIL', 1.2) -> False; clear('CLEAR', NaN) -> False; clear('CLEAR', None) -> False; overlap((1,2),(2,3)) -> True; overlap((1,2),(2+1e-12,3)) -> False; overlap((1,NaN),(1,2)) -> False -> FIRES (pass)
+A1 rows loaded: 19614 (d, k) pairs with hash 5984074aa11207e7
+==========================================================================================
+d = 45: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.153634058 -> 1.151099853 MOVED -0.00253
+  @PLANT k=45 s_hi x1.01: Blo/T 2.686584815 -> 2.66124457 MOVED -0.0253
+  @RULER k=3 alldrdh3_B float B/T TS 1.1536797233795 GL 1.1536797233795; certified [1.15363405798, 1.15372539962] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3156436818044 GL 1.3156436818044; certified [1.31558306513, 1.31570431284] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.4407868296251 GL 1.4407868296251; certified [1.44071139701, 1.4408622802] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 1.8927713389083 GL 1.8927713389083; certified [1.892623856, 1.89291885797] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.3907940656339 GL 2.3907940656339; certified [2.39051262801, 2.39107557436] -> INSIDE; position in bracket 0.5
+  @RULER k=23 alldrdh3_B float B/T TS 2.4793074188865 GL 2.4793074188865; certified [2.47898843361, 2.47962648703] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 2.6157467163449 GL 2.6157467163449; certified [2.61534485472, 2.61614868784] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 2.6888904591577 GL 2.6888904591577; certified [2.6883816957, 2.689399358] -> INSIDE; position in bracket 0.5
+  @RULER k=45 alldrdh3_B float B/T TS 2.6871419467774 GL 2.6871419467774; certified [2.68658481492, 2.68769924519] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1536601 | A2 [1.1536341, 1.1537254]; min A2 B_lo/T 1.1536341 at k=3; A2_lo - A1_lo in [-1.72e-04 (k=45), -2.50e-05 (k=4)]; max width A2 1.11e-03, A1 7.69e-04
+  VERDICT d = 45: AGREE (both CLEAR at every k in [3, 45]; enclosures intersect everywhere)
+==========================================================================================
+d = 46: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.157252298 -> 1.154744233 MOVED -0.00251
+  @PLANT k=46 s_hi x1.01: Blo/T 2.849104222 -> 2.823203418 MOVED -0.0259
+  @RULER k=3 alldrdh3_B float B/T TS 1.1572980190404 GL 1.1572980190404; certified [1.15725229767, 1.1573437515] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3227806471345 GL 1.3227806471345; certified [1.3227199337, 1.32284137542] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.4517597511014 GL 1.4517597511014; certified [1.45168416973, 1.45183535099] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 1.9238362805966 GL 1.9238362805966; certified [1.9236882226, 1.92398437613] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.4624026018829 GL 2.4624026018829; certified [2.46211890413, 2.46268637532] -> INSIDE; position in bracket 0.5
+  @RULER k=23 alldrdh3_B float B/T TS 2.5627633437675 GL 2.5627633437675; certified [2.56244137265, 2.56308539614] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 2.7259266209059 GL 2.7259266209059; certified [2.72551969744, 2.72633365042] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 2.834585470389 GL 2.834585470389; certified [2.83406774304, 2.83510334193] -> INSIDE; position in bracket 0.5
+  @RULER k=46 alldrdh3_B float B/T TS 2.84968246735 GL 2.84968246735; certified [2.84910422208, 2.85026088729] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1572784 | A2 [1.1572523, 1.1573438]; min A2 B_lo/T 1.1572523 at k=3; A2_lo - A1_lo in [-1.80e-04 (k=46), -2.51e-05 (k=4)]; max width A2 1.16e-03, A1 7.96e-04
+  VERDICT d = 46: AGREE (both CLEAR at every k in [3, 46]; enclosures intersect everywhere)
+==========================================================================================
+d = 47: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.160765795 -> 1.158283142 MOVED -0.00248
+  @PLANT k=47 s_hi x1.01: Blo/T 3.015837904 -> 2.989394214 MOVED -0.0264
+  @RULER k=3 alldrdh3_B float B/T TS 1.160811568168 GL 1.160811568168; certified [1.16076579459, 1.16085735309] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3297116215972 GL 1.3297116215972; certified [1.32965081816, 1.32977244016] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.4624200292172 GL 1.4624200292172; certified [1.46234430997, 1.46249576748] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 1.9540881015018 GL 1.9540881015018; certified [1.95393951226, 1.95423672729] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.5324675183532 GL 2.5324675183532; certified [2.53218174196, 2.53275337207] -> INSIDE; position in bracket 0.5
+  @RULER k=24 alldrdh3_B float B/T TS 2.6773454093481 GL 2.6773454093481; certified [2.67700794681, 2.67768295896] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 2.834255784641 GL 2.834255784641; certified [2.83384421557, 2.83466746081] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 2.9785729479212 GL 2.9785729479212; certified [2.97804699035, 2.97909905079] -> INSIDE; position in bracket 0.5
+  @RULER k=47 alldrdh3_B float B/T TS 3.0164371555131 GL 3.0164371555131; certified [3.01583790354, 3.01703656866] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1607919 | A2 [1.1607658, 1.1608574]; min A2 B_lo/T 1.1607658 at k=3; A2_lo - A1_lo in [-1.88e-04 (k=47), -2.52e-05 (k=4)]; max width A2 1.20e-03, A1 8.23e-04
+  VERDICT d = 47: AGREE (both CLEAR at every k in [3, 47]; enclosures intersect everywhere)
+==========================================================================================
+d = 48: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.164179144 -> 1.161721203 MOVED -0.00246
+  @PLANT k=48 s_hi x1.01: Blo/T 3.18665061 -> 3.159681043 MOVED -0.027
+  @RULER k=3 alldrdh3_B float B/T TS 1.1642249662725 GL 1.1642249662725; certified [1.16417914394, 1.1642708002] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3364455961042 GL 1.3364455961042; certified [1.33638470899, 1.33650649866] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.472780983343 GL 1.472780983343; certified [1.4727051361, 1.47285684985] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 1.9835553058671 GL 1.9835553058671; certified [1.98340622846, 1.98370442247] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.6010113483322 GL 2.6010113483322; certified [2.60072365923, 2.60129911336] -> INSIDE; position in bracket 0.5
+  @RULER k=24 alldrdh3_B float B/T TS 2.7612692138699 GL 2.7612692138699; certified [2.760929013, 2.76160950969] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 2.9406998875432 GL 2.9406998875432; certified [2.9402840549, 2.94111583525] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.1207098399026 GL 3.1207098399026; certified [3.12017633306, 3.12124350575] -> INSIDE; position in bracket 0.5
+  @RULER k=48 alldrdh3_B float B/T TS 3.1872707228729 GL 3.1872707228729; certified [3.18665060978, 3.18789102393] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1642053 | A2 [1.1641791, 1.1642708]; min A2 B_lo/T 1.1641791 at k=3; A2_lo - A1_lo in [-1.96e-04 (k=48), -2.52e-05 (k=4)]; max width A2 1.24e-03, A1 8.49e-04
+  VERDICT d = 48: AGREE (both CLEAR at every k in [3, 48]; enclosures intersect everywhere)
+==========================================================================================
+d = 49: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.167496685 -> 1.165062785 MOVED -0.00243
+  @PLANT k=49 s_hi x1.01: Blo/T 3.361410483 -> 3.333931427 MOVED -0.0275
+  @RULER k=3 alldrdh3_B float B/T TS 1.1675425524873 GL 1.1675425524873; certified [1.16749668458, 1.16758843223] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3429910644372 GL 1.3429910644372; certified [1.34293009941, 1.34305204516] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.4828552283108 GL 1.4828552283108; certified [1.48277926231, 1.48293121391] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.0122655105095 GL 2.0122655105095; certified [2.01211598173, 2.01241507912] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.6680598212414 GL 2.6680598212414; certified [2.66777037394, 2.6683493455] -> INSIDE; position in bracket 0.5
+  @RULER k=25 alldrdh3_B float B/T TS 2.88179494916 GL 2.88179494916; certified [2.88143914971, 2.88215084966] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.045237932593 GL 3.045237932593; certified [3.04481818023, 3.04565780275] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.2608826290236 GL 3.2608826290236; certified [3.26034218504, 3.2614232353] -> INSIDE; position in bracket 0.5
+  @RULER k=49 alldrdh3_B float B/T TS 3.3620513378677 GL 3.3620513378677; certified [3.36141048294, 3.36269238231] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1675228 | A2 [1.1674967, 1.1675884]; min A2 B_lo/T 1.1674967 at k=3; A2_lo - A1_lo in [-2.03e-04 (k=49), -2.52e-05 (k=4)]; max width A2 1.28e-03, A1 8.75e-04
+  VERDICT d = 49: AGREE (both CLEAR at every k in [3, 49]; enclosures intersect everywhere)
+==========================================================================================
+d = 50: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.170722516 -> 1.168312013 MOVED -0.00241
+  @PLANT k=50 s_hi x1.01: Blo/T 3.539989344 -> 3.512016553 MOVED -0.028
+  @RULER k=3 alldrdh3_B float B/T TS 1.1707684263905 GL 1.1707684263905; certified [1.17072251584, 1.17081434902] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3493560553584 GL 1.3493560553584; certified [1.34929501783, 1.34941710898] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.4926547162976 GL 1.4926547162976; certified [1.49257864006, 1.49273081262] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.0402454242873 GL 2.0402454242873; certified [2.04009547807, 2.04039540953] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.7336411551563 GL 2.7336411551563; certified [2.73335008908, 2.73393229731] -> INSIDE; position in bracket 0.5
+  @RULER k=25 alldrdh3_B float B/T TS 2.9660484726339 GL 2.9660484726339; certified [2.96569016109, 2.9664068872] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.1478600977245 GL 3.1478600977245; certified [3.14743674291, 3.14828357322] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.39900298933 GL 3.39900298933; certified [3.39845616505, 3.39954996275] -> INSIDE; position in bracket 0.5
+  @RULER k=50 alldrdh3_B float B/T TS 3.5406507958673 GL 3.5406507958673; certified [3.53998934445, 3.54131245484] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1707487 | A2 [1.1707225, 1.1708143]; min A2 B_lo/T 1.1707225 at k=3; A2_lo - A1_lo in [-2.11e-04 (k=50), -2.53e-05 (k=4)]; max width A2 1.32e-03, A1 9.02e-04
+  VERDICT d = 50: AGREE (both CLEAR at every k in [3, 50]; enclosures intersect everywhere)
+==========================================================================================
+d = 51: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.173860513 -> 1.171472788 MOVED -0.00239
+  @PLANT k=51 s_hi x1.01: Blo/T 3.722262726 -> 3.693811318 MOVED -0.0285
+  @RULER k=3 alldrdh3_B float B/T TS 1.1739064635826 GL 1.1739064635826; certified [1.1738605131, 1.1739524264] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3555481624144 GL 1.3555481624144; certified [1.35548705723, 1.35560928396] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.502190776172 GL 1.502190776172; certified [1.50211459736, 1.50226697537] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.0675208390885 GL 2.0675208390885; certified [2.06737050876, 2.06767121073] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.7977854644641 GL 2.7977854644641; certified [2.79749291119, 2.79807809888] -> INSIDE; position in bracket 0.5
+  @RULER k=26 alldrdh3_B float B/T TS 3.092256085916 GL 3.092256085916; certified [3.09188209082, 3.09263018614] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.2485659070007 GL 3.2485659070007; certified [3.24813924163, 3.2489926988] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.5350040665774 GL 3.5350040665774; certified [3.53445139519, 3.5355569056] -> INSIDE; position in bracket 0.5
+  @RULER k=51 alldrdh3_B float B/T TS 3.7229446431506 GL 3.7229446431506; certified [3.72226272587, 3.72362676508] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1738867 | A2 [1.1738605, 1.1739524]; min A2 B_lo/T 1.1738605 at k=3; A2_lo - A1_lo in [-2.18e-04 (k=51), -2.52e-05 (k=4)]; max width A2 1.36e-03, A1 9.27e-04
+  VERDICT d = 51: AGREE (both CLEAR at every k in [3, 51]; enclosures intersect everywhere)
+==========================================================================================
+d = 52: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.176914342 -> 1.1745488 MOVED -0.00237
+  @PLANT k=52 s_hi x1.01: Blo/T 3.908110023 -> 3.879194511 MOVED -0.0289
+  @RULER k=3 alldrdh3_B float B/T TS 1.1769603301217 GL 1.1769603301217; certified [1.1769143422, 1.17700633062] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3615745716085 GL 1.3615745716085; certified [1.36151340335, 1.36163575663] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5114741504272 GL 1.5114741504272; certified [1.51139787637, 1.51155044556] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.0941166299728 GL 2.0941166299728; certified [2.09396594364, 2.09426735779] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.8605242644058 GL 2.8605242644058; certified [2.86023034112, 2.86081827257] -> INSIDE; position in bracket 0.5
+  @RULER k=26 alldrdh3_B float B/T TS 3.1767178422264 GL 3.1767178422264; certified [3.17634154804, 3.17709423937] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.3473626724338 GL 3.3473626724338; certified [3.34693295958, 3.34779251147] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.6688372888929 GL 3.6688372888929; certified [3.66827923189, 3.66939550737] -> INSIDE; position in bracket 0.5
+  @RULER k=52 alldrdh3_B float B/T TS 3.9088122609729 GL 3.9088122609729; certified [3.90811002332, 3.90951470325] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1769405 | A2 [1.1769143, 1.1770063]; min A2 B_lo/T 1.1769143 at k=3; A2_lo - A1_lo in [-2.26e-04 (k=52), -2.53e-05 (k=4)]; max width A2 1.40e-03, A1 9.53e-04
+  VERDICT d = 52: AGREE (both CLEAR at every k in [3, 52]; enclosures intersect everywhere)
+==========================================================================================
+d = 53: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.179887473 -> 1.177543542 MOVED -0.00234
+  @PLANT k=53 s_hi x1.01: Blo/T 4.097414509 -> 4.068048765 MOVED -0.0294
+  @RULER k=3 alldrdh3_B float B/T TS 1.1799334959071 GL 1.1799334959071; certified [1.17988747286, 1.17997953178] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3674420871058 GL 1.3674420871058; certified [1.36738085993, 1.36750333144] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5205150298241 GL 1.5205150298241; certified [1.52043866697, 1.52059141419] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.1200567625341 GL 2.1200567625341; certified [2.11990574767, 2.12020782049] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.9218900572534 GL 2.9218900572534; certified [2.92159487015, 2.92218532931] -> INSIDE; position in bracket 0.5
+  @RULER k=27 alldrdh3_B float B/T TS 3.308357911413 GL 3.308357911413; certified [3.3079658768, 3.30875006294] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.444264165698 GL 3.444264165698; certified [3.44383165136, 3.44469681038] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.800469629342 GL 3.800469629342; certified [3.79990662736, 3.80103279978] -> INSIDE; position in bracket 0.5
+  @RULER k=53 alldrdh3_B float B/T TS 4.0981369152405 GL 4.0981369152405; certified [4.09741450891, 4.09885953746] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1799137 | A2 [1.1798875, 1.1799795]; min A2 B_lo/T 1.1798875 at k=3; A2_lo - A1_lo in [-2.33e-04 (k=53), -2.53e-05 (k=4)]; max width A2 1.45e-03, A1 9.79e-04
+  VERDICT d = 53: AGREE (both CLEAR at every k in [3, 53]; enclosures intersect everywhere)
+==========================================================================================
+d = 54: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.182783191 -> 1.180460322 MOVED -0.00232
+  @PLANT k=54 s_hi x1.01: Blo/T 4.29006335 -> 4.26026069 MOVED -0.0298
+  @RULER k=3 alldrdh3_B float B/T TS 1.1828292470949 GL 1.1828292470949; certified [1.18278319104, 1.18287531622] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.373157155119 GL 1.373157155119; certified [1.37309587283, 1.37321845488] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5293230858733 GL 1.5293230858733; certified [1.5292466402, 1.52939955336] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.1453643059079 GL 2.1453643059079; certified [2.14521298683, 2.14551566917] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 2.9819159873504 GL 2.9819159873504; certified [2.98161963746, 2.98221242622] -> INSIDE; position in bracket 0.5
+  @RULER k=27 alldrdh3_B float B/T TS 3.3929215992132 GL 3.3929215992132; certified [3.39252746421, 3.3933158448] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.5392894854417 GL 3.5392894854417; certified [3.53885439278, 3.53972471206] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 3.9298812543056 GL 3.9298812543056; certified [3.92931370652, 3.93044898039] -> INSIDE; position in bracket 0.5
+  @RULER k=54 alldrdh3_B float B/T TS 4.2908057766923 GL 4.2908057766923; certified [4.29006335041, 4.29154843317] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1828094 | A2 [1.1827832, 1.1828753]; min A2 B_lo/T 1.1827832 at k=3; A2_lo - A1_lo in [-2.40e-04 (k=54), -2.53e-05 (k=4)]; max width A2 1.49e-03, A1 1.00e-03
+  VERDICT d = 54: AGREE (both CLEAR at every k in [3, 54]; enclosures intersect everywhere)
+==========================================================================================
+d = 55: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.185604611 -> 1.183302275 MOVED -0.0023
+  @PLANT k=55 s_hi x1.01: Blo/T 4.485947615 -> 4.455720744 MOVED -0.0302
+  @RULER k=3 alldrdh3_B float B/T TS 1.1856506976239 GL 1.1856506976239; certified [1.18560461054, 1.18569679802] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.378725886115 GL 1.378725886115; certified [1.37866455227, 1.37878723778] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5379075012786 GL 1.5379075012786; certified [1.53783097831, 1.53798404627] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.1700614501378 GL 2.1700614501378; certified [2.16990984928, 2.17021309601] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.0406355542992 GL 3.0406355542992; certified [3.0403381283, 3.04093306497] -> INSIDE; position in bracket 0.5
+  @RULER k=28 alldrdh3_B float B/T TS 3.5297571935279 GL 3.5297571935279; certified [3.52934727131, 3.53016723904] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.6324620912846 GL 3.6324620912846; certified [3.6320246246, 3.63289969443] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.0570635018098 GL 4.0570635018098; certified [4.05649176553, 4.05763541173] -> INSIDE; position in bracket 0.5
+  @RULER k=55 alldrdh3_B float B/T TS 4.486709915929 GL 4.486709915929; certified [4.48594761513, 4.48747245693] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1856309 | A2 [1.1856046, 1.1856968]; min A2 B_lo/T 1.1856046 at k=3; A2_lo - A1_lo in [-2.47e-04 (k=55), -2.53e-05 (k=4)]; max width A2 1.52e-03, A1 1.03e-03
+  VERDICT d = 55: AGREE (both CLEAR at every k in [3, 55]; enclosures intersect everywhere)
+==========================================================================================
+d = 56: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.188354684 -> 1.186072372 MOVED -0.00228
+  @PLANT k=56 s_hi x1.01: Blo/T 4.684962243 -> 4.654323346 MOVED -0.0306
+  @RULER k=3 alldrdh3_B float B/T TS 1.1884007999197 GL 1.1884007999197; certified [1.18835468363, 1.18844692977] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.384154075471 GL 1.384154075471; certified [1.38409269325, 1.38421547567] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5462769984643 GL 1.5462769984643; certified [1.54620040344, 1.54635361593] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.1941695268504 GL 2.1941695268504; certified [2.19401766429, 2.19432143393] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.098082375281 GL 3.098082375281; certified [3.09778396249, 3.09838088036] -> INSIDE; position in bracket 0.5
+  @RULER k=28 alldrdh3_B float B/T TS 3.6143302489682 GL 3.6143302489682; certified [3.61391841897, 3.61474220801] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.723808980055 GL 3.723808980055; certified [3.72336932713, 3.72424877181] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.1820171424927 GL 4.1820171424927; certified [4.18144156001, 4.18259291009] -> INSIDE; position in bracket 0.5
+  @RULER k=56 alldrdh3_B float B/T TS 4.6857442771256 GL 4.6857442771256; certified [4.684962243, 4.68652654918] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1883810 | A2 [1.1883547, 1.1884469]; min A2 B_lo/T 1.1883547 at k=3; A2_lo - A1_lo in [-2.54e-04 (k=56), -2.54e-05 (k=4)]; max width A2 1.56e-03, A1 1.06e-03
+  VERDICT d = 56: AGREE (both CLEAR at every k in [3, 56]; enclosures intersect everywhere)
+==========================================================================================
+d = 57: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.191036211 -> 1.188773434 MOVED -0.00226
+  @PLANT k=57 s_hi x1.01: Blo/T 4.887006028 -> 4.855966694 MOVED -0.031
+  @RULER k=3 alldrdh3_B float B/T TS 1.1910823548437 GL 1.1910823548437; certified [1.19103621104, 1.19112851246] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.389447222696 GL 1.389447222696; certified [1.38938579521, 1.38950866852] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5544398663039 GL 1.5544398663039; certified [1.5543632041, 1.55451655167] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.217709032386 GL 2.217709032386; certified [2.21755692757, 2.21786118201] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.1542899889171 GL 3.1542899889171; certified [3.15399066251, 3.15458940859] -> INSIDE; position in bracket 0.5
+  @RULER k=29 alldrdh3_B float B/T TS 3.7561368503961 GL 3.7561368503961; certified [3.75570919297, 3.75656463434] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.8133599835672 GL 3.8133599835672; certified [3.81291831387, 3.81380178879] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.3047508830409 GL 4.3047508830409; certified [4.30417175514, 4.30533019612] -> INSIDE; position in bracket 0.5
+  @RULER k=57 alldrdh3_B float B/T TS 4.8878076338125 GL 4.8878076338125; certified [4.88700602764, 4.88860950528] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1910625 | A2 [1.1910362, 1.1911285]; min A2 B_lo/T 1.1910362 at k=3; A2_lo - A1_lo in [-2.61e-04 (k=57), -2.54e-05 (k=4)]; max width A2 1.60e-03, A1 1.08e-03
+  VERDICT d = 57: AGREE (both CLEAR at every k in [3, 57]; enclosures intersect everywhere)
+==========================================================================================
+d = 58: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.193651851 -> 1.191408138 MOVED -0.00224
+  @PLANT k=58 s_hi x1.01: Blo/T 5.091981477 -> 5.060552825 MOVED -0.0314
+  @RULER k=3 alldrdh3_B float B/T TS 1.1936980209454 GL 1.1936980209454; certified [1.19365185118, 1.19374420477] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3946105493279 GL 1.3946105493279; certified [1.3945490794, 1.39467203802] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5624039851625 GL 1.5624039851625; certified [1.56232725996, 1.56248073387] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.2406996526889 GL 2.2406996526889; certified [2.24054732345, 2.24085202764] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.2092916942622 GL 3.2092916942622; certified [3.20899152493, 3.20959195879] -> INSIDE; position in bracket 0.5
+  @RULER k=29 alldrdh3_B float B/T TS 3.8406390677724 GL 3.8406390677724; certified [3.84020967324, 3.84106859058] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.9011471703676 GL 3.9011471703676; certified [3.90070364749, 3.90159083649] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.4252800779283 GL 4.4252800779283; certified [4.4246976887, 4.42586265832] -> INSIDE; position in bracket 0.5
+  @RULER k=58 alldrdh3_B float B/T TS 5.0928025297052 GL 5.0928025297052; certified [5.0919814773, 5.09362383623] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1936782 | A2 [1.1936519, 1.1937442]; min A2 B_lo/T 1.1936519 at k=3; A2_lo - A1_lo in [-2.68e-04 (k=58), -2.54e-05 (k=4)]; max width A2 1.64e-03, A1 1.11e-03
+  VERDICT d = 58: AGREE (both CLEAR at every k in [3, 58]; enclosures intersect everywhere)
+==========================================================================================
+d = 59: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.196204129 -> 1.193979025 MOVED -0.00223
+  @PLANT k=59 s_hi x1.01: Blo/T 5.29979486 -> 5.267987466 MOVED -0.0318
+  @RULER k=3 alldrdh3_B float B/T TS 1.196250323071 GL 1.196250323071; certified [1.19620412881, 1.19629653164] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.3996490156056 GL 1.3996490156056; certified [1.39958750573, 1.3997105445] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5701768503587 GL 1.5701768503587; certified [1.57010006619, 1.57025365838] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.2631602893933 GL 2.2631602893933; certified [2.26300775216, 2.26331287386] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.263120419514 GL 3.263120419514; certified [3.26281947167, 3.26342146434] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 3.9872043365119 GL 3.9872043365119; certified [3.98675909864, 3.98764971155] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.5436256203308 GL 4.5436256203308; certified [4.5430402256, 4.54421120802] -> INSIDE; position in bracket 0.5
+  @RULER k=59 alldrdh3_B float B/T TS 5.3006352072015 GL 5.3006352072015; certified [5.29979485998, 5.3014758137] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1962304 | A2 [1.1962041, 1.1962965]; min A2 B_lo/T 1.1962041 at k=3; A2_lo - A1_lo in [-2.75e-04 (k=59), -2.55e-05 (k=4)]; max width A2 1.68e-03, A1 1.13e-03
+  VERDICT d = 59: AGREE (both CLEAR at every k in [3, 59]; enclosures intersect everywhere)
+==========================================================================================
+d = 60: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.198695443 -> 1.196488511 MOVED -0.00221
+  @PLANT k=60 s_hi x1.01: Blo/T 5.510356042 -> 5.478179988 MOVED -0.0322
+  @RULER k=3 alldrdh3_B float B/T TS 1.1987416603792 GL 1.1987416603792; certified [1.19869544296, 1.19878789236] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4045673360079 GL 1.4045673360079; certified [1.40450578866, 1.4046289028] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5777655941491 GL 1.5777655941491; certified [1.57768875465, 1.57784245768] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.2851090866484 GL 2.2851090866484; certified [2.28495635645, 2.28526186601] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.3158086158564 GL 3.3158086158564; certified [3.31550694879, 3.31611038183] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.0715665726489 GL 4.0715665726489; certified [4.07111976123, 4.0720135317] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.6598129873487 GL 4.6598129873487; certified [4.65922482529, 4.66040134714] -> INSIDE; position in bracket 0.5
+  @RULER k=60 alldrdh3_B float B/T TS 5.5112155258401 GL 5.5112155258401; certified [5.51035604247, 5.5120753089] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.1987218 | A2 [1.1986954, 1.1987879]; min A2 B_lo/T 1.1986954 at k=3; A2_lo - A1_lo in [-2.82e-04 (k=60), -2.55e-05 (k=4)]; max width A2 1.72e-03, A1 1.15e-03
+  VERDICT d = 60: AGREE (both CLEAR at every k in [3, 60]; enclosures intersect everywhere)
+==========================================================================================
+d = 61: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.201128074 -> 1.198938892 MOVED -0.00219
+  @PLANT k=61 s_hi x1.01: Blo/T 5.723578376 -> 5.691043288 MOVED -0.0325
+  @RULER k=3 alldrdh3_B float B/T TS 1.2011743138089 GL 1.2011743138089; certified [1.20112807448, 1.20122056794] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4093699937437 GL 1.4093699937437; certified [1.40930841109, 1.4094315962] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.58517700633 GL 1.58517700633; certified [1.58510011519, 1.58525392219] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.3065634583147 GL 2.3065634583147; certified [2.30641054819, 2.30671641829] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.3673881725482 GL 3.3673881725482; certified [3.36708584038, 3.36769060497] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.154269896554 GL 4.154269896554; certified [4.15382163011, 4.1547183136] -> INSIDE; position in bracket 0.5
+  @RULER k=31 alldrdh3_B float B/T TS 4.2226899950287 GL 4.2226899950287; certified [4.2222273274, 4.22315281912] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.77387141826 GL 4.77387141826; certified [4.77328070552, 4.77446233231] -> INSIDE; position in bracket 0.5
+  @RULER k=61 alldrdh3_B float B/T TS 5.7244568727268 GL 5.7244568727268; certified [5.72357837638, 5.72533567853] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2011544 | A2 [1.2011281, 1.2012206]; min A2 B_lo/T 1.2011281 at k=3; A2_lo - A1_lo in [-2.89e-04 (k=61), -2.55e-05 (k=4)]; max width A2 1.76e-03, A1 1.18e-03
+  VERDICT d = 61: AGREE (both CLEAR at every k in [3, 61]; enclosures intersect everywhere)
+==========================================================================================
+d = 62: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.203504193 -> 1.201332354 MOVED -0.00217
+  @PLANT k=62 s_hi x1.01: Blo/T 5.939378687 -> 5.906493766 MOVED -0.0329
+  @RULER k=3 alldrdh3_B float B/T TS 1.2035504530401 GL 1.2035504530401; certified [1.20350419296, 1.20359672817] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4140612542728 GL 1.4140612542728; certified [1.41399963834, 1.41412289032] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5924175535476 GL 1.5924175535476; certified [1.59234061387, 1.59249451847] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.3275401152371 GL 2.3275401152371; certified [2.3273870374, 2.32769324289] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.4178903499625 GL 3.4178903499625; certified [3.41758740301, 3.41819339914] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.2353509418382 GL 4.2353509418382; certified [4.23490132967, 4.23580070158] -> INSIDE; position in bracket 0.5
+  @RULER k=31 alldrdh3_B float B/T TS 4.3068529661716 GL 4.3068529661716; certified [4.30638886563, 4.3073172223] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.8858332075756 GL 4.8858332075756; certified [4.88524014033, 4.88642647316] -> INSIDE; position in bracket 0.5
+  @RULER k=62 alldrdh3_B float B/T TS 5.9402760666784 GL 5.9402760666784; certified [5.93937868728, 5.94117375385] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2035306 | A2 [1.2035042, 1.2035967]; min A2 B_lo/T 1.2035042 at k=3; A2_lo - A1_lo in [-2.96e-04 (k=62), -2.56e-05 (k=4)]; max width A2 1.80e-03, A1 1.20e-03
+  VERDICT d = 62: AGREE (both CLEAR at every k in [3, 62]; enclosures intersect everywhere)
+==========================================================================================
+d = 63: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.205825863 -> 1.203670976 MOVED -0.00215
+  @PLANT k=63 s_hi x1.01: Blo/T 6.15767714 -> 6.124451137 MOVED -0.0332
+  @RULER k=3 alldrdh3_B float B/T TS 1.2058721429872 GL 1.2058721429872; certified [1.20582586324, 1.20591843803] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.418645177926 GL 1.418645177926; certified [1.41858353059, 1.41870684565] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.5994933973999 GL 1.5994933973999; certified [1.59941641187, 1.5995704082] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.3480550923596 GL 2.3480550923596; certified [2.34790185871, 2.34820837645] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.467345727777 GL 3.467345727777; certified [3.46704220968, 3.46764934542] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.3148466948938 GL 4.3148466948938; certified [4.31439584076, 4.31529769478] -> INSIDE; position in bracket 0.5
+  @RULER k=32 alldrdh3_B float B/T TS 4.4623454175253 GL 4.4623454175253; certified [4.46186545498, 4.46282554469] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 4.9957330972498 GL 4.9957330972498; certified [4.99513786506, 4.99632853764] -> INSIDE; position in bracket 0.5
+  @RULER k=63 alldrdh3_B float B/T TS 6.1585932576026 GL 6.1585932576026; certified [6.15767714002, 6.15950970581] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2058522 | A2 [1.2058259, 1.2059184]; min A2 B_lo/T 1.2058259 at k=3; A2_lo - A1_lo in [-3.02e-04 (k=63), -2.56e-05 (k=4)]; max width A2 1.83e-03, A1 1.23e-03
+  VERDICT d = 63: AGREE (both CLEAR at every k in [3, 63]; enclosures intersect everywhere)
+==========================================================================================
+d = 64: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.208095051 -> 1.205956736 MOVED -0.00214
+  @PLANT k=64 s_hi x1.01: Blo/T 6.37839709 -> 6.344838319 MOVED -0.0336
+  @RULER k=3 alldrdh3_B float B/T TS 1.2081413498587 GL 1.2081413498587; certified [1.20809505145, 1.20818766381] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4231256316944 GL 1.4231256316944; certified [1.42306395473, 1.42318732936] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.606410411412 GL 1.606410411412; certified [1.60633338312, 1.60648746574] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.3681237754965 GL 2.3681237754965; certified [2.36797039732, 2.36827720595] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.5157841659319 GL 3.5157841659319; certified [3.51548012209, 3.51608831291] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.3927942732764 GL 4.3927942732764; certified [4.3923422788, 4.39324642537] -> INSIDE; position in bracket 0.5
+  @RULER k=32 alldrdh3_B float B/T TS 4.5462585924079 GL 4.5462585924079; certified [4.54577733393, 4.54674002048] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.1036077546 GL 5.1036077546; certified [5.10301052283, 5.10420519871] -> INSIDE; position in bracket 0.5
+  @RULER k=64 alldrdh3_B float B/T TS 6.3793318224334 GL 6.3793318224334; certified [6.37839708981, 6.38026689617] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2081214 | A2 [1.2080951, 1.2081877]; min A2 B_lo/T 1.2080951 at k=3; A2_lo - A1_lo in [-3.09e-04 (k=64), -2.55e-05 (k=4)]; max width A2 1.87e-03, A1 1.25e-03
+  VERDICT d = 64: AGREE (both CLEAR at every k in [3, 64]; enclosures intersect everywhere)
+==========================================================================================
+d = 65: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.210313631 -> 1.208191523 MOVED -0.00212
+  @PLANT k=65 s_hi x1.01: Blo/T 6.601465036 -> 6.567581461 MOVED -0.0339
+  @RULER k=3 alldrdh3_B float B/T TS 1.2103599468158 GL 1.2103599468158; certified [1.21031363068, 1.21040627874] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4275063002449 GL 1.4275063002449; certified [1.42744459531, 1.42756802623] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6131741969564 GL 1.6131741969564; certified [1.61309712822, 1.61325129209] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.3877609276154 GL 2.3877609276154; certified [2.38760741423, 2.38791449408] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.5632347763344 GL 3.5632347763344; certified [3.56293024271, 3.56353941086] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.4692307396876 GL 4.4692307396876; certified [4.46877768734, 4.46968395225] -> INSIDE; position in bracket 0.5
+  @RULER k=33 alldrdh3_B float B/T TS 4.7059418417398 GL 4.7059418417398; certified [4.70544471752, 4.7064391381] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.2094953243613 GL 5.2094953243613; certified [5.20889624404, 5.21009461415] -> INSIDE; position in bracket 0.5
+  @RULER k=65 alldrdh3_B float B/T TS 6.602418258757 GL 6.602418258757; certified [6.60146503577, 6.60337183087] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2103400 | A2 [1.2103136, 1.2104063]; min A2 B_lo/T 1.2103136 at k=3; A2_lo - A1_lo in [-3.15e-04 (k=65), -2.56e-05 (k=4)]; max width A2 1.91e-03, A1 1.28e-03
+  VERDICT d = 65: AGREE (both CLEAR at every k in [3, 65]; enclosures intersect everywhere)
+==========================================================================================
+d = 66: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.212483386 -> 1.210377132 MOVED -0.00211
+  @PLANT k=66 s_hi x1.01: Blo/T 6.826810473 -> 6.792609664 MOVED -0.0342
+  @RULER k=3 alldrdh3_B float B/T TS 1.2125297192602 GL 1.2125297192602; certified [1.21248338626, 1.21257606829] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4317906962209 GL 1.4317906962209; certified [1.43172896483, 1.43185244902] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6197900981912 GL 1.6197900981912; certified [1.61971299136, 1.61986723181] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4069807145211 GL 2.4069807145211; certified [2.40682707477, 2.4071344077] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.6097259035816 GL 3.6097259035816; certified [3.60942092072, 3.61003099468] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.544192946548 GL 4.544192946548; certified [4.54373891389, 4.54464713699] -> INSIDE; position in bracket 0.5
+  @RULER k=33 alldrdh3_B float B/T TS 4.7895624308616 GL 4.7895624308616; certified [4.7890641339, 4.79006090632] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.3134350449006 GL 5.3134350449006; certified [5.3128342624, 5.31403604274] -> INSIDE; position in bracket 0.5
+  @RULER k=66 alldrdh3_B float B/T TS 6.8277820771062 GL 6.8277820771062; certified [6.82681047287, 6.82875401199] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2125098 | A2 [1.2124834, 1.2125761]; min A2 B_lo/T 1.2124834 at k=3; A2_lo - A1_lo in [-3.22e-04 (k=66), -2.55e-05 (k=4)]; max width A2 1.94e-03, A1 1.30e-03
+  VERDICT d = 66: AGREE (both CLEAR at every k in [3, 66]; enclosures intersect everywhere)
+==========================================================================================
+d = 67: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.214606021 -> 1.21251528 MOVED -0.00209
+  @PLANT k=67 s_hi x1.01: Blo/T 7.054365856 -> 7.019854982 MOVED -0.0345
+  @RULER k=3 alldrdh3_B float B/T TS 1.2146523697769 GL 1.2146523697769; certified [1.21460602074, 1.2146987351] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4359821698775 GL 1.4359821698775; certified [1.43592041334, 1.43604394799] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6262632160782 GL 1.6262632160782; certified [1.62618607337, 1.62634038607] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4257967298566 GL 2.4257967298566; certified [2.42564297212, 2.42595054138] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.6552851132377 GL 3.6552851132377; certified [3.65497971102, 3.65559062496] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.6177174068507 GL 4.6177174068507; certified [4.61726247004, 4.61817250407] -> INSIDE; position in bracket 0.5
+  @RULER k=34 alldrdh3_B float B/T TS 4.9532686090326 GL 4.9532686090326; certified [4.95275444921, 4.9537829484] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.4154669199851 GL 5.4154669199851; certified [5.41486456282, 5.41606949238] -> INSIDE; position in bracket 0.5
+  @RULER k=67 alldrdh3_B float B/T TS 7.0553556927596 GL 7.0553556927596; certified [7.0543658563, 7.05634590197] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2146324 | A2 [1.2146060, 1.2146987]; min A2 B_lo/T 1.2146060 at k=3; A2_lo - A1_lo in [-3.28e-04 (k=67), -2.56e-05 (k=4)]; max width A2 1.98e-03, A1 1.32e-03
+  VERDICT d = 67: AGREE (both CLEAR at every k in [3, 67]; enclosures intersect everywhere)
+==========================================================================================
+d = 68: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.216683158 -> 1.214607602 MOVED -0.00208
+  @PLANT k=68 s_hi x1.01: Blo/T 7.284066339 -> 7.249252287 MOVED -0.0348
+  @RULER k=3 alldrdh3_B float B/T TS 1.2167295227582 GL 1.2167295227582; certified [1.21668315844, 1.21677590361] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4400839181007 GL 1.4400839181007; certified [1.44002213789, 1.44014572038] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6325984215436 GL 1.6325984215436; certified [1.63252124484, 1.63267562578] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4442220193602 GL 2.4442220193602; certified [2.44406815218, 2.44437594232] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.6999391864115 GL 3.6999391864115; certified [3.69963339331, 3.70024508664] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.6898401875884 GL 4.6898401875884; certified [4.68938441684, 4.6902961264] -> INSIDE; position in bracket 0.5
+  @RULER k=34 alldrdh3_B float B/T TS 5.0365606476554 GL 5.0365606476554; certified [5.03604542955, 5.03707605725] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.5156314386673 GL 5.5156314386673; certified [5.51502763098, 5.51623546981] -> INSIDE; position in bracket 0.5
+  @RULER k=68 alldrdh3_B float B/T TS 7.2850743177557 GL 7.2850743177557; certified [7.28406633914, 7.2860826613] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2167096 | A2 [1.2166832, 1.2167759]; min A2 B_lo/T 1.2166832 at k=3; A2_lo - A1_lo in [-3.35e-04 (k=68), -2.56e-05 (k=4)]; max width A2 2.02e-03, A1 1.35e-03
+  VERDICT d = 68: AGREE (both CLEAR at every k in [3, 68]; enclosures intersect everywhere)
+==========================================================================================
+d = 69: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.21871635 -> 1.216655659 MOVED -0.00206
+  @PLANT k=69 s_hi x1.01: Blo/T 7.515849862 -> 7.480739164 MOVED -0.0351
+  @RULER k=3 alldrdh3_B float B/T TS 1.2187627287311 GL 1.2187627287311; certified [1.21871634983, 1.21880912441] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4440989928528 GL 1.4440989928528; certified [1.44403719005, 1.44416081794] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6388003678365 GL 1.6388003678365; certified [1.6387231591, 1.63887760456] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4622691043362 GL 2.4622691043362; certified [2.46211513425, 2.46242313102] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.7437141195711 GL 3.7437141195711; certified [3.74340796538, 3.74402038232] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.7605968225581 GL 4.7605968225581; certified [4.76014027784, 4.76105353835] -> INSIDE; position in bracket 0.5
+  @RULER k=35 alldrdh3_B float B/T TS 5.2041316963759 GL 5.2041316963759; certified [5.20360062411, 5.20466296519] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.6139693368585 GL 5.6139693368585; certified [5.61336418676, 5.61457471425] -> INSIDE; position in bracket 0.5
+  @RULER k=69 alldrdh3_B float B/T TS 7.5168758537238 GL 7.5168758537238; certified [7.51584986198, 7.51790223807] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2187428 | A2 [1.2187163, 1.2188091]; min A2 B_lo/T 1.2187163 at k=3; A2_lo - A1_lo in [-3.41e-04 (k=69), -2.56e-05 (k=4)]; max width A2 2.05e-03, A1 1.37e-03
+  VERDICT d = 69: AGREE (both CLEAR at every k in [3, 69]; enclosures intersect everywhere)
+==========================================================================================
+d = 70: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.220707076 -> 1.218660942 MOVED -0.00205
+  @PLANT k=70 s_hi x1.01: Blo/T 7.749656879 -> 7.714255765 MOVED -0.0354
+  @RULER k=3 alldrdh3_B float B/T TS 1.22075346841 GL 1.22075346841; certified [1.2207070756, 1.22079987824] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4480303090855 GL 1.4480303090855; certified [1.44796848494, 1.44809215597] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6448735021395 GL 1.6448735021395; certified [1.64479626302, 1.64495076954] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4799500043113 GL 2.4799500043113; certified [2.47979593773, 2.48010412794] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.7866351286873 GL 3.7866351286873; certified [3.78632864171, 3.78694173086] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.8300222417925 GL 4.8300222417925; certified [4.82956497805, 4.83047967489] -> INSIDE; position in bracket 0.5
+  @RULER k=35 alldrdh3_B float B/T TS 5.2870652170623 GL 5.2870652170623; certified [5.2865331831, 5.28759744956] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.710521395023 GL 5.710521395023; certified [5.70991500297, 5.71112801624] -> INSIDE; position in bracket 0.5
+  @RULER k=70 alldrdh3_B float B/T TS 7.7507007860358 GL 7.7507007860358; certified [7.74965687865, 7.75174509363] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2207335 | A2 [1.2207071, 1.2207999]; min A2 B_lo/T 1.2207071 at k=3; A2_lo - A1_lo in [-3.47e-04 (k=70), -2.56e-05 (k=4)]; max width A2 2.09e-03, A1 1.39e-03
+  VERDICT d = 70: AGREE (both CLEAR at every k in [3, 70]; enclosures intersect everywhere)
+==========================================================================================
+d = 71: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.22265675 -> 1.220624876 MOVED -0.00203
+  @PLANT k=71 s_hi x1.01: Blo/T 7.985430349 -> 7.949744757 MOVED -0.0357
+  @RULER k=3 alldrdh3_B float B/T TS 1.2227031564938 GL 1.2227031564938; certified [1.22265675039, 1.22274957987] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4518806521578 GL 1.4518806521578; certified [1.45181880758, 1.45194251964] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6508220764788 GL 1.6508220764788; certified [1.65074480878, 1.65089937313] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.4972762588609 GL 2.4972762588609; certified [2.4971221017, 2.49743047318] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.8287266569323 GL 3.8287266569323; certified [3.82841985739, 3.82903357143] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.8981507152412 GL 4.8981507152412; certified [4.89769278948, 4.89860881717] -> INSIDE; position in bracket 0.5
+  @RULER k=36 alldrdh3_B float B/T TS 5.4583523321883 GL 5.4583523321883; certified [5.4578044498, 5.4589004118] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.8053282671706 GL 5.8053282671706; certified [5.80472072828, 5.80593604071] -> INSIDE; position in bracket 0.5
+  @RULER k=71 alldrdh3_B float B/T TS 7.9864920796983 GL 7.9864920796983; certified [7.98543034902, 7.98755419539] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2226832 | A2 [1.2226568, 1.2227496]; min A2 B_lo/T 1.2226568 at k=3; A2_lo - A1_lo in [-3.54e-04 (k=71), -2.56e-05 (k=4)]; max width A2 2.12e-03, A1 1.42e-03
+  VERDICT d = 71: AGREE (both CLEAR at every k in [3, 71]; enclosures intersect everywhere)
+==========================================================================================
+d = 72: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.224566726 -> 1.222548824 MOVED -0.00202
+  @PLANT k=72 s_hi x1.01: Blo/T 8.223115646 -> 8.187151195 MOVED -0.036
+  @RULER k=3 alldrdh3_B float B/T TS 1.2246131452254 GL 1.2246131452254; certified [1.22456672641, 1.22465958156] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4556526847933 GL 1.4556526847933; certified [1.45559082085, 1.45571457197] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6566501579811 GL 1.6566501579811; certified [1.65657286301, 1.65672748222] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.5142589486014 GL 2.5142589486014; certified [2.51410470732, 2.51441324881] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.8700123852765 GL 3.8700123852765; certified [3.86970529691, 3.87031959221] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 4.9650158086533 GL 4.9650158086533; certified [4.96455726716, 4.96547452859] -> INSIDE; position in bracket 0.5
+  @RULER k=36 alldrdh3_B float B/T TS 5.5409026216406 GL 5.5409026216406; certified [5.54035387251, 5.54145157554] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.8984303369645 GL 5.8984303369645; certified [5.89782173641, 5.89903917629] -> INSIDE; position in bracket 0.5
+  @RULER k=72 alldrdh3_B float B/T TS 8.2241950773285 GL 8.2241950773285; certified [8.22311564564, 8.2252749234] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2245932 | A2 [1.2245667, 1.2246596]; min A2 B_lo/T 1.2245667 at k=3; A2_lo - A1_lo in [-3.60e-04 (k=72), -2.57e-05 (k=4)]; max width A2 2.16e-03, A1 1.44e-03
+  VERDICT d = 72: AGREE (both CLEAR at every k in [3, 72]; enclosures intersect everywhere)
+==========================================================================================
+d = 73: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.226438297 -> 1.224434086 MOVED -0.002
+  @PLANT k=73 s_hi x1.01: Blo/T 8.462660351 -> 8.426422451 MOVED -0.0362
+  @RULER k=3 alldrdh3_B float B/T TS 1.22648472773 GL 1.22648472773; certified [1.22643829674, 1.22653117648] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4593489536079 GL 1.4593489536079; certified [1.4592870713, 1.45941085963] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6623616385191 GL 1.6623616385191; certified [1.66228431755, 1.66243898882] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.530908715348 GL 2.530908715348; certified [2.53075439405, 2.53106309514] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.9105152454228 GL 3.9105152454228; certified [3.91020788711, 3.91082272345] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.0306503498903 GL 5.0306503498903; certified [5.03019123705, 5.03110964282] -> INSIDE; position in bracket 0.5
+  @RULER k=37 alldrdh3_B float B/T TS 5.7157657011032 GL 5.7157657011032; certified [5.71520111844, 5.71633049612] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 5.9898675973143 GL 5.9898675973143; certified [5.98925800905, 5.9904774184] -> INSIDE; position in bracket 0.5
+  @RULER k=73 alldrdh3_B float B/T TS 8.4637573994957 GL 8.4637573994957; certified [8.46266035078, 8.46485486737] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2264648 | A2 [1.2264383, 1.2265312]; min A2 B_lo/T 1.2264383 at k=3; A2_lo - A1_lo in [-3.66e-04 (k=73), -2.56e-05 (k=4)]; max width A2 2.19e-03, A1 1.46e-03
+  VERDICT d = 73: AGREE (both CLEAR at every k in [3, 73]; enclosures intersect everywhere)
+==========================================================================================
+d = 74: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.228272699 -> 1.22628191 MOVED -0.00199
+  @PLANT k=74 s_hi x1.01: Blo/T 8.704014283 -> 8.667508043 MOVED -0.0365
+  @RULER k=3 alldrdh3_B float B/T TS 1.2283191411486 GL 1.2283191411486; certified [1.2282726985, 1.22836560181] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4629718952392 GL 1.4629718952392; certified [1.4629099953, 1.46303381914] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6679602437861 GL 1.6679602437861; certified [1.66788289851, 1.66803761926] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.5472357814493 GL 2.5472357814493; certified [2.54708138627, 2.54739023733] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.9502574346028 GL 3.9502574346028; certified [3.9499498255, 3.95056516581] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.0950864041416 GL 5.0950864041416; certified [5.09462676006, 5.09554622781] -> INSIDE; position in bracket 0.5
+  @RULER k=37 alldrdh3_B float B/T TS 5.7979126354557 GL 5.7979126354557; certified [5.79734727069, 5.79847822238] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.0796795503028 GL 6.0796795503028; certified [6.07906904836, 6.08029028175] -> INSIDE; position in bracket 0.5
+  @RULER k=74 alldrdh3_B float B/T TS 8.7051288476474 GL 8.7051288476474; certified [8.70401428324, 8.70624385347] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2282992 | A2 [1.2282727, 1.2283656]; min A2 B_lo/T 1.2282727 at k=3; A2_lo - A1_lo in [-3.72e-04 (k=74), -2.56e-05 (k=4)]; max width A2 2.23e-03, A1 1.49e-03
+  VERDICT d = 74: AGREE (both CLEAR at every k in [3, 74]; enclosures intersect everywhere)
+==========================================================================================
+d = 75: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.230071116 -> 1.228093488 MOVED -0.00198
+  @PLANT k=75 s_hi x1.01: Blo/T 8.947129315 -> 8.910359637 MOVED -0.0368
+  @RULER k=3 alldrdh3_B float B/T TS 1.2301175695795 GL 1.2301175695795; certified [1.23007111575, 1.23016404167] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4665238421028 GL 1.4665238421028; certified [1.46646192543, 1.46658578317] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6734495418352 GL 1.6734495418352; certified [1.67337217307, 1.67352694089] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.5632499683107 GL 2.5632499683107; certified [2.56309550304, 2.56340449514] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 3.9892604318316 GL 3.9892604318316; certified [3.9889525879, 3.98956839797] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.1583552567209 GL 5.1583552567209; certified [5.15789511846, 5.15881557234] -> INSIDE; position in bracket 0.5
+  @RULER k=38 alldrdh3_B float B/T TS 5.9762197395454 GL 5.9762197395454; certified [5.97563855163, 5.97680115517] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.1679051247054 GL 6.1679051247054; certified [6.16729378247, 6.16851670601] -> INSIDE; position in bracket 0.5
+  @RULER k=75 alldrdh3_B float B/T TS 8.9482613097958 GL 8.9482613097958; certified [8.94712931475, 8.94939376069] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2300976 | A2 [1.2300711, 1.2301640]; min A2 B_lo/T 1.2300711 at k=3; A2_lo - A1_lo in [-3.78e-04 (k=75), -2.57e-05 (k=4)]; max width A2 2.26e-03, A1 1.51e-03
+  VERDICT d = 75: AGREE (both CLEAR at every k in [3, 75]; enclosures intersect everywhere)
+==========================================================================================
+d = 76: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.231834682 -> 1.229869961 MOVED -0.00196
+  @PLANT k=76 s_hi x1.01: Blo/T 9.191959331 -> 9.154930858 MOVED -0.037
+  @RULER k=3 alldrdh3_B float B/T TS 1.2318811468412 GL 1.2318811468412; certified [1.23183468228, 1.23192762991] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4700070278023 GL 1.4700070278023; certified [1.4699450951, 1.47006898524] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6788329511201 GL 1.6788329511201; certified [1.67875556005, 1.6789103727] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.578960714124 GL 2.578960714124; certified [2.57880618277, 2.57911530767] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.0275450152781 GL 4.0275450152781; certified [4.02723695128, 4.02785319955] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.2204874023023 GL 5.2204874023023; certified [5.22002680976, 5.22094817987] -> INSIDE; position in bracket 0.5
+  @RULER k=38 alldrdh3_B float B/T TS 6.0579471919919 GL 6.0579471919919; certified [6.05736529056, 6.05852931704] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.2545826087216 GL 6.2545826087216; certified [6.25397048891, 6.25519497933] -> INSIDE; position in bracket 0.5
+  @RULER k=76 alldrdh3_B float B/T TS 9.1931086690927 GL 9.1931086690927; certified [9.19195933144, 9.19425848228] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2318612 | A2 [1.2318347, 1.2319276]; min A2 B_lo/T 1.2318347 at k=3; A2_lo - A1_lo in [-3.84e-04 (k=76), -2.57e-05 (k=4)]; max width A2 2.30e-03, A1 1.53e-03
+  VERDICT d = 76: AGREE (both CLEAR at every k in [3, 76]; enclosures intersect everywhere)
+==========================================================================================
+d = 77: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.233564484 -> 1.231612424 MOVED -0.00195
+  @PLANT k=77 s_hi x1.01: Blo/T 9.438460098 -> 9.401177314 MOVED -0.0373
+  @RULER k=3 alldrdh3_B float B/T TS 1.2336109590702 GL 1.2336109590702; certified [1.2335644842, 1.2336574527] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4734235922154 GL 1.4734235922154; certified [1.47336164416, 1.4734855653] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.684113748067 GL 1.684113748067; certified [1.68403633597, 1.68419119133] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.5943770908243 GL 2.5943770908243; certified [2.5942224971, 2.59453174714] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.0651312804607 GL 4.0651312804607; certified [4.06482301482, 4.06543967217] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.281512539609 GL 5.281512539609; certified [5.28105152374, 5.28197374566] -> INSIDE; position in bracket 0.5
+  @RULER k=39 alldrdh3_B float B/T TS 6.239574021595 GL 6.239574021595; certified [6.2389763185, 6.240171973] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.3397495958461 GL 6.3397495958461; certified [6.33913675113, 6.34036269489] -> INSIDE; position in bracket 0.5
+  @RULER k=77 alldrdh3_B float B/T TS 9.4396267153864 GL 9.4396267153864; certified [9.43846009804, 9.44079378998] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2335910 | A2 [1.2335645, 1.2336575]; min A2 B_lo/T 1.2335645 at k=3; A2_lo - A1_lo in [-3.90e-04 (k=77), -2.57e-05 (k=4)]; max width A2 2.33e-03, A1 1.55e-03
+  VERDICT d = 77: AGREE (both CLEAR at every k in [3, 77]; enclosures intersect everywhere)
+==========================================================================================
+d = 78: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.235261562 -> 1.233321925 MOVED -0.00194
+  @PLANT k=78 s_hi x1.01: Blo/T 9.686589274 -> 9.649056373 MOVED -0.0375
+  @RULER k=3 alldrdh3_B float B/T TS 1.2353080471626 GL 1.2353080471626; certified [1.23526156237, 1.23535455095] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4767755862779 GL 1.4767755862779; certified [1.47671362348, 1.47683757431] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6892950742094 GL 1.6892950742094; certified [1.68921764204, 1.68937253816] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.6095078202966 GL 2.6095078202966; certified [2.60935316806, 2.60966253616] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.1020386590261 GL 4.1020386590261; certified [4.10173020353, 4.10234724306] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.3414595707035 GL 5.3414595707035; certified [5.34099816032, 5.34192117466] -> INSIDE; position in bracket 0.5
+  @RULER k=39 alldrdh3_B float B/T TS 6.3208693362041 GL 6.3208693362041; certified [6.32027099025, 6.32146793127] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.4234429420755 GL 6.4234429420755; certified [6.42282942061, 6.4240567131] -> INSIDE; position in bracket 0.5
+  @RULER k=78 alldrdh3_B float B/T TS 9.6877730598201 GL 9.6877730598201; certified [9.68658927387, 9.68895734993] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2352881 | A2 [1.2352616, 1.2353546]; min A2 B_lo/T 1.2352616 at k=3; A2_lo - A1_lo in [-3.96e-04 (k=78), -2.57e-05 (k=4)]; max width A2 2.37e-03, A1 1.58e-03
+  VERDICT d = 78: AGREE (both CLEAR at every k in [3, 78]; enclosures intersect everywhere)
+==========================================================================================
+d = 79: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.236926915 -> 1.234999468 MOVED -0.00193
+  @PLANT k=79 s_hi x1.01: Blo/T 9.936306152 -> 9.898527199 MOVED -0.0378
+  @RULER k=3 alldrdh3_B float B/T TS 1.236973409072 GL 1.236973409072; certified [1.23692691474, 1.23701992265] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4800649764865 GL 1.4800649764865; certified [1.48000299967, 1.48012697896] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6943799429124 GL 1.6943799429124; certified [1.6943024915, 1.69445742656] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.624361289855 GL 2.624361289855; certified [2.6242065819, 2.62451606146] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.1382859379025 GL 4.1382859379025; certified [4.13797730417, 4.13859470106] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.4003566041415 GL 5.4003566041415; certified [5.39989482268, 5.40081857466] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.5056987328825 GL 6.5056987328825; certified [6.50508458355, 6.5063131284] -> INSIDE; position in bracket 0.5
+  @RULER k=79 alldrdh3_B float B/T TS 9.9375070525057 GL 9.9375070525057; certified [9.93630615236, 9.93870846224] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2369534 | A2 [1.2369269, 1.2370199]; min A2 B_lo/T 1.2369269 at k=3; A2_lo - A1_lo in [-4.02e-04 (k=79), -2.57e-05 (k=4)]; max width A2 2.40e-03, A1 1.60e-03
+  VERDICT d = 79: AGREE (both CLEAR at every k in [3, 79]; enclosures intersect everywhere)
+==========================================================================================
+d = 80: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.238561498 -> 1.236646019 MOVED -0.00192
+  @PLANT k=80 s_hi x1.01: Blo/T 10.18757177 -> 10.14955062 MOVED -0.038
+  @RULER k=3 alldrdh3_B float B/T TS 1.2386080019715 GL 1.2386080019715; certified [1.23856149845, 1.23865452498] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4832936491376 GL 1.4832936491376; certified [1.48323165887, 1.48335566547] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.6993712457137 GL 1.6993712457137; certified [1.69929377566, 1.69944874794] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.6389455670211 GL 2.6389455670211; certified [2.63879080661, 2.63910039154] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.173891278657 GL 4.173891278657; certified [4.17358247694, 4.17420020824] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.4582309613536 GL 5.4582309613536; certified [5.45776884107, 5.45869328018] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.5865522585904 GL 6.5865522585904; certified [6.58593753166, 6.58716724004] -> INSIDE; position in bracket 0.5
+  @RULER k=80 alldrdh3_B float B/T TS 10.188789703282 GL 10.188789703282; certified [10.1875717677, 10.1900081676] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2385880 | A2 [1.2385615, 1.2386545]; min A2 B_lo/T 1.2385615 at k=3; A2_lo - A1_lo in [-4.08e-04 (k=80), -2.57e-05 (k=4)]; max width A2 2.44e-03, A1 1.62e-03
+  VERDICT d = 80: AGREE (both CLEAR at every k in [3, 80]; enclosures intersect everywhere)
+==========================================================================================
+d = 81: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.240166232 -> 1.238262502 MOVED -0.0019
+  @PLANT k=81 s_hi x1.01: Blo/T 10.4403487 -> 10.40208904 MOVED -0.0383
+  @RULER k=3 alldrdh3_B float B/T TS 1.2402127442904 GL 1.2402127442904; certified [1.24016623192, 1.2402592764] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.48646341432 GL 1.48646341432; certified [1.48640141107, 1.48652544388] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7042717583041 GL 1.7042717583041; certified [1.70419427075, 1.70434927866] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.653268413627 GL 2.653268413627; certified [2.65311360359, 2.65342328822] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.2088722369118 GL 4.2088722369118; certified [4.2085632797, 4.2091813242] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.5151091857074 GL 5.5151091857074; certified [5.51464674562, 5.51557182525] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.6660379969567 GL 6.6660379969567; certified [6.66542273625, 6.66665352628] -> INSIDE; position in bracket 0.5
+  @RULER k=41 alldrdh3_B float B/T TS 6.774473729041 GL 6.774473729041; certified [6.77384321933, 6.77510450753] -> INSIDE; position in bracket 0.5
+  @RULER k=81 alldrdh3_B float B/T TS 10.441583605548 GL 10.441583605548; certified [10.4403487024, 10.4428190548] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2401927 | A2 [1.2401662, 1.2402593]; min A2 B_lo/T 1.2401662 at k=3; A2_lo - A1_lo in [-4.14e-04 (k=81), -2.57e-05 (k=4)]; max width A2 2.47e-03, A1 1.64e-03
+  VERDICT d = 81: AGREE (both CLEAR at every k in [3, 81]; enclosures intersect everywhere)
+==========================================================================================
+d = 82: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.241741997 -> 1.239849805 MOVED -0.00189
+  @PLANT k=82 s_hi x1.01: Blo/T 10.69460104 -> 10.65610641 MOVED -0.0385
+  @RULER k=3 alldrdh3_B float B/T TS 1.2417885176327 GL 1.2417885176327; certified [1.24174199672, 1.24183505853] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.489576009678 GL 1.489576009678; certified [1.48951399394, 1.48963805196] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.709084146172 GL 1.709084146172; certified [1.70900664186, 1.70916168388] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.6673372992678 GL 2.6673372992678; certified [2.66718244336, 2.66749222242] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.2432457816996 GL 4.2432457816996; certified [4.24293667817, 4.24355501627] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.5710170537746 GL 5.5710170537746; certified [5.57055431698, 5.57147999412] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.7441896019321 GL 6.7441896019321; certified [6.74357383555, 6.74480563172] -> INSIDE; position in bracket 0.5
+  @RULER k=41 alldrdh3_B float B/T TS 6.8548784080591 GL 6.8548784080591; certified [6.85424737564, 6.85550971661] -> INSIDE; position in bracket 0.5
+  @RULER k=82 alldrdh3_B float B/T TS 10.695852863139 GL 10.695852863139; certified [10.6946010377, 10.6971052113] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2417685 | A2 [1.2417420, 1.2418351]; min A2 B_lo/T 1.2417420 at k=3; A2_lo - A1_lo in [-4.19e-04 (k=82), -2.57e-05 (k=4)]; max width A2 2.50e-03, A1 1.66e-03
+  VERDICT d = 82: AGREE (both CLEAR at every k in [3, 82]; enclosures intersect everywhere)
+==========================================================================================
+d = 83: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.243289639 -> 1.241408781 MOVED -0.00188
+  @PLANT k=83 s_hi x1.01: Blo/T 10.95029437 -> 10.91156811 MOVED -0.0387
+  @RULER k=3 alldrdh3_B float B/T TS 1.2433361685851 GL 1.2433361685851; certified [1.24328963942, 1.24338271798] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.492633103959 GL 1.492633103959; certified [1.49257107633, 1.49269515859] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7138109699304 GL 1.7138109699304; certified [1.71373344947, 1.71388852422] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.6811594141317 GL 2.6811594141317; certified [2.6810045131, 2.68131438169] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.2770283146589 GL 4.2770283146589; certified [4.27671907501, 4.27733768858] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.6259795883957 GL 5.6259795883957; certified [5.62551657179, 5.62644280672] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.8210398976903 GL 6.8210398976903; certified [6.82042366682, 6.82165639949] -> INSIDE; position in bracket 0.5
+  @RULER k=42 alldrdh3_B float B/T TS 7.0457876744272 GL 7.0457876744272; certified [7.04514086357, 7.04643476096] -> INSIDE; position in bracket 0.5
+  @RULER k=83 alldrdh3_B float B/T TS 10.951563020215 GL 10.951563020215; certified [10.9502943668, 10.9528322362] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2433162 | A2 [1.2432896, 1.2433827]; min A2 B_lo/T 1.2432896 at k=3; A2_lo - A1_lo in [-4.25e-04 (k=83), -2.57e-05 (k=4)]; max width A2 2.54e-03, A1 1.69e-03
+  VERDICT d = 83: AGREE (both CLEAR at every k in [3, 83]; enclosures intersect everywhere)
+==========================================================================================
+d = 84: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.244809973 -> 1.242940248 MOVED -0.00187
+  @PLANT k=84 s_hi x1.01: Blo/T 11.20739555 -> 11.16844091 MOVED -0.039
+  @RULER k=3 alldrdh3_B float B/T TS 1.2448565104224 GL 1.2448565104224; certified [1.24480997329, 1.24490306803] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4956363003597 GL 1.4956363003597; certified [1.49557426123, 1.49569836685] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7184546903482 GL 1.7184546903482; certified [1.71837715417, 1.71853226032] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.6947416812317 GL 2.6947416812317; certified [2.69458673891, 2.69489669248] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.310235688989 GL 4.310235688989; certified [4.30992632044, 4.31054519269] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.6800210731914 GL 5.6800210731914; certified [5.67955779896, 5.680484555] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.8966208771431 GL 6.8966208771431; certified [6.89600421038, 6.89723781531] -> INSIDE; position in bracket 0.5
+  @RULER k=42 alldrdh3_B float B/T TS 7.1257386796289 GL 7.1257386796289; certified [7.12509140066, 7.12638625118] -> INSIDE; position in bracket 0.5
+  @RULER k=84 alldrdh3_B float B/T TS 11.208680994097 GL 11.208680994097; certified [11.2073955461, 11.2099669917] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2448365 | A2 [1.2448100, 1.2449031]; min A2 B_lo/T 1.2448100 at k=3; A2_lo - A1_lo in [-4.31e-04 (k=84), -2.57e-05 (k=4)]; max width A2 2.57e-03, A1 1.71e-03
+  VERDICT d = 84: AGREE (both CLEAR at every k in [3, 84]; enclosures intersect everywhere)
+==========================================================================================
+d = 85: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.24630378 -> 1.244444995 MOVED -0.00186
+  @PLANT k=85 s_hi x1.01: Blo/T 11.46587286 -> 11.42669287 MOVED -0.0392
+  @RULER k=3 alldrdh3_B float B/T TS 1.2463503247164 GL 1.2463503247164; certified [1.24630377989, 1.24639689027] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.4985871396835 GL 1.4985871396835; certified [1.49852508947, 1.49864921759] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7230176731038 GL 1.7230176731038; certified [1.72294012227, 1.72309525859] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.708090768066 GL 2.708090768066; certified [2.70793578567, 2.70824581999] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.342883228097 GL 4.342883228097; certified [4.34257373831, 4.34319285372] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.7331650682181 GL 5.7331650682181; certified [5.73270154804, 5.73362879131] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 6.9709637042591 GL 6.9709637042591; certified [6.9703466297, 6.97158104761] -> INSIDE; position in bracket 0.5
+  @RULER k=43 alldrdh3_B float B/T TS 7.3195372563276 GL 7.3195372563276; certified [7.31887421188, 7.32020059631] -> INSIDE; position in bracket 0.5
+  @RULER k=85 alldrdh3_B float B/T TS 11.467175010992 GL 11.467175010992; certified [11.4658728585, 11.4684777661] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2463303 | A2 [1.2463038, 1.2463969]; min A2 B_lo/T 1.2463038 at k=3; A2_lo - A1_lo in [-4.37e-04 (k=85), -2.57e-05 (k=4)]; max width A2 2.60e-03, A1 1.73e-03
+  VERDICT d = 85: AGREE (both CLEAR at every k in [3, 85]; enclosures intersect everywhere)
+==========================================================================================
+d = 86: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.247771811 -> 1.245923777 MOVED -0.00185
+  @PLANT k=86 s_hi x1.01: Blo/T 11.72569572 -> 11.68629337 MOVED -0.0394
+  @RULER k=3 alldrdh3_B float B/T TS 1.2478183628538 GL 1.2478183628538; certified [1.24777181057, 1.24786493611] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5014871033217 GL 1.5014871033217; certified [1.5014250424, 1.50154919221] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7275021932763 GL 1.7275021932763; certified [1.72742462817, 1.72757979349] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7212130977309 GL 2.7212130977309; certified [2.72105807656, 2.72136818769] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.3749857438854 GL 4.3749857438854; certified [4.374676142, 4.37529548619] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.7854344265088 GL 5.7854344265088; certified [5.78497068357, 5.78589838278] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.0440987195882 GL 7.0440987195882; certified [7.0434812734, 7.04471644958] -> INSIDE; position in bracket 0.5
+  @RULER k=43 alldrdh3_B float B/T TS 7.3990316725395 GL 7.3990316725395; certified [7.39836820022, 7.39969544826] -> INSIDE; position in bracket 0.5
+  @RULER k=86 alldrdh3_B float B/T TS 11.727014544543 GL 11.727014544543; certified [11.725695722, 11.7283339828] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2477983 | A2 [1.2477718, 1.2478649]; min A2 B_lo/T 1.2477718 at k=3; A2_lo - A1_lo in [-4.42e-04 (k=86), -2.58e-05 (k=4)]; max width A2 2.64e-03, A1 1.75e-03
+  VERDICT d = 86: AGREE (both CLEAR at every k in [3, 86]; enclosures intersect everywhere)
+==========================================================================================
+d = 87: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.249214788 -> 1.247377323 MOVED -0.00184
+  @PLANT k=87 s_hi x1.01: Blo/T 11.98683482 -> 11.94721291 MOVED -0.0396
+  @RULER k=3 alldrdh3_B float B/T TS 1.2492613474704 GL 1.2492613474704; certified [1.24921478798, 1.24930792818] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5043376160689 GL 1.5043376160689; certified [1.5042755448, 1.50439971556] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7319104395929 GL 1.7319104395929; certified [1.73183286063, 1.73198805387] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7341148595114 GL 2.7341148595114; certified [2.73395980288, 2.73426998714] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.4065575546375 GL 4.4065575546375; certified [4.40624784511, 4.40686740478] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.8368513112764 GL 5.8368513112764; certified [5.83638735615, 5.83731548237] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.116055448477 GL 7.116055448477; certified [7.11543764256, 7.11667352647] -> INSIDE; position in bracket 0.5
+  @RULER k=44 alldrdh3_B float B/T TS 7.595626469602 GL 7.595626469602; certified [7.59494724796, 7.59630600848] -> INSIDE; position in bracket 0.5
+  @RULER k=87 alldrdh3_B float B/T TS 11.988170257119 GL 11.988170257119; certified [11.9868348156, 11.9895063262] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2492413 | A2 [1.2492148, 1.2493079]; min A2 B_lo/T 1.2492148 at k=3; A2_lo - A1_lo in [-4.48e-04 (k=87), -2.58e-05 (k=4)]; max width A2 2.67e-03, A1 1.77e-03
+  VERDICT d = 87: AGREE (both CLEAR at every k in [3, 87]; enclosures intersect everywhere)
+==========================================================================================
+d = 88: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.250633407 -> 1.248806333 MOVED -0.00183
+  @PLANT k=88 s_hi x1.01: Blo/T 12.24926192 -> 12.20942316 MOVED -0.0398
+  @RULER k=3 alldrdh3_B float B/T TS 1.2506799738053 GL 1.2506799738053; certified [1.25063340732, 1.25072656175] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5071400487831 GL 1.5071400487831; certified [1.50707796762, 1.50720215863] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7362445184453 GL 1.7362445184453; certified [1.73616692629, 1.73632214641] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7468020189735 GL 2.7468020189735; certified [2.74664692799, 2.74695718195] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.4376125024686 GL 4.4376125024686; certified [4.43730269358, 4.43792245636] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.8874372135901 GL 5.8874372135901; certified [5.88697305832, 5.88790158479] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.1868626115237 GL 7.1868626115237; certified [7.1862444793, 7.18748102431] -> INSIDE; position in bracket 0.5
+  @RULER k=44 alldrdh3_B float B/T TS 7.6746630141124 GL 7.6746630141124; certified [7.67398339902, 7.67534294281] -> INSIDE; position in bracket 0.5
+  @RULER k=88 alldrdh3_B float B/T TS 12.250613943765 GL 12.250613943765; certified [12.2492619224, 12.2519665841] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2506600 | A2 [1.2506334, 1.2507266]; min A2 B_lo/T 1.2506334 at k=3; A2_lo - A1_lo in [-4.54e-04 (k=88), -2.57e-05 (k=4)]; max width A2 2.70e-03, A1 1.80e-03
+  VERDICT d = 88: AGREE (both CLEAR at every k in [3, 88]; enclosures intersect everywhere)
+==========================================================================================
+d = 89: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.252028338 -> 1.250211481 MOVED -0.00182
+  @PLANT k=89 s_hi x1.01: Blo/T 12.51294993 -> 12.47289694 MOVED -0.0401
+  @RULER k=3 alldrdh3_B float B/T TS 1.252074910981 GL 1.252074910981; certified [1.25202833773, 1.25212150595] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5098957209002 GL 1.5098957209002; certified [1.50983363012, 1.50995784069] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.74050645769 GL 1.74050645769; certified [1.74042885274, 1.74058409878] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7592803275794 GL 2.7592803275794; certified [2.75912520365, 2.75943552412] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.4681639703175 GL 4.4681639703175; certified [4.46785406653, 4.46847402099] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.9372129703629 GL 5.9372129703629; certified [5.93674862692, 5.93767752889] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.2565481368829 GL 7.2565481368829; certified [7.25592969587, 7.25716685888] -> INSIDE; position in bracket 0.5
+  @RULER k=45 alldrdh3_B float B/T TS 7.8739659666381 GL 7.8739659666381; certified [7.87327061476, 7.87466165085] -> INSIDE; position in bracket 0.5
+  @RULER k=89 alldrdh3_B float B/T TS 12.514318478738 GL 12.514318478738; certified [12.5129499335, 12.5156876525] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2520549 | A2 [1.2520283, 1.2521215]; min A2 B_lo/T 1.2520283 at k=3; A2_lo - A1_lo in [-4.59e-04 (k=89), -2.58e-05 (k=4)]; max width A2 2.74e-03, A1 1.82e-03
+  VERDICT d = 89: AGREE (both CLEAR at every k in [3, 89]; enclosures intersect everywhere)
+==========================================================================================
+d = 90: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.253400223 -> 1.251593416 MOVED -0.00181
+  @PLANT k=90 s_hi x1.01: Blo/T 12.77787274 -> 12.73760797 MOVED -0.0403
+  @RULER k=3 alldrdh3_B float B/T TS 1.2534468032137 GL 1.2534468032137; certified [1.25340022339, 1.253493405] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5126059028122 GL 1.5126059028122; certified [1.51254380273, 1.51266803222] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7446982102456 GL 1.7446982102456; certified [1.74462059311, 1.74477586417] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7715553318514 GL 2.7715553318514; certified [2.77140017582, 2.77171055981] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.4982248984629 GL 4.4982248984629; certified [4.49791490492, 4.49853504045] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 5.9861987825125 GL 5.9861987825125; certified [5.98573426595, 5.98666352053] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.3251391740823 GL 7.3251391740823; certified [7.32452045217, 7.32575819334] -> INSIDE; position in bracket 0.5
+  @RULER k=45 alldrdh3_B float B/T TS 7.952544744626 GL 7.952544744626; certified [7.95184902965, 7.95324077695] -> INSIDE; position in bracket 0.5
+  @RULER k=90 alldrdh3_B float B/T TS 12.779257764526 GL 12.779257764526; certified [12.7778727434, 12.7806434305] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2534268 | A2 [1.2534002, 1.2534934]; min A2 B_lo/T 1.2534002 at k=3; A2_lo - A1_lo in [-4.65e-04 (k=90), -2.57e-05 (k=4)]; max width A2 2.77e-03, A1 1.84e-03
+  VERDICT d = 90: AGREE (both CLEAR at every k in [3, 90]; enclosures intersect everywhere)
+==========================================================================================
+d = 91: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.254749685 -> 1.252952763 MOVED -0.0018
+  @PLANT k=91 s_hi x1.01: Blo/T 13.04400522 -> 13.00353106 MOVED -0.0405
+  @RULER k=3 alldrdh3_B float B/T TS 1.254796270958 GL 1.254796270958; certified [1.25474968476, 1.25484287936] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5152718181167 GL 1.5152718181167; certified [1.51520970905, 1.51533395687] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7488216574981 GL 1.7488216574981; certified [1.74874402848, 1.74889932369] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7836323821016 GL 2.7836323821016; certified [2.78347719619, 2.78378764093] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.5278078005497 GL 4.5278078005497; certified [4.52749772217, 4.52811802891] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.0344142331787 GL 6.0344142331787; certified [6.03394955265, 6.03487913866] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.3926621090561 GL 7.3926621090561; certified [7.39204311508, 7.39328139762] -> INSIDE; position in bracket 0.5
+  @RULER k=46 alldrdh3_B float B/T TS 8.1544724675422 GL 8.1544724675422; certified [8.1537610295, 8.15518425025] -> INSIDE; position in bracket 0.5
+  @RULER k=91 alldrdh3_B float B/T TS 13.045406683271 GL 13.045406683271; certified [13.0440052245, 13.0468087949] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2547762 | A2 [1.2547497, 1.2548429]; min A2 B_lo/T 1.2547497 at k=3; A2_lo - A1_lo in [-4.71e-04 (k=91), -2.58e-05 (k=4)]; max width A2 2.80e-03, A1 1.86e-03
+  VERDICT d = 91: AGREE (both CLEAR at every k in [3, 91]; enclosures intersect everywhere)
+==========================================================================================
+d = 92: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.25607732 -> 1.254290123 MOVED -0.00179
+  @PLANT k=92 s_hi x1.01: Blo/T 13.31132322 -> 13.27064194 MOVED -0.0407
+  @RULER k=3 alldrdh3_B float B/T TS 1.2561239119905 GL 1.2561239119905; certified [1.2560773196, 1.25617052684] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5178946457463 GL 1.5178946457463; certified [1.51783252788, 1.51795679346] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7528786125278 GL 1.7528786125278; certified [1.75280097203, 1.75295629058] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.7955166407512 GL 2.7955166407512; certified [2.79536142704, 2.79567192991] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.5569247791209 GL 4.5569247791209; certified [4.55661462036, 4.55723508916] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.0818783058994 GL 6.0818783058994; certified [6.08141346657, 6.08234336437] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.459142580143 GL 7.459142580143; certified [7.45852333691, 7.45976212677] -> INSIDE; position in bracket 0.5
+  @RULER k=46 alldrdh3_B float B/T TS 8.2325947585105 GL 8.2325947585105; certified [8.23188299923, 8.2333068666] -> INSIDE; position in bracket 0.5
+  @RULER k=92 alldrdh3_B float B/T TS 13.312741050511 GL 13.312741050511; certified [13.3113232167, 13.3141595899] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2561039 | A2 [1.2560773, 1.2561705]; min A2 B_lo/T 1.2560773 at k=3; A2_lo - A1_lo in [-4.76e-04 (k=92), -2.58e-05 (k=4)]; max width A2 2.84e-03, A1 1.88e-03
+  VERDICT d = 92: AGREE (both CLEAR at every k in [3, 92]; enclosures intersect everywhere)
+==========================================================================================
+d = 93: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.257383704 -> 1.255606078 MOVED -0.00178
+  @PLANT k=93 s_hi x1.01: Blo/T 13.57980336 -> 13.53891719 MOVED -0.0409
+  @RULER k=3 alldrdh3_B float B/T TS 1.257430302435 GL 1.257430302435; certified [1.25738370402, 1.25747692354] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5204755219844 GL 1.5204755219844; certified [1.52041339568, 1.52053767848] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7568708231653 GL 1.7568708231653; certified [1.75679317157, 1.7569485127] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8072130902586 GL 2.8072130902586; certified [2.8070578481, 2.80736840666] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.5855875406505 GL 4.5855875406505; certified [4.58527730517, 4.58589792754] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.1286094026626 GL 6.1286094026626; certified [6.12814442091, 6.12907461233] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.5246054948287 GL 7.5246054948287; certified [7.52398601068, 7.5252252764] -> INSIDE; position in bracket 0.5
+  @RULER k=47 alldrdh3_B float B/T TS 8.4370682256337 GL 8.4370682256337; certified [8.43634074353, 8.43779606686] -> INSIDE; position in bracket 0.5
+  @RULER k=93 alldrdh3_B float B/T TS 13.58123757114 GL 13.58123757114; certified [13.5798033553, 13.5826724548] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2574103 | A2 [1.2573837, 1.2574769]; min A2 B_lo/T 1.2573837 at k=3; A2_lo - A1_lo in [-4.82e-04 (k=93), -2.58e-05 (k=4)]; max width A2 2.87e-03, A1 1.90e-03
+  VERDICT d = 93: AGREE (both CLEAR at every k in [3, 93]; enclosures intersect everywhere)
+==========================================================================================
+d = 94: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.258669393 -> 1.256901187 MOVED -0.00177
+  @PLANT k=94 s_hi x1.01: Blo/T 13.84942329 -> 13.80833431 MOVED -0.0411
+  @RULER k=3 alldrdh3_B float B/T TS 1.258715997734 GL 1.258715997734; certified [1.25866939347, 1.25876262494] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.523015542375 GL 1.523015542375; certified [1.52295340786, 1.52307770736] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7607999748897 GL 1.7607999748897; certified [1.76072231258, 1.76087767556] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8187265406733 GL 2.8187265406733; certified [2.81857127234, 2.81888188433] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.6138074100785 GL 4.6138074100785; certified [4.61349710085, 4.61411786889] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.1746253617656 GL 6.1746253617656; certified [6.17416024406, 6.17509071226] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.589075047043 GL 7.589075047043; certified [7.58845534648, 7.58969505892] -> INSIDE; position in bracket 0.5
+  @RULER k=47 alldrdh3_B float B/T TS 8.5147362973006 GL 8.5147362973006; certified [8.5140085215, 8.51546443362] -> INSIDE; position in bracket 0.5
+  @RULER k=94 alldrdh3_B float B/T TS 13.850873797505 GL 13.850873797505; certified [13.8494232863, 13.8523250393] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2586960 | A2 [1.2586694, 1.2587626]; min A2 B_lo/T 1.2586694 at k=3; A2_lo - A1_lo in [-4.87e-04 (k=94), -2.58e-05 (k=4)]; max width A2 2.90e-03, A1 1.93e-03
+  VERDICT d = 94: AGREE (both CLEAR at every k in [3, 94]; enclosures intersect everywhere)
+==========================================================================================
+d = 95: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.259934924 -> 1.258175988 MOVED -0.00176
+  @PLANT k=95 s_hi x1.01: Blo/T 14.1201613 -> 14.07887156 MOVED -0.0413
+  @RULER k=3 alldrdh3_B float B/T TS 1.2599815335688 GL 1.2599815335688; certified [1.25993492362, 1.26002816671] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5255157635325 GL 1.5255157635325; certified [1.52545362117, 1.5255779369] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7646676935762 GL 1.7646676935762; certified [1.7645900209, 1.76474540504] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8300616368368 GL 2.8300616368368; certified [2.82990634425, 2.83021700751] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.6415953448503 GL 4.6415953448503; certified [4.64128497005, 4.64190587643] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.2199434754248 GL 6.2199434754248; certified [6.21947822408, 6.22040895345] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.6525747348511 GL 7.6525747348511; certified [7.65195482078, 7.65319495298] -> INSIDE; position in bracket 0.5
+  @RULER k=48 alldrdh3_B float B/T TS 8.7216805435255 GL 8.7216805435255; certified [8.72093705667, 8.72242440864] -> INSIDE; position in bracket 0.5
+  @RULER k=95 alldrdh3_B float B/T TS 14.121628089552 GL 14.121628089552; certified [14.1201612968, 14.1230956346] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2599615 | A2 [1.2599349, 1.2600282]; min A2 B_lo/T 1.2599349 at k=3; A2_lo - A1_lo in [-4.93e-04 (k=95), -2.58e-05 (k=4)]; max width A2 2.93e-03, A1 1.95e-03
+  VERDICT d = 95: AGREE (both CLEAR at every k in [3, 95]; enclosures intersect everywhere)
+==========================================================================================
+d = 96: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.261180811 -> 1.259431004 MOVED -0.00175
+  @PLANT k=96 s_hi x1.01: Blo/T 14.39199653 -> 14.35050802 MOVED -0.0415
+  @RULER k=3 alldrdh3_B float B/T TS 1.2612274267318 GL 1.2612274267318; certified [1.26118081124, 1.26127406566] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5279772048563 GL 1.5279772048563; certified [1.52791505477, 1.52803938625] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7684755481026 GL 1.7684755481026; certified [1.76839786536, 1.76855327003] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8412228652449 GL 2.8412228652449; certified [2.84106754839, 2.84137826093] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.6689619484676 GL 4.6689619484676; certified [4.66865150673, 4.66927254461] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.2645805070885 GL 6.2645805070885; certified [6.26411513766, 6.2650461137] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.7151273783966 GL 7.7151273783966; certified [7.71450727192, 7.71574779893] -> INSIDE; position in bracket 0.5
+  @RULER k=48 alldrdh3_B float B/T TS 8.7988974899756 GL 8.7988974899756; certified [8.79815373138, 8.79964162039] -> INSIDE; position in bracket 0.5
+  @RULER k=96 alldrdh3_B float B/T TS 14.39347957693 GL 14.39347957693; certified [14.3919965296, 14.3949633868] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2612074 | A2 [1.2611808, 1.2612741]; min A2 B_lo/T 1.2611808 at k=3; A2_lo - A1_lo in [-4.98e-04 (k=96), -2.57e-05 (k=4)]; max width A2 2.97e-03, A1 1.97e-03
+  VERDICT d = 96: AGREE (both CLEAR at every k in [3, 96]; enclosures intersect everywhere)
+==========================================================================================
+d = 97: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.262407555 -> 1.260666735 MOVED -0.00174
+  @PLANT k=97 s_hi x1.01: Blo/T 14.66490885 -> 14.62322343 MOVED -0.0417
+  @RULER k=3 alldrdh3_B float B/T TS 1.2624541759537 GL 1.2624541759537; certified [1.26240755507, 1.26250082052] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5304008501585 GL 1.5304008501585; certified [1.53033869259, 1.53046303939] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.7722250528226 GL 1.7722250528226; certified [1.7721473603, 1.77230278487] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8522145605906 GL 2.8522145605906; certified [2.85205922004, 2.85236997997] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.6959174835561 GL 4.6959174835561; certified [4.69560697883, 4.69622814186] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.3085527084172 GL 6.3085527084172; certified [6.30808722402, 6.3090184333] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.7767551379794 GL 7.7767551379794; certified [7.77613484937, 7.77737574807] -> INSIDE; position in bracket 0.5
+  @RULER k=49 alldrdh3_B float B/T TS 9.0082413353217 GL 9.0082413353217; certified [9.00748187309, 9.00900118717] -> INSIDE; position in bracket 0.5
+  @RULER k=97 alldrdh3_B float B/T TS 14.666408122969 GL 14.666408122969; certified [14.664908853, 14.6679081675] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2624341 | A2 [1.2624076, 1.2625008]; min A2 B_lo/T 1.2624076 at k=3; A2_lo - A1_lo in [-5.04e-04 (k=97), -2.58e-05 (k=4)]; max width A2 3.00e-03, A1 1.99e-03
+  VERDICT d = 97: AGREE (both CLEAR at every k in [3, 97]; enclosures intersect everywhere)
+==========================================================================================
+d = 98: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.263615637 -> 1.261883668 MOVED -0.00173
+  @PLANT k=98 s_hi x1.01: Blo/T 14.93887883 -> 14.8969983 MOVED -0.0419
+  @RULER k=3 alldrdh3_B float B/T TS 1.2636622626878 GL 1.2636622626878; certified [1.26361563655, 1.26370891276] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5327876492068 GL 1.5327876492068; certified [1.53272548429, 1.53284984598] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.775917669914 GL 1.775917669914; certified [1.77583996781, 1.77599541171] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8630409120006 GL 2.8630409120006; certified [2.86288554921, 2.86319635477] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.7224718844613 GL 4.7224718844613; certified [4.72216132297, 4.72278260521] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.3518758358986 GL 6.3518758358986; certified [6.35141024235, 6.3523416724] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.8374795321651 GL 7.8374795321651; certified [7.83685907011, 7.83810031908] -> INSIDE; position in bracket 0.5
+  @RULER k=49 alldrdh3_B float B/T TS 9.0850109365457 GL 9.0850109365457; certified [9.08425123079, 9.0857710356] -> INSIDE; position in bracket 0.5
+  @RULER k=98 alldrdh3_B float B/T TS 14.940394290461 GL 14.940394290461; certified [14.9388788294, 14.9419105426] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2636422 | A2 [1.2636156, 1.2637089]; min A2 B_lo/T 1.2636156 at k=3; A2_lo - A1_lo in [-5.09e-04 (k=98), -2.58e-05 (k=4)]; max width A2 3.03e-03, A1 2.01e-03
+  VERDICT d = 98: AGREE (both CLEAR at every k in [3, 98]; enclosures intersect everywhere)
+==========================================================================================
+d = 99: A2 OK
+  DETECTOR PLANT: bracket at k=3 moved to A1_hi + [1e-3, 2e-3] (MOVED +1.07e-03) -> DETECTED
+  DETECTOR PLANT: V at k=d set FAIL -> DETECTED
+  @PLANT k=3 s_hi x1.01: Blo/T 1.264805521 -> 1.26308227 MOVED -0.00172
+  @PLANT k=99 s_hi x1.01: Blo/T 15.21388769 -> 15.17181382 MOVED -0.0421
+  @RULER k=3 alldrdh3_B float B/T TS 1.2648521518548 GL 1.2648521518548; certified [1.2648055206, 1.26489880729] -> INSIDE; position in bracket 0.5
+  @RULER k=4 alldrdh3_B float B/T TS 1.5351385191891 GL 1.5351385191891; certified [1.53507634719, 1.53520072337] -> INSIDE; position in bracket 0.5
+  @RULER k=5 alldrdh3_B float B/T TS 1.779554811608 GL 1.779554811608; certified [1.77947710038, 1.77963256304] -> INSIDE; position in bracket 0.5
+  @RULER k=10 alldrdh3_B float B/T TS 2.8737059689831 GL 2.8737059689831; certified [2.87355058463, 2.87386143417] -> INSIDE; position in bracket 0.5
+  @RULER k=20 alldrdh3_B float B/T TS 4.7486347693805 GL 4.7486347693805; certified [4.74832415248, 4.74894554843] -> INSIDE; position in bracket 0.5
+  @RULER k=30 alldrdh3_B float B/T TS 6.3945651670761 GL 6.3945651670761; certified [6.3940994695, 6.39503110873] -> INSIDE; position in bracket 0.5
+  @RULER k=40 alldrdh3_B float B/T TS 7.8973214558401 GL 7.8973214558401; certified [7.89670082833, 7.89794240773] -> INSIDE; position in bracket 0.5
+  @RULER k=50 alldrdh3_B float B/T TS 9.2966867307454 GL 9.2966867307454; certified [9.29591132184, 9.29746253827] -> INSIDE; position in bracket 0.5
+  @RULER k=99 alldrdh3_B float B/T TS 15.215419309134 GL 15.215419309134; certified [15.2138876863, 15.2169517425] -> INSIDE; position in bracket 0.5
+  k=3: A1 B_lo/T 1.2648321 | A2 [1.2648055, 1.2648988]; min A2 B_lo/T 1.2648055 at k=3; A2_lo - A1_lo in [-5.15e-04 (k=99), -2.58e-05 (k=4)]; max width A2 3.06e-03, A1 2.03e-03
+  VERDICT d = 99: AGREE (both CLEAR at every k in [3, 99]; enclosures intersect everywhere)
+==========================================================================================
+OVER ALL (d, k): A2_lo - A1_lo in [-5.149e-04, -2.503e-05]; median -1.846e-04; 3850 pairs
+HASH SET POOLED (A2): ['e92b7ab57ae919f4']
+SCOPE: d in [45, 99] (explicit list, 55 d); every k in [3, d]; L = 2; A1 from 19614 rows.
+INVALID A2 d: none
+FINDINGS: 0
+VERDICT: 55 of 55 d AGREE
+DONE -- r4599_Bagg terminal marker.

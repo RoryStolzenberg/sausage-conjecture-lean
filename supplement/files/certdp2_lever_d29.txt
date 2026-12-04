@@ -1,0 +1,20 @@
+### certdp2_certdp  CONTENT-HASH 368f8901b799170a  (sha256[:16] of this file; it imports NO project-local module, so the hash is over this file alone)
+### ENGINE.  A COPY of certdp1_certdp.py (CONTENT-HASH 60160c224ab5b2ff, READ-ONLY, neither imported nor edited) extended with the two-species Lagrange kernel of twospec1_dp.py (CONTENT-HASH a40a9c62a6fcdfb1, READ-ONLY) and with STRAT38 sec 4.4's three slop levers, ALL DEFAULT OFF.  prover1_g2prime.py is READ-ONLY and is neither imported nor edited here.
+### GRADE.  Rows labelled [certified] are rigorous under the assumptions (A1)-(A4) in this file's docstring.  Rows labelled [float] are mode 'plain' and exist only as rulers.
+### mode: lever
+==============================================================================
+
+PART C -- THE THREE LEVERS OF STRAT38 sec 4.4, PRICED
+==============================================================================
+  KILL, IN WORDS, FOR EACH LEVER: if the lever moves the crossing dimension by LESS THAN ONE DIMENSION, the lever is DEAD.  Each row prints the lever's COST -- the difference between the reduced and unreduced slop at the same cell (rule 13) -- beside the reduced quantity.
+  SCOPE: gamma at the structural corner; hole t(L_min); the same arity ladder as Part B; obtuse = 'true'; nx = 1200.
+
+  L_min = 2.00, far cap none, nU = 2400
+     d      T(d) |      base: (Z-slop)/T   slop |         a: (Z-slop)/T   slop |         b: (Z-slop)/T   slop |       a+b: (Z-slop)/T   slop
+    29    4.3339 |      38.2703      124.3 |      38.2703      124.3 |      38.3779      123.8 |      38.3779      123.8
+       lever costs (slop reduced / slop base): a 1x, b 0.9962x, a+b 0.9962x
+
+  L_min = 2.30, far cap none, nU = 2400
+     d      T(d) |      base: (Z-slop)/T   slop |         a: (Z-slop)/T   slop |         b: (Z-slop)/T   slop |       a+b: (Z-slop)/T   slop
+    29    4.3339 |     648.9959       1077 |     648.9959       1077 |     650.5752       1070 |     650.5752       1070
+       lever costs (slop reduced / slop base): a 1x, b 0.9936x, a+b 0.9936x

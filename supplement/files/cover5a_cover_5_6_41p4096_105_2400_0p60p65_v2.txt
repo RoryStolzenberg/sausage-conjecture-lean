@@ -1,0 +1,14 @@
+### cover5a_floor.py  CONTENT-HASH fa055d2eded6e500  (sha256[:16] of this file plus species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/cover5a_floor.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY, neither edited nor copied.  LANE COVER5A, agent cover5a.  No wall-clock or environment datum in this file (rule 5).
+### TESTED INEQUALITY, IN WORDS, on every ceiling line: the certified DP optimum Z*_lo MINUS its certified slop (MINUS the ladder's budget charge, on cover lines), computed with the pointwise floor max(committed floor, member's own G + 3 s.e.), is >= T(d).  A ceiling BELOW T(d) means no sound floor can close the census on that instrument, because the member is in the class.
+
+COVER MODE d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400  T=1.8750000
+  HELD: kernel L=2.00 one-species, far cap NONE, obtuse 'true', hole t(2.00), mode cert, nx=1200, FW ON nsub 64, lever a OFF, lever b ON, species thresholds (2.04, 2.2), n_lens=20000, ext_floor UNUSED (floors enter as keyed ds_floor arrays); member MC n=4000000, floor from member = G +/- 3 s.e.; VARIED per row: d=5 m=6 gamma=41.4096 census=(1, 0, 5) nU=2400
+  member 'crown': ADMITTED (worst pair excess 1.11e-16)
+  committed floor alone: 0.933781 T
+  committed FULL COVER (lambda = 0): 0.980622 T by 'ladder L0=2.20 budget k=1 R=1'  [335s]
+  lambda = 0.60 on full: floor-alone 0.945884 T, FULL COVER 0.997478 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [314s]
+  lambda = 0.60 on [25,40): floor-alone 0.941594 T, FULL COVER 0.992236 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [322s]
+  lambda = 0.65 on full: floor-alone 0.951234 T, FULL COVER 1.004889 T by 'ladder L0=2.20 budget k=1 R=1' -> CLOSES  [329s]
+  lambda = 0.65 on [25,40): floor-alone 0.944213 T, FULL COVER 0.996150 T by 'ladder L0=2.20 budget k=1 R=1' -> DOES NOT CLOSE  [335s]
+DONE -- cover5a_floor terminal marker.

@@ -1,0 +1,16 @@
+GENERATED-ARTIFACT (regenerate, do not edit) -- trkcert B&B aggregate over 8 shard records
+generator: chain/trkcert_cert.py  CONTENT-HASH sha256[:16] = 0e73f290a1bd53f2 (this file alone; no project-local import)
+HELD (every line of this record): d = 5; T = T(5) = 15/8; l in [1, 1.134] (>= T^(1/5), exact check); Gram entries g_ik in [0, 1] (closure; g -> 0 handled by the cap); caps: fixed TCAP = 3.0 and the box cap min(TCAP, t_k^lo) (ratio 1.25), better route per box; root grid 4 (l) x 2^6 (g); beta quadrature: Freudenthal n^3 cells, cascade n = 4 -> 8 -> 16; split rule = best of the 3 widest (l scaled by 1/(L_HI-1)) halvings probed at n = 4; FAIL width 2^-24; rounding: 1 ulp outward (small arrays), a-priori REL = 2^-46, HERR = 2^-40 (per-cell path); NOT varied: the innermost-family reduction (tkread 4.2), the class clause c_1 = foot or |c_1| >= r_2 (tkread 1.4), Lemma M (tkread 4.1).
+pooled trkcert_bnb_0.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_1.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_2.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_3.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_4.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_5.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_6.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+pooled trkcert_bnb_7.txt: engine hash 0e73f290a1bd53f2; Lemma U dismissal DISABLED
+engine hashes pooled: ['0e73f290a1bd53f2'] (this engine: 0e73f290a1bd53f2)
+roots covered exactly once: True (256 of 256); shards DONE: 8 of 8; shards with FAIL leaves: 0; roots whose leaf volumes do not sum to the root volume (float, 1e-9): 0
+TOTAL leaves [FAIL, G>0, Lemma U, Gram-infeasible] = [0, 537263, 0, 7764]; boxes evaluated = 1089798; min certified lower bound of G over G>0 leaves = 1.838e-08
+shards run with Lemma U DISABLED: 8 of 8 (then every leaf is G > 0 certified directly or Gram-infeasible)
+AGGREGATE VERDICT: CERTIFIED -- every root of [1, 1.134] x [0,1]^6 is covered by certified leaves

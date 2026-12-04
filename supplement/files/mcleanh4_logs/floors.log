@@ -1,0 +1,72 @@
+# generator chain/mcleanh4_floors.py   CONTENT-HASH 819e39c0038cd93e   (sha256[:16] over mcleanh4_floors.py + subcert1_qdcert.py + corner1_iv.py + mcfloor1e_dp_v2.py -- this file plus every project-local module it imports, transitively)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). Report: chain/mcleanh4_REPORT.md.
+# HELD (rule 19): rho_0 = Fraction(3,4) EXACTLY at both gammas; M = 2000001 per recursion level; x-grid = mcfloor1e_dp_v2.xgrid(gamma/2, nx), nx = 1200 (and 4800 for (6,5)); node cosines = float64 upper ends of mpmath.iv.cos at iv.dps 60; arithmetic = corner1_iv outward-rounded float64 intervals.  VARIED: gamma in {gamma_f = 0.72273424781341566, gamma_dec = 0.72273386193384381} (the GRID only).
+# No wall-clock or environment datum in this file (rule 5).
+
+== rho_0 identity: the originals' Fraction(float64 upper end of iv.cos(gamma_f)) = 3/4; this file's rho_0 = 3/4 -> EQUAL ==
+== gamma_dec < gamma_0 one-sidedly: cos(gamma_dec) lower end [0.75000025523528991084320327085678352369115416017101069628250971067, 0.75000025523528991084320327085678352369115416017101069628250971067] > 3/4 -> TRUE ==
+
+== WORK: 40 qd_profile enclosures + 6 sigma tables ==
+
+== RULER R0 (object identity, rule 19): gamma_f tables vs the originals' npz, BIT FOR BIT ==
+   subm1_qmfloor.npz: gam = 0.7227342478134157 -> = gamma_f
+   subm1_nxfloor.npz: gam = 0.7227342478134157 -> = gamma_f
+   r1prove1_floor.npz: gam = 0.7227342478134157 -> = gamma_f
+   subm1_qmfloor.npz[xg] == xgrid(gamma_f/2, 1200): True
+   r1prove1_floor.npz[xg] == xgrid(gamma_f/2, 1200): True
+   subm1_nxfloor.npz[xg_nx4800] == xgrid(gamma_f/2, 4800): True
+   G_Q (d,m)=( 5,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 6,6) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 7,5) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 7,6) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 7,7) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 8,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 8,5) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 8,6) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 9,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 9,5) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 9,6) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=(10,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=(10,5) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=(11,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=(12,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=(13,4) nx 1200 vs subm1_qmfloor.npz glo/ghi: BIT-IDENTICAL
+   G_Q (d,m)=( 6,5) nx 4800 vs subm1_nxfloor.npz: BIT-IDENTICAL
+   G_Q3 d=5 vs r1prove1_floor.npz q3lo/q3hi: BIT-IDENTICAL
+   sigma d=5 vs r1prove1_floor.npz siglo/sighi: BIT-IDENTICAL
+   G_Q3 d=6 vs r1prove1_floor.npz q3lo/q3hi: BIT-IDENTICAL
+   sigma d=6 vs r1prove1_floor.npz siglo/sighi: BIT-IDENTICAL
+   G_Q3 d=7 vs r1prove1_floor.npz q3lo/q3hi: BIT-IDENTICAL
+   sigma d=7 vs r1prove1_floor.npz siglo/sighi: BIT-IDENTICAL
+   23 tables compared, 0 not bit-identical -> PASS
+
+== RULER R3 (kind: IDENTITY): at x_0 = gamma/2 the caps are disjoint, so G_{Q_k}(x_0) = k sigma(x_0); the enclosure must CONTAIN k * [sigma_lo, sigma_hi] from mcfloor1e_dp_v2's mpmath sigma (30 digits, a different code path) widened by 1e-25 ==
+   every table at both gammas CONTAINS k sigma(x_0); max enclosure width at x_0 = 7.15e-14 -> PASS
+
+== THE gamma_dec TABLES (rho_0 = 3/4), max enclosure width per table, and Glo(gdec grid) at three nodes ==
+   (d,k)=( 5,3) nx 1200: width max 3.14e-06; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.009183366 / 0.087286732 / 0.219254246
+   (d,k)=( 5,4) nx 1200: width max 6.31e-06; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.012244488 / 0.105495717 / 0.250204799
+   (d,k)=( 6,3) nx 1200: width max 3.75e-06; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.002949102 / 0.053602692 / 0.172977981
+   (d,k)=( 6,6) nx 1200: width max 2.80e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.005898204 / 0.085728691 / 0.238665392
+   (d,k)=( 7,3) nx 1200: width max 4.30e-06; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000961967 / 0.033091517 / 0.137264766
+   (d,k)=( 7,5) nx 1200: width max 1.82e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.001603278 / 0.048103077 / 0.177946626
+   (d,k)=( 7,6) nx 1200: width max 3.47e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.001923934 / 0.054502220 / 0.193478023
+   (d,k)=( 7,7) nx 1200: width max 6.43e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.002244589 / 0.060355146 / 0.206948206
+   (d,k)=( 8,4) nx 1200: width max 1.03e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000423108 / 0.025668959 / 0.128191655
+   (d,k)=( 8,5) nx 1200: width max 2.08e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000528885 / 0.030340798 / 0.143802874
+   (d,k)=( 8,6) nx 1200: width max 4.05e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000634662 / 0.034618962 / 0.157153312
+   (d,k)=( 9,4) nx 1200: width max 1.13e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000140763 / 0.016079951 / 0.103189761
+   (d,k)=( 9,5) nx 1200: width max 2.31e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000175953 / 0.019139000 / 0.116412705
+   (d,k)=( 9,6) nx 1200: width max 4.55e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000211144 / 0.021969826 / 0.127814327
+   (d,k)=(10,4) nx 1200: width max 1.23e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000047141 / 0.010082728 / 0.083206828
+   (d,k)=(10,5) nx 1200: width max 2.51e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000058927 / 0.012072824 / 0.094357513
+   (d,k)=(11,4) nx 1200: width max 1.31e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000015872 / 0.006327186 / 0.067182343
+   (d,k)=(12,4) nx 1200: width max 1.40e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000005367 / 0.003973105 / 0.054300350
+   (d,k)=(13,4) nx 1200: width max 1.47e-05; Glo at 20.7048 / 39.9775 / 54.9915 deg = 0.000001822 / 0.002496380 / 0.043925084
+   (d,k)=( 6,5) nx 4800: width max 1.52e-05; Glo at 20.7048 / 39.9956 / 54.9915 deg = 0.004915170 / 0.076411673 / 0.220747554
+   npz written: chain/mcleanh4_floor_gf.npz (keys xg, xg_nx4800, gam, glo/ghi_d<d>_m<k>[_nx4800], siglo/sighi_d<d>; G_{Q_3} is glo_d<d>_m3)
+   npz written: chain/mcleanh4_floor_gdec.npz (keys xg, xg_nx4800, gam, glo/ghi_d<d>_m<k>[_nx4800], siglo/sighi_d<d>; G_{Q_3} is glo_d<d>_m3)
+
+RULERS THAT RAN: R0 (bit identity vs 3 original npz, 23 tables), R3 (identity at x_0, both gammas).  ABSENT: an independent-kind enclosure of G_Q away from x_0 (subm1_qmcert's R1/R4/R5 ran on the same code path at gamma_f; the gamma_dec tables differ from those ONLY in the node set).
+SCOPE: gammas {gamma_f, gamma_dec}; G_Q pairs [(5, 4), (6, 6), (7, 5), (7, 6), (7, 7), (8, 4), (8, 5), (8, 6), (9, 4), (9, 5), (9, 6), (10, 4), (10, 5), (11, 4), (12, 4), (13, 4)] at nx 1200; G_Q3 at d in (5, 6, 7); (6,5) at nx 4800; sigma at d in (5, 6, 7); nothing else.
+# TERMINAL RECORD: done

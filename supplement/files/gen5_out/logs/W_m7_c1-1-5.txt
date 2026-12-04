@@ -1,0 +1,53 @@
+# generator chain/gen5_census.py CONTENT-HASH c86cbf7e81fa930e (over gen5_census.py + gen5_slice.py + gen5h1_simplex.py + uni5_engine.py); gen5_slice hash 7f91d5d37a92af60
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock datum in this file (rule 5).
+# HELD (not varied): d = 5; P = 40; ULP = 4; T_5 = 15/8; eps = 5e-5 (lem:five-norms); blocks/thresholds, gamma, hole, kernel, A = EMPTY floors, DP, (D4) ceiling, D superset: all as uni5_engine (its header); union floors: lem:contraction-bound with A = the target types, lambda = DS over B (option (ii)); targets rational, admitted exactly; regular target S_5(gamma_A) via gen5h1 M = 16000; general evaluator: adaptive quadtree from 16x8, float refinement (choice), rigorous arb lower bounds on the final panels (PREC_BITS 100); MC N = 8000000 (choice only), sigmas 2.0; x_refs 32,40,48,58 deg; search grid J600; ladder slack 0.003; node strides tried 1,2,4,8,16,32; leaf budgets tried 2000,8000,32000,128000,512000.
+# TESTED INEQUALITY, IN WORDS: the row CLEARS when the certified integer s + P_0(j_s) - Delta - CHARGE is AT LEAST ceil((1 + 5e-5)(15/8) 2^40) + 1; margin printed = (value - charge)/T_5 - 1 (T units).
+class W_m7_c1-1-5  gamma 41.4096 deg  m 7  committed 1.002743
+  A = EMPTY on J600_s1 (n = 232): value 0.944932 T (instrument {"L0": "51/25", "rungs": [152], "mu": ["3/10"], "tau": [1]})
+  screen |A| = 5 types (0, 1, 2, 2, 2): 0.965091 T (2 cheap targets)
+  screen |A| = 5 types (0, 2, 2, 2, 2): 0.954295 T (2 cheap targets)
+  screen |A| = 5 types (1, 2, 2, 2, 2): 0.953773 T (2 cheap targets)
+  screen |A| = 5 types (2, 2, 2, 2, 2): 0.952910 T (2 cheap targets)
+  screen |A| = 6 types (0, 1, 2, 2, 2, 2): 0.968428 T (4 cheap targets)
+  screen |A| = 6 types (0, 2, 2, 2, 2, 2): 0.953787 T (3 cheap targets)
+  screen |A| = 6 types (1, 2, 2, 2, 2, 2): 0.956092 T (3 cheap targets)
+  screen |A| = 7 types (0, 1, 2, 2, 2, 2, 2): 0.970264 T (1 cheap targets)
+  top subsets by the screen: (0, 1, 2, 2, 2, 2, 2) 0.97026, (0, 1, 2, 2, 2, 2) 0.96843
+  |A| = 7 types (0, 1, 2, 2, 2, 2, 2): menu 4 targets -> value 0.976083 T (-0.023917) instrument {"L0": "11/5", "rungs": [133, 160], "mu": ["1", "0"], "tau": [1, 1]}; solo: general@32 0.97605, general@40 0.97593, general@48 0.97581, general@58 0.97571
+  |A| = 6 types (0, 1, 2, 2, 2, 2): menu 7 targets -> value 0.981373 T (-0.018627) instrument {"L0": "11/5", "rungs": [133, 160], "mu": ["1", "0"], "tau": [1, 1]}; solo: pointed0 0.95670, pointed1 0.95655, pointed2 0.95644, general@32 0.98129, general@40 0.98100, general@48 0.98124, general@58 0.98137
+  subsets carried through the ladder: (0, 1, 2, 2, 2, 2) 0.98137, (0, 1, 2, 2, 2, 2, 2) 0.97608
+  ladder J600_s1                    n =  232 cells 1.39e+05 |A| = 6 (0, 1, 2, 2, 2, 2) value 0.980997 T margin -0.019003
+  ladder J600_s1                    n =  232 cells 1.39e+05 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.976111 T margin -0.023889
+  ladder J1200_s1                   n =  463 cells 5.56e+05 |A| = 6 (0, 1, 2, 2, 2, 2) value 0.993574 T margin -0.006426
+  ladder J1200_s1                   n =  463 cells 5.56e+05 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.988458 T margin -0.011542
+  ladder J2400_s1                   n =  925 cells 2.22e+06 |A| = 6 (0, 1, 2, 2, 2, 2) value 0.999576 T margin -0.000424
+  ladder J2400_s1                   n =  925 cells 2.22e+06 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.994379 T margin -0.005621
+  ladder J4800_s2                   n =  925 cells 4.44e+06 |A| = 6 (0, 1, 2, 2, 2, 2) value 1.001906 T margin +0.001906
+  ladder J4800_s2                   n =  925 cells 4.44e+06 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.996521 T margin -0.003479
+  ladder J4800_s2_15-60s1           n = 1449 cells 6.96e+06 |A| = 6 (0, 1, 2, 2, 2, 2) value 1.002338 T margin +0.002338
+  ladder J4800_s2_15-60s1           n = 1449 cells 6.96e+06 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.997302 T margin -0.002698
+  ladder J9600_s4                   n =  925 cells 8.88e+06 |A| = 6 (0, 1, 2, 2, 2, 2) value 1.002934 T margin +0.002934
+  ladder J9600_s4                   n =  925 cells 8.88e+06 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.997648 T margin -0.002352
+  ladder J9600_s4_15-60s1           n = 2497 cells 2.40e+07 |A| = 6 (0, 1, 2, 2, 2, 2) value 1.003860 T margin +0.003860
+  ladder J9600_s4_15-60s1           n = 2497 cells 2.40e+07 |A| = 7 (0, 1, 2, 2, 2, 2, 2) value 0.998859 T margin -0.001141
+  window: 1871 nodes on [32.4, 90.0] deg where the union floor beats A = EMPTY
+    stride  1 (1871 nodes): value 1.003860 T (+0.003860)
+    stride  2 (936 nodes): value 1.003842 T (+0.003842)
+    stride  4 (469 nodes): value 1.003794 T (+0.003794)
+    stride  8 (235 nodes): value 1.003696 T (+0.003696)
+    stride 16 (118 nodes): value 1.003505 T (+0.003505)
+    stride 32 ( 60 nodes): value 1.003132 T (+0.003132)
+  nodes kept: 60 (stride 32); targets used: general@32 x19, general@58 x41
+    leaf budget   2000 (60 general nodes): value 0.987042 T (-0.012958)
+    leaf budget   8000 (60 general nodes): value 0.995497 T (-0.004503)
+    leaf budget  32000 (60 general nodes): value 0.999483 T (-0.000517)
+    leaf budget 128000 (60 general nodes): value 1.001465 T (+0.001465)
+  CERTIFY on J9600_s4_15-60s1 with 60 nodes (60 general at budget 128000, 0 regular at M = 16000)
+  CERTIFY W_m7_c1-1-5 on J9600_s4_15-60s1: value 2147075705873 target 2144158307757 margin +0.001465 T clears True recheck ok [Delta 1.028e-03 T, charge 4.000e-02 T, general leaves 3843840]
+  ORIENTATION GATE: planted target +1e9 -> FAILS, -1e9 -> CLEARS => FIRES
+  PLANT FLOOR-UP +1e-03 (a FALSE floor): margin +135.489627 T, moved +1.355e+02 T -> moves
+  ABLATION union floors withheld (A = EMPTY only): margin -0.023004 T (moved -2.447e-02 T) -> the union floor is load-bearing
+  PLANT BUDGET k^< - 1 (a FALSE charge): margin +0.021467 T, moved +2.000e-02 T -> moves
+RULER B band infima (L0=11/5 R=2 a=2128,2560 mu=1,0 tau=1,1, 2497 bands, 7 interior samples + both endpoints each): violations 0; PLANT endpoint-max on 2252 non-constant bands caught 2252 -> PASS
+  RESULT W_m7_c1-1-5: CLEARS on J9600_s4_15-60s1 (n = 2497) at margin +0.001465 T with L0=11/5 R=2 a=2128,2560 mu=1,0 tau=1,1; |A| = 6 (0, 1, 2, 2, 2, 2); committed 1.002743
+  sidecar R_W_m7_c1-1-5_J9600_s4_15-60s1.json written

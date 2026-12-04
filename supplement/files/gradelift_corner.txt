@@ -1,0 +1,42 @@
+# gradelift_corner.py  CONTENT-HASH fb6f3c602e55cfa0  (this file + mcfloor1e_dp_v2.py + subcert1_consumer.py, both READ-ONLY; engine's own CONTENT-HASH b0175870a6a79ade); floor file subcert1_qdfloor.npz
+# TESTED INEQUALITY, IN WORDS: (Z*_lo - slop_cert)/T(d) is GREATER THAN OR EQUAL TO 1 -> CLEARS
+# ORIENTATION: planted -1e9 -> FAILS (must FAIL); planted +1e9 -> CLEARS (must CLEAR) -> FIRES
+
+## SUB-d (6,7)  (d = 6, k = 7)
+  HELD: gamma 41.4096 deg, L_min 2.00, hole t(2), obtuse 'true', nx 1200, nU 2400, FW ON nsub 64, lever a OFF, lever b OFF, SUB-d floor ON
+  uncapped 1.016443944   sqrt2-capped 1.016443944   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.016444 vs committed 1.016444 (subcert1_SUBCERT.md sec 5) -> REPRODUCED
+  VERDICT (capped): CLEARS by +1.644394e-02 T
+
+## SUB-d (6,8)  (d = 6, k = 8)
+  HELD: gamma 41.4096 deg, L_min 2.00, hole t(2), obtuse 'true', nx 1200, nU 2400, FW ON nsub 64, lever a OFF, lever b OFF, SUB-d floor ON
+  uncapped 1.015362313   sqrt2-capped 1.015362313   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.015362 vs committed 1.015362 (subcert1_SUBCERT.md sec 5) -> REPRODUCED
+  VERDICT (capped): CLEARS by +1.536231e-02 T
+
+## SUB-d (7,8)  (d = 7, k = 8)
+  HELD: gamma 41.4096 deg, L_min 2.00, hole t(2), obtuse 'true', nx 1200, nU 2400, FW ON nsub 64, lever a OFF, lever b OFF, SUB-d floor ON
+  uncapped 1.087608519   sqrt2-capped 1.087608519   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.087609 vs committed 1.087609 (subcert1_SUBCERT.md sec 5) -> REPRODUCED
+  VERDICT (capped): CLEARS by +8.760852e-02 T
+
+## NX3 (6,9)  (d = 6, k = 9)
+  HELD: gamma = arccos(3/4), L_min 2.00, hole t(2), obtuse 'true', nx 4800, nU 38400, FW ON nsub 64, lever a OFF, lever b ON
+  uncapped 1.000003881   sqrt2-capped 1.000003881   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.000004 vs committed 1.000004 (nx3read_nx4800.txt L19) -> REPRODUCED
+  VERDICT (capped): CLEARS by +3.880961e-06 T
+
+## NX5 (5,12) b off  (d = 5, k = 12)
+  HELD: gamma = arccos(3/4), L_min 2.00, hole t(2), obtuse 'true', nx 1200, nU 9600, FW ON nsub 64, lever a OFF, lever b OFF
+  uncapped 1.000706596   sqrt2-capped 1.000706596   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.000707 vs committed 1.000707 (slread_nx5row.txt L5) -> REPRODUCED
+  VERDICT (capped): CLEARS by +7.065965e-04 T
+
+## NX5 (5,12) b on  (d = 5, k = 12)
+  HELD: gamma = arccos(3/4), L_min 2.00, hole t(2), obtuse 'true', nx 1200, nU 9600, FW ON nsub 64, lever a OFF, lever b ON
+  uncapped 1.000915151   sqrt2-capped 1.000915151   capped - uncapped = +0.000e+00 T
+  RULER: uncapped 1.000915 vs committed 1.000915 (slread_nx5row.txt L6) -> REPRODUCED
+  VERDICT (capped): CLEARS by +9.151511e-04 T
+
+# GATE FAILURES: 0 
+# END

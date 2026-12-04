@@ -1,0 +1,22 @@
+### htpg1_drive.py  CONTENT-HASH 20a839933f9f05be  (sha256[:16] of this driver plus htpg1_ht.py plus species1_dp_v3.py -- rule 15's provenance clause; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/htpg1_drive.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992), imported READ-ONLY and NEITHER EDITED NOR COPIED.
+### TABLES: chain/htpg1_ht.py (CONTENT-HASH 8bdb6aaf2d5a4eba), certified Theorem HT and Lemma PG.
+### LANE HTPG, agent htpg1.  No wall-clock or environment datum in this file (rule 5); runtimes are in the log, not here.
+
+
+==============================================================================
+WHERE THE FLOOR BINDS, AND WHAT THE CORNER IS OWED  (gamma = 41.4096, census (1, 1, 5), nU = 38400)
+==============================================================================
+  base (the coverage floor alone, no ladder): 0.981776 T
+  A uniform bump B is ADDED to the coverage floor on the window shown and the array re-made non-decreasing; the verdict's move is read.  This is a DIAGNOSTIC, not a bound: the bumped floor is not certified and no verdict uses it.
+  bump +0.002 on [ 21,  25) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 25,  30) deg -> 0.989579 T   move +0.007803
+  bump +0.002 on [ 30,  35) deg -> 0.990972 T   move +0.009196
+  bump +0.002 on [ 35,  40) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 40,  45) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 45,  50) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 50,  60) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 60,  75) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 75,  90) deg -> 0.981776 T   move +0.000000
+  bump +0.002 on [ 90, 180) deg -> 0.981776 T   move +0.000000
+  BISECTION: the SMALLEST uniform bump on [25, 35) deg that closes this census on the floor alone is B* = 0.00395 (bracketed [0.00394, 0.00395]) -- that is the target any successor coverage instrument must beat, in units of the measure G.

@@ -1,0 +1,63 @@
+# generator chain/wrest_cap5_fwcap.py CONTENT-HASH a2ce3daa2d1c442e (sha256[:16] over wrest_cap5_fwcap.py + mcfloor1e_dp_v2.py; engine file mcfloor1e_dp_v2.py is imported READ-ONLY)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). No wall-clock or environment datum in this file (rule 5).
+# HELD (rule 19, every setting this run did NOT vary): d = 5, nx = 1200, nU = 2400, fw ON (fw_nsub 64), lever b ON (except where a line says b0), lever a OFF (row() default), obtuse 'true' (c = 1), hole t(L_min) = (2/sqrt3 - 1)/L_min, mode cert, k = 0 (one species, kernel at L_min). VARIED: m, L_min, far cap, gamma.
+# THE TESTED INEQUALITY, IN WORDS: '(Z*_lo - slop_cert)/T(5) is GREATER THAN OR EQUAL TO 1'; CLEARS iff it holds.  T(5) = 1.8750000
+
+ORIENTATION GATE: planted -1e9 -> FAILS (must be FAILS); planted +1e9 -> CLEARS (must be CLEARS); planted NaN -> FAILS (must be FAILS) -> FIRES (pass)
+
+RULER R1 -- committed soakbank16_agg_stk15_W2.txt values (soakstock14_fwdrive shards, 4-decimal), at THAT band's gamma = 41.4100 deg
+  (5,6) L=2.04 cap=sqrt2 b1 g=41.4100: measured 0.951764 -> 0.9518  committed 0.9518 (L93)  MATCH
+  (5,6) L=2.04 cap=none  b1 g=41.4100: measured 0.952160 -> 0.9522  committed 0.9522 (L51)  MATCH
+  (5,6) L=2.10 cap=sqrt2 b1 g=41.4100: measured 0.984506 -> 0.9845  committed 0.9845 (L107)  MATCH
+  (5,6) L=2.10 cap=none  b1 g=41.4100: measured 0.988264 -> 0.9883  committed 0.9883 (L65)  MATCH
+  (5,7) L=2.10 cap=sqrt2 b1 g=41.4100: measured 1.002674 -> 1.0027  committed 1.0027 (L109)  MATCH
+  R1 PASS (5 of 5)
+
+RULER R2 -- the far cap at L_min = 2.00 must move NOTHING (min(sec, csc) <= sqrt2), and at L_min = 2.20 must move the value DOWN (plant: the cap toggle is a coordinate there)
+  (5,6) L=2.00 g=41.4096: capped 0.9286053183655504  uncapped 0.9286053183655504  moved +0.000e+00 T  -> BIT-IDENTICAL (cap inert, as the identity says)
+  (5,6) L=2.20 g=41.4096: capped 1.033499  uncapped 1.050543  cap moved +0.017044 T  -> DISCRIMINATING (moves, downward)
+
+RULER R3 -- committed CAPPED FW frontiers gamma* (soakbank16_agg_stk15_W2.txt L93-99, L106-113, lever b ON column), an INTEGER comparison.  The committed grid starts at 41.4100; here the first point is 41.4100 too, then 42, 43, ...
+  (5,6) L=2.04 capped: gamma* measured 51.0  committed 51.0  MATCH
+  (5,7) L=2.04 capped: gamma* measured 47.0  committed 47.0  MATCH
+  (5,8) L=2.04 capped: gamma* measured 45.0  committed 45.0  MATCH
+  (5,9) L=2.04 capped: gamma* measured 43.0  committed 43.0  MATCH
+  (5,6) L=2.10 capped: gamma* measured 45.0  committed 45.0  MATCH
+  R3 PASS (5 of 5)
+
+== THE SWEEP: capped (sqrt2) and uncapped side by side; cost = uncapped - capped ==
+   m   L_min   gamma(deg) |   capped    verdict |  uncapped   verdict |  cap cost (T)
+   6   2.20     41.4096  |  1.033499  CLEARS |  1.050543  CLEARS | +0.017044
+   6   2.20     42.0000  |  1.037453  CLEARS |  1.054643  CLEARS | +0.017190
+  -> (5,6) L_min=2.20 CAPPED gamma* = 41.4096
+
+   6   2.25     41.4096  |  1.055323  CLEARS |  1.082702  CLEARS | +0.027380
+   6   2.25     42.0000  |  1.059595  CLEARS |  1.087208  CLEARS | +0.027614
+  -> (5,6) L_min=2.25 CAPPED gamma* = 41.4096
+
+   6   2.30     41.4096  |  1.075335  CLEARS |  1.115551  CLEARS | +0.040216
+   6   2.30     42.0000  |  1.079921  CLEARS |  1.120475  CLEARS | +0.040553
+  -> (5,6) L_min=2.30 CAPPED gamma* = 41.4096
+
+   7   2.20     41.4096  |  1.055229  CLEARS |  1.073027  CLEARS | +0.017797
+   7   2.20     42.0000  |  1.060327  CLEARS |  1.078317  CLEARS | +0.017989
+  -> (5,7) L_min=2.20 CAPPED gamma* = 41.4096
+
+   8   2.20     41.4096  |  1.074370  CLEARS |  1.092843  CLEARS | +0.018473
+   8   2.20     42.0000  |  1.079513  CLEARS |  1.098177  CLEARS | +0.018664
+  -> (5,8) L_min=2.20 CAPPED gamma* = 41.4096
+
+   9   2.20     41.4096  |  1.092423  CLEARS |  1.111538  CLEARS | +0.019116
+   9   2.20     42.0000  |  1.098897  CLEARS |  1.118246  CLEARS | +0.019349
+  -> (5,9) L_min=2.20 CAPPED gamma* = 41.4096
+
+== CAPPED FRONTIER SUMMARY (this file) ==
+  (5,6) L_min=2.20: capped gamma* = 41.4096 deg
+  (5,6) L_min=2.25: capped gamma* = 41.4096 deg
+  (5,6) L_min=2.30: capped gamma* = 41.4096 deg
+  (5,7) L_min=2.20: capped gamma* = 41.4096 deg
+  (5,8) L_min=2.20: capped gamma* = 41.4096 deg
+  (5,9) L_min=2.20: capped gamma* = 41.4096 deg
+
+RULE 20: every verdict is a statement about the swept grid and the settings held; nothing between grid points is certified and no member is built.
+DONE -- wrest_cap5_fwcap terminal marker.

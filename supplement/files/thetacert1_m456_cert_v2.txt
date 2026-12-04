@@ -1,0 +1,70 @@
+# thetacert1 m = 4/5/6 strata at CERTIFIED grade with the Slepian-corner theta engine (Phase 4; closes the corner residuals of specprice1 SS3)
+# generator: chain/thetacert1_theta_cert_v2.py  (v1 reviewed at 67862f5; v2 = the thetaread1-verdict repairs)
+# ENGINE-HASH aa37e7774423617d  (sha256[:16] of this file; self-contained, imports: fractions/hashlib/itertools/math/sys/time/numpy/mpmath(optional ruler))
+# QUICK = False
+# hardware assumptions (H1) IEEE-754 correct rounding of double + - * / sqrt; (H2) nextafter adjacency.  Certified paths are series/interval-based; libm transcendentals appear only in MC/diagnostic rulers and in gate-plant/diagnostic point COORDINATES (where any float is a valid point and the claim names the float, not the ideal angle).
+# grids: fine n_r = 300, n_u = 40000; coarse n_r = 150, n_u = 6000; ultra n_r = 400, n_u = 150000 (last-resort tier, used only after theta escalation + fine grid fail)
+
+== ORIENTATION GATE (rule 19; every run) ==
+verdict inequality, in words: a box CERTIFIES when M_lo(box) > 0;
+a floor claim F is VIOLATED when the two-sided bracket sits strictly below F.
+plant 1 (m=2 antipodal, exact M = 0): M_lo = -1.382e-02 -> NOT certified (gate fires correctly)
+plant 2 (false floor +0.5 at census-worst m=10, exact theta 1/12): M_hi = +0.093626 < 0.5 -> VIOLATION detected
+orientation gate PASSED (both plants fired).
+
+== RULE-7 RULERS R1-R4 (specprice1's, re-run certified) ==
+R1 m=1 sausage identity: M in [-0.003492, +0.003654] (exact 0; bracket must contain it)
+R2 m=2 antipodal identity: M in [-0.006984, +0.007309] (exact 0)
+R3 theta(Delta_3): certified [0.250000, 0.250000] (contains 1/4: True), MC 0.250148+/-0.0052
+R4 census-worst e10r6q5m10 (exact theta 1/12): my bracket [+0.033139, +0.072543]
+   committed: enum1 +0.054225 | gscope1 +0.053412 | soakstock2 +0.052607 (proximity check, reported not thresholded: engines differ in quadrature family)
+   bracket centre +0.052841; distance to enum1 0.001384
+
+== RULE-13 COST COLUMN, per m: the crude-theta reduction's cost at the all-60 corner POINT (crude interval [0, 1/3] vs certified corner theta) ==
+  m = 4: crude-theta M_lo -0.0621 | certified-theta M_lo +0.1537 (theta in [0.19995, 0.20005], exact 1/5) | cost of crudeness +0.2157
+  m = 5: crude-theta M_lo -0.0681 | certified-theta M_lo +0.1156 (theta in [0.16661, 0.16672], exact 1/6) | cost of crudeness +0.1837
+  m = 6: crude-theta M_lo -0.0921 | certified-theta M_lo +0.0673 (theta in [0.14158, 0.14414], exact 1/7) | cost of crudeness +0.1594
+
+== m = 4 STRATUM: dim 6 moduli, crude screen + Slepian-corner escalation ==
+budget 300000 margin evaluations; budget hit: False
+evaluations: 26 coarse + 21 fine; theta-engine escalations: 9
+boxes certified 9, PSD-discarded 0, residual 0
+volume shares of [-1, 1/2]^6: certified 100.000000%, PSD-empty 0.000000%, residual 0.000000%
+worst certified box floor: +0.000833
+coverage guarantee: the DRAINED STACK with zero residual boxes (volume shares are a display, not the guarantee)
+coverage identity: cert + empty + resid = 1.000000000 of the full box (must be 1 up to float sum)
+first escalated-and-certified boxes (rule 13's cost display: crude M_lo vs corner-theta M_lo):
+  g_min -0.250: crude -0.0461 -> cert-theta +0.0008 (theta [0.03225, 0.20009] src corner/corner)
+VERDICT m = 4 ('a box CERTIFIES when M_lo > 0'): STRATUM CERTIFIED -- zero residual, coverage identity holds
+
+== m = 5 STRATUM: dim 10 moduli, crude screen + Slepian-corner escalation ==
+budget 300000 margin evaluations; budget hit: False
+evaluations: 56 coarse + 58 fine; theta-engine escalations: 19
+boxes certified 19, PSD-discarded 0, residual 0
+volume shares of [-1, 1/2]^10: certified 100.000000%, PSD-empty 0.000000%, residual 0.000000%
+worst certified box floor: +0.003183
+coverage guarantee: the DRAINED STACK with zero residual boxes (volume shares are a display, not the guarantee)
+coverage identity: cert + empty + resid = 1.000000000 of the full box (must be 1 up to float sum)
+first escalated-and-certified boxes (rule 13's cost display: crude M_lo vs corner-theta M_lo):
+  g_min -0.250: crude -0.0500 -> cert-theta +0.0032 (theta [0.04036, 0.16688] src corner/corner)
+VERDICT m = 5 ('a box CERTIFIES when M_lo > 0'): STRATUM CERTIFIED -- zero residual, coverage identity holds
+
+== m = 6 STRATUM: dim 15 moduli, crude screen + Slepian-corner escalation ==
+budget 300000 margin evaluations; budget hit: False
+evaluations: 366 coarse + 463 fine; theta-engine escalations: 147
+boxes certified 110, PSD-discarded 0, residual 0
+volume shares of [-1, 1/2]^15: certified 100.000000%, PSD-empty 0.000000%, residual 0.000000%
+worst certified box floor: +0.000128
+coverage guarantee: the DRAINED STACK with zero residual boxes (volume shares are a display, not the guarantee)
+coverage identity: cert + empty + resid = 1.000000000 of the full box (must be 1 up to float sum)
+first escalated-and-certified boxes (rule 13's cost display: crude M_lo vs corner-theta M_lo):
+  g_min +0.125: crude -0.0727 -> cert-theta +0.0026 (theta [0.05673, 0.14414] src corner/corner)
+  g_min +0.125: crude -0.0469 -> cert-theta +0.0022 (theta [0.05353, 0.14128] src corner/corner)
+  g_min +0.125: crude -0.0469 -> cert-theta +0.0166 (theta [0.05023, 0.14128] src corner/corner)
+  g_min +0.125: crude -0.0469 -> cert-theta +0.0145 (theta [0.04816, 0.14128] src corner/corner)
+  g_min +0.125: crude -0.0469 -> cert-theta +0.0121 (theta [0.04587, 0.14128] src corner/corner)
+  g_min +0.125: crude -0.0469 -> cert-theta +0.0096 (theta [0.04340, 0.14128] src corner/corner)
+VERDICT m = 6 ('a box CERTIFIES when M_lo > 0'): STRATUM CERTIFIED -- zero residual, coverage identity holds
+
+theta6 Lipschitz-gate activity: hulls 276480, sent to crude by the amax<=0.999 gate 0, PD-fail crude rows 0, rows where v1's 0.9999 cap WOULD have fired 0
+# END.  Timings in thetacert1_m456_cert_v2.log (rule 5).

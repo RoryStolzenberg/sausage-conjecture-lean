@@ -1,0 +1,49 @@
+# generator lean/research/sidecarpin/sidecars_pack_v2.py   CONTENT-HASH 14003a4b109274f4
+# STATUS: GENERATED-ARTIFACT (regenerate, don't edit) -- the census sidecars held in the certificate data
+# repository as xz parts under lean/cert-gen-census/sidecars/ (lean/CERTS.md); lean/tools/unpack_sidecars.py restores each target
+# by concatenating its parts in order and decompressing with xz, and refuses unless the bytes hash to sha256
+# (the pin: chain/gen5_out/rows targets in lean/cert-gen-census/MANIFEST.tsv, census v2 targets in lean/tools/regen_inputs.sha256).
+# The first rows (to the first v2 target) were written by lean/research/githyg/sidecars_pack.py
+# (CONTENT-HASH 6971786e547bc740) and are carried verbatim. Paths relative to math/.
+# files 18   bytes 2238887529   parts 21   part bytes 479615660
+# file	target	bytes	sha256	nparts
+# part	k	path	bytes	sha256
+file	chain/gen5_out/rows/R_B3a_m6_c1-1-4_J600_s1.json	231286729	2d491740921f08a7fe4a7be3ff838612106103455e84ea200787a76513873fcc	2
+part	0	lean/cert-gen-census/sidecars/R_B3a_m6_c1-1-4_J600_s1.json.xz.000	41943040	f4d84d83ef39f6386d3dc8dd986a61d18ab9f8183e6fd9d9c6d971855a8759cc
+part	1	lean/cert-gen-census/sidecars/R_B3a_m6_c1-1-4_J600_s1.json.xz.001	3580644	479ff1abd20e6d7299923fc2b8f87d1db278c24dcae1f6825b049cf14ceb55d3
+file	chain/gen5_out/rows/R_B3a_m6_c2-0-4_J600_s1.json	117214767	ee4efaa765aea2c7767680a9a8d1c33aeb5298cfb475e900458c1f1c40e9b120	1
+part	0	lean/cert-gen-census/sidecars/R_B3a_m6_c2-0-4_J600_s1.json.xz	22985756	1550c5d9981517c9608b8be94618f3cef808633d782d045f2e641b752057d1da
+file	chain/gen5_out/rows/R_B3a_m7_c1-1-5_J600_s1.json	55304461	9e2d74fdd74fb8b994e9e22ba4550381510e0bc1b6e4f864d8419aa728f9a9ee	1
+part	0	lean/cert-gen-census/sidecars/R_B3a_m7_c1-1-5_J600_s1.json.xz	11428912	27e591b8b13f9e18800554f82a4d4375f4b3579a0aa6720c599fd76d8f0cdb29
+file	chain/gen5_out/rows/R_B3a_m7_c2-0-5_J600_s1.json	60086048	e2898d9556bf1877bcd05a98f11aabd62473c54ffb54277242a79375899877d4	1
+part	0	lean/cert-gen-census/sidecars/R_B3a_m7_c2-0-5_J600_s1.json.xz	11973068	3372640ee8c896aa7a0c159eb5e88bdf80455cbe3e43b890138704ff399bbbb0
+file	chain/gen5_out/rows/R_W_m6_c1-1-4_J4800_s2.json	119232110	8981913e8531776f2f146da97255b0ed32f37873dfcf7ed3c98e2f42ca6bed37	1
+part	0	lean/cert-gen-census/sidecars/R_W_m6_c1-1-4_J4800_s2.json.xz	23472768	5ac7178f991766661ea5de68843f478ce43997b176625e088df2d56092865306
+file	chain/gen5_out/rows/R_W_m6_c1-3-2_J600_s1.json	236509302	c53c59116619e8c10ef396fd1651f4534c0c98c28981fddd3605339eebb7c8cb	1
+part	0	lean/cert-gen-census/sidecars/R_W_m6_c1-3-2_J600_s1.json.xz	44553756	93d9e04ad7737652f799da234855b20ea3254b477a1c71149926e60304caf4c1
+file	chain/gen5_out/rows/R_W_m6_c2-0-4_J2400_s1.json	64404117	d218774ee27edd0b0a5f3e4d49886f4ae511468c9bba0441e217d4c9bda5c7b5	1
+part	0	lean/cert-gen-census/sidecars/R_W_m6_c2-0-4_J2400_s1.json.xz	12694624	6958a37012b8fef81c563004fda5555ceeb65c090de7f7624b728fbaf228559f
+file	chain/gen5_out/rows/R_W_m6_c3-1-2_J600_s1.json	57472609	b3e518a2d3e72fd9a211ca93b693011601633331f0ade3d16304d34c00bd3d9b	1
+part	0	lean/cert-gen-census/sidecars/R_W_m6_c3-1-2_J600_s1.json.xz	11415208	8a1a917b9ae50da56aaba11b846a16bb67c2169cd9c36d1cdb552beba02d9270
+file	chain/gen5_out/rows/R_W_m7_c1-1-5_J9600_s4_15-60s1.json	149032590	7d1f74825a9d77da92a1b1ce4de90963b5389c0a8f02188dff4d43d3ec465bf9	1
+part	0	lean/cert-gen-census/sidecars/R_W_m7_c1-1-5_J9600_s4_15-60s1.json.xz	29491200	9dde8d4463f766d7e9986bb26299126205cbf725c1fe8276935c63d7e02b3dd7
+file	chain/gen5_out/rows/R_W_m7_c4-0-3_J600_s1.json	57415334	93e27a726c9765f9df862a4f811537622505bad380f64b1edaaa6b0c3798d7b4	1
+part	0	lean/cert-gen-census/sidecars/R_W_m7_c4-0-3_J600_s1.json.xz	11498044	17673712010b2543e397499e5b41b3fef105f945bf79f326a01abc7a3f956ec9
+file	chain/gen5_out/rows/R_W_m8_c1-1-6_J4800_s2.json	57372384	929f31b46e155a4bc811bd5120729ffe46336f09f1a222185b1c1436b055c5b8	1
+part	0	lean/cert-gen-census/sidecars/R_W_m8_c1-1-6_J4800_s2.json.xz	11635056	2e2393eae3f5e0b274a96020a5f4a3d80c5aaeb1c736ad589e6bf07474532256
+file	chain/gen5_out/rows/R_W_m8_c1-2-5_J2400_s1.json	56615363	649eb79203fb6b8f943405471615e3db8f376bb3cde69955904808e55c585cbf	1
+part	0	lean/cert-gen-census/sidecars/R_W_m8_c1-2-5_J2400_s1.json.xz	11632660	322024e4ef1977613fd1c9973c31a71b38068b0a8cc2a7f54820029a5158a485
+file	chain/gen5_out/rows/R_W_m8_c2-0-6_J2400_s1.json	119231446	340a553f7c8cb3405213a761f7dab28154387ac5d66a37081fe49f70d7ffd643	1
+part	0	lean/cert-gen-census/sidecars/R_W_m8_c2-0-6_J2400_s1.json.xz	23408256	86cdd406a49db7eb0de4721e257509d331f23a5ee0c8967acbe6e3e03fcee4b1
+file	chain/gen5_out/rows/R_W_m8_c2-1-5_J2400_s1.json	116294152	a2dfd4a39944700182d359d1af436b034b37a489ff9d30d9fe11dbfcc708fbb2	1
+part	0	lean/cert-gen-census/sidecars/R_W_m8_c2-1-5_J2400_s1.json.xz	23240348	7ba14152d772fb313aa7da8f2648bd7609864245d1a0892fa9afbf94d3dd0525
+file	lean/cert-gen-census/v2_bulk/sidecars/R_W_m6_c1-1-4_J4800_s2_15-60s1.json	79604298	7eeec7815f7047af0f321483dedd1ec9301dbe1fa7dc369bbf16f11edeca1d1a	1
+part	0	lean/cert-gen-census/sidecars/v2_bulk/R_W_m6_c1-1-4_J4800_s2_15-60s1.json.xz	19506372	587d7b9643e7bd02c934c17ac912fdc88524a56111e1d24558e734bfa5d72083
+file	lean/cert-gen-census/v2_bulk/sidecars/R_W_m7_c1-1-5_J9600_s4_15-60s1.json	484764661	e9e742cb22a78a41f73803afe4458085eb6856cec88d2cc5da3bfc4c3deac839	3
+part	0	lean/cert-gen-census/sidecars/v2_bulk/R_W_m7_c1-1-5_J9600_s4_15-60s1.json.xz.000	41943040	985d7850bbd943430fceb65f28da0782a4c45a79a45e234332ec97fd1aa36e12
+part	1	lean/cert-gen-census/sidecars/v2_bulk/R_W_m7_c1-1-5_J9600_s4_15-60s1.json.xz.001	41943040	8c0bb216aab533da8212a80595163f649b2ed25e9d249fea13f5257c949fd498
+part	2	lean/cert-gen-census/sidecars/v2_bulk/R_W_m7_c1-1-5_J9600_s4_15-60s1.json.xz.002	37446612	dcf7e0b625194841018d390d912186bc6a8e4594bf3b5cbb63c32845da63118f
+file	lean/cert-gen-census/v2_bulk/sidecars/R_W_m8_c1-1-6_J9600_s4_15-60s1.json	123668672	c53ecf3065773707fcf5bc77de2202bb27ca982b3c50743a016fb531173fd20a	1
+part	0	lean/cert-gen-census/sidecars/v2_bulk/R_W_m8_c1-1-6_J9600_s4_15-60s1.json.xz	30864640	d35482a4c325393fb408d4d7b8cea8f30ab1ffe034171df62fc6c828c332ff98
+file	lean/cert-gen-census/v2_bulk/sidecars/R_W_m8_c2-1-5_J4800_s2_15-60s1.json	53378486	f61d2bc535540878053952bb5018eaf597c05a7b7f3b44e8f03bf713c43014af	1
+part	0	lean/cert-gen-census/sidecars/v2_bulk/R_W_m8_c2-1-5_J4800_s2_15-60s1.json.xz	12958616	c5e1cc73c5e1f338a8e14ecab79285fd972779ccc33878fd2015efdc2c00c161

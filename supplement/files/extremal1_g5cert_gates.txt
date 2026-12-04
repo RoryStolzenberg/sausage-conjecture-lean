@@ -1,0 +1,27 @@
+### extremal1_g5cert.py  CONTENT-HASH 53842c2abaacc76f  (sha256[:16] of this file plus extremal1_lib.py, cover5a_floor.py, species1_dp_v3.py, htpg1_drive.py, htpg1_ht.py, soakbank26_localise_v2.py -- rule 15; the tree may be dirty, so this hash and not git HEAD is the load-bearing line)
+### GENERATOR: chain/extremal1_g5cert.py.  ENGINE: chain/species1_dp_v3.py (ENGINE-HASH 309bd3991dc0d992) through chain/cover5a_floor.py (read-only).  LANE EXTREMAL, agent extremal1.  No wall-clock or environment datum in this file (rule 5).
+### GATES for the certified regular-simplex cap-union enclosure (rulers R1-R3, each with scope).
+R1 scope: TWO caps on S^4 at 41.41 deg through lift() over a single-cap table on S^3, against 2*sigma_cap - lens_hi at every DP node x <= 90 deg (species1's certified lens, a Riemann-sum object of a different kind).  Tested: [lo, hi] must contain 2 sigma_cap(x) - lens(x) up to the lens's own printed excess and the cap table's 4-ulp bracket.
+   x=20.70 deg: chain [0.0061184, 0.0061259] (width 7.5e-06)   2sigma-lens [0.0061219, 0.0061229]  OK
+   x=48.71 deg: chain [0.1231747, 0.1232038] (width 2.9e-05)   2sigma-lens [0.1231851, 0.1231979]  OK
+   x=76.72 deg: chain [0.4363402, 0.4363899] (width 5.0e-05)   2sigma-lens [0.4363415, 0.4363774]  OK
+   x=90.00 deg: chain [0.6150024, 0.6150511] (width 4.9e-05)   2sigma-lens [0.6150267, 0.6150695]  OK
+R1 verdict: 0 mismatches of 13 nodes -> PASS (worst |mid - lens value| 2.35e-05).
+R2 scope: five caps at the tight simplex (levels [(5, 4, 0.75), (4, 3, 0.42857142857142855), (3, 2, 0.3), (2, 1, 0.23076923076923075)]), against the exact regimes: x < 20.70 deg -> 5 sigma_cap; 20.70 < x <= 24.09 deg (no triple overlap) -> 5 sigma_cap - 10 lens.
+   x=20.70 deg: chain [0.0152960, 0.0153147]  exact [0.0153047, 0.0153073]  OK
+   x=21.57 deg: chain [0.0179296, 0.0179497]  exact [0.0179385, 0.0179414]  OK
+   x=22.44 deg: chain [0.0207959, 0.0208172]  exact [0.0208040, 0.0208073]  OK
+   x=23.30 deg: chain [0.0238560, 0.0238785]  exact [0.0238659, 0.0238696]  OK
+R2 verdict: 0 mismatches of 47 nodes -> PASS.
+R3 scope: Monte Carlo of the tight simplex, n=4e7 (rng seed 99), at every DP node x <= 90 deg; tested: MC in [lo - 3se, hi + 3se].
+   inside: 960 of 960 nodes -> PASS; a 2% PLANT on the MC would be inside at 0 of 960 nodes (so the check could fail: yes).
+   x=25.04 deg: certified [0.0304955, 0.0305202] width 2.5e-05   MC 0.0305155 +- 2.7e-05   z = +0.28
+   x=30.02 deg: certified [0.0537032, 0.0537350] width 3.2e-05   MC 0.0537581 +- 3.6e-05   z = +1.09
+   x=35.07 deg: certified [0.0842773, 0.0843177] width 4.0e-05   MC 0.0843318 +- 4.4e-05   z = +0.78
+   x=40.05 deg: certified [0.1216669, 0.1217176] width 5.1e-05   MC 0.1217328 +- 5.2e-05   z = +0.78
+   x=45.03 deg: certified [0.1662133, 0.1662767] width 6.3e-05   MC 0.1662927 +- 5.9e-05   z = +0.81
+   x=50.01 deg: certified [0.2175144, 0.2175931] width 7.9e-05   MC 0.2175556 +- 6.5e-05   z = +0.03
+   x=60.04 deg: certified [0.3380105, 0.3381302] width 1.2e-04   MC 0.3380968 +- 7.5e-05   z = +0.35
+   x=75.06 deg: certified [0.5415120, 0.5417191] width 2.1e-04   MC 0.5415866 +- 7.9e-05   z = -0.37
+   x=89.06 deg: certified [0.7228907, 0.7232013] width 3.1e-04   MC 0.7230540 +- 7.1e-05   z = +0.11
+DONE -- extremal1_g5cert terminal marker.

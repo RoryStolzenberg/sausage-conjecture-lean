@@ -1,0 +1,9 @@
+# Records that no row of TIES.tsv covers, with the reason. check.py fails on any other untied record.
+file	reason
+pointfix2_dec_d5m4.txt	first issue of hygart1_dec_d5m4.txt; prints a source hash that no version of its program gives; the body is byte-identical to the re-issue
+pointfix2_dec_d5m5.txt	first issue of hygart1_dec_d5m5.txt; as above
+pointfix2_dec_d6m4.txt	first issue of hygart1_dec_d6m4.txt; as above
+pointfix2_dec_d7m4.txt	first issue of hygart1_dec_d7m4.txt; as above
+pointfix3_manifest_d5m4_L200_k9.txt	its source hash is given by no version of its program; gamfl_mbreplay.py (tied) rebuilds its box list and compares it entry by entry (gamfl_mbreplay.txt)
+gen5_out/gen5_census_table.txt	a table collected from the S.9 class records, which are tied; the collector prints the set of source hashes it read, not one of its own
+uni5_out/uni5_census_table.txt	as above, for the classes written by uni5_engine.py

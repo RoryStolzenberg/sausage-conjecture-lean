@@ -1,0 +1,54 @@
+# thetacert1 evaluator battery -- the certified point-theta engine (Phase 2)
+# generator: chain/thetacert1_theta_cert_v2.py  (v1 reviewed at 67862f5; v2 = the thetaread1-verdict repairs)
+# ENGINE-HASH aa37e7774423617d  (sha256[:16] of this file; self-contained, imports: fractions/hashlib/itertools/math/sys/time/numpy/mpmath(optional ruler))
+# QUICK = False
+# hardware assumptions (H1) IEEE-754 correct rounding of double + - * / sqrt; (H2) nextafter adjacency.  Certified paths are series/interval-based; libm transcendentals appear only in MC/diagnostic rulers and in gate-plant/diagnostic point COORDINATES (where any float is a valid point and the claim names the float, not the ideal angle).
+
+== ORIENTATION GATE (rule 19; every run) ==
+verdict inequality, in words: a box CERTIFIES when M_lo(box) > 0;
+a floor claim F is VIOLATED when the two-sided bracket sits strictly below F.
+plant 1 (m=2 antipodal, exact M = 0): M_lo = -1.042e-02 -> NOT certified (gate fires correctly)
+plant 2 (false floor +0.5 at census-worst m=10, exact theta 1/12): M_hi = +0.084416 < 0.5 -> VIOLATION detected
+orientation gate PASSED (both plants fired).
+
+== INTERVAL LIBRARY vs mpmath (50 dps), containment gate ==
+scope: 400 sin/cos points on [0, pi] + 400 asin points on [-1, 1]; containment failures: 0; max enclosure width 4.11e-15
+
+== EXACT ANCHORS, m = 2..3 (closed forms; width gate 0.02) ==
+  th2(0) = 1/4: enclosure [0.250000000, 0.250000000] vs exact 1/4 = 0.250000000 width 8.33e-17 -> contain=True reject-false(+/-0.02)=True  PASS
+  th2(1/2) = 1/3: enclosure [0.333333333, 0.333333333] vs exact 1/3 = 0.333333333 width 3.33e-16 -> contain=True reject-false(+/-0.02)=True  PASS
+  th2(-1/2) = 1/6: enclosure [0.166666667, 0.166666667] vs exact 1/6 = 0.166666667 width 3.05e-16 -> contain=True reject-false(+/-0.02)=True  PASS
+  th2(-1) = 0: enclosure [-0.000000000, 0.000000000] vs exact 0/1 = 0.000000000 width 5.27e-16 -> contain=True reject-false(+/-0.02)=True  PASS
+  th3(Delta_3) = 1/4: enclosure [0.250000000, 0.250000000] vs exact 1/4 = 0.250000000 width 4.72e-16 -> contain=True reject-false(+/-0.02)=True  PASS
+  th3(antipodal pair + any) = 0: enclosure [-0.000000000, 0.000000000] vs exact 0/1 = 0.000000000 width 4.44e-16 -> contain=True reject-false(+/-0.02)=True  PASS
+
+== theta_4 (Plackett quadrature; exact th2 conditionals) ==
+  th4(Delta_4) = 1/5 (equicorr 1/2 proof in deliverable): enclosure [0.199994279, 0.200005729] vs exact 1/5 = 0.200000000 width 1.14e-05 -> contain=True reject-false(+/-0.02)=True  PASS
+  th4(matching (4,2)) = 1/6 (gscope1): enclosure [0.166660346, 0.166673071] vs exact 1/6 = 0.166666667 width 1.27e-05 -> contain=True reject-false(+/-0.02)=True  PASS
+  th4 product anchor th2(.3)*th2(-.4): quadrature [0.05506526, 0.05508180] vs closed-form product [0.05507353, 0.05507353] overlap=True
+
+== m = 3 identity-vs-quadrature (differing in KIND) ==
+  G3[0.5, 0.5, 0.5]: quadrature [0.24999099, 0.25000902] (n=1024) vs linear identity [0.25000000, 0.25000000] overlap=True
+  G3[-0.3, 0.1, 0.4]: quadrature [0.14146388, 0.14147987] (n=256) vs linear identity [0.14147187, 0.14147187] overlap=True
+
+== theta_5 (Plackett; exact th3 conditionals) + T5 reduction ==
+  th5(Delta_5) = 1/6: enclosure [0.166653305, 0.166680049] vs exact 1/6 = 0.166666667 width 2.67e-05 -> contain=True reject-false(+/-0.02)=True  PASS
+  th5 generic: direct [0.0005001, 0.0006870] vs T5 reduction [0.0004174, 0.0007697] overlap=True
+
+== theta_6 (outer Plackett; inner th4 mid+Lipschitz) ==
+  th6(Delta_6) = 1/7: enclosure [0.141577444, 0.144139629] vs exact 1/7 = 0.142857143 width 2.56e-03 -> contain=True reject-false(+/-0.02)=True  PASS
+  th6(matching (6,3)) = 1/8 (gscope1): enclosure [0.123259244, 0.126382060] vs exact 1/8 = 0.125000000 width 3.12e-03 -> contain=True reject-false(+/-0.02)=True  PASS
+  th6(Delta_3 (+) Delta_3) = 1/16 (product): enclosure [0.062220753, 0.062779685] vs exact 1/16 = 0.062500000 width 5.59e-04 -> contain=True reject-false(+/-0.02)=True  PASS
+
+== T5 even-m identity at m = 6 (threshold-free ruler over the quadratures) ==
+  SUM_(proper T) (-1)^(|T|+1) theta(G_T) = 1 exactly; computed [0.9957697, 1.0042365] contains 1: True (exercises th4 x15 and th5 x6 against an identity)
+
+== DEMOTED MC ruler (Hoeffding; reported, never a verdict input) ==
+  Delta_4: certified [0.199994, 0.200006] vs MC 0.199563 +/- 0.003272 (conf 1-1e-9) overlap=True
+  generic m=5: certified [0.008614, 0.008648] vs MC 0.008617 +/- 0.003272 (conf 1-1e-9) overlap=True
+  Delta_6: certified [0.141577, 0.144140] vs MC 0.142201 +/- 0.003272 (conf 1-1e-9) overlap=True
+
+theta6 Lipschitz-gate activity: hulls 28800, sent to crude by the amax<=0.999 gate 45, PD-fail crude rows 0, rows where v1's 0.9999 cap WOULD have fired 45
+
+== VERDICT: evaluator battery PASSED -- all gates fired and held ==
+scope of this verdict: the anchors, identities, products, containment sweeps and MC rows PRINTED ABOVE -- nothing else.

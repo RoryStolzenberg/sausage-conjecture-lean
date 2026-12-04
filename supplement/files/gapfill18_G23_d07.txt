@@ -1,0 +1,386 @@
+### gapfill18_drive  DRIVER+ENGINE CONTENT-HASH 1a26c520c479cb74  (sha256[:16] over
+### gapfill18_drive.py plus mcfloor1e_dp_v2.py, its only project-local import)
+### ENGINE CONTENT-HASH b0175870a6a79ade  (mcfloor1e_dp_v2.py alone; it imports no
+### project-local module).  READ-ONLY and BYTE-IDENTICAL: this lane parameterises
+### the DRIVER, never the engine (rule 2).
+### NOT AN ENGINE: no bound is built here.  Every number is mcfloor1e_dp_v2's own
+### certified DP optimum and its own certified slop.
+### STATUS: GENERATED-ARTIFACT (regenerate, do not edit) -- lifecycle class: generated.
+### No wall-clock or environment datum appears in this file (rule 5); the content
+### hash is deterministic provenance, not environment.
+###
+### THE OBJECT: the arity classes chain/ledger3_AUDIT.md sec 1.3 found on NO ledger
+### row at any d -- (G1) W1(7) on [17, 60] and W1(6) on [16, 60] at obtuse c = 1;
+### (G2) W1(d) at m in [4, d]; (G3) the (H1) class's non-spanning flat cells at
+### m in [3, d].  Commission: the coordinator's LANE GAPFILL18 brief, 2026-09-04.
+###
+### THE CAVEAT THAT BINDS EVERY FW-ON NUMBER BELOW: Theorem FW's audit is lane
+### fwread1's and its verdict binds every 'clause ON' column here, together with
+### that lane's sec 4.3 EXACT-ARITY qualification.  The clause-OFF columns are
+### unaffected either way, which is why they are printed beside rather than instead.
+###
+### GRADE: [certified] under certdp1_CERTDP.md sec 1.3's arithmetic assumptions and
+### sec 1.4's exclusions, inherited through certdp2 sec 1.7 and onedp1 sec 1.5
+### unchanged, PLUS mcfloor1e_FWCERT.md's enclosure of the FW clause on the C1
+### columns.  A [certified] row is a certified value of the DP's bound, not by
+### itself a discharge of an (H1) obligation.
+==============================================================================
+
+ORIENTATION GATE (rule 19), run before any decision row.
+------------------------------------------------------------------------------
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its
+certified slop, divided by T(d), IS GREATER THAN OR EQUAL TO 1.
+  planted FALSE bound -1e9 must report FAILS  -> got FAILS
+  planted TRUE  bound +1e9 must report CLEARS -> got CLEARS
+  gate: FIRES (pass)
+
+PINNED RULER for d = 7 -- ABORTS ON A MISS (rule 7)
+------------------------------------------------------------------------------
+SOURCE: chain/certdp1_sweep_d7.txt, the L_min = 2.000 rows, quoted verbatim
+with their line numbers.  Its own SCOPE line (L9 of that file) reads: gamma =
+arccos(3/4) held at the structural corner; hole t = (2/sqrt3 - 1)/L_min; nx = 1200,
+nU = 2400; LEVERS a AND b OFF (certdp1 predates both).  Its obtuse convention is
+certdp1's ONLY one, the COMMITTED 2^(d/2).
+THE RULER RUNS AT THE COMMITTED OBTUSE VALUE.  Every decision row below runs at
+c = 1, so this is a check on the ENGINE PATH and the driver's call shape, at a
+setting that differs from the rows it licenses -- it can fail and says nothing
+about any c = 1 number's correctness.
+
+  committed L16:    7   2.000  False     424     16     53    2.192231    1.0022   +7.86e-03  [8,15]
+    -> m1 = 16, far cap none : committed Z-slop 2.192231   this driver 2.192231  -> MATCH
+  committed L17:    7   2.000   True     424     16     53    2.192231    1.0022   +7.86e-03  [8,15]
+    -> m1 = 16, far cap sqrt2: committed Z-slop 2.192231   this driver 2.192231  -> MATCH
+
+  RULER: MATCH.  SCOPE OF THIS RULER, in the same breath as its
+  verdict (rule 19): d = 7 ALONE, L_min = 2.00 ALONE, both far cap readings, hole
+  t(L_min), nx = 1200, nU = 2400, FW clause OFF, one arity per cap.  It says NOTHING
+  about any other d, arity, L_min, nU, hole, obtuse value or the FW clause.
+
+RULER RH -- THE HOLE TOGGLE, ACROSS ENGINES AND LANES (rule 7, rule 19)
+------------------------------------------------------------------------------
+SOURCE: chain/soakstock15_h0_SMOKE.txt, its RULER R1 block, quoted verbatim by line.  Generator
+chain/soakstock15_h0drive.py over chain/certdp2_certdp.py -- a DIFFERENT driver over
+a DIFFERENT engine file from this shard's mcfloor1e_dp_v2.py.  PINNED to that
+block's settings and not to this shard's: d = 5, gamma = arccos(3/4), L0 = 2.00,
+obtuse 'true' (c = 1), nx = 1200, nU = 2400, levers a and b OFF, far cap none.
+
+  committed L55: hole 0, cap none , m = 47: ratio = 1.004948
+    -> this driver, hole NONE via dp(t=None): 1.004948  -> MATCH
+  committed L56: hole 0, cap none , m = 48: ratio = 0.997248
+    -> this driver, hole NONE via dp(t=None): 0.997248  -> MATCH
+  committed L59: hole t(2), cap none , m = 48: Z-slop = 1.967421
+    -> this driver, hole t(2) via row(): Z-slop = 1.967421  -> MATCH
+    -> THE TOGGLE MOVED THE OBJECT BY +0.052043 of T(5) at d = 5, m = 48 -> LIVE
+
+  RULER RH: ALL 4 CHECKS MATCH.  SCOPE: d = 5 ALONE, m = 47 and 48
+  ALONE, L_min = 2.00, far cap none, obtuse c = 1, FW clause OFF, nx = 1200,
+  nU = 2400, levers a and b OFF.  It says NOTHING about any other d, arity, cap,
+  L_min or the FW clause -- it establishes only that BOTH hole call shapes in this
+  file compute what another lane's engine computes, and that the toggle between
+  them is a live coordinate somewhere.
+
+HOLE-LIVENESS SCAN at d = 7 (diagnostic; no verdict uses it) -- rule 19's
+requirement that a probe print how much its perturbation actually moved the
+object.  L_min = 2.00, far cap none, obtuse c = 1, FW clause OFF, nU = 2400,
+lever b ON (this file's decision setting), lever a OFF.
+       m   hole t(L)   hole NONE         +H  verdict on the toggle
+       7    0.897644    0.897644  +0.000000  moves NOTHING at this cell
+       8    0.913660    0.913660  +0.000000  moves NOTHING at this cell
+      20    1.047504    1.047504  +0.000000  moves NOTHING at this cell
+      40    1.172219    1.172219  +0.000000  moves NOTHING at this cell
+      60    1.254397    1.254397  +0.000000  moves NOTHING at this cell
+
+
+==============================================================================
+== BANDS G2+G3: arities m in [3, 7] at d = 7 -- the cells below the DP tables' floor ==
+d = 7;  T(7) = 2.1875000
+THE TESTED INEQUALITY, IN WORDS: the certified DP optimum Z*_lo MINUS its certified
+slop, DIVIDED BY T(d), IS GREATER THAN OR EQUAL TO 1.  A cell that does not clear
+is NOT a claim that the cell is inhabited or that the obligation fails there; it
+is the ABSENCE OF A CERTIFICATE at these settings (rule 20).
+
+HELD AT EVERY LINE OF THIS BLOCK, PRINTED BECAUSE THEY WERE NOT VARIED (rule 19's
+held-parameter clause -- a setting held across a whole family is invisible in
+every column of it and no ruler inside the family can see it):
+  gamma      = 41.4096 deg = arccos(3/4), the structural corner.  ONE-SIDED:
+               grind741 sec 1.1 states 'The DP run at gamma is a valid lower bound
+               for every cell separated by AT LEAST gamma', and the RANGE that
+               bound is taken over is EVERY CELL SEPARATED BY AT LEAST gamma.
+  nx         = 1200         (the angular grid; band NX varied it from outside and
+               found three readings that move with it -- soakstock17 sec 3a.1)
+  fw_nsub    = 64
+  mode       = 'cert'
+  lever a    = OFF at EVERY row of this file, and the reason is SOUNDNESS, not
+               convention: lever a imposes G(90 deg) = 1, whose one-line proof
+               (certdp2's docstring item (iv)(a)) is that ADMISSIBILITY puts 0 in
+               conv{yhat_j}, forcing A(u) >= 0 for every u.  A POINTED cell -- the
+               (G1)/(G2) object -- has theta(E) > 0, i.e. a polar cone where
+               A(u) < 0, so the hypothesis FAILS there and the lever may not be
+               used.  Holding it off costs the flat (G3) cells something and is
+               the price of one table serving both classes.
+  lever b    = VARIED.  The DECISION columns run it ON; the '+b' column is the
+               ABLATION.  Lever b replaces (S3)'s GLOBAL dU * sup sigma' by the
+               per-band bound from the DP's own ceilings, and the engine takes
+               slop_cert = min(global, band-local), so ON is a certified
+               refinement and never a weakening.  It is ON in the campaign's own
+               committed d >= 13 rows (certdp2_residue_d*.txt scope line).
+  L1/L2/L3   = OFF  (onedp1's Bonferroni, coverage-linked budget, multi-rung)
+  oracle     = NONE;  bonf = NONE;  fw_scale = 1.0 (never a plant)
+  k          = 0 (one species): no budget charge, no Proposition RUNG
+VARIED: m, L_min, the far cap, the HOLE (t(L_min) and NONE), the FW clause, and nU.
+
+THE OBJECT.  ledger3_AUDIT.md sec 1.3 (G2) and (G3).  (G2) is W1(d) at m in [4, d]:
+a pointed cell with 4..d claimants, a sub-60 deg facet-defining pair, norms in
+[2, 2 sqrt 2].  (G3) is the (H1) obligation class's NON-SPANNING flat cells at
+m in [3, d]: 0 in conv of m <= d unit vectors forces linear dependence, so every
+(H1) cell of arity 3 <= m <= d is non-spanning, and prover1_NOTES.md sec 1.3's
+verdict GS-a(ii) puts exactly those in the obligation class.  ONE grid serves both
+because the DP row at (d, m, gamma, L_min, hole) is the same object; the classes
+differ in which hypotheses they supply to it, and the 'serves' column says which
+each arity serves.  m = 3 is (G3) only -- (G2)'s window is [4, d].
+
+WHAT THE HOLE COLUMNS MEAN.  Hole t(L_min) is the (H1) column: the row may assume
+the cell has a hole of depth theta_0 = arccos t.  Hole NONE is the row with NO (HL)
+clause at all -- the WEAKEST hypothesis, the one Lemma U's boxed statement names,
+and the one a (G2) verdict is taken on -- reached ONLY by dp(t=None), because row()
+substitutes T_HOLE(L) first.  t = 0.0 is a THIRD object (a hole clause at 90 deg)
+and is NEVER passed here.  A hole-NONE row that clears bounds strictly more cells
+than a hole-t row that clears.
+
+fwread1_FWREAD.md sec 4.3, THE QUALIFICATION THAT BINDS HARDEST HERE.  Grepped for
+the symbol m and for the RANGE the qualification is taken over (rule 19's citation
+and quantifier clauses; `grep -n "exact-arity\|EXACTLY m claimants" chain/fwread1_FWREAD.md`,
+run 2026-09-04, hits sec 4.3's heading and its body): 'a DP row at arity m bounds a
+cell only if that cell's coverage G is the coverage of EXACTLY m claimants at
+separation >= gamma; it does NOT bound a cell with m' > m claimants', the range
+being every cell of the class (m, gamma, L_min).  So every C1 line below is an
+EXACT-ARITY statement and a consumer must not read it as 'at least m'.  The C0
+lines carry (EX)'s own exact arity and nothing more.
+
+COLUMN KEY.  'C0' = FW clause OFF, 'C1' = FW clause ON.  '+C' = C1 MINUS C0, which
+is rule 13's cost of that reduction displayed beside the reduced quantity at every
+configuration reported.  'EX' = m*sigma_cap(gamma/2), the (EX) disjoint-caps
+identity's own quantity: (EX) is an IDENTITY for every code at separation >= gamma
+and is APPLIED at every row here; the engine REFUSES the cell when EX >= 1 (it
+raises 'degenerate cell'), so EX < 1 on a printed line is the statement that (EX)
+applied.  'FWb' = the largest U-index the FW floor forced (engine field
+`fw_floormax`): FWb = 0 means THE FW FLOOR NEVER BOUND ON THIS ROW and the C1
+column is then the C0 column by another name -- a tautology in the format of a
+result (rule 19), flagged rather than quoted.  'cf' = `fw_conflict`, the count of
+nodes where the certified floor EXCEEDED the certified ceiling; with a true floor
+it cannot happen and a non-zero value is reported, never clipped away silently.
+'tC0/tC1' are hole t(L_min), 'nC0/nC1' are hole NONE; all four run LEVER b ON.
+'+C' = tC1 - tC0 (the FW clause).  '+H' = tC1 - nC1 (what the hole hypothesis buys).
+'+b' = nC1 MINUS the same cell with LEVER b OFF (what the band-local slop bound
+buys over (S3)'s global one).  All three are rule 13's cost columns, displayed
+beside the reduced quantity at EVERY configuration reported.  'zT' and 'sT' are
+the nC1 cell's own Z*_lo / T(d) and slop_cert / T(d): a row whose sT exceeds its
+deficit failed on the INSTRUMENT and not on the object, and that distinction is
+not visible from the margin alone.
+
+'tC0/tC1' are hole t(L_min); 'nC0/nC1' are hole NONE.  '+H' = tC1 MINUS nC1.
+
+--- L_min = 2.00;  far cap none;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8088    0.8813    0.8088    0.8813 |  +0.0725  +0.0000  +0.0071 |   0.8862    0.0049 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.00	0	2400	0.808787	0.881272	0.808787	0.881272	0.072485	0.000000	0.007140	0.886205	0.004933	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8120    0.8846    0.8120    0.8846 |  +0.0726  +0.0000  +0.0036 |   0.8871    0.0025 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003371 from the previous nU]
+@ROW	G23	7	3	2.00	0	4800	0.812044	0.884643	0.812044	0.884643	0.072598	0.000000	0.003569	0.887109	0.002466	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8133    0.8859    0.8133    0.8859 |  +0.0726  +0.0000  +0.0018 |   0.8871    0.0012 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001223 from the previous nU]
+@ROW	G23	7	3	2.00	0	9600	0.813268	0.885866	0.813268	0.885866	0.072598	0.000000	0.001784	0.887099	0.001233	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8362    0.9127    0.8362    0.9127 |  +0.0765  +0.0000  +0.0063 |   0.9184    0.0057 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.00	0	2400	0.836215	0.912684	0.836215	0.912684	0.076469	0.000000	0.006349	0.918408	0.005724	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.8596    0.9397    0.8596    0.9397 |  +0.0801  +0.0000  +0.0057 |   0.9461    0.0064 |  1.603e-03    132    0 | NONE
+@ROW	G23	7	5	2.00	0	2400	0.859585	0.939723	0.859585	0.939723	0.080139	0.000000	0.005708	0.946088	0.006365	1.603283e-03	132	0	NONE
+     5   G2+G3   4800    0.8636    0.9429    0.8636    0.9429 |  +0.0793  +0.0000  +0.0029 |   0.9460    0.0032 |  1.603e-03    264    0 | NONE   [nU ladder: best moved +0.003130 from the previous nU]
+@ROW	G23	7	5	2.00	0	4800	0.863598	0.942853	0.863598	0.942853	0.079256	0.000000	0.002854	0.946035	0.003182	1.603283e-03	264	0	NONE
+     5   G2+G3   9600    0.8652    0.9444    0.8652    0.9444 |  +0.0793  +0.0000  +0.0014 |   0.9460    0.0016 |  1.603e-03    528    0 | NONE   [nU ladder: best moved +0.001570 from the previous nU]
+@ROW	G23	7	5	2.00	0	9600	0.865173	0.944423	0.865173	0.944423	0.079250	0.000000	0.001427	0.946014	0.001591	1.603283e-03	528	0	NONE
+     6   G2+G3   2400    0.8802    0.9617    0.8802    0.9617 |  +0.0816  +0.0000  +0.0052 |   0.9686    0.0069 |  1.924e-03    144    0 | NONE
+@ROW	G23	7	6	2.00	0	2400	0.880153	0.961747	0.880153	0.961747	0.081594	0.000000	0.005177	0.968643	0.006896	1.923940e-03	144	0	NONE
+     7   G2+G3   2400    0.8976    0.9823    0.8976    0.9823 |  +0.0847  +0.0000  +0.0047 |   0.9897    0.0073 |  2.245e-03    155    0 | NONE
+@ROW	G23	7	7	2.00	0	2400	0.897644	0.982312	0.897644	0.982312	0.084668	0.000000	0.004730	0.989655	0.007344	2.244596e-03	155	0	NONE
+     7   G2+G3   4800    0.9022    0.9859    0.9022    0.9859 |  +0.0837  +0.0000  +0.0024 |   0.9896    0.0037 |  2.245e-03    310    0 | NONE   [nU ladder: best moved +0.003605 from the previous nU]
+@ROW	G23	7	7	2.00	0	4800	0.902169	0.985916	0.902169	0.985916	0.083747	0.000000	0.002364	0.989587	0.003671	2.244596e-03	310	0	NONE
+     7   G2+G3   9600    0.9044    0.9882    0.9044    0.9882 |  +0.0838  +0.0000  +0.0012 |   0.9900    0.0018 |  2.245e-03    621    0 | NONE   [nU ladder: best moved +0.002291 from the previous nU]
+@ROW	G23	7	7	2.00	0	9600	0.904431	0.988207	0.904431	0.988207	0.083775	0.000000	0.001182	0.990042	0.001835	2.244596e-03	621	0	NONE
+
+--- L_min = 2.00;  far cap sqrt2;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8088    0.8813    0.8088    0.8813 |  +0.0725  +0.0000  +0.0071 |   0.8862    0.0049 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.00	1	2400	0.808787	0.881272	0.808787	0.881272	0.072485	0.000000	0.007140	0.886205	0.004933	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8120    0.8846    0.8120    0.8846 |  +0.0726  +0.0000  +0.0036 |   0.8871    0.0025 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003371 from the previous nU]
+@ROW	G23	7	3	2.00	1	4800	0.812044	0.884643	0.812044	0.884643	0.072598	0.000000	0.003569	0.887109	0.002466	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8133    0.8859    0.8133    0.8859 |  +0.0726  +0.0000  +0.0018 |   0.8871    0.0012 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001223 from the previous nU]
+@ROW	G23	7	3	2.00	1	9600	0.813268	0.885866	0.813268	0.885866	0.072598	0.000000	0.001784	0.887099	0.001233	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8362    0.9127    0.8362    0.9127 |  +0.0765  +0.0000  +0.0063 |   0.9184    0.0057 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.00	1	2400	0.836215	0.912684	0.836215	0.912684	0.076469	0.000000	0.006349	0.918408	0.005724	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.8596    0.9397    0.8596    0.9397 |  +0.0801  +0.0000  +0.0057 |   0.9461    0.0064 |  1.603e-03    132    0 | NONE
+@ROW	G23	7	5	2.00	1	2400	0.859585	0.939723	0.859585	0.939723	0.080139	0.000000	0.005708	0.946088	0.006365	1.603283e-03	132	0	NONE
+     5   G2+G3   4800    0.8636    0.9429    0.8636    0.9429 |  +0.0793  +0.0000  +0.0029 |   0.9460    0.0032 |  1.603e-03    264    0 | NONE   [nU ladder: best moved +0.003130 from the previous nU]
+@ROW	G23	7	5	2.00	1	4800	0.863598	0.942853	0.863598	0.942853	0.079256	0.000000	0.002854	0.946035	0.003182	1.603283e-03	264	0	NONE
+     5   G2+G3   9600    0.8652    0.9444    0.8652    0.9444 |  +0.0793  +0.0000  +0.0014 |   0.9460    0.0016 |  1.603e-03    528    0 | NONE   [nU ladder: best moved +0.001570 from the previous nU]
+@ROW	G23	7	5	2.00	1	9600	0.865173	0.944423	0.865173	0.944423	0.079250	0.000000	0.001427	0.946014	0.001591	1.603283e-03	528	0	NONE
+     6   G2+G3   2400    0.8802    0.9617    0.8802    0.9617 |  +0.0816  +0.0000  +0.0052 |   0.9686    0.0069 |  1.924e-03    144    0 | NONE
+@ROW	G23	7	6	2.00	1	2400	0.880153	0.961747	0.880153	0.961747	0.081594	0.000000	0.005177	0.968643	0.006896	1.923940e-03	144	0	NONE
+     7   G2+G3   2400    0.8976    0.9823    0.8976    0.9823 |  +0.0847  +0.0000  +0.0047 |   0.9897    0.0073 |  2.245e-03    155    0 | NONE
+@ROW	G23	7	7	2.00	1	2400	0.897644	0.982312	0.897644	0.982312	0.084668	0.000000	0.004730	0.989655	0.007344	2.244596e-03	155	0	NONE
+     7   G2+G3   4800    0.9022    0.9859    0.9022    0.9859 |  +0.0837  +0.0000  +0.0024 |   0.9896    0.0037 |  2.245e-03    310    0 | NONE   [nU ladder: best moved +0.003605 from the previous nU]
+@ROW	G23	7	7	2.00	1	4800	0.902169	0.985916	0.902169	0.985916	0.083747	0.000000	0.002364	0.989587	0.003671	2.244596e-03	310	0	NONE
+     7   G2+G3   9600    0.9044    0.9882    0.9044    0.9882 |  +0.0838  +0.0000  +0.0012 |   0.9900    0.0018 |  2.245e-03    621    0 | NONE   [nU ladder: best moved +0.002291 from the previous nU]
+@ROW	G23	7	7	2.00	1	9600	0.904431	0.988207	0.904431	0.988207	0.083775	0.000000	0.001182	0.990042	0.001835	2.244596e-03	621	0	NONE
+
+--- L_min = 2.04;  far cap none;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8238    0.9013    0.8238    0.9013 |  +0.0775  +0.0000  +0.0079 |   0.9064    0.0051 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.04	0	2400	0.823821	0.901306	0.823821	0.901306	0.077485	0.000000	0.007865	0.906414	0.005109	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8272    0.9048    0.8272    0.9048 |  +0.0776  +0.0000  +0.0039 |   0.9074    0.0026 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003527 from the previous nU]
+@ROW	G23	7	3	2.04	0	4800	0.827216	0.904832	0.827216	0.904832	0.077616	0.000000	0.003932	0.907386	0.002554	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8285    0.9061    0.8285    0.9061 |  +0.0776  +0.0000  +0.0020 |   0.9074    0.0013 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001267 from the previous nU]
+@ROW	G23	7	3	2.04	0	9600	0.828483	0.906099	0.828483	0.906099	0.077616	0.000000	0.001966	0.907376	0.001277	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8531    0.9350    0.8531    0.9350 |  +0.0819  +0.0000  +0.0070 |   0.9409    0.0059 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.04	0	2400	0.853072	0.934995	0.853072	0.934995	0.081922	0.000000	0.007035	0.940934	0.005939	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.8780    0.9641    0.8780    0.9641 |  +0.0860  +0.0000  +0.0064 |   0.9707    0.0066 |  1.603e-03    132    0 | NONE
+@ROW	G23	7	5	2.04	0	2400	0.878047	0.964073	0.878047	0.964073	0.086026	0.000000	0.006358	0.970689	0.006616	1.603283e-03	132	0	NONE
+     5   G2+G3   4800    0.8822    0.9673    0.8822    0.9673 |  +0.0851  +0.0000  +0.0032 |   0.9706    0.0033 |  1.603e-03    264    0 | NONE   [nU ladder: best moved +0.003251 from the previous nU]
+@ROW	G23	7	5	2.04	0	4800	0.882242	0.967324	0.882242	0.967324	0.085082	0.000000	0.003178	0.970632	0.003307	1.603283e-03	264	0	NONE
+     5   G2+G3   9600    0.8839    0.9690    0.8839    0.9690 |  +0.0851  +0.0000  +0.0016 |   0.9706    0.0017 |  1.603e-03    528    0 | NONE   [nU ladder: best moved +0.001631 from the previous nU]
+@ROW	G23	7	5	2.04	0	9600	0.883879	0.968955	0.883879	0.968955	0.085076	0.000000	0.001589	0.970609	0.001654	1.603283e-03	528	0	NONE
+     6   G2+G3   2400    0.9001    0.9878    0.9001    0.9878 |  +0.0877  +0.0000  +0.0058 |   0.9950    0.0072 |  1.924e-03    144    0 | NONE
+@ROW	G23	7	6	2.04	0	2400	0.900065	0.987803	0.900065	0.987803	0.087738	0.000000	0.005794	0.994984	0.007181	1.923940e-03	144	0	NONE
+     7   G2+G3   2400    0.9188    1.0100    0.9188    1.0100 |  +0.0912  +0.0000  +0.0053 |   1.0177    0.0077 |  2.245e-03    155    0 | tC1, nC1
+@ROW	G23	7	7	2.04	0	2400	0.918818	1.010003	0.918818	1.010003	0.091184	0.000000	0.005316	1.017661	0.007659	2.244596e-03	155	0	tC1+nC1
+
+--- L_min = 2.04;  far cap sqrt2;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8234    0.9007    0.8234    0.9007 |  +0.0773  +0.0000  +0.0073 |   0.9055    0.0048 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.04	1	2400	0.823398	0.900693	0.823398	0.900693	0.077296	0.000000	0.007342	0.905490	0.004796	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8266    0.9041    0.8266    0.9041 |  +0.0774  +0.0000  +0.0037 |   0.9065    0.0024 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003368 from the previous nU]
+@ROW	G23	7	3	2.04	1	4800	0.826635	0.904062	0.826635	0.904062	0.077427	0.000000	0.003670	0.906459	0.002398	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8278    0.9053    0.8278    0.9053 |  +0.0774  +0.0000  +0.0018 |   0.9064    0.0012 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001189 from the previous nU]
+@ROW	G23	7	3	2.04	1	9600	0.827823	0.905250	0.827823	0.905250	0.077427	0.000000	0.001835	0.906449	0.001199	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8526    0.9344    0.8526    0.9344 |  +0.0817  +0.0000  +0.0066 |   0.9399    0.0056 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.04	1	2400	0.852643	0.934363	0.852643	0.934363	0.081720	0.000000	0.006579	0.939922	0.005559	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.8776    0.9634    0.8776    0.9634 |  +0.0858  +0.0000  +0.0060 |   0.9696    0.0062 |  1.603e-03    132    0 | NONE
+@ROW	G23	7	5	2.04	1	2400	0.877613	0.963425	0.877613	0.963425	0.085811	0.000000	0.005961	0.969601	0.006177	1.603283e-03	132	0	NONE
+     5   G2+G3   4800    0.8816    0.9665    0.8816    0.9665 |  +0.0849  +0.0000  +0.0030 |   0.9695    0.0031 |  1.603e-03    264    0 | NONE   [nU ladder: best moved +0.003032 from the previous nU]
+@ROW	G23	7	5	2.04	1	4800	0.881587	0.966456	0.881587	0.966456	0.084870	0.000000	0.002980	0.969544	0.003088	1.603283e-03	264	0	NONE
+     5   G2+G3   9600    0.8831    0.9680    0.8831    0.9680 |  +0.0849  +0.0000  +0.0015 |   0.9695    0.0015 |  1.603e-03    528    0 | NONE   [nU ladder: best moved +0.001521 from the previous nU]
+@ROW	G23	7	5	2.04	1	9600	0.883114	0.967978	0.883114	0.967978	0.084864	0.000000	0.001490	0.969521	0.001544	1.603283e-03	528	0	NONE
+     6   G2+G3   2400    0.8996    0.9871    0.8996    0.9871 |  +0.0875  +0.0000  +0.0055 |   0.9938    0.0067 |  1.924e-03    144    0 | NONE
+@ROW	G23	7	6	2.04	1	2400	0.899629	0.987146	0.899629	0.987146	0.087518	0.000000	0.005450	0.993834	0.006688	1.923940e-03	144	0	NONE
+     7   G2+G3   2400    0.9184    1.0093    0.9184    1.0093 |  +0.0910  +0.0000  +0.0050 |   1.0165    0.0071 |  2.245e-03    155    0 | tC1, nC1
+@ROW	G23	7	7	2.04	1	2400	0.918381	1.009336	0.918381	1.009336	0.090954	0.000000	0.005020	1.016454	0.007118	2.244596e-03	155	0	tC1+nC1
+
+--- L_min = 2.10;  far cap none;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8466    0.9319    0.8466    0.9319 |  +0.0853  +0.0000  +0.0091 |   0.9373    0.0054 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.10	0	2400	0.846599	0.931903	0.846599	0.931903	0.085304	0.000000	0.009075	0.937286	0.005383	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8502    0.9357    0.8502    0.9357 |  +0.0855  +0.0000  +0.0045 |   0.9384    0.0027 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003772 from the previous nU]
+@ROW	G23	7	3	2.10	0	4800	0.850210	0.935675	0.850210	0.935675	0.085465	0.000000	0.004536	0.938366	0.002691	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8515    0.9370    0.8515    0.9370 |  +0.0855  +0.0000  +0.0023 |   0.9384    0.0013 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001335 from the previous nU]
+@ROW	G23	7	3	2.10	0	9600	0.851544	0.937010	0.851544	0.937010	0.085466	0.000000	0.002268	0.938356	0.001345	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8787    0.9692    0.8787    0.9692 |  +0.0905  +0.0000  +0.0082 |   0.9754    0.0063 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.10	0	2400	0.878686	0.969153	0.878686	0.969153	0.090466	0.000000	0.008181	0.975429	0.006276	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.9062    1.0014    0.9062    1.0014 |  +0.0953  +0.0000  +0.0074 |   1.0084    0.0070 |  1.603e-03    132    0 | tC1, nC1
+@ROW	G23	7	5	2.10	0	2400	0.906163	1.001431	0.906163	1.001431	0.095269	0.000000	0.007447	1.008442	0.007010	1.603283e-03	132	0	tC1+nC1
+     6   G2+G3   2400    0.9304    1.0278    0.9304    1.0278 |  +0.0974  +0.0000  +0.0068 |   1.0355    0.0076 |  1.924e-03    144    0 | tC1, nC1
+@ROW	G23	7	6	2.10	0	2400	0.930448	1.027848	0.930448	1.027848	0.097400	0.000000	0.006831	1.035475	0.007627	1.923940e-03	144	0	tC1+nC1
+     7   G2+G3   2400    0.9512    1.0526    0.9512    1.0526 |  +0.1014  +0.0000  +0.0063 |   1.0608    0.0082 |  2.245e-03    155    0 | tC1, nC1
+@ROW	G23	7	7	2.10	0	2400	0.951176	1.052626	0.951176	1.052626	0.101449	0.000000	0.006304	1.060778	0.008153	2.244596e-03	155	0	tC1+nC1
+
+--- L_min = 2.10;  far cap sqrt2;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8425    0.9266    0.8425    0.9266 |  +0.0840  +0.0000  +0.0076 |   0.9311    0.0046 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.10	1	2400	0.842541	0.926553	0.842541	0.926553	0.084012	0.000000	0.007563	0.931128	0.004575	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8457    0.9299    0.8457    0.9299 |  +0.0842  +0.0000  +0.0038 |   0.9322    0.0023 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003352 from the previous nU]
+@ROW	G23	7	3	2.10	1	4800	0.845734	0.929905	0.845734	0.929905	0.084171	0.000000	0.003781	0.932192	0.002287	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8469    0.9310    0.8469    0.9310 |  +0.0842  +0.0000  +0.0019 |   0.9322    0.0011 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001134 from the previous nU]
+@ROW	G23	7	3	2.10	1	9600	0.846867	0.931039	0.846867	0.931039	0.084172	0.000000	0.001890	0.932182	0.001143	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.8743    0.9634    0.8743    0.9634 |  +0.0891  +0.0000  +0.0068 |   0.9687    0.0053 |  1.283e-03    117    0 | NONE
+@ROW	G23	7	4	2.10	1	2400	0.874301	0.963377	0.874301	0.963377	0.089076	0.000000	0.006846	0.968669	0.005292	1.282626e-03	117	0	NONE
+     5   G2+G3   2400    0.9015    0.9953    0.9015    0.9953 |  +0.0938  +0.0000  +0.0063 |   1.0012    0.0059 |  1.603e-03    132    0 | NONE
+@ROW	G23	7	5	2.10	1	2400	0.901500	0.995293	0.901500	0.995293	0.093792	0.000000	0.006270	1.001161	0.005868	1.603283e-03	132	0	NONE
+     5   G2+G3   4800    0.9054    0.9982    0.9054    0.9982 |  +0.0928  +0.0000  +0.0031 |   1.0011    0.0029 |  1.603e-03    264    0 | NONE   [nU ladder: best moved +0.002872 from the previous nU]
+@ROW	G23	7	5	2.10	1	4800	0.905395	0.998164	0.905395	0.998164	0.092769	0.000000	0.003134	1.001098	0.002933	1.603283e-03	264	0	NONE
+     5   G2+G3   9600    0.9068    0.9996    0.9068    0.9996 |  +0.0928  +0.0000  +0.0016 |   1.0011    0.0015 |  1.603e-03    528    0 | NONE   [nU ladder: best moved +0.001443 from the previous nU]
+@ROW	G23	7	5	2.10	1	9600	0.906844	0.999607	0.906844	0.999607	0.092763	0.000000	0.001567	1.001073	0.001467	1.603283e-03	528	0	NONE
+     6   G2+G3   2400    0.9255    1.0214    0.9255    1.0214 |  +0.0959  +0.0000  +0.0058 |   1.0278    0.0063 |  1.924e-03    144    0 | tC1, nC1
+@ROW	G23	7	6	2.10	1	2400	0.925540	1.021422	0.925540	1.021422	0.095882	0.000000	0.005795	1.027765	0.006343	1.923940e-03	144	0	tC1+nC1
+     7   G2+G3   2400    0.9461    1.0459    0.9461    1.0459 |  +0.0999  +0.0000  +0.0054 |   1.0527    0.0067 |  2.245e-03    155    0 | tC1, nC1
+@ROW	G23	7	7	2.10	1	2400	0.946065	1.045925	0.946065	1.045925	0.099860	0.000000	0.005396	1.052667	0.006742	2.244596e-03	155	0	tC1+nC1
+
+--- L_min = 2.30;  far cap none;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.9245    1.0389    0.9245    1.0389 |  +0.1143  +0.0000  +0.0143 |   1.0452    0.0064 |  9.620e-04     99    0 | tC1, nC1
+@ROW	G23	7	3	2.30	0	2400	0.924541	1.038852	0.924541	1.038852	0.114311	0.000000	0.014334	1.045234	0.006381	9.619698e-04	99	0	tC1+nC1
+     4   G2+G3   2400    0.9670    1.0893    0.9670    1.0893 |  +0.1223  +0.0000  +0.0132 |   1.0968    0.0075 |  1.283e-03    117    0 | tC1, nC1
+@ROW	G23	7	4	2.30	0	2400	0.966985	1.089279	0.966985	1.089279	0.122294	0.000000	0.013208	1.096786	0.007508	1.282626e-03	117	0	tC1+nC1
+     5   G2+G3   2400    1.0037    1.1335    1.0037    1.1335 |  +0.1299  +0.0000  +0.0123 |   1.1420    0.0085 |  1.603e-03    132    0 | tC0, tC1, nC0, nC1
+@ROW	G23	7	5	2.30	0	2400	1.003659	1.133533	1.003659	1.133533	0.129873	0.000000	0.012262	1.141986	0.008453	1.603283e-03	132	0	tC0+tC1+nC0+nC1
+     6   G2+G3   2400    1.0363    1.1701    1.0363    1.1701 |  +0.1337  +0.0000  +0.0114 |   1.1793    0.0093 |  1.924e-03    144    0 | tC0, tC1, nC0, nC1
+@ROW	G23	7	6	2.30	0	2400	1.036322	1.170055	1.036322	1.170055	0.133734	0.000000	0.011450	1.179321	0.009265	1.923940e-03	144	0	tC0+tC1+nC0+nC1
+     7   G2+G3   2400    1.0644    1.2046    1.0644    1.2046 |  +0.1402  +0.0000  +0.0107 |   1.2146    0.0100 |  2.245e-03    155    0 | tC0, tC1, nC0, nC1
+@ROW	G23	7	7	2.30	0	2400	1.064389	1.204591	1.064389	1.204591	0.140202	0.000000	0.010742	1.214565	0.009973	2.244596e-03	155	0	tC0+tC1+nC0+nC1
+
+--- L_min = 2.30;  far cap sqrt2;  obtuse c = 1 ('true');  gamma = 41.4096 deg ---
+     m  serves     nU       tC0       tC1       nC0       nC1 |       +C       +H       +b |       zT        sT |         EX    FWb   cf | clears
+     3      G3   2400    0.8851    0.9870    0.8851    0.9870 |  +0.1019  +0.0000  +0.0081 |   0.9910    0.0040 |  9.620e-04     99    0 | NONE
+@ROW	G23	7	3	2.30	1	2400	0.885052	0.986953	0.885052	0.986953	0.101901	0.000000	0.008098	0.990994	0.004040	9.619698e-04	99	0	NONE
+     3      G3   4800    0.8881    0.9903    0.8881    0.9903 |  +0.1022  +0.0000  +0.0040 |   0.9923    0.0020 |  9.620e-04    199    0 | NONE   [nU ladder: best moved +0.003365 from the previous nU]
+@ROW	G23	7	3	2.30	1	4800	0.888143	0.990318	0.888143	0.990318	0.102175	0.000000	0.004048	0.992338	0.002020	9.619698e-04	199	0	NONE
+     3      G3   9600    0.8891    0.9913    0.8891    0.9913 |  +0.1022  +0.0000  +0.0020 |   0.9923    0.0010 |  9.620e-04    398    0 | NONE   [nU ladder: best moved +0.001006 from the previous nU]
+@ROW	G23	7	3	2.30	1	9600	0.889140	0.991324	0.889140	0.991324	0.102184	0.000000	0.002024	0.992334	0.001010	9.619698e-04	398	0	NONE
+     4   G2+G3   2400    0.9232    1.0320    0.9232    1.0320 |  +0.1088  +0.0000  +0.0075 |   1.0367    0.0046 |  1.283e-03    117    0 | tC1, nC1
+@ROW	G23	7	4	2.30	1	2400	0.923227	1.032031	0.923227	1.032031	0.108804	0.000000	0.007502	1.036667	0.004636	1.282626e-03	117	0	tC1+nC1
+     5   G2+G3   2400    0.9562    1.0716    0.9562    1.0716 |  +0.1154  +0.0000  +0.0070 |   1.0767    0.0051 |  1.603e-03    132    0 | tC1, nC1
+@ROW	G23	7	5	2.30	1	2400	0.956198	1.071618	0.956198	1.071618	0.115420	0.000000	0.007034	1.076722	0.005104	1.603283e-03	132	0	tC1+nC1
+     6   G2+G3   2400    0.9855    1.1043    0.9855    1.1043 |  +0.1188  +0.0000  +0.0067 |   1.1098    0.0055 |  1.924e-03    144    0 | tC1, nC1
+@ROW	G23	7	6	2.30	1	2400	0.985548	1.104307	0.985548	1.104307	0.118758	0.000000	0.006658	1.109787	0.005480	1.923940e-03	144	0	tC1+nC1
+     7   G2+G3   2400    1.0108    1.1352    1.0108    1.1352 |  +0.1244  +0.0000  +0.0064 |   1.1410    0.0058 |  2.245e-03    155    0 | tC0, tC1, nC0, nC1
+@ROW	G23	7	7	2.30	1	2400	1.010781	1.135214	1.010781	1.135214	0.124433	0.000000	0.006350	1.141002	0.005788	2.244596e-03	155	0	tC0+tC1+nC0+nC1
+
+THE VERDICT THIS SHARD EXISTS TO GIVE
+------------------------------------------------------------------------------
+  d = 7, arities m in [3, 7], L_min in [2.0, 2.04, 2.1, 2.3], both far caps, both holes,
+  FW clause ON and OFF, obtuse c = 1, gamma = arccos(3/4), nx = 1200, nU = 2400
+  (with the 4800/9600 ladder at the probe arities named in this file's SCOPE block).
+  Best margin over the whole arity range, per (L_min, far cap):
+    L = 2.00, cap none : NO ARITY OF [3, d] CLEARS; best margin 0.9882 at m = 7 (deficit +0.0118)
+    L = 2.00, cap sqrt2: NO ARITY OF [3, d] CLEARS; best margin 0.9882 at m = 7 (deficit +0.0118)
+    L = 2.04, cap none : SOME ARITY CLEARS; best margin 1.0100 at m = 7 (deficit -0.0100)
+    L = 2.04, cap sqrt2: SOME ARITY CLEARS; best margin 1.0093 at m = 7 (deficit -0.0093)
+    L = 2.10, cap none : SOME ARITY CLEARS; best margin 1.0526 at m = 7 (deficit -0.0526)
+    L = 2.10, cap sqrt2: SOME ARITY CLEARS; best margin 1.0459 at m = 7 (deficit -0.0459)
+    L = 2.30, cap none : SOME ARITY CLEARS; best margin 1.2046 at m = 7 (deficit -0.2046)
+    L = 2.30, cap sqrt2: SOME ARITY CLEARS; best margin 1.1352 at m = 7 (deficit -0.1352)
+
+
+==============================================================================
+SCOPE, IN THE SAME BREATH AS THE VERDICT (rule 19).
+  Dimension swept: 7 ALONE.  Band: G23.
+  Arities: 3 .. 7 (every integer).
+  L_min in [2.0, 2.04, 2.1, 2.3].  Holes: t(L_min) AND NONE (dp(t=None)).
+  Far cap readings: BOTH (none and sqrt2).
+  Obtuse value: c = 1 ('true') on every DECISION row.  The '+O' diagnostic column
+  and the d <= 12 ruler are the ONLY places the committed 2^(d/2) appears.
+  FW clause: BOTH ON and OFF at every decision row.  fw_nsub = 64, fw_scale = 1.0.
+  nU = 2400 at every row; the ladder [4800, 9600] is run where 2400 does not clear
+  AND the arity is one of the probe arities [3, 5, 7] -- NOT at every failing
+  cell, which would be a four-fold cost for a column whose movement is already
+  measured at the probes.  Stated so the absence is a scope and not a silence.
+  nx = 1200 at EVERY row of this file, never varied here.  mode 'cert'.
+  LEVER a OFF at EVERY row (soundness, not convention -- see the block header).
+  LEVER b: the four decision columns run it ON; the '+b' column is its ablation,
+  so both settings appear on every line.  The d <= 12 ruler runs it OFF (certdp1's
+  own setting) and the d >= 13 ruler runs a AND b ON (certdp2's own); each says so.
+
+RULE 20, IN ITS OWN WORDS: every line above is a statement about the settings
+SWEPT, not about what exists between them, and NOT a claim that any residual cell
+is inhabited.  No member has been built at any of these cells.  A cell that fails
+to clear is the absence of a certificate at these settings, nothing more.  In
+particular 'no row covers m <= d' remains a fact about the ROWS and the files
+ledger3_AUDIT.md sec 1.3 swept, and this file changes that fact by ADDING rows,
+not by proving anything about what other constructions could cover them.
+
+DONE -- gapfill18_drive terminal marker.

@@ -1,0 +1,49 @@
+# thetacert1 m = 2 / m = 3 strata at CERTIFIED grade (Phase 3; upgrades specprice1's prototype closures)
+# generator: chain/thetacert1_theta_cert_v2.py  (v1 reviewed at 67862f5; v2 = the thetaread1-verdict repairs)
+# ENGINE-HASH aa37e7774423617d  (sha256[:16] of this file; self-contained, imports: fractions/hashlib/itertools/math/sys/time/numpy/mpmath(optional ruler))
+# QUICK = False
+# hardware assumptions (H1) IEEE-754 correct rounding of double + - * / sqrt; (H2) nextafter adjacency.  Certified paths are series/interval-based; libm transcendentals appear only in MC/diagnostic rulers and in gate-plant/diagnostic point COORDINATES (where any float is a valid point and the claim names the float, not the ideal angle).
+# grids: fine n_r = 300, n_u = 40000; coarse n_r = 150, n_u = 6000 (interval Riemann enclosures, O(1/n))
+
+== ORIENTATION GATE (rule 19; every run) ==
+verdict inequality, in words: a box CERTIFIES when M_lo(box) > 0;
+a floor claim F is VIOLATED when the two-sided bracket sits strictly below F.
+plant 1 (m=2 antipodal, exact M = 0): M_lo = -1.382e-02 -> NOT certified (gate fires correctly)
+plant 2 (false floor +0.5 at census-worst m=10, exact theta 1/12): M_hi = +0.093626 < 0.5 -> VIOLATION detected
+orientation gate PASSED (both plants fired).
+
+== RULE-7 RULERS R1-R4 (specprice1's, re-run certified) ==
+R1 m=1 sausage identity: M in [-0.003492, +0.003654] (exact 0; bracket must contain it)
+R2 m=2 antipodal identity: M in [-0.006984, +0.007309] (exact 0)
+R3 theta(Delta_3): certified [0.250000, 0.250000] (contains 1/4: True), MC 0.250148+/-0.0052
+R4 census-worst e10r6q5m10 (exact theta 1/12): my bracket [+0.033139, +0.072543]
+   committed: enum1 +0.054225 | gscope1 +0.053412 | soakstock2 +0.052607 (proximity check, reported not thresholded: engines differ in quadrature family)
+   bracket centre +0.052841; distance to enum1 0.001384
+
+== m = 2 STRATUM, gamma in [60, 138] deg ==
+boundary certificate (v2, angle = 421*pi/3600 = 21.05 deg derived from the pi interval): cos(21.05deg)^-6 in [1.513434, 1.513434] < 1 + B/2K in [1.518592, 1.518592] -> delta0(6) > 42.1deg: True
+hence the m = 2 (CORE) stratum boundary 180 - delta0(6) < 137.9 deg -- a 0.1-deg margin below the sweep top near 138 deg, so no endpoint rounding can open a gap; certifying gamma in [60, 138] deg COVERS the stratum (overlap with (BL)'s wedge is harmless; undercoverage would not be).
+segments certified: 2, box evaluations: 4, residual segments: 0
+worst certified segment floor: +0.016993
+VERDICT m = 2 ('a box CERTIFIES when M_lo > 0'): STRATUM CERTIFIED -- every box floor > 0, gamma in [60, 138] deg covering [60, 180 - delta0(6)]
+m = 2 point margins (two-sided, exact theta):
+  gamma =   60.00 deg: M in [+0.135687, +0.153313]
+  gamma =   90.00 deg: M in [+0.179379, +0.195973]
+  gamma =  120.00 deg: M in [+0.145235, +0.160883]
+  gamma =  137.73 deg: M in [+0.106559, +0.121764]
+  gamma =  138.00 deg: M in [+0.105907, +0.121106]
+
+== m = 3 STRATUM: full closed Gram moduli, quotient g12 <= g13 <= g23 (margin permutation-invariant), theta EXACT (T5 m=3 linear form) ==
+boxes certified: 5, PSD-empty discarded: 0, symmetry-skipped: 0
+coarse evaluations: 9, fine retries: 4, max depth: 4
+worst certified box floor: +0.012934
+boxes certified while touching the antipodal locus (g12 <= cos 170deg): 1
+residual boxes: 0
+VERDICT m = 3 ('a box CERTIFIES when M_lo > 0'): STRATUM CERTIFIED -- every retained box floor > 0
+
+== BRANCH ABLATION (rule 10): committed U_D1p (A1+DC) alone ==
+  U_D1p only: m2 -> 4 segs, 0 residual, worst +0.0155; m3 -> 18 boxes, 0 residual, worst +0.0003
+  (the enlarged floor's added branches are accelerators, not load-bearing, if residuals stay 0 -- matching specprice1's prototype ablation)
+
+theta6 Lipschitz-gate activity: hulls 0, sent to crude by the amax<=0.999 gate 0, PD-fail crude rows 0, rows where v1's 0.9999 cap WOULD have fired 0
+# END.  Timings in thetacert1_m23_cert_v2.log (rule 5).

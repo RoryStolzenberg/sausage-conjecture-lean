@@ -1,0 +1,420 @@
+# gradelift_leveraoff.py  CONTENT-HASH 85df334b19b48252  (this file + certdp2_certdp.py; the engine's own CONTENT-HASH 368f8901b799170a, imported READ-ONLY)
+# NOT AN ENGINE: certdp2_residue.py's call shape with lever a OFF (see docstring).
+
+## d = 5.  T(d) = 1.8750000.  window k in [6, 35] (30 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =   6  (Z*_lo - slop)/T = 0.896223  does not clear
+  k =   7  (Z*_lo - slop)/T = 0.911085  does not clear
+  k =   8  (Z*_lo - slop)/T = 0.924931  does not clear
+  k =   9  (Z*_lo - slop)/T = 0.937092  does not clear
+  k =  10  (Z*_lo - slop)/T = 0.948300  does not clear
+  k =  11  (Z*_lo - slop)/T = 0.958585  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.967986  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.977134  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.985448  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.993522  does not clear
+  k =  16  (Z*_lo - slop)/T = 1.000826  CLEARS
+  k =  17  (Z*_lo - slop)/T = 1.007415  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.014298  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.020494  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.026061  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.031882  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.037107  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.042164  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.046702  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.051435  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.055683  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.059793  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.063762  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.067587  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.071267  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.074593  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.077811  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.081085  CLEARS
+  k =  34  (Z*_lo - slop)/T = 1.084061  CLEARS
+  k =  35  (Z*_lo - slop)/T = 1.086924  CLEARS
+  ABLATION k = 6: lever a ON 0.896223097097, OFF 0.896223097097, ON - OFF = +4.463e-14 (in units of T)
+  ABLATION k = 35: lever a ON 1.086923580652, OFF 1.086923580652, ON - OFF = +3.642e-14 (in units of T)
+  d = 5: CLEARS at [16,35];  does NOT clear at [6,15]
+
+## d = 6.  T(d) = 2.0371833.  window k in [7, 38] (32 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =   7  (Z*_lo - slop)/T = 0.905123  does not clear
+  k =   8  (Z*_lo - slop)/T = 0.920633  does not clear
+  k =   9  (Z*_lo - slop)/T = 0.934941  does not clear
+  k =  10  (Z*_lo - slop)/T = 0.948014  does not clear
+  k =  11  (Z*_lo - slop)/T = 0.959834  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.971640  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.982170  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.991427  does not clear
+  k =  15  (Z*_lo - slop)/T = 1.000651  CLEARS
+  k =  16  (Z*_lo - slop)/T = 1.009834  CLEARS
+  k =  17  (Z*_lo - slop)/T = 1.018966  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.026834  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.034656  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.042426  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.050141  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.056627  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.063068  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.069463  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.075808  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.082101  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.088339  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.093413  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.098449  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.104533  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.109480  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.114385  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.119246  CLEARS
+  k =  34  (Z*_lo - slop)/T = 1.124063  CLEARS
+  k =  35  (Z*_lo - slop)/T = 1.128835  CLEARS
+  k =  36  (Z*_lo - slop)/T = 1.132540  CLEARS
+  k =  37  (Z*_lo - slop)/T = 1.137228  CLEARS
+  k =  38  (Z*_lo - slop)/T = 1.141867  CLEARS
+  ABLATION k = 7: lever a ON 0.905123169909, OFF 0.905123169909, ON - OFF = +4.097e-14 (in units of T)
+  ABLATION k = 38: lever a ON 1.141866716569, OFF 1.141866716569, ON - OFF = +3.486e-14 (in units of T)
+  d = 6: CLEARS at [15,38];  does NOT clear at [7,14]
+
+## d = 7.  T(d) = 2.1875000.  window k in [8, 38] (31 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =   8  (Z*_lo - slop)/T = 0.913660  does not clear
+  k =   9  (Z*_lo - slop)/T = 0.929933  does not clear
+  k =  10  (Z*_lo - slop)/T = 0.942738  does not clear
+  k =  11  (Z*_lo - slop)/T = 0.955685  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.968760  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.980064  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.991449  does not clear
+  k =  15  (Z*_lo - slop)/T = 1.001005  CLEARS
+  k =  16  (Z*_lo - slop)/T = 1.010612  CLEARS
+  k =  17  (Z*_lo - slop)/T = 1.020263  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.029953  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.039677  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.047504  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.055349  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.063209  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.071081  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.078962  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.084918  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.092811  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.098774  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.104739  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.110704  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.118597  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.124557  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.130514  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.134543  CLEARS
+  k =  34  (Z*_lo - slop)/T = 1.140493  CLEARS
+  k =  35  (Z*_lo - slop)/T = 1.146436  CLEARS
+  k =  36  (Z*_lo - slop)/T = 1.152372  CLEARS
+  k =  37  (Z*_lo - slop)/T = 1.156387  CLEARS
+  k =  38  (Z*_lo - slop)/T = 1.162309  CLEARS
+  ABLATION k = 8: lever a ON 0.913660190210, OFF 0.913660190210, ON - OFF = +3.864e-14 (in units of T)
+  ABLATION k = 38: lever a ON 1.162308654390, OFF 1.162308654390, ON - OFF = +3.375e-14 (in units of T)
+  d = 7: CLEARS at [15,38];  does NOT clear at [8,14]
+
+## d = 8.  T(d) = 2.3282095.  window k in [9, 36] (28 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =   9  (Z*_lo - slop)/T = 0.922260  does not clear
+  k =  10  (Z*_lo - slop)/T = 0.938780  does not clear
+  k =  11  (Z*_lo - slop)/T = 0.950684  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.962763  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.975009  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.987414  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.997410  does not clear
+  k =  16  (Z*_lo - slop)/T = 1.007508  CLEARS
+  k =  17  (Z*_lo - slop)/T = 1.017703  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.027992  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.038370  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.046186  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.054054  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.061972  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.069938  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.077950  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.086006  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.094104  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.099517  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.107682  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.115885  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.121371  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.126875  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.135160  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.140703  CLEARS
+  k =  34  (Z*_lo - slop)/T = 1.146261  CLEARS
+  k =  35  (Z*_lo - slop)/T = 1.151834  CLEARS
+  k =  36  (Z*_lo - slop)/T = 1.157421  CLEARS
+  ABLATION k = 9: lever a ON 0.922260131351, OFF 0.922260131351, ON - OFF = +3.630e-14 (in units of T)
+  ABLATION k = 36: lever a ON 1.157421150051, OFF 1.157421150051, ON - OFF = +3.242e-14 (in units of T)
+  d = 8: CLEARS at [16,36];  does NOT clear at [9,15]
+
+## d = 9.  T(d) = 2.4609375.  window k in [10, 34] (25 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  10  (Z*_lo - slop)/T = 0.930431  does not clear
+  k =  11  (Z*_lo - slop)/T = 0.945040  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.956840  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.968839  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.981031  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.993410  does not clear
+  k =  16  (Z*_lo - slop)/T = 1.002724  CLEARS
+  k =  17  (Z*_lo - slop)/T = 1.012151  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.021687  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.031329  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.041075  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.050922  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.057464  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.067480  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.074141  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.084319  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.091095  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.097917  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.104785  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.111697  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.118652  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.125650  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.132689  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.139769  CLEARS
+  k =  34  (Z*_lo - slop)/T = 1.146888  CLEARS
+  ABLATION k = 10: lever a ON 0.930431140391, OFF 0.930431140391, ON - OFF = +3.397e-14 (in units of T)
+  ABLATION k = 34: lever a ON 1.146888283560, OFF 1.146888283560, ON - OFF = +3.086e-14 (in units of T)
+  d = 9: CLEARS at [16,34];  does NOT clear at [10,15]
+
+## d = 10.  T(d) = 2.5868994.  window k in [11, 33] (23 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  11  (Z*_lo - slop)/T = 0.937977  does not clear
+  k =  12  (Z*_lo - slop)/T = 0.951990  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.962529  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.977064  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.988008  does not clear
+  k =  16  (Z*_lo - slop)/T = 0.999125  does not clear
+  k =  17  (Z*_lo - slop)/T = 1.006459  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.017868  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.025411  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.037102  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.044845  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.052671  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.060577  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.068563  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.076626  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.084766  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.092982  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.101272  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.105302  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.113708  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.122186  CLEARS
+  k =  32  (Z*_lo - slop)/T = 1.126326  CLEARS
+  k =  33  (Z*_lo - slop)/T = 1.134916  CLEARS
+  ABLATION k = 11: lever a ON 0.937977101550, OFF 0.937977101550, ON - OFF = +3.253e-14 (in units of T)
+  ABLATION k = 33: lever a ON 1.134915836802, OFF 1.134915836802, ON - OFF = +3.064e-14 (in units of T)
+  d = 10: CLEARS at [17,33];  does NOT clear at [11,16]
+
+## d = 11.  T(d) = 2.7070313.  window k in [12, 31] (20 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  12  (Z*_lo - slop)/T = 0.943002  does not clear
+  k =  13  (Z*_lo - slop)/T = 0.955164  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.967573  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.980227  does not clear
+  k =  16  (Z*_lo - slop)/T = 0.988550  does not clear
+  k =  17  (Z*_lo - slop)/T = 1.001616  CLEARS
+  k =  18  (Z*_lo - slop)/T = 1.010233  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.018970  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.027827  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.036800  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.045889  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.055092  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.064408  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.068853  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.078346  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.087948  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.092562  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.102335  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.107049  CLEARS
+  k =  31  (Z*_lo - slop)/T = 1.111800  CLEARS
+  ABLATION k = 12: lever a ON 0.943002158467, OFF 0.943002158467, ON - OFF = +3.120e-14 (in units of T)
+  ABLATION k = 31: lever a ON 1.111799713472, OFF 1.111799713472, ON - OFF = +2.953e-14 (in units of T)
+  d = 11: CLEARS at [17,31];  does NOT clear at [12,16]
+
+## d = 12.  T(d) = 2.8220721.  window k in [13, 30] (18 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  13  (Z*_lo - slop)/T = 0.951450  does not clear
+  k =  14  (Z*_lo - slop)/T = 0.960513  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.974903  does not clear
+  k =  16  (Z*_lo - slop)/T = 0.984360  does not clear
+  k =  17  (Z*_lo - slop)/T = 0.993980  does not clear
+  k =  18  (Z*_lo - slop)/T = 1.003760  CLEARS
+  k =  19  (Z*_lo - slop)/T = 1.013698  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.023793  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.028506  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.038846  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.049339  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.054287  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.065018  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.070106  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.075247  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.086297  CLEARS
+  k =  29  (Z*_lo - slop)/T = 1.091572  CLEARS
+  k =  30  (Z*_lo - slop)/T = 1.096896  CLEARS
+  ABLATION k = 13: lever a ON 0.951449948461, OFF 0.951449948461, ON - OFF = +2.953e-14 (in units of T)
+  ABLATION k = 30: lever a ON 1.096895979739, OFF 1.096895979739, ON - OFF = +2.887e-14 (in units of T)
+  d = 12: CLEARS at [18,30];  does NOT clear at [13,17]
+
+## d = 13.  T(d) = 2.9326172.  window k in [14, 28] (15 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  14  (Z*_lo - slop)/T = 0.955268  does not clear
+  k =  15  (Z*_lo - slop)/T = 0.965598  does not clear
+  k =  16  (Z*_lo - slop)/T = 0.976135  does not clear
+  k =  17  (Z*_lo - slop)/T = 0.986876  does not clear
+  k =  18  (Z*_lo - slop)/T = 0.997818  does not clear
+  k =  19  (Z*_lo - slop)/T = 1.002841  CLEARS
+  k =  20  (Z*_lo - slop)/T = 1.014101  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.019312  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.030883  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.036277  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.048155  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.053727  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.059365  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.071655  CLEARS
+  k =  28  (Z*_lo - slop)/T = 1.077466  CLEARS
+  ABLATION k = 14: lever a ON 0.955267853014, OFF 0.955267853014, ON - OFF = +2.842e-14 (in units of T)
+  ABLATION k = 28: lever a ON 1.077465665733, OFF 1.077465665733, ON - OFF = +2.798e-14 (in units of T)
+  d = 13: CLEARS at [19,28];  does NOT clear at [14,18]
+
+## d = 14.  T(d) = 3.0391545.  window k in [15, 27] (13 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  15  (Z*_lo - slop)/T = 0.960293  does not clear
+  k =  16  (Z*_lo - slop)/T = 0.965405  does not clear
+  k =  17  (Z*_lo - slop)/T = 0.977216  does not clear
+  k =  18  (Z*_lo - slop)/T = 0.989276  does not clear
+  k =  19  (Z*_lo - slop)/T = 0.994769  does not clear
+  k =  20  (Z*_lo - slop)/T = 1.007218  CLEARS
+  k =  21  (Z*_lo - slop)/T = 1.012938  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.025772  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.031713  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.037737  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.043841  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.050025  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.063647  CLEARS
+  ABLATION k = 15: lever a ON 0.960293053081, OFF 0.960293053081, ON - OFF = +2.742e-14 (in units of T)
+  ABLATION k = 27: lever a ON 1.063646548785, OFF 1.063646548785, ON - OFF = +2.687e-14 (in units of T)
+  d = 14: CLEARS at [20,27];  does NOT clear at [15,19]
+
+## d = 15.  T(d) = 3.1420898.  window k in [16, 27] (12 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  16  (Z*_lo - slop)/T = 0.961025  does not clear
+  k =  17  (Z*_lo - slop)/T = 0.974001  does not clear
+  k =  18  (Z*_lo - slop)/T = 0.979842  does not clear
+  k =  19  (Z*_lo - slop)/T = 0.985787  does not clear
+  k =  20  (Z*_lo - slop)/T = 0.999403  does not clear
+  k =  21  (Z*_lo - slop)/T = 1.005617  CLEARS
+  k =  22  (Z*_lo - slop)/T = 1.011930  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.018342  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.032754  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.039425  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.046192  CLEARS
+  k =  27  (Z*_lo - slop)/T = 1.053053  CLEARS
+  ABLATION k = 16: lever a ON 0.961024960111, OFF 0.961024960111, ON - OFF = +2.687e-14 (in units of T)
+  ABLATION k = 27: lever a ON 1.053053209215, OFF 1.053053209215, ON - OFF = +2.665e-14 (in units of T)
+  d = 15: CLEARS at [21,27];  does NOT clear at [16,20]
+
+## d = 16.  T(d) = 3.2417648.  window k in [17, 26] (10 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  17  (Z*_lo - slop)/T = 0.965039  does not clear
+  k =  18  (Z*_lo - slop)/T = 0.971314  does not clear
+  k =  19  (Z*_lo - slop)/T = 0.977710  does not clear
+  k =  20  (Z*_lo - slop)/T = 0.992501  does not clear
+  k =  21  (Z*_lo - slop)/T = 0.999211  does not clear
+  k =  22  (Z*_lo - slop)/T = 1.006037  CLEARS
+  k =  23  (Z*_lo - slop)/T = 1.012977  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.020030  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.027196  CLEARS
+  k =  26  (Z*_lo - slop)/T = 1.034472  CLEARS
+  ABLATION k = 17: lever a ON 0.965038859872, OFF 0.965038859872, ON - OFF = +2.576e-14 (in units of T)
+  ABLATION k = 26: lever a ON 1.034471906954, OFF 1.034471906954, ON - OFF = +2.531e-14 (in units of T)
+  d = 16: CLEARS at [22,26];  does NOT clear at [17,21]
+
+## d = 17.  T(d) = 3.3384705.  window k in [18, 25] (8 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  18  (Z*_lo - slop)/T = 0.965552  does not clear
+  k =  19  (Z*_lo - slop)/T = 0.972421  does not clear
+  k =  20  (Z*_lo - slop)/T = 0.979424  does not clear
+  k =  21  (Z*_lo - slop)/T = 0.986561  does not clear
+  k =  22  (Z*_lo - slop)/T = 0.993830  does not clear
+  k =  23  (Z*_lo - slop)/T = 1.001230  CLEARS
+  k =  24  (Z*_lo - slop)/T = 1.008761  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.016420  CLEARS
+  ABLATION k = 18: lever a ON 0.965552318348, OFF 0.965552318348, ON - OFF = +2.531e-14 (in units of T)
+  ABLATION k = 25: lever a ON 1.016420210954, OFF 1.016420210954, ON - OFF = +2.487e-14 (in units of T)
+  d = 17: CLEARS at [23,25];  does NOT clear at [18,22]
+
+## d = 18.  T(d) = 3.4324569.  window k in [19, 25] (7 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  19  (Z*_lo - slop)/T = 0.962296  does not clear
+  k =  20  (Z*_lo - slop)/T = 0.969731  does not clear
+  k =  21  (Z*_lo - slop)/T = 0.977318  does not clear
+  k =  22  (Z*_lo - slop)/T = 0.985056  does not clear
+  k =  23  (Z*_lo - slop)/T = 0.992943  does not clear
+  k =  24  (Z*_lo - slop)/T = 1.000979  CLEARS
+  k =  25  (Z*_lo - slop)/T = 1.009163  CLEARS
+  ABLATION k = 19: lever a ON 0.962295587853, OFF 0.962295587852, ON - OFF = +2.465e-14 (in units of T)
+  ABLATION k = 25: lever a ON 1.009162879194, OFF 1.009162879194, ON - OFF = +2.442e-14 (in units of T)
+  d = 18: CLEARS at [24,25];  does NOT clear at [19,23]
+
+## d = 19.  T(d) = 3.5239410.  window k in [20, 25] (6 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  20  (Z*_lo - slop)/T = 0.965390  does not clear
+  k =  21  (Z*_lo - slop)/T = 0.973486  does not clear
+  k =  22  (Z*_lo - slop)/T = 0.981754  does not clear
+  k =  23  (Z*_lo - slop)/T = 0.990190  does not clear
+  k =  24  (Z*_lo - slop)/T = 0.998797  does not clear
+  k =  25  (Z*_lo - slop)/T = 0.996581  does not clear
+  ABLATION k = 20: lever a ON 0.965389914731, OFF 0.965389914731, ON - OFF = +2.376e-14 (in units of T)
+  ABLATION k = 25: lever a ON 0.996580660480, OFF 0.996580660480, ON - OFF = +2.365e-14 (in units of T)
+  d = 19: CLEARS at -;  does NOT clear at [20,25]
+
+## d = 20.  T(d) = 3.6131125.  window k in [21, 24] (4 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  21  (Z*_lo - slop)/T = 0.965901  does not clear
+  k =  22  (Z*_lo - slop)/T = 0.974650  does not clear
+  k =  23  (Z*_lo - slop)/T = 0.983591  does not clear
+  k =  24  (Z*_lo - slop)/T = 0.981099  does not clear
+  ABLATION k = 21: lever a ON 0.965901329083, OFF 0.965901329083, ON - OFF = +2.343e-14 (in units of T)
+  ABLATION k = 24: lever a ON 0.981098862039, OFF 0.981098862039, ON - OFF = +2.354e-14 (in units of T)
+  d = 20: CLEARS at -;  does NOT clear at [21,24]
+
+## d = 21.  T(d) = 3.7001381.  window k in [22, 24] (3 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  22  (Z*_lo - slop)/T = 0.963656  does not clear
+  k =  23  (Z*_lo - slop)/T = 0.973041  does not clear
+  k =  24  (Z*_lo - slop)/T = 0.970303  does not clear
+  ABLATION k = 22: lever a ON 0.963656191193, OFF 0.963656191193, ON - OFF = +2.309e-14 (in units of T)
+  ABLATION k = 24: lever a ON 0.970302762451, OFF 0.970302762451, ON - OFF = +2.254e-14 (in units of T)
+  d = 21: CLEARS at -;  does NOT clear at [22,24]
+
+## d = 22.  T(d) = 3.7851655.  window k in [23, 24] (2 arities).  HELD: L_min = 2.00, cap sqrt2, hole t(2), obtuse 'true', lever b ON, lever a OFF, nx 1200, nU 2400, gamma = arccos(3/4)
+  ORIENTATION: planted -1e9 -> margin -1.000e+09 (NEGATIVE = fails to clear); planted +1e9 -> +1.000e+09 (POSITIVE = clears): FIRES
+  k =  23  (Z*_lo - slop)/T = 0.958512  does not clear
+  k =  24  (Z*_lo - slop)/T = 0.968506  does not clear
+  ABLATION k = 23: lever a ON 0.958511599136, OFF 0.958511599136, ON - OFF = +2.254e-14 (in units of T)
+  ABLATION k = 24: lever a ON 0.968506327640, OFF 0.968506327640, ON - OFF = +2.254e-14 (in units of T)
+  d = 22: CLEARS at -;  does NOT clear at [23,24]
+
+## summary: d, window, arities with NO lever-a-OFF certificate in this record
+    5  [6, 35]  [6,15]
+    6  [7, 38]  [7,14]
+    7  [8, 38]  [8,14]
+    8  [9, 36]  [9,15]
+    9  [10, 34]  [10,15]
+   10  [11, 33]  [11,16]
+   11  [12, 31]  [12,16]
+   12  [13, 30]  [13,17]
+   13  [14, 28]  [14,18]
+   14  [15, 27]  [15,19]
+   15  [16, 27]  [16,20]
+   16  [17, 26]  [17,21]
+   17  [18, 25]  [18,22]
+   18  [19, 25]  [19,23]
+   19  [20, 25]  [20,25]
+   20  [21, 24]  [21,24]
+   21  [22, 24]  [22,24]
+   22  [23, 24]  [23,24]
+
+# GATE FAILURES: 0 
+# END

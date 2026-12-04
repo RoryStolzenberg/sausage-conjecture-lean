@@ -1,0 +1,17 @@
+# generator chain/r1prove1_consume.py   CONTENT-HASH 567f86e7292ec9b8   (sha256[:16] over this file plus mcfloor1e_dp_v2.py, its only project-local import; r1prove1_floor.npz and subm1_qmfloor.npz consumed READ-ONLY as data)
+# STATUS: GENERATED-ARTIFACT (regenerate, do not edit). Dossier: chain/r1prove1_R1.md.
+HELD, NOT VARIED (rule 19), every row below: gamma = 41.40962 deg, L_min = 2.00, far cap = none, nU = 2400, nx = 1200, fw_nsub = 64, lever_a OFF, lever_b ON, hole NONE, obtuse = committed, mode = cert.
+CELLS (the range every number below is taken over): [(5, 4), (5, 5), (6, 4), (6, 5), (7, 4), (7, 5)] -- d in {5,6,7}, m <= 5.
+TESTED QUANTITY, IN WORDS: the row is (Z*_lo - slop_cert)/T(d), a certified LOWER bound on inf F over the cell given the floor; the cell CLOSES when the row is GREATER THAN OR EQUAL TO 1.
+FLOOR FED: F(x) = Glo_{Q_{m-1}}(x) + sigma_lo(x) for x <= x0, ZERO above -- the certified lower edge of G_{cl+pair}(x) (cert: chain/r1prove1_cert.txt); rebuilt here from the npz COMPONENTS at each x0 (Q_3 from r1prove1_floor.npz, Q_4 from subm1_qmfloor.npz, sigma from r1prove1_floor.npz).
+
+  cell  no floor     x0=50     x0=55     x0=62 |  worth@55 cost55v62  closes@55  plant+.05
+------------------------------------------------------------------------------------------
+5,4     0.890220  1.007379  1.039935  1.071807 | +0.149715 -0.031872        YES  +0.100032
+5,5     0.909936  1.027780  1.062831  1.096115 | +0.152895 -0.033284        YES  +0.081624
+6,4     0.897954  1.029920  1.066530  1.102758 | +0.168576 -0.036228        YES  +0.142125
+6,5     0.921059  1.063730  1.102713  1.140766 | +0.181653 -0.038054        YES  +0.133861
+7,4     0.906896  1.047327  1.088342  1.127896 | +0.181446 -0.039554        YES  +0.171255
+7,5     0.933935  1.094066  1.136248  1.178554 | +0.202313 -0.042306        YES  +0.193110
+
+READING: 'closes@55' is the verdict R1 buys IF R1 is a theorem at x0 = 55 deg; x0 = 50 and 62 are the retreat and the measured-violation edge (h1pave1_margin.txt); 'plant+.05' is what a floor 0.05 higher moves the row by, in T -- a zero here would mean the floor is not consumed.
