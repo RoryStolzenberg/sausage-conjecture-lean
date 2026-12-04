@@ -2,14 +2,14 @@
 
 Nothing in this directory is used by the formal proof, which is complete without it.
 
-This directory is the Supplement of *The sausage conjecture in dimensions five and higher* for the
-computer-verified items S.1–S.10 (Section 9, Table 4) of the paper's written proof, which were
-established by computer with rigorous interval arithmetic. It contains the programs for each item,
+This directory is the Supplement of *The sausage conjecture in dimensions five and higher* for
+items S.1–S.10 (Section 9, Table 4) of the paper's written proof, which were certified by computer
+in rigorous interval arithmetic. It contains the programs for each item,
 with their output. `check.py` checks that the output files are the listed ones and that each prints
 the source hash of the program here that is listed as its writer. `rerun.py` runs a selection of the
 programs again and compares the output with the shipped files.
 
-Items S.11 and S.12 are checked by the formal proof (Section 9.7), which is the Lean development in this
+Items S.11 and S.12 are checked by the formal proof (Section 10), which is the Lean development in this
 repository; see the repository's top-level `README.md` and `REVIEWING.md`.
 
 ## Contents

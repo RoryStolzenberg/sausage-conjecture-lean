@@ -42,9 +42,9 @@ the generators' input files.
 ## Supplement
 
 The formal proof in this repository is complete: it proves the theorems from Lean's three standard
-axioms and uses nothing in `supplement/`. The Supplement holds the programs behind the
-computer-verified items S.1–S.10 of the paper's written proof, which were established by computer
-with rigorous interval arithmetic. They are a separate check of the written argument.
+axioms and uses nothing in `supplement/`. The Supplement holds the programs behind
+items S.1–S.10 of the paper's written proof, which were certified by computer in rigorous interval
+arithmetic. They are a separate check of the written argument.
 `supplement/README.md` describes it. Its 335 files larger than 1 MiB are not stored in the
 repository but in the release attachment `supplement-large-files.tar.xz`, unpacked with
 `tar -xJf supplement-large-files.tar.xz -C supplement/` (see `supplement/README.md`).
