@@ -7,12 +7,15 @@
 #      be in DIR with the sha256 that release/ASSETS.sha256 records;
 #   2. a group restored earlier by this script (recorded in .lake/restored/) is skipped; for the
 #      others, .lake/build must not yet hold their files, and the disk must have room;
-#   3. each group's attachments are concatenated, decompressed and unpacked into .lake/build, with
-#      their modes and modification times; the `*.setup.json` members (inputs Lake writes before it
-#      compiles a module, not needed to use or check the outputs) are skipped;
+#   3. every directory the chosen groups write into is created from the per-file manifests
+#      (attachment manifests.tar, always required), so that groups unpacked at the same time never
+#      race to create a directory; then each group's attachments are concatenated, decompressed and
+#      unpacked into .lake/build, with their modes and modification times; the `*.setup.json`
+#      members (inputs Lake writes before it compiles a module, not needed to use or check the
+#      outputs) are skipped;
 #   4. the number of files and bytes written must equal release/GROUPS.tsv;
 #   5. with --verify-files, every written file is hashed and compared with its entry in the
-#      per-file manifests (attachment manifests.tar).
+#      per-file manifests.
 # --jobs N unpacks N groups at a time (default 2; each needs about 2.5 GB of memory).
 # The last line is `RESTORE OK ...` (exit 0) or `RESTORE REFUSED <reason>` (exit 1).
 set -u -o pipefail
@@ -83,7 +86,17 @@ need=$((want_b + want_f * 4096))   # bytes plus one file-system block per file
 [ "$avail" -gt "$need" ] || refuse "needs about $need bytes free on the disk of $B, has $avail"
 echo "restoring $ng group(s): $want_f files, $want_b bytes (disk needed about $need bytes)"
 
-# 3. unpack
+# 3. unpack. The per-file manifests name every file each group writes; every directory those files
+#    need is created first, because GNU tar can fail ("Cannot open: No such file or directory") when
+#    two tar processes create the same missing directory at the same moment.
+[ -f "$D/manifests.tar" ] || refuse "manifests.tar not in $D"
+grep -q ' manifests.tar$' "$AS" && (cd "$D" && grep ' manifests.tar$' "$AS" | sha256sum -c --quiet) || refuse "manifests.tar differs"
+tar -C "$TMP" -xf "$D/manifests.tar" || refuse "manifests.tar"
+for g in $(cat "$TMP/gnames.txt"); do
+  if [ "$g" = core ]; then m="$TMP/kept.tsv.gz"; else m="$TMP/manifest/$g.tsv.gz"; fi
+  [ -f "$m" ] || refuse "no manifest for group $g in manifests.tar"
+  zcat "$m" | grep -v '^#' | awk -F'\t' '$5 !~ /\.setup\.json$/ {print $5}'
+done | sed -n 's|/[^/]*$||p' | sort -u | (cd "$B" && xargs -r mkdir -p) || refuse "cannot create the directories of .lake/build"
 one() {  # group, assets (comma-separated)
   local g=$1 a=$2 parts=()
   IFS=, read -ra parts <<< "$a"
@@ -106,9 +119,6 @@ echo "wrote $want_f files, $want_b bytes"
 
 # 5. per-file check
 if [ "$VF" = 1 ]; then
-  [ -f "$D/manifests.tar" ] || refuse "manifests.tar not in $D"
-  grep -q ' manifests.tar$' "$AS" && (cd "$D" && grep ' manifests.tar$' "$AS" | sha256sum -c --quiet) || refuse "manifests.tar differs"
-  tar -C "$TMP" -xf "$D/manifests.tar" || refuse "manifests.tar"
   : > "$TMP/files.sha256"
   for g in $(cat "$TMP/gnames.txt"); do
     if [ "$g" = core ]; then m="$TMP/kept.tsv.gz"; else m="$TMP/manifest/$g.tsv.gz"; fi

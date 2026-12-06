@@ -217,8 +217,9 @@ following checks repeat that work independently, at increasing cost. The proof c
 modules that hold the four main theorems without loading anything they import, and confirms that
 each theorem's stored type is, symbol for symbol, the right-hand side proved in `Identity.lean`,
 and that the kernel accepts the equality of each standalone statement with it. It also runs a
-negative control: the statements paired with the wrong theorems must be rejected. It needs neither
-the certificates nor more than the `core` attachment, and a few GB of memory:
+negative control: the statements paired with the wrong theorems must be rejected. It needs only the
+`core` and `manifests.tar` attachments (about 200 MB) and a few GB of memory; the certificates are
+not needed:
 
     scripts/restore_build.sh ../release core
     lake build --no-build Statement.Identity
