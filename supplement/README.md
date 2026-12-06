@@ -1,22 +1,28 @@
-# Supplement: items S.1–S.10
+# Supplement: items S.1–S.12
 
 Nothing in this directory is used by the formal proof, which is complete without it.
 
 This directory is the Supplement of *The sausage conjecture in dimensions five and higher* for
 items S.1–S.10 (Section 9, Table 4) of the paper's written proof, which were certified by computer
-in rigorous interval arithmetic. It contains the programs for each item,
+in rigorous interval arithmetic, and for items S.11 and S.12. It contains the programs for each item,
 with their output. `check.py` checks that the output files are the listed ones and that each prints
 the source hash of the program here that is listed as its writer. `rerun.py` runs a selection of the
 programs again and compares the output with the shipped files.
 
-Items S.11 and S.12 are checked by the formal proof (Section 10), which is the Lean development in this
-repository; see the repository's top-level `README.md` and `REVIEWING.md`.
+<!-- TODO(references): the S.11/S.12 text names the paper's results by their content only; their
+numbers are to be added in the final reference pass. -->
+Items S.11 and S.12 are the box trees of the paper's proof of the small-list lemma by codes of four
+points (the proof the formal proof also uses), whose inequalities are checked by the formal proof
+(Section 10), the Lean development in this repository; see the repository's top-level `README.md` and `REVIEWING.md`. The Supplement adds, for both,
+a second check that is independent of the Lean evaluator: programs that read the published trees from the
+certificate data repository and certify every leaf again in interval arithmetic (python-flint balls),
+with records of the same kind as those of S.1–S.10.
 
 ## Contents
 
 | path | content |
 |---|---|
-| `files/` | the programs and their output, in the layout in which they ran: a program reads its inputs from, and writes its output to, its own directory. `files/versions/<rev>/` holds earlier versions of programs, under the revision of the development at which they ran: for S.9, the versions that wrote the class records (and, in `34601d9da` and `361087647`, two versions whose runs appear only in the logs `gen5_out/logs/`; `66101631f` is the `uni5_engine.py` the gen5 records name by hash); for S.8, the versions that wrote the level-9 box lists (`48323852a`, `a153941c9`) and the version `gamfl_mbreplay.py` replays (`7eb1a3504`). `files/census/` holds the S.9 census table and the programs that generated it |
+| `files/` | the programs and their output, in the layout in which they ran: a program reads its inputs from, and writes its output to, its own directory. `files/versions/<rev>/` holds earlier versions of programs, under the revision of the development at which they ran: for S.9, the versions that wrote the class records (and, in `34601d9da` and `361087647`, two versions whose runs appear only in the logs `gen5_out/logs/`; `66101631f` is the `uni5_engine.py` the gen5 records name by hash); for S.8, the versions that wrote the level-9 box lists (`48323852a`, `a153941c9`) and the version `gamfl_mbreplay.py` replays (`7eb1a3504`). `files/census/` holds the S.9 census table and the programs that generated it. The programs of S.11 and S.12 are `files/s1112py_*`, and their records are in `files/s1112py_records/` |
 | `MANIFEST.tsv` | every file of `files/`: SHA-256, size, items, role (program, record, log, input, input-table, closure), and place (`tree` = stored here, `attachment` = in the release attachment) |
 | `TIES.tsv` | for each set of records, the content hash the records print and the files the program hashes to obtain it |
 | `UNTIED.tsv` | the few records no row of `TIES.tsv` covers, each with the reason |
@@ -68,7 +74,8 @@ For each item, `check.py` makes three checks.
 
 - **files**: the SHA-256 of every file listed for the item equals the value in `MANIFEST.tsv`.
 - **ties**: each program, when it starts, computes the SHA-256 of its own source and of the modules it lists,
-  and prints the first 16 hexadecimal digits in every record it writes. For each row of `TIES.tsv`,
+  and prints the first 16 hexadecimal digits in every record it writes. (The programs of S.11 and S.12 hash their files
+  sorted by name, each as its name, a NUL byte and its bytes; their rows of `TIES.tsv` say so with `named:`.) For each row of `TIES.tsv`,
   `check.py` recomputes that value from the files here, in the program's order. It requires the value to
   equal the one in `TIES.tsv`, and every record of the row to print it.
 - **cover**: every record of the item is covered by a row of `TIES.tsv`, or listed in `UNTIED.tsv` with a
@@ -81,10 +88,10 @@ shows that the program writes the record.
 Each comparison is first run on a deliberately wrong value, and the check stops unless that value is
 rejected. A missing file is a failure. Expected output, ending:
 
-    S.10 files: 17 listed, 17 match, 0 mismatch, 0 absent
-    S.10 ties: 5, ok 5, fail 0
-    S.10 cover: 9 records, 9 tied, 0 untied with a reason in UNTIED.tsv, 0 untied without one
-    RESULT (all files, 10 items): PASS
+    S.12 files: 17 listed, 17 match, 0 mismatch, 0 absent
+    S.12 ties: 11, ok 11, fail 0
+    S.12 cover: 3 records, 3 tied, 0 untied with a reason in UNTIED.tsv, 0 untied without one
+    RESULT (all files, 12 items): PASS
 
 ## Re-running programs
 
@@ -93,12 +100,14 @@ rejected. A missing file is a failure. Expected output, ending:
     python3 rerun.py --all        # every unit, about 1.7 core-hours
     bash check_all.sh --rerun     # the fast check, then every unit
 
-A unit is one command line of a program, chosen to run in at most half an hour on an ordinary computer. Each unit runs in
+A unit is one command line of a program, chosen to run in at most half an hour on an ordinary computer.
+S.11 and S.12 have no units yet: their records summarise shard outputs that are not stored here (see the
+entries below). Each unit runs in
 a fresh directory `rerun-work/<unit>/`, in which the programs are copied and every other file of `files/` is
 linked. The unit's output files are left out, so the program writes them anew. Every file of `files/` is made
 read-only first. The new output is then compared line by line with the shipped record. The comparison masks
 only run times and, in one log, the command line; every number the paper uses is compared. The units cover every
-item:
+item from S.1 to S.10:
 
 | item | units | what they re-run | core-min |
 |---|---|---|---|
@@ -113,7 +122,7 @@ item:
 | S.9 | 3 | two classes of the first program, one of the second | 10 |
 | S.10 | 5 | d = 5 and 29 ≤ d ≤ 41 with both programs; 6 ≤ d ≤ 29 with Arb | 29 |
 
-Re-computing every record costs about 550–600 core-hours, most of it in S.8's box trees for (d,k) = (5,5) and
+Re-computing every record of S.1–S.10 costs about 550–600 core-hours, most of it in S.8's box trees for (d,k) = (5,5) and
 S.7's five-point pass. The per-item costs and the form of the commands are under each item below. The
 commands of the units, and the command line recorded at the head of each S.8 tree log, are exact. The other
 command lines below were reconstructed from the programs' argument parsers and from the parameters each
@@ -233,6 +242,67 @@ Commands: `uni5_engine.py class --block B --m M --counts a,b,c --fine --emit uni
   `alldh3_phicf_arb_hi.txt` covers d = 171 to 200.
 
 Full cost about 2 core-hours for (a); not recorded for (b).
+
+**S.11 — the four-point box tree for k = 4** (the proof of the small-list lemma by codes of four points,
+at (d,k) = (5,4), (6,4), (7,4), by the box inequality for 𝔐(·,2); the records here are an independent
+second check of the item). <!-- TODO(references): the paper's lemma and
+remark numbers for the small-list lemma, the box inequality and its remark, and the section describing the
+four-point box trees. --> The statement checked: for d = 5, 6, 7, every 4-tuple of S^{d−1} whose six angles
+lie in [a₀, b₀]⁶ (a₀ = 203431605571274·2⁻⁴⁸, b₀ = 884279719003556·2⁻⁴⁸) has 𝔐(E,2) ≥ 2⁻⁴⁸. The published
+tree (the unit files `lean/cert-gen-k4/work/units/U*.json` of the certificate data repository at the
+commit `CERTS.lock` pins) is walked from its root: every split, every symmetric leaf and every empty-box
+witness is checked, and at every discharged leaf the corner tuple is checked and a lower bound of
+𝔐(F,2), minus upper bounds of the integrals of q̂_d, is certified at each d.
+- Programs: `s1112py_core.py` (the evaluator: 𝔐 and the layer functionals reduced to S³, Stieltjes
+  brackets against non-decreasing cap-intersection areas on S² by Gauss–Bonnet), `s1112py_weights.py`
+  (the cell weights, by rigorous `acb.integral`), `s1112py_s11.py` (walk and leaves), `s1112py_collect.py`
+  (the record), `s1112py_mc.py` (a Monte Carlo comparison, not a certificate), `s1112py_run_s11.sh`.
+- Records: `s1112py_records/S11_record_v2.txt` (coverage counts, gates, minimum margins, cross-checks with
+  the generator's numbers, verdict) and `S11_mc_ruler.txt`.
+- Commands, in `files/` (the certificate data placed by `scripts/fetch_certs.sh --inputs`, which writes
+  `certs/` at the top of the repository):
+
+      python3 -u s1112py_weights.py --nmax 4096 --out .
+      python3 -u s1112py_s11.py walk --units ../../certs/lean/cert-gen-k4/work/units --out s11_leaves.json
+      bash s1112py_run_s11.sh s11_leaves.json weights_psi_N4096.json s11_out 300 P
+      python3 -u s1112py_collect.py --leaves s11_leaves.json --shards s11_out --walk-record s11_leaves.json --out s1112py_records/S11_record_v2.txt
+
+  where P is a process count. Full cost about 4 core-hours.
+
+**S.12 — the four-point box tree for (d,k) = (5,5)** (the proof of the small-list lemma by codes of four
+points, at (5,5), by the five-from-four corollary: 𝔑 ≥ 2⁻⁴⁸ on every 4-code at separation γ₀ in S⁴
+gives 𝔐(Q) ≥ (5/4)·2⁻⁴⁸; the records here are an independent second check of the item). <!-- TODO(references): the numbers of the five-from-four corollary, the layer-box lemma,
+the three-point region lemma, the volumes-of-parts lemma and the tau-floor lemma. --> The tree (unit files
+`lean/cert-gen-p55/work/units/U*.json`) is read from the data repository at the pinned commit with
+`git cat-file`, without unpacking. Point-value leaves: a lower bound of 𝔑 at the corner tuple, minus the
+integrals of max(0, −c) for the published 22-step function c. Region leaves: lower bounds of Ξ at the four
+triple corners, rate lower bounds from the volumes-of-parts lemma on partitions chosen here, and upper bounds
+of λ. The step function's hypothesis (c ≤ R^𝔑 for every 4-tuple with all angles at least
+arccos(3/4 + 2⁻²²)) is checked on the published parameter cover of each step (`table/out/P55Tab/C<n>D.lean`),
+which is re-walked, with the tau-floor computed here and every leaf bounded by the volumes computed here.
+- Programs: `s1112py_core.py`, `s1112py_weights.py` and `s1112py_wk.py` (weights), `s1112py_s12.py` (walk and
+  point values), `s1112py_rl.py` (region leaves), `s1112py_tab.py` (the step function's hypothesis),
+  `s1112py_split12.py` (prepares the shard inputs), `s1112py_collect12.py` (the record),
+  `s1112py_run_s12.sh`; comparisons that are not certificates: `s1112py_mc12.py`, `s1112py_lamref.py`,
+  `s1112py_rateref.py`, `s1112py_rate4ref.py`, `s1112py_rate4corner.py`.
+- Records: `s1112py_records/S12_record_v2.txt` (coverage, point-value, region and table verdicts, minimum
+  margins, cross-checks), `S12_rulers.txt` and `S12_table_rulers.txt` (the comparisons).
+- Commands, in `files/` (`CERTS` = the bare data repository `certs.git` that `scripts/fetch_certs.sh` makes):
+
+      python3 -u s1112py_wk.py --nmax 4096 --psi weights_psi_N4096.json --out .
+      python3 -u s1112py_s12.py walk --repo CERTS --out s12_leaves.json
+      python3 -u s1112py_split12.py --walk s12_leaves.json --pv-out s12_pv_in --rl-out s12_rl_in
+      bash s1112py_run_s12.sh pv s12_pv_in 203857 500 weights_psi_N4096.json wk_N4096.json s12_pv_out P
+      bash s1112py_run_s12.sh rl s12_rl_in 43335 500 weights_psi_N4096.json wk_N4096.json s12_rl_out P
+      mkdir -p s12_tab_out; python3 -u s1112py_tab.py --repo CERTS --out s12_tab_out/tab.jsonl
+      python3 -u s1112py_collect12.py --walk s12_leaves.json --pv s12_pv_out --rl s12_rl_out --tab s12_tab_out/tab.jsonl --out s1112py_records/S12_record_v2.txt
+
+  Full cost about 35 core-hours (point values about 23, region leaves about 8, the walk and the step
+  function under 1).
+
+The shard outputs from which the two records were collected (per-leaf lines, about 60 MB) are not stored here.
+The records' first lines name the development paths of the programs (`chain/s1112py/…`); here the programs
+are in `files/`.
 
 ## Exclusions
 

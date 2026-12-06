@@ -1,0 +1,21 @@
+# S.11 Monte Carlo ruler (rule 7, a different KIND: direct sampling on S^{d-1}; NOT a certificate)
+
+STATUS: GENERATED-ARTIFACT (regenerate: python3 -u chain/s1112py/s1112py_mc.py --leaves <s11 leaf list> --shard <s11 shard 020100> --k 5 --n 3000000)
+program: chain/s1112py/s1112py_mc.py sha256-16 7a5e4932601eb603 ; enclosures from the S.11 run of source_hash 3a9eeb2ae522b5b6 (shard 20100-20399, which holds the d=5 minimum-margin leaf #20270)
+
+held: n=3000000 samples per (leaf, d), seed 20261206, float64
+leaf #20100 d=5  MC 0.35299 +- 0.00072   certified [0.35022, 0.35553]   outside by 0.00 SE
+leaf #20100 d=6  MC 0.45389 +- 0.00094   certified [0.45047, 0.45645]   outside by 0.00 SE
+leaf #20100 d=7  MC 0.53861 +- 0.00118   certified [0.53558, 0.54213]   outside by 0.00 SE
+leaf #20160 d=5  MC 0.41172 +- 0.00074   certified [0.40873, 0.41434]   outside by 0.00 SE
+leaf #20160 d=6  MC 0.51799 +- 0.00096   certified [0.51469, 0.52091]   outside by 0.00 SE
+leaf #20160 d=7  MC 0.60549 +- 0.00121   certified [0.60386, 0.61060]   outside by 0.00 SE
+leaf #20220 d=5  MC 0.35830 +- 0.00072   certified [0.35457, 0.36052]   outside by 0.00 SE
+leaf #20220 d=6  MC 0.46860 +- 0.00095   certified [0.46371, 0.47044]   outside by 0.00 SE
+leaf #20220 d=7  MC 0.55895 +- 0.00119   certified [0.55641, 0.56371]   outside by 0.00 SE
+leaf #20280 d=5  MC 0.39529 +- 0.00074   certified [0.39223, 0.39841]   outside by 0.00 SE
+leaf #20280 d=6  MC 0.50627 +- 0.00097   certified [0.50333, 0.51012]   outside by 0.00 SE
+leaf #20280 d=7  MC 0.59873 +- 0.00122   certified [0.59657, 0.60380]   outside by 0.00 SE
+leaf #20340 d=5  MC 0.34196 +- 0.00072   certified [0.33826, 0.34405]   outside by 0.00 SE
+leaf #20340 d=6  MC 0.44871 +- 0.00094   certified [0.44568, 0.45225]   outside by 0.00 SE
+leaf #20340 d=7  MC 0.53831 +- 0.00118   certified [0.53712, 0.54426]   outside by 0.00 SE

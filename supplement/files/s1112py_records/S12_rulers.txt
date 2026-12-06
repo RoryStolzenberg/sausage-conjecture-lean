@@ -1,0 +1,121 @@
+# S.12 rulers of a different KIND (rule 7; NOT certificates): Monte Carlo of N, Xi, lambda on S^4; lambda by the paper's own quadrature formula; Xi rates at points
+
+STATUS: GENERATED-ARTIFACT (regenerate: chain/s1112py/s1112py_mc12.py, s1112py_lamref.py, s1112py_rateref.py on shards pv_000000 and rl_000500)
+programs: s1112py_mc12.py sha256-16 4788e4d80f3f6113; s1112py_lamref.py f2504fd7a917ff5c (+ s1112py_rl.py ba65bd0af2f4259e for lam_upper); s1112py_rateref.py c7359343878507d1
+
+## Monte Carlo (n = 2e6 per quantity)
+held: n=2000000 samples per quantity, seed 20261206, float64, d=5
+N   P-leaf #0  MC 0.09278 +- 0.00069  certified [0.09093, 0.09736]  outside by 0.00 SE
+N   P-leaf #125  MC 0.12302 +- 0.00070  certified [0.11929, 0.12675]  outside by 0.00 SE
+N   P-leaf #250  MC 0.13191 +- 0.00072  certified [0.12943, 0.13704]  outside by 0.00 SE
+N   P-leaf #375  MC 0.15587 +- 0.00075  certified [0.15154, 0.15968]  outside by 0.00 SE
+Xi  R-leaf #500 triple 0  MC 0.27819 +- 0.00030  certified [0.27548, 0.28051]  outside by 0.00 SE
+Xi  R-leaf #500 triple 1  MC 0.21011 +- 0.00037  certified [0.20747, 0.21264]  outside by 0.00 SE
+lam R-leaf #500  MC sum 1.68421  certified upper 1.68474  (MC <= upper expected)
+Xi  R-leaf #625 triple 0  MC 0.27448 +- 0.00030  certified [0.27172, 0.27681]  outside by 0.00 SE
+Xi  R-leaf #625 triple 1  MC 0.19039 +- 0.00037  certified [0.18827, 0.19332]  outside by 0.00 SE
+lam R-leaf #625  MC sum 1.66388  certified upper 1.66219  (MC <= upper expected)
+Xi  R-leaf #750 triple 0  MC 0.27943 +- 0.00029  certified [0.27735, 0.28233]  outside by 0.00 SE
+Xi  R-leaf #750 triple 1  MC 0.19923 +- 0.00037  certified [0.19654, 0.20171]  outside by 0.00 SE
+lam R-leaf #750  MC sum 1.66247  certified upper 1.66219  (MC <= upper expected)
+Xi  R-leaf #875 triple 0  MC 0.27844 +- 0.00029  certified [0.27585, 0.28083]  outside by 0.00 SE
+Xi  R-leaf #875 triple 1  MC 0.19119 +- 0.00037  certified [0.18837, 0.19341]  outside by 0.00 SE
+lam R-leaf #875  MC sum 1.65700  certified upper 1.65657  (MC <= upper expected)
+
+## lambda: certified upper bound vs quadrature of the paper's formula
+held: mpmath dps 20; leaves 625,750,875
+R-leaf #625 pair 0 gamma 1.025092  lambda(quad) 0.31439484  my upper 0.31444972  shipped u 0.31500000  my upper - quad 5.49e-05
+R-leaf #625 pair 1 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #625 pair 2 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #625 pair 3 gamma 1.554217  lambda(quad) 0.23579613  my upper 0.23586808  shipped u 0.23592593  my upper - quad 7.20e-05
+R-leaf #625 pair 4 gamma 1.440833  lambda(quad) 0.25263871  my upper 0.25270751  shipped u 0.25277778  my upper - quad 6.88e-05
+R-leaf #625 pair 5 gamma 1.894369  lambda(quad) 0.18526839  my upper 0.18534828  shipped u 0.18537037  my upper - quad 7.99e-05
+R-leaf #750 pair 0 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #750 pair 1 gamma 1.025092  lambda(quad) 0.31439484  my upper 0.31444972  shipped u 0.31500000  my upper - quad 5.49e-05
+R-leaf #750 pair 2 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #750 pair 3 gamma 1.516422  lambda(quad) 0.24141032  my upper 0.24148125  shipped u 0.24175926  my upper - quad 7.09e-05
+R-leaf #750 pair 4 gamma 1.554217  lambda(quad) 0.23579613  my upper 0.23586808  shipped u 0.23592593  my upper - quad 7.20e-05
+R-leaf #750 pair 5 gamma 1.818779  lambda(quad) 0.19649677  my upper 0.19657510  shipped u 0.19703704  my upper - quad 7.83e-05
+R-leaf #875 pair 0 gamma 1.025092  lambda(quad) 0.31439484  my upper 0.31444972  shipped u 0.31500000  my upper - quad 5.49e-05
+R-leaf #875 pair 1 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #875 pair 2 gamma 0.873913  lambda(quad) 0.33685821  my upper 0.33690708  shipped u 0.33704547  my upper - quad 4.89e-05
+R-leaf #875 pair 3 gamma 1.592011  lambda(quad) 0.23018194  my upper 0.23025488  shipped u 0.23074074  my upper - quad 7.29e-05
+R-leaf #875 pair 4 gamma 1.478627  lambda(quad) 0.24702452  my upper 0.24709439  shipped u 0.24759259  my upper - quad 6.99e-05
+R-leaf #875 pair 5 gamma 1.856574  lambda(quad) 0.19088258  my upper 0.19096170  shipped u 0.19120370  my upper - quad 7.91e-05
+least (my upper - quadrature value): 4.887e-05  (must be >= 0 up to quadrature error)
+
+## Xi rates at two points of each box (corner, far corner) vs my certified bound and the shipped r
+held: mpmath dps 18; leaves every 166-th of the shard
+R-leaf #500 triple 0 pair 0 corner R=0.052990  mine 0.038572  shipped 0.027424
+R-leaf #500 triple 0 pair 0 far    R=0.048767  mine 0.038572  shipped 0.027424
+R-leaf #500 triple 0 pair 1 corner R=0.020024  mine 0.007281  shipped 0.000226
+R-leaf #500 triple 0 pair 1 far    R=0.015191  mine 0.007281  shipped 0.000226
+R-leaf #500 triple 0 pair 2 corner R=-0.017047  mine -0.027136  shipped -0.030639
+R-leaf #500 triple 0 pair 2 far    R=-0.019026  mine -0.027136  shipped -0.030639
+R-leaf #500 triple 1 pair 0 corner R=0.088850  mine 0.035647  shipped 0.030050
+R-leaf #500 triple 1 pair 0 far    R=0.075961  mine 0.035647  shipped 0.030050
+R-leaf #500 triple 1 pair 1 corner R=0.090130  mine 0.051298  shipped 0.044912
+R-leaf #500 triple 1 pair 1 far    R=0.082402  mine 0.051298  shipped 0.044912
+R-leaf #500 triple 1 pair 2 corner R=-0.089085  mine -0.108098  shipped -0.103535
+R-leaf #500 triple 1 pair 2 far    R=-0.068147  mine -0.108098  shipped -0.103535
+R-leaf #500 triple 2 pair 0 corner R=0.094435  mine 0.023823  shipped 0.027866
+R-leaf #500 triple 2 pair 0 far    R=0.074976  mine 0.023823  shipped 0.027866
+R-leaf #500 triple 2 pair 1 corner R=0.094688  mine 0.033159  shipped 0.030102
+R-leaf #500 triple 2 pair 1 far    R=0.072653  mine 0.033159  shipped 0.030102
+R-leaf #500 triple 2 pair 2 corner R=-0.117823  mine -0.145978  shipped -0.139212
+R-leaf #500 triple 2 pair 2 far    R=-0.080448  mine -0.145978  shipped -0.139212
+R-leaf #500 triple 3 pair 0 corner R=0.052855  mine -0.010438  shipped 0.001769
+R-leaf #500 triple 3 pair 0 far    R=0.052681  mine -0.010438  shipped 0.001769
+R-leaf #500 triple 3 pair 1 corner R=0.048168  mine -0.023618  shipped -0.017212
+R-leaf #500 triple 3 pair 1 far    R=0.039299  mine -0.023618  shipped -0.017212
+R-leaf #500 triple 3 pair 2 corner R=-0.066751  mine -0.101680  shipped -0.096635
+R-leaf #500 triple 3 pair 2 far    R=-0.031728  mine -0.101680  shipped -0.096635
+R-leaf #666 triple 0 pair 0 corner R=0.038443  mine 0.024491  shipped 0.014941
+R-leaf #666 triple 0 pair 0 far    R=0.032944  mine 0.024491  shipped 0.014941
+R-leaf #666 triple 0 pair 1 corner R=0.029753  mine 0.016402  shipped 0.008288
+R-leaf #666 triple 0 pair 1 far    R=0.024246  mine 0.016402  shipped 0.008288
+R-leaf #666 triple 0 pair 2 corner R=-0.015843  mine -0.025724  shipped -0.029416
+R-leaf #666 triple 0 pair 2 far    R=-0.017911  mine -0.025724  shipped -0.029416
+R-leaf #666 triple 1 pair 0 corner R=0.097656  mine 0.035836  shipped 0.035675
+R-leaf #666 triple 1 pair 0 far    R=0.082402  mine 0.035836  shipped 0.035675
+R-leaf #666 triple 1 pair 1 corner R=0.096056  mine 0.030530  shipped 0.028400
+R-leaf #666 triple 1 pair 1 far    R=0.075961  mine 0.030530  shipped 0.028400
+R-leaf #666 triple 1 pair 2 corner R=-0.099807  mine -0.119782  shipped -0.114963
+R-leaf #666 triple 1 pair 2 far    R=-0.068147  mine -0.119782  shipped -0.114963
+R-leaf #666 triple 2 pair 0 corner R=0.074365  mine 0.006869  shipped 0.016391
+R-leaf #666 triple 2 pair 0 far    R=0.064790  mine 0.006869  shipped 0.016391
+R-leaf #666 triple 2 pair 1 corner R=0.072215  mine -0.003280  shipped 0.000824
+R-leaf #666 triple 2 pair 1 far    R=0.053962  mine -0.003280  shipped 0.000824
+R-leaf #666 triple 2 pair 2 corner R=-0.093451  mine -0.121009  shipped -0.116789
+R-leaf #666 triple 2 pair 2 far    R=-0.053087  mine -0.121009  shipped -0.116789
+R-leaf #666 triple 3 pair 0 corner R=0.090781  mine 0.001352  shipped 0.013190
+R-leaf #666 triple 3 pair 0 far    R=0.063817  mine 0.001352  shipped 0.013190
+R-leaf #666 triple 3 pair 1 corner R=0.091399  mine -0.001060  shipped 0.006972
+R-leaf #666 triple 3 pair 1 far    R=0.060856  mine -0.001060  shipped 0.006972
+R-leaf #666 triple 3 pair 2 corner R=-0.123094  mine -0.159464  shipped -0.148552
+R-leaf #666 triple 3 pair 2 far    R=-0.067850  mine -0.159464  shipped -0.148552
+R-leaf #832 triple 0 pair 0 corner R=0.045029  mine 0.030585  shipped 0.020369
+R-leaf #832 triple 0 pair 0 far    R=0.040104  mine 0.030585  shipped 0.020369
+R-leaf #832 triple 0 pair 1 corner R=0.045029  mine 0.030585  shipped 0.020369
+R-leaf #832 triple 0 pair 1 far    R=0.040104  mine 0.030585  shipped 0.020369
+R-leaf #832 triple 0 pair 2 corner R=-0.024462  mine -0.034363  shipped -0.037062
+R-leaf #832 triple 0 pair 2 far    R=-0.025860  mine -0.034363  shipped -0.037062
+R-leaf #832 triple 1 pair 0 corner R=0.115221  mine 0.012132  shipped 0.036066
+R-leaf #832 triple 1 pair 0 far    R=0.092685  mine 0.012132  shipped 0.036066
+R-leaf #832 triple 1 pair 1 corner R=0.115221  mine 0.012132  shipped 0.036066
+R-leaf #832 triple 1 pair 1 far    R=0.092685  mine 0.012132  shipped 0.036066
+R-leaf #832 triple 1 pair 2 corner R=-0.123204  mine -0.146331  shipped -0.129383
+R-leaf #832 triple 1 pair 2 far    R=-0.087017  mine -0.146331  shipped -0.129383
+R-leaf #832 triple 2 pair 0 corner R=0.049079  mine -0.012256  shipped -0.008325
+R-leaf #832 triple 2 pair 0 far    R=0.046529  mine -0.012256  shipped -0.008325
+R-leaf #832 triple 2 pair 1 corner R=0.052890  mine -0.003591  shipped 0.002145
+R-leaf #832 triple 2 pair 1 far    R=0.055210  mine -0.003591  shipped 0.002145
+R-leaf #832 triple 2 pair 2 corner R=-0.052333  mine -0.078504  shipped -0.076690
+R-leaf #832 triple 2 pair 2 far    R=-0.024119  mine -0.078504  shipped -0.076690
+R-leaf #832 triple 3 pair 0 corner R=0.049079  mine -0.012256  shipped -0.008325
+R-leaf #832 triple 3 pair 0 far    R=0.046529  mine -0.012256  shipped -0.008325
+R-leaf #832 triple 3 pair 1 corner R=0.052890  mine -0.003591  shipped 0.002145
+R-leaf #832 triple 3 pair 1 far    R=0.055210  mine -0.003591  shipped 0.002145
+R-leaf #832 triple 3 pair 2 corner R=-0.052333  mine -0.078504  shipped -0.076690
+R-leaf #832 triple 3 pair 2 far    R=-0.024119  mine -0.078504  shipped -0.076690
+least R(point) - my certified bound: 7.813e-03 ; least R(point) - shipped r: 6.179e-03  (both must be >= 0)

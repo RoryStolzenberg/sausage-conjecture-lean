@@ -1,5 +1,7 @@
 # One row per engine tie: the content hash the records print, the files the engine hashes (in its
 # order, relative to files/), and the records (globs relative to files/) that must print it.
+# A files list that begins with "named:" (items S.11, S.12) is hashed as those programs hash themselves:
+# the files sorted by name, and for each its name, a NUL byte and its bytes.
 item	hash	files	records
 S.1	0e73f290a1bd53f2	trkcert_cert.py	trkcert_bnb.txt trkcert_bnb_[0-7].txt trkcert_stage[12].txt
 S.2	93fafbe3a39bceaa	wrest_pair_eval.py small2_pair_corner.py	wrest_pair_eval.txt
@@ -85,3 +87,18 @@ S.8	e38d5205c249f619	versions/7eb1a3504/pointfix3_pltree.py smalldesign1_ds.py s
 S.9	33d44f1dea11b320	versions/34601d9da/gen5_census.py versions/34601d9da/gen5_slice.py versions/34601d9da/gen5h1_simplex.py versions/34601d9da/uni5_engine.py	gen5_out/logs/W_m6_c1-1-4.txt gen5_out/logs/W_m6_c1-4-1.txt gen5_out/logs/W_m7_c3-2-2.txt gen5_out/logs/W_m8_c5-0-3.txt gen5_out/logs/test_W_m7_c5-0-2.txt
 S.9	a402602d1c25293a	versions/361087647/gen5_census.py versions/361087647/gen5_slice.py versions/361087647/gen5h1_simplex.py versions/361087647/uni5_engine.py	gen5_out/logs/B3a_m6_c1-1-4.txt gen5_out/logs/B3a_m7_c1-1-5.txt gen5_out/logs/W_m6_c1-0-5.txt gen5_out/logs/W_m6_c1-1-4_v3.txt gen5_out/logs/W_m7_c1-3-3.txt gen5_out/logs/test2_W_m7_c5-0-2.txt
 S.9	db4b80cff565bc02	versions/66101631f/uni5_engine.py	census/gen5h2_emit.py gen5_out/rows/R_B3a_m6_c1-0-5_J600_s1.json gen5_out/rows/R_B3a_m6_c1-1-4_J600_s1.json gen5_out/rows/R_B3a_m6_c1-2-3_J600_s1.json gen5_out/rows/R_B3a_m6_c2-0-4_J600_s1.json gen5_out/rows/R_B3a_m6_c2-1-3_J600_s1.json gen5_out/rows/R_B3a_m6_c2-2-2_J600_s1.json gen5_out/rows/R_B3a_m6_c3-0-3_J600_s1.json gen5_out/rows/R_B3a_m6_c3-1-2_J600_s1.json gen5_out/rows/R_B3a_m6_c4-0-2_J600_s1.json gen5_out/rows/R_B3a_m7_c1-1-5_J600_s1.json gen5_out/rows/R_B3a_m7_c2-0-5_J600_s1.json gen5_out/rows/R_B3a_m7_c2-1-4_J600_s1.json gen5_out/rows/R_B3a_m7_c3-0-4_J1200_s1.json gen5_out/rows/R_W_m6_c1-0-5_J1200_s1.json gen5_out/rows/R_W_m6_c1-1-4_J4800_s2.json gen5_out/rows/R_W_m6_c1-2-3_J2400_s1.json gen5_out/rows/R_W_m6_c1-3-2_J600_s1.json gen5_out/rows/R_W_m6_c1-4-1_J600_s1.json gen5_out/rows/R_W_m6_c2-0-4_J2400_s1.json gen5_out/rows/R_W_m6_c2-1-3_J2400_s1.json gen5_out/rows/R_W_m6_c2-2-2_J1200_s1.json gen5_out/rows/R_W_m6_c2-3-1_J600_s1.json gen5_out/rows/R_W_m6_c3-0-3_J1200_s1.json gen5_out/rows/R_W_m6_c3-1-2_J600_s1.json gen5_out/rows/R_W_m6_c3-2-1_J600_s1.json gen5_out/rows/R_W_m6_c4-0-2_J600_s1.json gen5_out/rows/R_W_m6_c4-1-1_J600_s1.json gen5_out/rows/R_W_m6_c5-0-1_J600_s1.json gen5_out/rows/R_W_m7_c1-1-5_J9600_s4_15-60s1.json gen5_out/rows/R_W_m7_c1-2-4_J2400_s1.json gen5_out/rows/R_W_m7_c1-3-3_J1200_s1.json gen5_out/rows/R_W_m7_c2-0-5_J2400_s1.json gen5_out/rows/R_W_m7_c2-1-4_J2400_s1.json gen5_out/rows/R_W_m7_c2-2-3_J1200_s1.json gen5_out/rows/R_W_m7_c2-3-2_J600_s1.json gen5_out/rows/R_W_m7_c3-0-4_J2400_s1.json gen5_out/rows/R_W_m7_c3-1-3_J1200_s1.json gen5_out/rows/R_W_m7_c3-2-2_J600_s1.json gen5_out/rows/R_W_m7_c4-0-3_J600_s1.json gen5_out/rows/R_W_m7_c4-1-2_J600_s1.json gen5_out/rows/R_W_m7_c5-0-2_J600_s1.json gen5_out/rows/R_W_m8_c1-1-6_J4800_s2.json gen5_out/rows/R_W_m8_c1-2-5_J2400_s1.json gen5_out/rows/R_W_m8_c1-3-4_J1200_s1.json gen5_out/rows/R_W_m8_c2-0-6_J2400_s1.json gen5_out/rows/R_W_m8_c2-1-5_J2400_s1.json gen5_out/rows/R_W_m8_c2-2-4_J1200_s1.json gen5_out/rows/R_W_m8_c2-3-3_J600_s1.json gen5_out/rows/R_W_m8_c3-0-5_J2400_s1.json gen5_out/rows/R_W_m8_c3-1-4_J1200_s1.json gen5_out/rows/R_W_m8_c3-2-3_J600_s1.json gen5_out/rows/R_W_m8_c4-0-4_J600_s1.json gen5_out/rows/R_W_m8_c4-1-3_J600_s1.json gen5_out/rows/R_W_m8_c5-0-3_J600_s1.json gen5_out/rows/R_W_m9_c2-1-6_J4800_s2.json gen5_out/rows/R_W_m9_c2-2-5_J1200_s1.json gen5_out/rows/R_W_m9_c3-0-6_J2400_s1.json gen5_out/rows/R_W_m9_c3-1-5_J1200_s1.json gen5_out/rows/R_W_m9_c4-0-5_J1200_s1.json
+S.11	3a9eeb2ae522b5b6	named: s1112py_s11.py s1112py_core.py s1112py_weights.py	s1112py_records/S11_record_v2.txt
+S.11	30a356374f426b4e	named: s1112py_weights.py s1112py_core.py	s1112py_records/S11_record_v2.txt
+S.11	bafd7ac89e97e85a	s1112py_collect.py	s1112py_records/S11_record_v2.txt
+S.11	7a5e4932601eb603	s1112py_mc.py	s1112py_records/S11_mc_ruler.txt
+S.12	7ad322286d78e5fb	named: s1112py_s12.py s1112py_core.py s1112py_weights.py s1112py_wk.py	s1112py_records/S12_record_v2.txt
+S.12	f1dcf31af2e85de3	named: s1112py_wk.py s1112py_core.py s1112py_weights.py	s1112py_records/S12_record_v2.txt
+S.12	30a356374f426b4e	named: s1112py_weights.py s1112py_core.py	s1112py_records/S12_record_v2.txt
+S.12	ba65bd0af2f4259e	named: s1112py_rl.py s1112py_core.py s1112py_weights.py s1112py_wk.py	s1112py_records/S12_record_v2.txt s1112py_records/S12_rulers.txt
+S.12	517d8adc998973c9	named: s1112py_tab.py s1112py_core.py	s1112py_records/S12_record_v2.txt s1112py_records/S12_table_rulers.txt
+S.12	cba5a475ee84398d	s1112py_collect12.py	s1112py_records/S12_record_v2.txt
+S.12	4788e4d80f3f6113	s1112py_mc12.py	s1112py_records/S12_rulers.txt
+S.12	f2504fd7a917ff5c	s1112py_lamref.py	s1112py_records/S12_rulers.txt
+S.12	c7359343878507d1	s1112py_rateref.py	s1112py_records/S12_rulers.txt
+S.12	795ed0e0218fba55	s1112py_rate4ref.py	s1112py_records/S12_table_rulers.txt
+S.12	0b0e50bb03953677	s1112py_rate4corner.py	s1112py_records/S12_table_rulers.txt

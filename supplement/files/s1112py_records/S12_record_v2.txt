@@ -1,0 +1,28 @@
+# S.12 record -- independent interval-arithmetic check (lane s1112py)
+
+STATUS: GENERATED-ARTIFACT (regenerate with chain/s1112py/s1112py_run_s12.sh, s1112py_tab.py and s1112py_collect12.py; do not edit)
+programs: s1112py_s12.py (walk + point values) source_hash 7ad322286d78e5fb; s1112py_rl.py (region boxes) source_hash ba65bd0af2f4259e; s1112py_tab.py (table hypothesis) source_hash 517d8adc998973c9
+written by: s1112py_collect12.py sha256-16 cba5a475ee84398d (this collector)
+weights: psi 30a356374f426b4e, kernels f1dcf31af2e85de3 (s1112py_weights.py, s1112py_wk.py)
+input: sausage-conjecture-certs commit 33ead0dd9: lean/cert-gen-p55/work/units/U*.json (54961 units, streamed), lean/cert-gen-p55/table/out/P55Tab/C<n>.lean, C<n>D.lean (22 steps)
+
+statement: d = 5; for every 4-code E' of S^4 at separation gamma_0 (angles in [a0, b0]^6), N(E') >= 2^-48 (paper ssec:four-point, item S.12; cor:five-from-four then gives Mfun(Q) >= (5/4) 2^-48 for admissible Q in R^5 with five vectors).  Leaves: SYMM, EMPTY, point-value (lem:layer-box (a) with the 22-step c, whose hypothesis is checked separately on the shipped parameter cover), region (lem:region3 with lem:layer-box (b) and lambda).
+held: walk/pv: d=5; prec=96 bits; theta grid theta_s=3/10 uniform to pi/2, levels (256, 1024, 4096) of a 4096-cell master grid; floor 2^-48; kernel 1 N from the certified psi sign pattern, kernels 2-3 N from the psi+/psi- split; first cell [0, theta_s] N from the psi- weight; c table read from table/out/P55Tab/C<n>.lean at the pin
+held: region: d=5; prec=96; effort levels (Xi cells, rate x-cells per segment of 4, cosine sub-box split) [(256, 32, 1), (1024, 64, 2), (4096, 128, 4)], the first that passes is reported; lambda on the 4096 grid; floor 2^-48
+held: table: d=5; prec=96; 48 x-cells per segment of [0,pi/2] (4 segments); tau-floor on 256 pieces of each step's cosine range; the SHIPPED parameter cover (C<n>D.lean tree and leaves) re-walked and re-bounded; v2 nudge 2^-40*4^k
+
+coverage (re-derived from the tree code): {'split': 645690, 'symm': 127288, 'empty': 271211, 'P': 203857, 'R': 43335, 'units': 54961}
+coverage plant (delete leaf #155885): detected: WALK FAIL: box [245984612660791, 203431605571274, 373643633929344, 4587496481083
+point-value leaves: 203857 of 203857 evaluated; missing 0; failed 0; shards not DONE 0; orientation gates 408 run, 408 refused; grid levels {256: 203857}
+  min certified margin (N lower - step charge - 2^-48): 0.02173030892 at P-leaf #2038 unit 52119 id 6497 box [245984612660791, 203431605571274, 203431605571274, 203431605571274, 458749648108379, 203431605571274, 288537619750309, 245984612660791, 245984612660791, 245984612660791, 464068773994568, 245984612660791]
+region leaves: 43335 of 43335 evaluated; missing 0; failed 0; shards not DONE 0; orientation gates 87 run, 87 refused; effort levels used {'[256, 32, 1]': 42783, '[1024, 64, 2]': 552}
+  min certified margin (sum Xi lower - rate charges - lambda/2 - 2^-48): 4.600303849e-6 at R-leaf #27403 unit 13549 id 662618 box [203431605571274, 288537619750309, 416196641018861, 586408669376932, 416196641018861, 671514683555967, 288537619750309, 373643633929344, 458749648108379, 628961676466450, 458749648108379, 714067690645485]
+table hypothesis: steps 22 of 22 ok; domain {'start_le_gamma_min': True, 'end_ge_pi': True}; gate [('v + 1/8 at step 0', True)]; boxes 3952; my tau floor >= shipped floor on every floored step; least (rate lower bound - v) per step: ['0.0033479985', '0.0037967995', '0.0036464648', '0.0033433078', '0.0043425482', '0.0031233900', '0.0024928801', '0.0018558563', '0.0022383006', '0.0028668667', '0.0027396742', '0.0017527465', '0.0012150703', '0.0011184800', '0.00076410379', '0.00052167974', '0.00035586895', '0.00028132301', '0.00020894916', '0.00014203474', '9.4965228e-5', '4.9987420e-5']
+
+cross-checks vs the generator's recorded numbers (rule 7; not used by the verdict):
+  (p1) Lean lower end of N <= my upper end: violations 0
+  (p2) largest |Lean step charge - my step charge|: 5.177e-13
+  (r1) Lean Xi lower ends <= my Xi upper ends: violations 0
+  (r2) largest |Lean sum of lambda upper bounds - mine|: 0.0031130
+
+VERDICT: PASS -- every leaf certified, the table hypothesis certified, coverage complete

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fast check of the Supplement, items S.1-S.10. Standard library only.
+"""Fast check of the Supplement, items S.1-S.12. Standard library only.
 
     python3 check.py                 every item
     python3 check.py S.6 S.8         some items
@@ -14,7 +14,8 @@ For each item three checks are made.
          digits in every record. The check recomputes that value from the files in files/, in the order the
          program hashes them, requires it to equal the value in TIES.tsv, and requires every record of the
          row to print it. With the files check, this shows that each record is the listed file and prints the
-         source hash of the listed program.
+         source hash of the listed program. A row whose files list begins with "named:" (S.11, S.12) is hashed
+         as those programs hash themselves: the files sorted by name, each as its name, a NUL byte, its bytes.
   cover  Every record of the item is covered by a row of TIES.tsv, or is listed in UNTIED.tsv with a reason.
 
 Each comparison is first run against a deliberately wrong value and the check stops unless the wrong value is
@@ -28,7 +29,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = os.path.join(HERE, "files")
-ITEMS = ["S.%d" % i for i in range(1, 11)]
+ITEMS = ["S.%d" % i for i in range(1, 13)]
 
 
 def table(name):
@@ -57,6 +58,25 @@ def concat16(paths):
         with open(full, "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:16]
+
+
+def named16(paths):
+    """The S.11/S.12 programs' own source hash: files sorted by name; each contributes name, NUL, bytes."""
+    h = hashlib.sha256()
+    for p in sorted(paths, key=lambda q: os.path.basename(q)):
+        full = os.path.join(FILES, p)
+        if not os.path.isfile(full):
+            return None
+        with open(full, "rb") as f:
+            h.update(os.path.basename(p).encode() + b"\0" + f.read())
+    return h.hexdigest()[:16]
+
+
+def tie_hash(files):
+    """(files, hash) of a TIES files list: the "named:" scheme or plain concatenation."""
+    if files and files[0] == "named:":
+        return files[1:], named16(files[1:])
+    return files, concat16(files)
 
 
 def wrong(x):
@@ -119,8 +139,8 @@ def check_ties(item, ties, manifest, tree_only):
     good = nbad = 0
     unchecked = 0
     for t in ties:
-        files, want = t["files"].split(), t["hash"]
-        got = concat16(files)
+        files, got = tie_hash(t["files"].split())
+        want = t["hash"]
         if got is None or same(got, wrong(want)):
             print("%s ties: STOP at %s, a file is absent or the planted wrong hash was not rejected" % (item, files[0]))
             return False
@@ -171,7 +191,7 @@ def main(argv):
     items = [a for a in argv if not a.startswith("--")] or ITEMS
     for a in items:
         if a not in ITEMS:
-            sys.exit("unknown item %s (expected S.1 ... S.10)" % a)
+            sys.exit("unknown item %s (expected S.1 ... S.12)" % a)
     manifest, ties = table("MANIFEST.tsv"), table("TIES.tsv")
     print("tested: the SHA-256 of each file EQUALS its MANIFEST.tsv value; the hash of each program's source "
           "EQUALS the value its records print")

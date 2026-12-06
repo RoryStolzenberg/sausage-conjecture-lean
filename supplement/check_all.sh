@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fast check of S.1-S.10 (checksums and source hashes, about 10 s), then, with --rerun, every re-run unit
+# Fast check of S.1-S.12 (checksums and source hashes, about 10 s), then, with --rerun, every re-run unit
 # (about 1.7 core-hours). Exit status non-zero if anything fails.
 set -u
 cd "$(dirname "$0")"

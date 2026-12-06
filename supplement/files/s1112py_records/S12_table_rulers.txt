@@ -1,0 +1,319 @@
+# S.12 table-hypothesis rulers of a different KIND (rule 7; NOT certificates): R^N at points, volumes by slicing + mpmath quadrature
+
+STATUS: GENERATED-ARTIFACT (regenerate: chain/s1112py/s1112py_rate4ref.py --step n [--spread 2.4], s1112py_rate4corner.py --step n, n = 0..21)
+programs: s1112py_rate4ref.py sha256-16 795ed0e0218fba55; s1112py_rate4corner.py 0b0e50bb03953677 (imports s1112py_tab.py 517d8adc998973c9 for the certified bound)
+
+## (1) random admissible 4-tuples, every pair: R - c (NON-DISCRIMINATING: least gap 0.028, far above the bound's 5e-5 slack)
+pairs evaluated: 18 ; least R - c: 8.368176e-02 at step 0 pair 1 angles [0.7477406534454318, 0.8585612585182665, 0.8085556713345325, 0.881727324288422, 1.0092695058709906, 0.7433222660648477]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.066879e-02 at step 1 pair 1 angles [0.7692280497379422, 0.9451412699309145, 0.7267214454182467, 0.7927560966575057, 0.8753549021035262, 0.7963149955962551]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 9.223679e-02 at step 2 pair 3 angles [0.8044914598102338, 0.9304973467245566, 0.9439215145789434, 0.8521670459443372, 0.7428450956271739, 0.7949431540592959]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.020776e-01 at step 3 pair 2 angles [0.8415862063421561, 0.991697663115263, 0.8538268838541637, 1.0641690450465853, 0.912604272510361, 0.8191462128105036]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.002463e-01 at step 4 pair 2 angles [0.9089716895470987, 0.8280124293960658, 0.8874459121128071, 0.9632592813027935, 0.8684979548164371, 0.8224703054722495]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.734790e-02 at step 5 pair 0 angles [0.9373917192929989, 0.7590036705965816, 0.8247957551050302, 0.863284119061386, 0.8666524332313854, 1.0101226637865877]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.012399e-01 at step 6 pair 0 angles [0.9717169710613507, 0.8292025063891919, 0.7575112471320323, 1.0328909390786891, 0.9637667181798423, 1.0537503673161468]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 9.633203e-02 at step 7 pair 5 angles [1.0294583716688686, 0.7646255468357659, 0.8432247410909655, 0.7960150317905402, 0.9966610634121882, 0.7629407776698929]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.649752e-02 at step 8 pair 5 angles [1.0733206386498038, 0.9168336993545267, 0.9507859859752128, 0.731531996139234, 0.7639163769763436, 0.9375847233497877]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 9.332194e-02 at step 9 pair 5 angles [1.200539869549812, 1.017683418713448, 0.9148455217501774, 0.7552571475332521, 0.8215515593118045, 0.8097587005010959]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.647477e-02 at step 10 pair 5 angles [1.2633178747315066, 0.9387289564872666, 0.7443838311093743, 1.035689107655271, 0.7404724871527638, 0.8988688037467597]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.794569e-02 at step 11 pair 5 angles [1.3162544798548133, 0.8381554845531793, 1.045844576720513, 0.8234949040535292, 0.7842692961653704, 0.7340490164302809]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.208776e-01 at step 12 pair 2 angles [1.4419438280545458, 2.562136839731793, 2.1331240972276344, 1.224200813798926, 1.9917513917791132, 1.070064718570099]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 2.020146e-01 at step 13 pair 5 angles [1.7253935279040167, 1.2148723990066321, 1.8618749967605217, 1.8190428965369483, 2.067427905384407, 2.1850744925718786]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.340517e-01 at step 14 pair 4 angles [1.7983718547996317, 1.8906688015973667, 1.143960674661991, 1.352229974368751, 2.7729938463621306, 1.8467764994275153]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 8.843317e-02 at step 15 pair 2 angles [2.0481056728150198, 1.2979024488922373, 2.329361072135909, 1.3721570380455272, 0.9879808002888719, 2.259612898538382]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.620686e-01 at step 16 pair 0 angles [2.1351694565379797, 1.6645070906173045, 1.526566038465674, 1.318980022971426, 1.5361072043948887, 1.3809954527902315]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 2.759005e-02 at step 17 pair 3 angles [2.384291526052355, 0.8479160648272828, 1.1806699253099562, 2.745950076581827, 1.517085964833751, 1.3292696320165962]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.072082e-01 at step 18 pair 0 angles [2.453509372405572, 1.761421408526379, 1.828126682019138, 1.190220375705783, 1.1752733495910572, 1.0800640584122962]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 1.568798e-01 at step 19 pair 0 angles [2.73841320164421, 0.9422144090944007, 2.2686838023398623, 2.5508097646302907, 0.8545026372107116, 2.2299160813770564]  (must be >= 0)
+pairs evaluated: 18 ; least R - c: 5.820272e-02 at step 20 pair 0 angles [2.8371579408144267, 1.0393021526251565, 1.0108616270559059, 2.081157998674179, 2.3454184954209305, 0.8863842975974301]  (must be >= 0)
+pairs evaluated: 12 ; least R - c: 1.308129e-01 at step 21 pair 0 angles [3.047703157075334, 2.4459556426450373, 2.051558338443375, 0.7327435733346233, 1.1324074545246505, 1.2462180301468062]  (must be >= 0)
+(steps 0-11: other angles in [gamma_min, gamma_min+0.35]; steps 12-21: spread 2.4, because with spread 0.35 steps 16-21 had no admissible tuple)
+
+## (2) DISCRIMINATING: corners of each step's worst certified leaf box, R(point) vs my certified lower bound and v
+held: mpmath dps 15; step 0; leaves scanned 381; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 0 v -0.03646726  worst leaf (47905407252724, 58884753384837, 37612270253869, 58884753384837, -272678883688448, -263882790666240)  my certified lower [-0.03311925854 +/- 3.81e-12]
+  g 0.750000 tau 0.170194 tau' 0.133626 cos -0.968750 : R 0.00105415  R - my bound 3.417e-02  R - v 3.752e-02
+  g 0.750000 tau 0.170194 tau' 0.133626 cos -0.937500 : R 0.00007663  R - my bound 3.320e-02  R - v 3.654e-02
+  g 0.750000 tau 0.170194 tau' 0.209201 cos -0.968750 : R 0.01062109  R - my bound 4.374e-02  R - v 4.709e-02
+  g 0.750000 tau 0.170194 tau' 0.209201 cos -0.937500 : R 0.00782363  R - my bound 4.094e-02  R - v 4.429e-02
+  g 0.750000 tau 0.209201 tau' 0.133626 cos -0.968750 : R 0.00595253  R - my bound 3.907e-02  R - v 4.242e-02
+  g 0.750000 tau 0.209201 tau' 0.133626 cos -0.937500 : R 0.00392363  R - my bound 3.704e-02  R - v 4.039e-02
+  g 0.750000 tau 0.209201 tau' 0.209201 cos -0.968750 : R 0.01586224  R - my bound 4.898e-02  R - v 5.233e-02
+  g 0.750000 tau 0.209201 tau' 0.209201 cos -0.937500 : R 0.01240160  R - my bound 4.552e-02  R - v 4.887e-02
+  g 0.731354 tau 0.170194 tau' 0.133626 cos -0.968750 : R 0.00184893  R - my bound 3.497e-02  R - v 3.832e-02
+  g 0.731354 tau 0.170194 tau' 0.133626 cos -0.937500 : R 0.00081457  R - my bound 3.393e-02  R - v 3.728e-02
+  g 0.731354 tau 0.170194 tau' 0.209201 cos -0.968750 : R 0.01164160  R - my bound 4.476e-02  R - v 4.811e-02
+  g 0.731354 tau 0.170194 tau' 0.209201 cos -0.937500 : R 0.00881549  R - my bound 4.193e-02  R - v 4.528e-02
+  g 0.731354 tau 0.209201 tau' 0.133626 cos -0.968750 : R 0.00686292  R - my bound 3.998e-02  R - v 4.333e-02
+  g 0.731354 tau 0.209201 tau' 0.133626 cos -0.937500 : R 0.00479452  R - my bound 3.791e-02  R - v 4.126e-02
+  g 0.731354 tau 0.209201 tau' 0.209201 cos -0.968750 : R 0.01699512  R - my bound 5.011e-02  R - v 5.346e-02
+  g 0.731354 tau 0.209201 tau' 0.209201 cos -0.937500 : R 0.01351339  R - my bound 4.663e-02  R - v 4.998e-02
+step 0 least R(corner) - my certified lower bound: 3.320e-02 (must be >= 0)
+held: mpmath dps 15; step 1; leaves scanned 381; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 1 v -0.03735694  worst leaf (55190131375508, 79237639095948, 34148562120123, 55190131375508, -281474976710656, -272678883688448)  my certified lower [-0.03356014075 +/- 4.54e-12]
+  g 0.731354 tau 0.196075 tau' 0.121320 cos -1.000000 : R 0.01746986  R - my bound 5.103e-02  R - v 5.483e-02
+  g 0.731354 tau 0.196075 tau' 0.121320 cos -0.968750 : R 0.00360708  R - my bound 3.717e-02  R - v 4.096e-02
+  g 0.731354 tau 0.196075 tau' 0.196075 cos -1.000000 : R 0.02847215  R - my bound 6.203e-02  R - v 6.583e-02
+  g 0.731354 tau 0.196075 tau' 0.196075 cos -0.968750 : R 0.01334900  R - my bound 4.691e-02  R - v 5.071e-02
+  g 0.731354 tau 0.281509 tau' 0.121320 cos -1.000000 : R 0.03064656  R - my bound 6.421e-02  R - v 6.800e-02
+  g 0.731354 tau 0.281509 tau' 0.121320 cos -0.968750 : R 0.01538727  R - my bound 4.895e-02  R - v 5.274e-02
+  g 0.731354 tau 0.281509 tau' 0.196075 cos -1.000000 : R 0.04164886  R - my bound 7.521e-02  R - v 7.901e-02
+  g 0.731354 tau 0.281509 tau' 0.196075 cos -0.968750 : R 0.02568407  R - my bound 5.924e-02  R - v 6.304e-02
+  g 0.707107 tau 0.196075 tau' 0.121320 cos -1.000000 : R 0.01860885  R - my bound 5.217e-02  R - v 5.597e-02
+  g 0.707107 tau 0.196075 tau' 0.121320 cos -0.968750 : R 0.00472616  R - my bound 3.829e-02  R - v 4.208e-02
+  g 0.707107 tau 0.196075 tau' 0.196075 cos -1.000000 : R 0.02988890  R - my bound 6.345e-02  R - v 6.725e-02
+  g 0.707107 tau 0.196075 tau' 0.196075 cos -0.968750 : R 0.01475592  R - my bound 4.832e-02  R - v 5.211e-02
+  g 0.707107 tau 0.281509 tau' 0.121320 cos -1.000000 : R 0.03207445  R - my bound 6.563e-02  R - v 6.943e-02
+  g 0.707107 tau 0.281509 tau' 0.121320 cos -0.968750 : R 0.01680624  R - my bound 5.037e-02  R - v 5.416e-02
+  g 0.707107 tau 0.281509 tau' 0.196075 cos -1.000000 : R 0.04335450  R - my bound 7.691e-02  R - v 8.071e-02
+  g 0.707107 tau 0.281509 tau' 0.196075 cos -0.968750 : R 0.02738500  R - my bound 6.095e-02  R - v 6.474e-02
+step 1 least R(corner) - my certified lower bound: 3.717e-02 (must be >= 0)
+held: mpmath dps 15; step 2; leaves scanned 381; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 2 v -0.03822642  worst leaf (29496540933576, 39527880212421, 29496540933576, 39527880212421, -272678883688448, -263882790666240)  my certified lower [-0.03457995274 +/- 3.28e-12]
+  g 0.707107 tau 0.104793 tau' 0.104793 cos -0.968750 : R -0.00764512  R - my bound 2.693e-02  R - v 3.058e-02
+  g 0.707107 tau 0.104793 tau' 0.104793 cos -0.937500 : R -0.00579050  R - my bound 2.879e-02  R - v 3.244e-02
+  g 0.707107 tau 0.104793 tau' 0.140431 cos -0.968750 : R -0.00403068  R - my bound 3.055e-02  R - v 3.420e-02
+  g 0.707107 tau 0.104793 tau' 0.140431 cos -0.937500 : R -0.00325406  R - my bound 3.133e-02  R - v 3.497e-02
+  g 0.707107 tau 0.140431 tau' 0.104793 cos -0.968750 : R -0.00403068  R - my bound 3.055e-02  R - v 3.420e-02
+  g 0.707107 tau 0.140431 tau' 0.104793 cos -0.937500 : R -0.00325406  R - my bound 3.133e-02  R - v 3.497e-02
+  g 0.707107 tau 0.140431 tau' 0.140431 cos -0.968750 : R 0.00005860  R - my bound 3.464e-02  R - v 3.829e-02
+  g 0.707107 tau 0.140431 tau' 0.140431 cos -0.937500 : R -0.00034201  R - my bound 3.424e-02  R - v 3.788e-02
+  g 0.675590 tau 0.104793 tau' 0.104793 cos -0.968750 : R -0.00671653  R - my bound 2.786e-02  R - v 3.151e-02
+  g 0.675590 tau 0.104793 tau' 0.104793 cos -0.937500 : R -0.00498271  R - my bound 2.960e-02  R - v 3.324e-02
+  g 0.675590 tau 0.104793 tau' 0.140431 cos -0.968750 : R -0.00289241  R - my bound 3.169e-02  R - v 3.533e-02
+  g 0.675590 tau 0.104793 tau' 0.140431 cos -0.937500 : R -0.00224700  R - my bound 3.233e-02  R - v 3.598e-02
+  g 0.675590 tau 0.140431 tau' 0.104793 cos -0.968750 : R -0.00289241  R - my bound 3.169e-02  R - v 3.533e-02
+  g 0.675590 tau 0.140431 tau' 0.104793 cos -0.937500 : R -0.00224700  R - my bound 3.233e-02  R - v 3.598e-02
+  g 0.675590 tau 0.140431 tau' 0.140431 cos -0.968750 : R 0.00139122  R - my bound 3.597e-02  R - v 3.962e-02
+  g 0.675590 tau 0.140431 tau' 0.140431 cos -0.937500 : R 0.00087514  R - my bound 3.546e-02  R - v 3.910e-02
+step 2 least R(corner) - my certified lower bound: 2.693e-02 (must be >= 0)
+held: mpmath dps 15; step 3; leaves scanned 371; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 3 v -0.03814194  worst leaf (34334160812117, 44861132062876, 24465125264531, 44861132062876, -255086697644032, -246290604621824)  my certified lower [-0.03479862998 +/- 4.59e-12]
+  g 0.675590 tau 0.121979 tau' 0.086918 cos -0.906250 : R -0.00287211  R - my bound 3.193e-02  R - v 3.527e-02
+  g 0.675590 tau 0.121979 tau' 0.086918 cos -0.875000 : R -0.00085873  R - my bound 3.394e-02  R - v 3.728e-02
+  g 0.675590 tau 0.121979 tau' 0.159379 cos -0.906250 : R 0.00220493  R - my bound 3.700e-02  R - v 4.035e-02
+  g 0.675590 tau 0.121979 tau' 0.159379 cos -0.875000 : R 0.00380837  R - my bound 3.861e-02  R - v 4.195e-02
+  g 0.675590 tau 0.159379 tau' 0.086918 cos -0.906250 : R -0.00035004  R - my bound 3.445e-02  R - v 3.779e-02
+  g 0.675590 tau 0.159379 tau' 0.086918 cos -0.875000 : R 0.00148831  R - my bound 3.629e-02  R - v 3.963e-02
+  g 0.675590 tau 0.159379 tau' 0.159379 cos -0.906250 : R 0.00529824  R - my bound 4.010e-02  R - v 4.344e-02
+  g 0.675590 tau 0.159379 tau' 0.159379 cos -0.875000 : R 0.00655599  R - my bound 4.135e-02  R - v 4.470e-02
+  g 0.642788 tau 0.121979 tau' 0.086918 cos -0.906250 : R -0.00203178  R - my bound 3.277e-02  R - v 3.611e-02
+  g 0.642788 tau 0.121979 tau' 0.086918 cos -0.875000 : R -0.00006538  R - my bound 3.473e-02  R - v 3.808e-02
+  g 0.642788 tau 0.121979 tau' 0.159379 cos -0.906250 : R 0.00343891  R - my bound 3.824e-02  R - v 4.158e-02
+  g 0.642788 tau 0.121979 tau' 0.159379 cos -0.875000 : R 0.00496818  R - my bound 3.977e-02  R - v 4.311e-02
+  g 0.642788 tau 0.159379 tau' 0.086918 cos -0.906250 : R 0.00068398  R - my bound 3.548e-02  R - v 3.883e-02
+  g 0.642788 tau 0.159379 tau' 0.086918 cos -0.875000 : R 0.00246119  R - my bound 3.726e-02  R - v 4.060e-02
+  g 0.642788 tau 0.159379 tau' 0.159379 cos -0.906250 : R 0.00675180  R - my bound 4.155e-02  R - v 4.489e-02
+  g 0.642788 tau 0.159379 tau' 0.159379 cos -0.875000 : R 0.00792251  R - my bound 4.272e-02  R - v 4.606e-02
+step 3 least R(corner) - my certified lower bound: 3.193e-02 (must be >= 0)
+held: mpmath dps 15; step 4; leaves scanned 371; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 4 v -0.04108175  worst leaf (39062840457150, 50115868635350, 19029226884163, 39062840457150, -281474976710656, -272678883688448)  my certified lower [-0.03673920090 +/- 1.86e-12]
+  g 0.642788 tau 0.138779 tau' 0.067605 cos -1.000000 : R 0.00416260  R - my bound 4.090e-02  R - v 4.524e-02
+  g 0.642788 tau 0.138779 tau' 0.067605 cos -0.968750 : R -0.00594931  R - my bound 3.079e-02  R - v 3.513e-02
+  g 0.642788 tau 0.138779 tau' 0.138779 cos -1.000000 : R 0.01537347  R - my bound 5.211e-02  R - v 5.646e-02
+  g 0.642788 tau 0.138779 tau' 0.138779 cos -0.968750 : R 0.00242117  R - my bound 3.916e-02  R - v 4.350e-02
+  g 0.642788 tau 0.178047 tau' 0.067605 cos -1.000000 : R 0.01045734  R - my bound 4.720e-02  R - v 5.154e-02
+  g 0.642788 tau 0.178047 tau' 0.067605 cos -0.968750 : R -0.00145010  R - my bound 3.529e-02  R - v 3.963e-02
+  g 0.642788 tau 0.178047 tau' 0.138779 cos -1.000000 : R 0.02166821  R - my bound 5.841e-02  R - v 6.275e-02
+  g 0.642788 tau 0.178047 tau' 0.138779 cos -0.968750 : R 0.00774420  R - my bound 4.448e-02  R - v 4.883e-02
+  g 0.608761 tau 0.138779 tau' 0.067605 cos -1.000000 : R 0.00543276  R - my bound 4.217e-02  R - v 4.651e-02
+  g 0.608761 tau 0.138779 tau' 0.067605 cos -0.968750 : R -0.00478972  R - my bound 3.195e-02  R - v 3.629e-02
+  g 0.608761 tau 0.138779 tau' 0.138779 cos -1.000000 : R 0.01699755  R - my bound 5.374e-02  R - v 5.808e-02
+  g 0.608761 tau 0.138779 tau' 0.138779 cos -0.968750 : R 0.00399975  R - my bound 4.074e-02  R - v 4.508e-02
+  g 0.608761 tau 0.178047 tau' 0.067605 cos -1.000000 : R 0.01191366  R - my bound 4.865e-02  R - v 5.300e-02
+  g 0.608761 tau 0.178047 tau' 0.067605 cos -0.968750 : R -0.00005976  R - my bound 3.668e-02  R - v 4.102e-02
+  g 0.608761 tau 0.178047 tau' 0.138779 cos -1.000000 : R 0.02347845  R - my bound 6.022e-02  R - v 6.456e-02
+  g 0.608761 tau 0.178047 tau' 0.138779 cos -0.968750 : R 0.00952434  R - my bound 4.626e-02  R - v 5.061e-02
+step 4 least R(corner) - my certified lower bound: 3.079e-02 (must be >= 0)
+held: mpmath dps 15; step 5; leaves scanned 391; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 5 v -0.04002701  worst leaf (32803365748653, 43640549971387, 13160969344947, 32803365748653, -263882790666240, -255086697644032)  my certified lower [-0.03690362138 +/- 3.31e-12]
+  g 0.608761 tau 0.116541 tau' 0.046757 cos -0.937500 : R -0.00655501  R - my bound 3.035e-02  R - v 3.347e-02
+  g 0.608761 tau 0.116541 tau' 0.046757 cos -0.906250 : R -0.00424106  R - my bound 3.266e-02  R - v 3.579e-02
+  g 0.608761 tau 0.116541 tau' 0.116541 cos -0.937500 : R -0.00100412  R - my bound 3.590e-02  R - v 3.902e-02
+  g 0.608761 tau 0.116541 tau' 0.116541 cos -0.906250 : R 0.00073652  R - my bound 3.764e-02  R - v 4.076e-02
+  g 0.608761 tau 0.155042 tau' 0.046757 cos -0.937500 : R -0.00358564  R - my bound 3.332e-02  R - v 3.644e-02
+  g 0.608761 tau 0.155042 tau' 0.046757 cos -0.906250 : R -0.00153886  R - my bound 3.536e-02  R - v 3.849e-02
+  g 0.608761 tau 0.155042 tau' 0.116541 cos -0.937500 : R 0.00272353  R - my bound 3.963e-02  R - v 4.275e-02
+  g 0.608761 tau 0.155042 tau' 0.116541 cos -0.906250 : R 0.00392499  R - my bound 4.083e-02  R - v 4.395e-02
+  g 0.573576 tau 0.116541 tau' 0.046757 cos -0.937500 : R -0.00565840  R - my bound 3.125e-02  R - v 3.437e-02
+  g 0.573576 tau 0.116541 tau' 0.046757 cos -0.906250 : R -0.00341528  R - my bound 3.349e-02  R - v 3.661e-02
+  g 0.573576 tau 0.116541 tau' 0.116541 cos -0.937500 : R 0.00029486  R - my bound 3.720e-02  R - v 4.032e-02
+  g 0.573576 tau 0.116541 tau' 0.116541 cos -0.906250 : R 0.00192636  R - my bound 3.883e-02  R - v 4.195e-02
+  g 0.573576 tau 0.155042 tau' 0.046757 cos -0.937500 : R -0.00248298  R - my bound 3.442e-02  R - v 3.754e-02
+  g 0.573576 tau 0.155042 tau' 0.046757 cos -0.906250 : R -0.00052866  R - my bound 3.637e-02  R - v 3.950e-02
+  g 0.573576 tau 0.155042 tau' 0.116541 cos -0.937500 : R 0.00425951  R - my bound 4.116e-02  R - v 4.429e-02
+  g 0.573576 tau 0.155042 tau' 0.116541 cos -0.906250 : R 0.00533359  R - my bound 4.224e-02  R - v 4.536e-02
+step 5 least R(corner) - my certified lower bound: 3.035e-02 (must be >= 0)
+held: mpmath dps 15; step 6; leaves scanned 371; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 6 v -0.04181424  worst leaf (6829359651315, 11405618958647, 11405618958647, 16129499533958, -281474976710656, -277076930199552)  my certified lower [-0.03932135700 +/- 8.68e-13]
+  g 0.573576 tau 0.024263 tau' 0.040521 cos -1.000000 : R -0.01675385  R - my bound 2.257e-02  R - v 2.506e-02
+  g 0.573576 tau 0.024263 tau' 0.040521 cos -0.984375 : R -0.01783903  R - my bound 2.148e-02  R - v 2.398e-02
+  g 0.573576 tau 0.024263 tau' 0.057303 cos -1.000000 : R -0.01396936  R - my bound 2.535e-02  R - v 2.784e-02
+  g 0.573576 tau 0.024263 tau' 0.057303 cos -0.984375 : R -0.01661643  R - my bound 2.270e-02  R - v 2.520e-02
+  g 0.573576 tau 0.040521 tau' 0.040521 cos -1.000000 : R -0.01406016  R - my bound 2.526e-02  R - v 2.775e-02
+  g 0.573576 tau 0.040521 tau' 0.040521 cos -0.984375 : R -0.01665859  R - my bound 2.266e-02  R - v 2.516e-02
+  g 0.573576 tau 0.040521 tau' 0.057303 cos -1.000000 : R -0.01127566  R - my bound 2.805e-02  R - v 3.054e-02
+  g 0.573576 tau 0.040521 tau' 0.057303 cos -0.984375 : R -0.01532172  R - my bound 2.400e-02  R - v 2.649e-02
+  g 0.537300 tau 0.024263 tau' 0.040521 cos -1.000000 : R -0.01588182  R - my bound 2.344e-02  R - v 2.593e-02
+  g 0.537300 tau 0.024263 tau' 0.040521 cos -0.984375 : R -0.01713593  R - my bound 2.219e-02  R - v 2.468e-02
+  g 0.537300 tau 0.024263 tau' 0.057303 cos -1.000000 : R -0.01301491  R - my bound 2.631e-02  R - v 2.880e-02
+  g 0.537300 tau 0.024263 tau' 0.057303 cos -0.984375 : R -0.01582813  R - my bound 2.349e-02  R - v 2.599e-02
+  g 0.537300 tau 0.040521 tau' 0.040521 cos -1.000000 : R -0.01310790  R - my bound 2.621e-02  R - v 2.871e-02
+  g 0.537300 tau 0.040521 tau' 0.040521 cos -0.984375 : R -0.01587269  R - my bound 2.345e-02  R - v 2.594e-02
+  g 0.537300 tau 0.040521 tau' 0.057303 cos -1.000000 : R -0.01024099  R - my bound 2.908e-02  R - v 3.157e-02
+  g 0.537300 tau 0.040521 tau' 0.057303 cos -0.984375 : R -0.01444133  R - my bound 2.488e-02  R - v 2.737e-02
+step 6 least R(corner) - my certified lower bound: 2.148e-02 (must be >= 0)
+held: mpmath dps 15; step 7; leaves scanned 371; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 7 v -0.04413532  worst leaf (-179306668, 2216157680994, 2216157680994, 3337466512581, -281474976710656, -279275953455104)  my certified lower [-0.04227946406 +/- 1.16e-12]
+  g 0.537300 tau -0.000001 tau' 0.007873 cos -1.000000 : R -0.02558643  R - my bound 1.669e-02  R - v 1.855e-02
+  g 0.537300 tau -0.000001 tau' 0.007873 cos -0.992188 : R -0.02254498  R - my bound 1.973e-02  R - v 2.159e-02
+  g 0.537300 tau -0.000001 tau' 0.011857 cos -1.000000 : R -0.02490735  R - my bound 1.737e-02  R - v 1.923e-02
+  g 0.537300 tau -0.000001 tau' 0.011857 cos -0.992188 : R -0.02230019  R - my bound 1.998e-02  R - v 2.184e-02
+  g 0.537300 tau 0.007873 tau' 0.007873 cos -1.000000 : R -0.02424429  R - my bound 1.804e-02  R - v 1.989e-02
+  g 0.537300 tau 0.007873 tau' 0.007873 cos -0.992188 : R -0.02205700  R - my bound 2.022e-02  R - v 2.208e-02
+  g 0.537300 tau 0.007873 tau' 0.011857 cos -1.000000 : R -0.02356521  R - my bound 1.871e-02  R - v 2.057e-02
+  g 0.537300 tau 0.007873 tau' 0.011857 cos -0.992188 : R -0.02180356  R - my bound 2.048e-02  R - v 2.233e-02
+  g 0.500000 tau -0.000001 tau' 0.007873 cos -1.000000 : R -0.02481469  R - my bound 1.746e-02  R - v 1.932e-02
+  g 0.500000 tau -0.000001 tau' 0.007873 cos -0.992188 : R -0.02186485  R - my bound 2.041e-02  R - v 2.227e-02
+  g 0.500000 tau -0.000001 tau' 0.011857 cos -1.000000 : R -0.02411652  R - my bound 1.816e-02  R - v 2.002e-02
+  g 0.500000 tau -0.000001 tau' 0.011857 cos -0.992188 : R -0.02160962  R - my bound 2.067e-02  R - v 2.253e-02
+  g 0.500000 tau 0.007873 tau' 0.007873 cos -1.000000 : R -0.02343480  R - my bound 1.884e-02  R - v 2.070e-02
+  g 0.500000 tau 0.007873 tau' 0.007873 cos -0.992188 : R -0.02135520  R - my bound 2.092e-02  R - v 2.278e-02
+  g 0.500000 tau 0.007873 tau' 0.011857 cos -1.000000 : R -0.02273663  R - my bound 1.954e-02  R - v 2.140e-02
+  g 0.500000 tau 0.007873 tau' 0.011857 cos -0.992188 : R -0.02108927  R - my bound 2.119e-02  R - v 2.305e-02
+step 7 least R(corner) - my certified lower bound: 1.669e-02 (must be >= 0)
+held: mpmath dps 15; step 8; leaves scanned 391; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 8 v -0.06227135  worst leaf (-33473991354440, -21744632365011, 31673170671371, 37813330423959, -281474976710656, -272678883688448)  my certified lower [-0.06003304480 +/- 2.13e-12]
+  g 0.500000 tau -0.118924 tau' 0.112526 cos -1.000000 : R -0.02585068  R - my bound 3.418e-02  R - v 3.642e-02
+  g 0.500000 tau -0.118924 tau' 0.112526 cos -0.968750 : R -0.01895915  R - my bound 4.107e-02  R - v 4.331e-02
+  g 0.500000 tau -0.118924 tau' 0.134340 cos -1.000000 : R -0.02345923  R - my bound 3.657e-02  R - v 3.881e-02
+  g 0.500000 tau -0.118924 tau' 0.134340 cos -0.968750 : R -0.01760884  R - my bound 4.242e-02  R - v 4.466e-02
+  g 0.500000 tau -0.077252 tau' 0.112526 cos -1.000000 : R -0.01996891  R - my bound 4.006e-02  R - v 4.230e-02
+  g 0.500000 tau -0.077252 tau' 0.112526 cos -0.968750 : R -0.01627265  R - my bound 4.376e-02  R - v 4.600e-02
+  g 0.500000 tau -0.077252 tau' 0.134340 cos -1.000000 : R -0.01610095  R - my bound 4.393e-02  R - v 4.617e-02
+  g 0.500000 tau -0.077252 tau' 0.134340 cos -0.968750 : R -0.01475450  R - my bound 4.528e-02  R - v 4.752e-02
+  g 0.422618 tau -0.118924 tau' 0.112526 cos -1.000000 : R -0.02370414  R - my bound 3.633e-02  R - v 3.857e-02
+  g 0.422618 tau -0.118924 tau' 0.112526 cos -0.968750 : R -0.01731031  R - my bound 4.272e-02  R - v 4.496e-02
+  g 0.422618 tau -0.118924 tau' 0.134340 cos -1.000000 : R -0.02119658  R - my bound 3.884e-02  R - v 4.107e-02
+  g 0.422618 tau -0.118924 tau' 0.134340 cos -0.968750 : R -0.01588536  R - my bound 4.415e-02  R - v 4.639e-02
+  g 0.422618 tau -0.077252 tau' 0.112526 cos -1.000000 : R -0.01753574  R - my bound 4.250e-02  R - v 4.474e-02
+  g 0.422618 tau -0.077252 tau' 0.112526 cos -0.968750 : R -0.01442886  R - my bound 4.560e-02  R - v 4.784e-02
+  g 0.422618 tau -0.077252 tau' 0.134340 cos -1.000000 : R -0.01349015  R - my bound 4.654e-02  R - v 4.878e-02
+  g 0.422618 tau -0.077252 tau' 0.134340 cos -0.968750 : R -0.01277403  R - my bound 4.726e-02  R - v 4.950e-02
+step 8 least R(corner) - my certified lower bound: 3.418e-02 (must be >= 0)
+held: mpmath dps 15; step 9; leaves scanned 291; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 9 v -0.09179925  worst leaf (24531113851272, 85732331963657, -82397492826662, -22211742729611, -281474976710656, -246290604621824)  my certified lower [-0.08893238013 +/- 5.43e-13]
+  g 0.422618 tau 0.087152 tau' -0.292735 cos -1.000000 : R -0.01265515  R - my bound 7.628e-02  R - v 7.914e-02
+  g 0.422618 tau 0.087152 tau' -0.292735 cos -0.875000 : R -0.02065369  R - my bound 6.828e-02  R - v 7.115e-02
+  g 0.422618 tau 0.087152 tau' -0.078912 cos -1.000000 : R -0.02253518  R - my bound 6.640e-02  R - v 6.926e-02
+  g 0.422618 tau 0.087152 tau' -0.078912 cos -0.875000 : R -0.00899110  R - my bound 7.994e-02  R - v 8.281e-02
+  g 0.422618 tau 0.304582 tau' -0.292735 cos -1.000000 : R -0.02179523  R - my bound 6.714e-02  R - v 7.000e-02
+  g 0.422618 tau 0.304582 tau' -0.292735 cos -0.875000 : R -0.01015954  R - my bound 7.877e-02  R - v 8.164e-02
+  g 0.422618 tau 0.304582 tau' -0.078912 cos -1.000000 : R 0.01825788  R - my bound 1.072e-01  R - v 1.101e-01
+  g 0.422618 tau 0.304582 tau' -0.078912 cos -0.875000 : R 0.00846167  R - my bound 9.739e-02  R - v 1.003e-01
+  g 0.342020 tau 0.087152 tau' -0.292735 cos -1.000000 : R -0.00923313  R - my bound 7.970e-02  R - v 8.257e-02
+  g 0.342020 tau 0.087152 tau' -0.292735 cos -0.875000 : R -0.01871157  R - my bound 7.022e-02  R - v 7.309e-02
+  g 0.342020 tau 0.087152 tau' -0.078912 cos -1.000000 : R -0.01920340  R - my bound 6.973e-02  R - v 7.260e-02
+  g 0.342020 tau 0.087152 tau' -0.078912 cos -0.875000 : R -0.00713445  R - my bound 8.180e-02  R - v 8.466e-02
+  g 0.342020 tau 0.304582 tau' -0.292735 cos -1.000000 : R -0.01848427  R - my bound 7.045e-02  R - v 7.331e-02
+  g 0.342020 tau 0.304582 tau' -0.292735 cos -0.875000 : R -0.00866913  R - my bound 8.026e-02  R - v 8.313e-02
+  g 0.342020 tau 0.304582 tau' -0.078912 cos -1.000000 : R 0.02262324  R - my bound 1.116e-01  R - v 1.144e-01
+  g 0.342020 tau 0.304582 tau' -0.078912 cos -0.875000 : R 0.01142334  R - my bound 1.004e-01  R - v 1.032e-01
+step 9 least R(corner) - my certified lower bound: 6.640e-02 (must be >= 0)
+held: mpmath dps 15; step 10; leaves scanned 111; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 10 v -0.14723804  worst leaf (3005510760250547, 6292496497211751, -165403314887195, -136959434990755, 263882790666240, 281474976710656)  my certified lower [-0.1444983668 +/- 1.87e-11]
+  g 0.342020 tau 10.677719 tau' -0.587631 cos 0.937500 : R -0.10320332  R - my bound 4.130e-02  R - v 4.403e-02
+  g 0.342020 tau 10.677719 tau' -0.587631 cos 1.000000 : R -0.12840202  R - my bound 1.610e-02  R - v 1.884e-02
+  g 0.342020 tau 10.677719 tau' -0.486578 cos 0.937500 : R -0.08456328  R - my bound 5.994e-02  R - v 6.267e-02
+  g 0.342020 tau 10.677719 tau' -0.486578 cos 1.000000 : R -0.10976182  R - my bound 3.474e-02  R - v 3.748e-02
+  g 0.342020 tau 22.355438 tau' -0.587631 cos 0.937500 : R -0.10348240  R - my bound 4.102e-02  R - v 4.376e-02
+  g 0.342020 tau 22.355438 tau' -0.587631 cos 1.000000 : R -0.12868821  R - my bound 1.581e-02  R - v 1.855e-02
+  g 0.342020 tau 22.355438 tau' -0.486578 cos 0.937500 : R -0.08484222  R - my bound 5.966e-02  R - v 6.240e-02
+  g 0.342020 tau 22.355438 tau' -0.486578 cos 1.000000 : R -0.11004801  R - my bound 3.445e-02  R - v 3.719e-02
+  g 0.258819 tau 10.677719 tau' -0.587631 cos 0.937500 : R -0.10695595  R - my bound 3.754e-02  R - v 4.028e-02
+  g 0.258819 tau 10.677719 tau' -0.587631 cos 1.000000 : R -0.13215465  R - my bound 1.234e-02  R - v 1.508e-02
+  g 0.258819 tau 10.677719 tau' -0.486578 cos 0.937500 : R -0.08954296  R - my bound 5.496e-02  R - v 5.770e-02
+  g 0.258819 tau 10.677719 tau' -0.486578 cos 1.000000 : R -0.11474150  R - my bound 2.976e-02  R - v 3.250e-02
+  g 0.258819 tau 22.355438 tau' -0.587631 cos 0.937500 : R -0.10723480  R - my bound 3.726e-02  R - v 4.000e-02
+  g 0.258819 tau 22.355438 tau' -0.587631 cos 1.000000 : R -0.13244061  R - my bound 1.206e-02  R - v 1.480e-02
+  g 0.258819 tau 22.355438 tau' -0.486578 cos 0.937500 : R -0.08982167  R - my bound 5.468e-02  R - v 5.742e-02
+  g 0.258819 tau 22.355438 tau' -0.486578 cos 1.000000 : R -0.11502746  R - my bound 2.947e-02  R - v 3.221e-02
+step 10 least R(corner) - my certified lower bound: 1.206e-02 (must be >= 0)
+held: mpmath dps 15; step 11; leaves scanned 31; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 11 v -0.21087062  worst leaf (-384438978086501, -172624222940452, 2573765147627121, None, 246290604621824, 281474976710656)  my certified lower [-0.2091178700 +/- 2.93e-11]
+  g 0.258819 tau -1.365802 tau' 9.143851 cos 0.875000 : R -0.16566946  R - my bound 4.345e-02  R - v 4.520e-02
+  g 0.258819 tau -1.365802 tau' 9.143851 cos 1.000000 : R -0.20148184  R - my bound 7.636e-03  R - v 9.389e-03
+  g 0.258819 tau -0.613284 tau' 9.143851 cos 0.875000 : R -0.10033173  R - my bound 1.088e-01  R - v 1.105e-01
+  g 0.258819 tau -0.613284 tau' 9.143851 cos 1.000000 : R -0.13613952  R - my bound 7.298e-02  R - v 7.473e-02
+  g 0.173648 tau -1.365802 tau' 9.143851 cos 0.875000 : R -0.16027283  R - my bound 4.885e-02  R - v 5.060e-02
+  g 0.173648 tau -1.365802 tau' 9.143851 cos 1.000000 : R -0.19608521  R - my bound 1.303e-02  R - v 1.479e-02
+  g 0.173648 tau -0.613284 tau' 9.143851 cos 0.875000 : R -0.10191917  R - my bound 1.072e-01  R - v 1.090e-01
+  g 0.173648 tau -0.613284 tau' 9.143851 cos 1.000000 : R -0.13772697  R - my bound 7.139e-02  R - v 7.314e-02
+step 11 least R(corner) - my certified lower bound: 7.636e-03 (must be >= 0)
+held: mpmath dps 15; step 12; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 12 v -0.23770970  worst leaf (None, -281474976710656, 0, None, 0, 281474976710656)  my certified lower [-0.2364946300 +/- 6.94e-12]
+  g 0.173648 tau -1.000000 tau' 0.000000 cos 0.000000 : R -0.03469219  R - my bound 2.018e-01  R - v 2.030e-01
+  g 0.173648 tau -1.000000 tau' 0.000000 cos 1.000000 : R -0.10531659  R - my bound 1.312e-01  R - v 1.324e-01
+  g -0.000000 tau -1.000000 tau' 0.000000 cos 0.000000 : R -0.02797926  R - my bound 2.085e-01  R - v 2.097e-01
+  g -0.000000 tau -1.000000 tau' 0.000000 cos 1.000000 : R -0.10288407  R - my bound 1.336e-01  R - v 1.348e-01
+step 12 least R(corner) - my certified lower bound: 1.312e-01 (must be >= 0)
+held: mpmath dps 15; step 13; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 13 v -0.21529723  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.2141787483 +/- 4.66e-11]
+  g -0.000000 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.04597141  R - my bound 1.682e-01  R - v 1.693e-01
+  g -0.000000 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.13956990  R - my bound 7.461e-02  R - v 7.573e-02
+  g -0.173648 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.03401345  R - my bound 1.802e-01  R - v 1.813e-01
+  g -0.173648 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12910790  R - my bound 8.507e-02  R - v 8.619e-02
+step 13 least R(corner) - my certified lower bound: 7.461e-02 (must be >= 0)
+held: mpmath dps 15; step 14; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 14 v -0.19479920  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1940350920 +/- 3.73e-11]
+  g -0.173648 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.03401345  R - my bound 1.600e-01  R - v 1.608e-01
+  g -0.173648 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12910790  R - my bound 6.493e-02  R - v 6.569e-02
+  g -0.342020 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.02610428  R - my bound 1.679e-01  R - v 1.687e-01
+  g -0.342020 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12295749  R - my bound 7.108e-02  R - v 7.184e-02
+step 14 least R(corner) - my certified lower bound: 6.493e-02 (must be >= 0)
+held: mpmath dps 15; step 15; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 15 v -0.17798486  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1774631842 +/- 1.76e-11]
+  g -0.342020 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.02610428  R - my bound 1.514e-01  R - v 1.519e-01
+  g -0.342020 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12295749  R - my bound 5.451e-02  R - v 5.503e-02
+  g -0.500000 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.02004607  R - my bound 1.574e-01  R - v 1.579e-01
+  g -0.500000 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11892724  R - my bound 5.854e-02  R - v 5.906e-02
+step 15 least R(corner) - my certified lower bound: 5.451e-02 (must be >= 0)
+held: mpmath dps 15; step 16; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 16 v -0.16297204  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1626161711 +/- 3.01e-11]
+  g -0.500000 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.02004607  R - my bound 1.426e-01  R - v 1.429e-01
+  g -0.500000 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11892724  R - my bound 4.369e-02  R - v 4.404e-02
+  g -0.642788 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01525932  R - my bound 1.474e-01  R - v 1.477e-01
+  g -0.642788 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11642626  R - my bound 4.619e-02  R - v 4.655e-02
+step 16 least R(corner) - my certified lower bound: 4.369e-02 (must be >= 0)
+held: mpmath dps 15; step 17; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 17 v -0.14966533  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1493840031 +/- 3.92e-11]
+  g -0.642788 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01525932  R - my bound 1.341e-01  R - v 1.344e-01
+  g -0.642788 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11642626  R - my bound 3.296e-02  R - v 3.324e-02
+  g -0.766044 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01292519  R - my bound 1.365e-01  R - v 1.367e-01
+  g -0.766044 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11658371  R - my bound 3.280e-02  R - v 3.308e-02
+step 17 least R(corner) - my certified lower bound: 3.280e-02 (must be >= 0)
+held: mpmath dps 15; step 18; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 18 v -0.13970559  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1394966392 +/- 4.44e-11]
+  g -0.766044 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01292519  R - my bound 1.266e-01  R - v 1.268e-01
+  g -0.766044 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11658371  R - my bound 2.291e-02  R - v 2.312e-02
+  g -0.866025 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01212594  R - my bound 1.274e-01  R - v 1.276e-01
+  g -0.866025 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11836197  R - my bound 2.113e-02  R - v 2.134e-02
+step 18 least R(corner) - my certified lower bound: 2.113e-02 (must be >= 0)
+held: mpmath dps 15; step 19; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 19 v -0.13255796  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1324159250 +/- 3.13e-11]
+  g -0.866025 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01212594  R - my bound 1.203e-01  R - v 1.204e-01
+  g -0.866025 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.11836197  R - my bound 1.405e-02  R - v 1.420e-02
+  g -0.939693 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01208935  R - my bound 1.203e-01  R - v 1.205e-01
+  g -0.939693 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12076350  R - my bound 1.165e-02  R - v 1.179e-02
+step 19 least R(corner) - my certified lower bound: 1.165e-02 (must be >= 0)
+held: mpmath dps 15; step 20; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 20 v -0.12772045  worst leaf (None, -281474976710656, 281474976710656, None, 0, 281474976710656)  my certified lower [-0.1276254863 +/- 2.15e-11]
+  g -0.939693 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01208935  R - my bound 1.155e-01  R - v 1.156e-01
+  g -0.939693 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12076350  R - my bound 6.862e-03  R - v 6.957e-03
+  g -0.984808 tau -1.000000 tau' 1.000000 cos 0.000000 : R -0.01227983  R - my bound 1.153e-01  R - v 1.154e-01
+  g -0.984808 tau -1.000000 tau' 1.000000 cos 1.000000 : R -0.12287420  R - my bound 4.751e-03  R - v 4.846e-03
+step 20 least R(corner) - my certified lower bound: 4.751e-03 (must be >= 0)
+held: mpmath dps 15; step 21; leaves scanned 11; corners: g at both ends of the step (g = -1 excluded), finite tau ends, both cos-theta ends
+step 21 v -0.12486514  worst leaf (None, -844424930131968, None, -281474976710656, 140737488355328, 281474976710656)  my certified lower [-0.1248151523 +/- 1.33e-11]
+  g -0.984808 tau -3.000000 tau' -1.000000 cos 0.500000 : R -0.04918693  R - my bound 7.563e-02  R - v 7.568e-02
+  g -0.984808 tau -3.000000 tau' -1.000000 cos 1.000000 : R -0.12297758  R - my bound 1.838e-03  R - v 1.888e-03
+step 21 least R(corner) - my certified lower bound: 1.838e-03 (must be >= 0)

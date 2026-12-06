@@ -1,0 +1,25 @@
+# S.11 record -- independent interval-arithmetic check (lane s1112py)
+
+STATUS: GENERATED-ARTIFACT (regenerate with chain/s1112py/s1112py_run_s11.sh + s1112py_collect.py; do not edit)
+program: chain/s1112py/s1112py_s11.py  source_hash 3a9eeb2ae522b5b6 (sha256 16-hex of s1112py_s11.py, s1112py_core.py, s1112py_weights.py)
+written by: s1112py_collect.py sha256-16 bafd7ac89e97e85a (this collector)
+walk: source_hash 3a9eeb2ae522b5b6 ; weights: weights_psi_N4096.json source_hash 30a356374f426b4e
+input: sausage-conjecture-certs commit 33ead0dd9, lean/cert-gen-k4/work/units/U*.json (1228 units)
+
+statement: for d = 5, 6, 7 and every 4-tuple E of S^{d-1} with its six angles in [a0, b0]^6, a0 = 203431605571274*2^-48, b0 = 884279719003556*2^-48: Mfun(E,2) >= 2^-48 (paper ssec:four-point, item S.11; rem:box-ineq; lem:box-ineq (b)).
+held: prec=96 bits; theta grid theta_s=3/10, uniform to pi/2, levels (256, 1024, 4096) of a 4096-cell master grid; floor 2^-48; d in (5, 6, 7); charge by acb.integral of qhat_d (constant continued past pi); node fallback eps 2^-30*3^k; first cell [0, theta_s] with crude N
+
+coverage (re-derived from the tree code, every split strictly inside, every unit reached once): {'split': 52639, 'symm': 11861, 'empty': 13174, 'leaf': 27605, 'units': 1228}
+coverage plant (delete discharged leaf #19485): detected: WALK FAIL: box [288537619750309, 245984612660791, 543855662287415, 2885376197503
+discharged leaves evaluated: 27605 of 27605; missing 0; failed 0; shards without terminal DONE: 0
+orientation gates (one per shard, false floor above the true value at d=5 must be refused): 93 run, 93 refused
+grid levels used (cells): {256: 27605}
+min certified margin d=5: 0.006825117164 (Mfun lower - charge upper - 2^-48), at leaf #20270 unit 313 node 75775 box [203431605571274, 373643633929344, 543855662287415, 288537619750309, 373643633929344, 373643633929344, 288537619750309, 458749648108379, 714067690645485, 373643633929344, 458749648108379, 458749648108379]
+min certified margin d=6: 0.07156705100 (Mfun lower - charge upper - 2^-48), at leaf #27370 unit 11 node 103997 box [203431605571274, 543855662287415, 799173704824520, 799173704824520, 628961676466450, 203431605571274, 245984612660791, 586408669376932, 884279719003556, 884279719003556, 714067690645485, 245984612660791]
+min certified margin d=7: 0.1225675674 (Mfun lower - charge upper - 2^-48), at leaf #27370 unit 11 node 103997 box [203431605571274, 543855662287415, 799173704824520, 799173704824520, 628961676466450, 203431605571274, 245984612660791, 586408669376932, 884279719003556, 884279719003556, 714067690645485, 245984612660791]
+
+cross-check vs the generator's recorded per-leaf numbers (rule 7; not used by the verdict):
+  (x1) Lean lower end of Mfun <= my upper end: violations 0 (smallest gap 0.0121965 at leaf #20270 d=5)
+  (x2) Lean charge upper bound >= my charge lower end: violations 0
+
+VERDICT: PASS -- every leaf certified; coverage complete

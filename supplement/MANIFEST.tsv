@@ -1,4 +1,4 @@
-# Every file of items S.1-S.10, relative to files/. place: tree = in this directory; attachment = in
+# Every file of items S.1-S.12, relative to files/. place: tree = in this directory; attachment = in
 # the release attachment named in README.md. redacted: number of absolute-path strings replaced
 # (sha256 is of the shipped bytes; sha256_as_written is of the file as the program wrote it).
 file	sha256	bytes	items	role	place	redacted	sha256_as_written
@@ -2161,6 +2161,29 @@ reader25_openclass_derisk.py	43744c6fd72bd63636bbce10384d6979b8ace08eb33b4b1550b
 reader25_sliver.py	28e8ab3c3a14001e773df34b2f1f6d7bcbeecaea8cf94ac572fe6def4cee1f1c	23148	S.8	closure	tree	-	-
 reader25_sliver2.py	b24e8fbe10dcb6be84296d72557fac850a4d49288ae69d89f1851d2282ea231d	15665	S.8	closure	tree	-	-
 rem44_witness_d6_extremal.npy	f9db7bf255a9c207a22e4237728e7b48240c68f399b52b0015995016ab22c84b	7616	S.8	input	tree	-	-
+s1112py_collect.py	bafd7ac89e97e85af3d44294d9ea15b71c699fa522cef76ae965253da214ff08	6851	S.11	program	tree	-	-
+s1112py_collect12.py	cba5a475ee84398d171339bccdcdb64606677cb6840ced5fa3da46b7d6dc1abb	9528	S.12	program	tree	-	-
+s1112py_core.py	aae42899f0d4308044d87e461940c58570612cf04af127fb5c23ecde94c85a17	18889	S.11,S.12	program	tree	-	-
+s1112py_lamref.py	f2504fd7a917ff5cac9a30b8a6cc79e4a731ea67f39d28196ecfbb2e33e25d9a	2446	S.12	program	tree	-	-
+s1112py_mc.py	7a5e4932601eb603bf9e31c05145e8c7d5a770dfb70c9d77eb793b60594b0976	2518	S.11	program	tree	-	-
+s1112py_mc12.py	4788e4d80f3f61139770b9d1446b8d325b618f61cdd4478d5e651454dee07fc4	4583	S.12	program	tree	-	-
+s1112py_rate4corner.py	0b0e50bb0395367792ce6d107074d70e9c5702ae3578ba3ec44c2a757a893782	4238	S.12	program	tree	-	-
+s1112py_rate4ref.py	795ed0e0218fba55194f9b409cf816b9249b54d3bd836e972318c6394d8fe7d5	6305	S.12	program	tree	-	-
+s1112py_rateref.py	c7359343878507d1a78c322eb1edc94aef397137c39482217d14d75641818143	4193	S.12	program	tree	-	-
+s1112py_records/S11_mc_ruler.txt	75d314d780a7abe1ffe1a8c85c045de912abf20e9928ff1fb300c96e50ca0d37	1873	S.11	record	tree	-	-
+s1112py_records/S11_record_v2.txt	9274e7038af59e54a7b0e50dfc266957c7b1aee96f179de173544cc843515378	2952	S.11	record	tree	-	-
+s1112py_records/S12_record_v2.txt	91c7eedd29242b42bc3a47b5fa79009e89b7dded738fcf0a343d3a2fdd2e56e7	4244	S.12	record	tree	-	-
+s1112py_records/S12_rulers.txt	5870423570df13dcc97d12a71dd783b4b77624f5a23b6670c7c858507a330432	10596	S.12	record	tree	-	-
+s1112py_records/S12_table_rulers.txt	9bc73bee6bd3e39d20c99a34ceac610531fc35e2e12e22df7d06a17da77a7dbc	38576	S.12	record	tree	-	-
+s1112py_rl.py	e518e8e6294b051bbccf3e3e76388c123464993447853a81634d34666ed3ccf3	16311	S.12	program	tree	-	-
+s1112py_run_s11.sh	b25933d20fcff12f9dbed99d79ed82ae3b4dd1e2830063cad4bf5269a4b82987	963	S.11	program	tree	-	-
+s1112py_run_s12.sh	6d1d2db0f3df87ecde053b7e2bdf4df2bf1029b211295779328619e2dcc08464	1151	S.12	program	tree	-	-
+s1112py_s11.py	71e482a2702f37eb62e63fbaa18a64bd3fce45f82d506896d2d754923df35aaa	15487	S.11	program	tree	-	-
+s1112py_s12.py	f61da9020be99bb26dbf9bff5a1e34c8ca4a94116b041dfaa52b145dc20fb459	17009	S.12	program	tree	-	-
+s1112py_split12.py	121edbf70a1f0446f6efcf591aff4e33ff1145ca18601259b300ec4af859fb81	1477	S.12	program	tree	-	-
+s1112py_tab.py	5ee47fe78b4b22ceb057e46bd0daddcd4f0e612bc4c7d03674271d5b66c5ca4e	18617	S.12	program	tree	-	-
+s1112py_weights.py	d7fd612206623e9de7d4699dbf57ab584990482f95eb49cddf7d652489b1c8d3	5346	S.11,S.12	program	tree	-	-
+s1112py_wk.py	c8e3c9d1a9a7d03eb32a3e1f150e54d2e677f3e196728bcb866994d98d37f6aa	4200	S.12	program	tree	-	-
 s3cert_triple.py	d91bcc3180ecfff2daa0a212145c0a02e0d08c593920a2adc257b3b30748514c	33840	S.8	program	tree	-	-
 s8cov_logs/root60_d5m4_L200.log	b400e4c6235409d67f6f3da92b15d5269d5d54dc723735fc769c4b037f8a2752	13737	S.8	record	tree	-	-
 s8cov_logs/root60_d5m4_L200.try1-died.log	6f756f60d65ec92f9c399dc0697ec2deb06164f1af3c0c69d7aff7b5a8ef8b08	13737	S.8	record	tree	-	-
