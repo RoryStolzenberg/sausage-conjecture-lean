@@ -2,18 +2,16 @@
 
 Nothing in this directory is used by the formal proof, which is complete without it.
 
-This directory is the Supplement of *The sausage conjecture in dimensions five and higher* for
-items S.1–S.10 (Section 9, Table 4) of the paper's written proof, which were certified by computer
-in rigorous interval arithmetic, and for items S.11 and S.12. It contains the programs for each item,
-with their output. `check.py` checks that the output files are the listed ones and that each prints
+This directory is the Supplement of *The sausage conjecture in dimensions five and higher* for the
+twelve items S.1–S.12 that the paper certifies by computer (Section 9, Table 4). The proof written in
+the paper uses S.1–S.6 and S.9–S.12; S.7 and S.8 carry out its second proof of Lemma 6.15
+(Appendix C). It contains the programs for each item, with their output. `check.py` checks that the output files are the listed ones and that each prints
 the source hash of the program here that is listed as its writer. `rerun.py` runs a selection of the
 programs again and compares the output with the shipped files.
 
-<!-- TODO(references): the S.11/S.12 text names the paper's results by their content only; their
-numbers are to be added in the final reference pass. -->
-Items S.11 and S.12 are the box trees of the paper's proof of the small-list lemma by codes of four
-points (the proof the formal proof also uses), whose inequalities are checked by the formal proof
-(Section 10), the Lean development in this repository; see the repository's top-level `README.md` and `REVIEWING.md`. The Supplement adds, for both,
+Items S.11 and S.12 are the box trees of the paper's proof of Lemma 6.15 by codes of four points
+(Appendix B and Section 9.6), the proof that the formal proof also uses. Their inequalities are
+checked by the formal proof (Section 10), the Lean development in this repository; see the repository's top-level `README.md` and `REVIEWING.md`. The Supplement adds, for both,
 a second check that is independent of the Lean evaluator: programs that read the published trees from the
 certificate data repository and certify every leaf again in interval arithmetic (python-flint balls),
 with records of the same kind as those of S.1–S.10.
@@ -117,13 +115,13 @@ item from S.1 to S.10:
 | S.4 | 3 | the second program at d = 45; the aggregate of the first; their comparison | 15 |
 | S.5 | 1 | the whole item | 1 |
 | S.6 | 1 | the G23 rows at d = 8 | 3 |
-| S.7 | 3 | one y-slab of Lemma A.18(i) in both arithmetics; Lemma A.18(iii) | 4 |
+| S.7 | 3 | one y-slab of Lemma C.4(a) in both arithmetics; Lemma C.4(c) | 4 |
 | S.8 | 3 | a k = 4 subtree at (7,4); the root B₂ at (5,4); the cells 𝒵 | 16 |
 | S.9 | 3 | two classes of the first program, one of the second | 10 |
 | S.10 | 5 | d = 5 and 29 ≤ d ≤ 41 with both programs; 6 ≤ d ≤ 29 with Arb | 29 |
 
 Re-computing every record of S.1–S.10 costs about 550–600 core-hours, most of it in S.8's box trees for (d,k) = (5,5) and
-S.7's five-point pass. The per-item costs and the form of the commands are under each item below. The
+S.7's five-point pass; S.11 and S.12 add about 40 (4 and 35, see their entries). The per-item costs and the form of the commands are under each item below. The
 commands of the units, and the command line recorded at the head of each S.8 tree log, are exact. The other
 command lines below were reconstructed from the programs' argument parsers and from the parameters each
 record states; they have not been run in this form.
@@ -132,7 +130,7 @@ record states; they have not been run in this form.
 
 Lemma and table numbers are those of the paper. "Records" are the output files the statement rests on.
 
-**S.1 — Lemma 4.9** (the simplices Δ′ for d = 5). Program `trkcert_cert.py`. Records `trkcert_bnb_0.txt` …
+**S.1 — Lemma 4.8** (the simplices Δ′ for d = 5). Program `trkcert_cert.py`. Records `trkcert_bnb_0.txt` …
 `trkcert_bnb_7.txt` (the branch-and-bound, one shard per eighth of the root boxes), the aggregate
 `trkcert_bnb.txt`, and `trkcert_stage1.txt`, `trkcert_stage2.txt`. Commands: `trkcert_cert.py bnb i 8
 trkcert_bnb_i.txt noU` for i = 0, …, 7, then `trkcert_cert.py agg trkcert_bnb.txt trkcert_bnb_?.txt`.
@@ -173,26 +171,27 @@ G23 --d D`; `left3041h3_drive.py --d D`; `mcleanh4_dp2rows.py`. Set `DP2_CACHE` 
 writable directory: the programs cache tables there. `mcleanh4_dp2rows.py` sets `DP2_CACHE` itself, to a
 fixed path of the development machine, and must be edited to run elsewhere (which changes its hash). Full cost about 25 core-hours.
 
-**S.7 — Lemma 6.15(a) and Lemma A.18** (non-pointed lists, (d,k) ∈ {(5,4), (5,5), (6,4), (7,4)}).
+**S.7 — case (a) of Appendix C and Lemma C.4** (Lemma 6.15 for lists that are not pointed, (d,k) ∈
+{(5,4), (5,5), (6,4), (7,4)}).
 - The shortest-path rows: `mcleanh4_rows.py` and `mcleanh4_dp2rows.py`, records `mcleanh4_rows.txt` and
   `mcleanh4_dp2rows.txt`.
-- Lemma A.18(i): `r1m4_bnb.py` in floating point with directed rounding, records `r1m4_logs/bnb_y*.txt` and
+- Lemma C.4(a): `r1m4_bnb.py` in floating point with directed rounding, records `r1m4_logs/bnb_y*.txt` and
   the aggregate `r1m4_agg.txt`; and `r1m4read_bnb.py` in interval arithmetic, records
   `r1m4read_logs/bnb_y*.txt` and `r1m4read_agg.txt`. Commands: `r1m4_bnb.py Y0 Y1 0 180 60 3e9` and
   `r1m4read_bnb.py Y0 Y1 80`, for the slabs [Y0, Y1] that the record names give.
-- Lemma A.18(ii), the five-point pass at d = 5: `m5pass_eng.py` (four rows by `m5pass_eng2.py`), with the
+- Lemma C.4(b), the five-point pass at d = 5: `m5pass_eng.py` (four rows by `m5pass_eng2.py`), with the
   slab records `m5pass_logs/slab/`, the row records `m5pass_logs/rows/`, the tables `m5pass_tables/` and the
   check `m5pass_logs/check.txt`. The commands are `m5pass_eng.py slab job d=5 x1=X`, then `m5pass_eng.py row
   d=5 x1=X seed N start S count C`, as at the head of each record, and then `m5pass_check.py check`. The
   pass is checked against the rows of `r1m5b_rows.py`, records `r1m5b_rows3_logs/`. `check.txt` also reports
   slabs at d = 6 and 7, which the paper does not use and whose slab and row records are not included, so it
   cannot be regenerated from the Supplement as it stands; its d = 5 part can.
-- Lemma A.18(iii): `r1m5b_tree.py 400 0.05`, record `r1m5b_logs/tree.txt`.
+- Lemma C.4(c): `r1m5b_tree.py 400 0.05`, record `r1m5b_logs/tree.txt`.
 
   Full cost about 125 core-hours: about 45 for the five-point pass at d = 5 (the cpu times its logs record),
-  about 40 for the rows it is checked against, and about 40 for Lemma A.18(i).
+  about 40 for the rows it is checked against, and about 40 for Lemma C.4(a).
 
-**S.8 — Lemma 6.15(b)** (pointed lists, (d,k) as for S.7).
+**S.8 — case (b) of Appendix C** (Lemma 6.15 for pointed lists, (d,k) as for S.7).
 - k = 4: the box trees `mcleanh2_*tree_slack2.py`, one log per subtree in `mcleanh2_logs/`, collected by
   `mcleanh2_collect.py` into `mcleanh2_slack.txt`.
 - (d,k) = (5,5):
@@ -243,11 +242,9 @@ Commands: `uni5_engine.py class --block B --m M --counts a,b,c --fine --emit uni
 
 Full cost about 2 core-hours for (a); not recorded for (b).
 
-**S.11 — the four-point box tree for k = 4** (the proof of the small-list lemma by codes of four points,
-at (d,k) = (5,4), (6,4), (7,4), by the box inequality for 𝔐(·,2); the records here are an independent
-second check of the item). <!-- TODO(references): the paper's lemma and
-remark numbers for the small-list lemma, the box inequality and its remark, and the section describing the
-four-point box trees. --> The statement checked: for d = 5, 6, 7, every 4-tuple of S^{d−1} whose six angles
+**S.11 — the four-point box tree for k = 4** (the proof of Lemma 6.15 by codes of four points, at
+(d,k) = (5,4), (6,4), (7,4), by the box inequality for 𝔐(·,2), Lemma B.2(b), as in Remark B.3;
+Section 9.6; the records here are an independent second check of the item). The statement checked: for d = 5, 6, 7, every 4-tuple of S^{d−1} whose six angles
 lie in [a₀, b₀]⁶ (a₀ = 203431605571274·2⁻⁴⁸, b₀ = 884279719003556·2⁻⁴⁸) has 𝔐(E,2) ≥ 2⁻⁴⁸. The published
 tree (the unit files `lean/cert-gen-k4/work/units/U*.json` of the certificate data repository at the
 commit `CERTS.lock` pins) is walked from its root: every split, every symmetric leaf and every empty-box
@@ -269,17 +266,19 @@ witness is checked, and at every discharged leaf the corner tuple is checked and
 
   where P is a process count. Full cost about 4 core-hours.
 
-**S.12 — the four-point box tree for (d,k) = (5,5)** (the proof of the small-list lemma by codes of four
-points, at (5,5), by the five-from-four corollary: 𝔑 ≥ 2⁻⁴⁸ on every 4-code at separation γ₀ in S⁴
-gives 𝔐(Q) ≥ (5/4)·2⁻⁴⁸; the records here are an independent second check of the item). <!-- TODO(references): the numbers of the five-from-four corollary, the layer-box lemma,
-the three-point region lemma, the volumes-of-parts lemma and the tau-floor lemma. --> The tree (unit files
+**S.12 — the four-point box tree for (d,k) = (5,5)** (the proof of Lemma 6.15 by codes of four points,
+at (5,5), by Corollary B.6: 𝔑 ≥ 2⁻⁴⁸ on every 4-code at separation γ₀ in S⁴ gives
+𝔐(Q) ≥ (5/4)·2⁻⁴⁸; Section 9.6; the records here are an independent second check of the item). The
+tree (unit files
 `lean/cert-gen-p55/work/units/U*.json`) is read from the data repository at the pinned commit with
-`git cat-file`, without unpacking. Point-value leaves: a lower bound of 𝔑 at the corner tuple, minus the
-integrals of max(0, −c) for the published 22-step function c. Region leaves: lower bounds of Ξ at the four
-triple corners, rate lower bounds from the volumes-of-parts lemma on partitions chosen here, and upper bounds
-of λ. The step function's hypothesis (c ≤ R^𝔑 for every 4-tuple with all angles at least
-arccos(3/4 + 2⁻²²)) is checked on the published parameter cover of each step (`table/out/P55Tab/C<n>D.lean`),
-which is re-walked, with the tau-floor computed here and every leaf bounded by the volumes computed here.
+`git cat-file`, without unpacking. Point-value leaves (Lemma B.10(a)): a lower bound of 𝔑 at the corner
+tuple, minus the integrals of max(0, −c) for the published 22-step function c. Region leaves (Lemma B.7,
+with Lemma B.10(b)): lower bounds of Ξ at the four triple corners, rate lower bounds from Lemma B.11 (the
+volumes of the parts of Lemma B.8) on partitions chosen here, and upper bounds of λ. The step function's
+hypothesis, that of Lemma B.10(a) (c ≤ R^𝔑 for every 4-tuple with all angles at least
+arccos(3/4 + 2⁻²²)), is checked on the published parameter cover of each step
+(`table/out/P55Tab/C<n>D.lean`), which is re-walked, with the floor of Lemma B.12 computed here and every
+leaf bounded by the volumes computed here.
 - Programs: `s1112py_core.py`, `s1112py_weights.py` and `s1112py_wk.py` (weights), `s1112py_s12.py` (walk and
   point values), `s1112py_rl.py` (region leaves), `s1112py_tab.py` (the step function's hypothesis),
   `s1112py_split12.py` (prepares the shard inputs), `s1112py_collect12.py` (the record),

@@ -333,3 +333,39 @@ yet", or call a statement false that was later corrected. These markers are hist
 `#print axioms` in (c) is the authoritative report of what the compiled proof depends on. The
 generator scripts that comments name by a `python3 -u lean/…` command are in `generators/`, at the
 versions the modules' headers record.
+
+The comments cite the paper by the labels of its LaTeX source (`lem:small`, `ssec:four-point`, …),
+and some quote its statements as they stood during the development. The paper has changed since,
+and the following comments no longer describe it.
+
+- `SausageLean/Trk/Main.lean` lines 10–13, `SausageLean/DeepHull.lean` lines 82–91,
+  `SausageLean/Trk/LemmaC.lean` lines 5 and 167–168, and `SausageLean/Trk/Kernel.lean` lines 38–39
+  cite `lem:innermost`, `lem:cap` and `lem:boxcap`, which the paper no longer contains, and say that
+  the paper does not label the case `d = 5` of the near part and proves it by another route. The
+  paper now proves that case as Lemma 4.9 (`lem:facet-d5`), by the route of the formal proof:
+  Rogers' flags, Lemma 4.7 (`lem:shrink`, which is `Sausage.Trk.lemmaC`) and the certificate of
+  Lemma 4.8 (`lem:d5-cert`, S.1). The clearance `ρ₀` of `Kernel.lean` is that of Lemma 4.7 and of
+  Lemma 4.8(a).
+- `SausageLean/LocalInequality.lean` lines 19–21 say that the paper's proof does not treat
+  collinear packings separately. It now does, by Lemma 2.7 (`lem:collinear`; Section 8.1), as the
+  formal proof does.
+- `SausageLean/Small/SmallCells.lean` lines 12–19, 148, 178, 186, 196 and 209,
+  `SausageLean/Small/P55Glue.lean` lines 115 and 124, and `SausageLean/Small/ListKey.lean` line 75
+  quote Lemma 6.15 (`lem:small`) with two items, (a) for lists that are not pointed and (b) for
+  pointed lists. The lemma now has the single conclusion `𝔐(Q) > 0`. The two cases are cases (a)
+  and (b) of Appendix C (`it:small-flat`, `it:small-pointed`), and the formal proof states the
+  lemma as these two theorems. Lines 40–43 of `SmallCells.lean` call `lem:R1`, `prop:tree`,
+  `lem:coupled` and `lem:cubic` the paper's means for Lemma 6.15, which the formal proof replaces by
+  the argument of `app:five-from-four`. The paper's proof of Lemma 6.15 is now that of Appendix B,
+  which the formal proof follows; those lemmas belong to the second proof, in Appendix C. The same
+  lines say that `lem:R1-lift` is not used. It is now Lemma A.3, and the formal proof uses it
+  (`SausageLean/Small/K4PointLift.lean`, `SausageLean/Small/P55Lift.lean`).
+- `SausageLean/AllD/Statements.lean` lines 98–108, 165–173 and 184–187, and lines 10–11 of
+  `SausageLean/Cert1D/Gamma2Cert5.lean`, `Gamma2Cert6.lean`, `Gamma2Cert7.lean`, `PhiCert5.lean`,
+  `PhiCert6.lean` and `PhiCert7.lean`, quote Lemmas 6.3, 6.6 and 7.6 (`lem:gamma2-cert`,
+  `lem:gamma3-cert`, `lem:phi-cert`) with numerical lower bounds, and call the positivity statement
+  that the formal proof proves their "consumed form"; many certificate modules under
+  `SausageLean/Gamma3All/` and `SausageLean/G3/` use the same phrase. These lemmas now state
+  positivity, so the formal proof proves them as stated; the numerical bounds are reported in
+  Table 4 as further output of S.2, S.3 and S.10. The route differences that `Statements.lean`
+  describes at lines 104–106 and 171–173 are now described in the paper (Section 9.3).

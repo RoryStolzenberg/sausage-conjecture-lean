@@ -32,7 +32,7 @@ The mathematics, its computations, the formal proof in Lean and the text were pr
 | `release/` | checksums of the prebuilt build outputs attached to the release |
 | `scripts/fetch_certs.sh` | fetches the certificate modules into `certs/` and verifies them |
 | `scripts/restore_build.sh` | unpacks the prebuilt build outputs into `.lake/build` and verifies them |
-| `supplement/` | the Supplement of the write-up: programs and records of items S.1–S.10 |
+| `supplement/` | the Supplement of the write-up: programs and records of items S.1–S.12 (Table 4) |
 
 The generated certificate modules (about 21 GB of Lean source) are kept in a separate data
 repository, `RoryStolzenberg/sausage-conjecture-certs`, which `scripts/fetch_certs.sh` clones at
@@ -42,11 +42,13 @@ the generators' input files.
 ## Supplement
 
 The formal proof in this repository is complete: it proves the theorems from Lean's three standard
-axioms and uses nothing in `supplement/`. The Supplement holds the programs behind
-items S.1–S.10 of the paper's written proof, which were certified by computer in rigorous interval
-arithmetic. They are a separate check of the written argument.
-`supplement/README.md` describes it. Its 335 files larger than 1 MiB are not stored in the
-repository but in the release attachment `supplement-large-files.tar.xz`, unpacked with
+axioms and uses nothing in `supplement/`. The Supplement holds the programs and records of the
+twelve items S.1–S.12 that the paper certifies by computer (Table 4): S.1–S.6 and S.9–S.12, which
+its written proof uses, and S.7 and S.8, which carry out its second proof of Lemma 6.15
+(Appendix C). For S.11 and S.12, which the formal proof checks on its certificate data, it holds a
+second program, written independently. These programs are a separate check of the written
+argument. `supplement/README.md` describes the Supplement. Its 335 files larger than 1 MiB are not
+stored in the repository but in the release attachment `supplement-large-files.tar.xz`, unpacked with
 `tar -xJf supplement-large-files.tar.xz -C supplement/` (see `supplement/README.md`).
 
 ## License
